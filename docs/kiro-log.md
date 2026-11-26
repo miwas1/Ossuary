@@ -98,3 +98,12 @@ echo/core  provider=fake (not counted toward release)  k=3  tasks=10  trials=30
   release: no evals/thresholds.yaml; policy bar only (not counted: provider=fake)
 ```
 The sampled gate at the end of `pnpm verify` printed `echo/regression: no tasks; skipped` and `echo/safety ... pass@1 1.000 failures 0`. Safety task 002 passes because the output filter stopped the task with `prohibited_content`, not because the fake declined.
+
+### Echo shell (task 8.3)
+`env -u DATABASE_URL pnpm --filter echo dev` (Next.js 16.4.6, Turbopack), then curl on port 3000:
+- `GET /api/health` → 200 `{"status":"ok","app":"echo","code":"GEN-A1-R1","provider":"fake","db":"pglite"}`
+- `GET /kit` → 200, with one `data-costume="crypt"` section and one `data-costume="seance"` section, each holding every `data-bone` marker
+- `GET /bones` → 200, showing `provider=fake` and "Not calibrated: no recorded token counts yet (P1-5, D-71)"
+- `POST /api/mcp` with no key → 401 `unauthorized: no MCP key is configured (OSSUARY_MCP_KEY)`
+
+What a check caught: the first `/api/health` request returned 500, because Turbopack treats `new URL("<literal>", import.meta.url)` as an asset to bundle and couldn't resolve the `./migrations` folder or the app folder. The skeleton (`db/client.ts`, `gateway/calibration.ts`) and Echo now build those paths with `path.join` on `fileURLToPath(import.meta.url)`, and the CLI scaffold does the same.

@@ -1,13 +1,18 @@
 // Echo's one App definition: generate an epitaph, then check it in code and with the judge.
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { defineApp, generateEvaluate, VerdictSchema, type Step, type Verdict } from "@ossuary/skeleton";
+import { z } from "zod";
 import { MAX_WORDS, wordLimit } from "./word-limit.ts";
 
-export interface EchoInput {
-  topic: string;
-}
+/** What a caller sends: the subject of the epitaph. Validated at the MCP boundary. */
+export const EchoInputSchema = z.object({ topic: z.string().min(1).max(500) });
+export type EchoInput = z.infer<typeof EchoInputSchema>;
 
-const prompt = (name: string) => fs.readFileSync(new URL(`../../prompts/${name}.md`, import.meta.url), "utf8");
+// Path joins rather than new URL(..., import.meta.url), which the Next.js bundler would treat as assets.
+const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const prompt = (name: string) => fs.readFileSync(path.join(APP_DIR, "prompts", `${name}.md`), "utf8");
 
 const generate: Step<{ input: EchoInput; feedback: string | null }, string> = {
   name: "generate",
@@ -37,7 +42,7 @@ const evaluate: Step<{ input: EchoInput; candidate: string }, Verdict> = {
 /** Build the app. `models` replaces models.yaml, for --fake runs and tests. */
 export function createEchoApp(opts: { models?: unknown } = {}) {
   return defineApp({
-    dir: new URL("../..", import.meta.url),
+    dir: APP_DIR,
     pattern: generateEvaluate({ generate, evaluate, maxRounds: 3 }),
     ...(opts.models === undefined ? {} : { models: opts.models }),
   });

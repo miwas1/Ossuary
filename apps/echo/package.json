@@ -2,10 +2,13 @@
   "name": "echo",
   "version": "0.0.0",
   "private": true,
-  "description": "Echo: a throwaway GEN-A1-R1 app that proves the skeleton end to end (Phase 1).",
+  "description": "Echo: the skeleton's GEN-A1-R1 test app, as a Next.js shell with /api/mcp, /api/health, /bones and /kit.",
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",
     "test": "vitest run",
@@ -15,9 +18,11 @@
     "@ossuary/skeleton": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "catalog:",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

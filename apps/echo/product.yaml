@@ -9,3 +9,5 @@ pricing: { model: per_unit, unit: epitaph, currency: USD }
 routing: ./routing.yaml
 evals: { dir: ./evals, core_set: core }
 limits: { max_steps: 8, max_tokens: 20000, max_seconds: 60, max_spend_usd: 0.02, max_workspace_spend_usd_per_day: 0.50 }
+interfaces: { mcp: { path: /api/mcp, tools: [count_words] }, skills: [epitaph-style] }
+costume: crypt

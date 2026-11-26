@@ -18,3 +18,6 @@ pgdata/
 .worktrees/
 
 # .kiro/ is deliberately NOT ignored: steering, specs, hooks and agents are part of the repo.
+
+# Next.js rewrites this on every dev run with paths into .next/; src/next-types.d.ts holds the stable part.
+next-env.d.ts
