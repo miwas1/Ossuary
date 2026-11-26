@@ -89,9 +89,8 @@ export default config;
 
 export const vitestConfig = () => `import { defineConfig } from "vitest/config";
 
+// JSX comes from tsconfig.base.json ("react-jsx"). Each test file starts its own PGlite, so one worker.
 export default defineConfig({
-  // Next.js may set tsconfig's jsx to "preserve"; tests always compile JSX with the automatic runtime.
-  esbuild: { jsx: "automatic" },
   test: { maxWorkers: 1, reporters: ["verbose"] },
 });
 `;

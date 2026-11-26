@@ -1,0 +1,7 @@
+id: core-002
+description: "Seed task 2: Internet Explorer"
+input: { subject: "Internet Explorer" }
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.accepted, value: true }
+  - { grader: rubric, path: output.candidate, rubric_file: prompts/rubric.md }

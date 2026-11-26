@@ -95,8 +95,8 @@ Ground rules for every task:
   - [x] 9.2 Write `power/plugin.json`, `power/mcp.json`, `power/README.md` and the two Skills, and add repo tests for them.
     - _Requirements: 23.1 to 23.4_
 
-- [ ] 10. Epitaph proof
-  - [ ] 10.1 Run `pnpm create-ossuary epitaph --code GEN-A1-R1 --example --purpose "..." --samples "..."`, then `pnpm install`, with no hand edit. Run `pnpm verify` and `pnpm eval --app epitaph --set core --k 3`. Commit, and check with `git show --stat` that no file under `packages/skeleton/` changed.
+- [x] 10. Epitaph proof
+  - [x] 10.1 Run `pnpm create-ossuary epitaph --code GEN-A1-R1 --example --purpose "..." --samples "..."`, then `pnpm install`, with no hand edit. Run `pnpm verify` and `pnpm eval --app epitaph --set core --k 3`. Commit, and check with `git show --stat` that no file under `packages/skeleton/` changed.
     - _Requirements: 24.1 to 24.4_
 
 - [ ] 11. Review and close

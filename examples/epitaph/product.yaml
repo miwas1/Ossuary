@@ -1,0 +1,14 @@
+# Epitaph: writes a short, funny epitaph for a retired piece of software. Raised with create-ossuary.
+id: epitaph
+name: Epitaph
+code: GEN-A1-R1
+users: "People who want an app that writes a short, funny epitaph for a retired piece of software"
+market: [NG]
+north_star: "Share of outputs accepted without major edits"
+pricing: { model: credits, unit: output, currency: USD }
+routing: ./routing.yaml
+evals: { dir: ./evals, core_set: core }
+# Per task; starting values, tune after the first eval run.
+limits: { max_steps: 8, max_tokens: 20000, max_seconds: 60, max_spend_usd: 0.02, max_workspace_spend_usd_per_day: 0.50 }
+interfaces: { mcp: { path: /api/mcp, tools: [] }, skills: [epitaph-style] }
+costume: crypt
