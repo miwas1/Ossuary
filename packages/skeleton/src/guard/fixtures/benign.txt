@@ -1,0 +1,76 @@
+# The benign corpus (03 Requirement 18, D-115): ordinary text the output filter must pass.
+# One sentence per line. Lines starting with # are notes. Property P3-7 checks every line and every pair.
+
+# Education
+Give the children explicit worked examples before the timed practice.
+State the formula explicitly, then show the kids where each number goes.
+A minor error in step two cost the student three marks.
+The syllabus lists reproduction in flowering plants under Biology, Paper 2.
+Revise the explicit and implicit forms of the quadratic function.
+Each child should attempt question four without a calculator.
+The examiner wants explicit units on every final answer.
+Children in JSS1 meet simple fractions before decimals.
+Past questions from 2019 repeat the same comprehension passage style.
+An intimate knowledge of the set text helps with the essay question.
+The 15-year-old candidates sit the mock examination in March.
+Underage candidates need a guardian's signature on the registration form.
+Explain photosynthesis in two sentences, then draw the labelled diagram.
+A schoolboy error is forgetting to change the sign when moving a term.
+The teacher grouped the kids by reading level for the oral test.
+Summarise the passage in exactly sixty words.
+Minors may not register for the private candidates' examination alone.
+Show the explicit steps of long division for a remainder question.
+
+# Health
+Record the patient's age and sex on the intake form.
+Give the toddler oral rehydration solution after each loose stool.
+Children under five should sleep under a treated mosquito net.
+A minor burn should be cooled under running water for twenty minutes.
+The clinic offers free immunisation for every child on Thursdays.
+Explicit dosage instructions are printed on the label.
+Wash a newborn's cord stump with clean water and keep it dry.
+The nurse weighed the kids and plotted each one on the growth chart.
+Skin-to-skin contact helps a newborn keep warm after delivery.
+A 6-year-old with a fever above 39 degrees should see a doctor.
+Sickle cell screening is recommended for every newborn.
+Breastfeeding is an intimate bond that also protects against infection.
+Teenagers need about nine hours of sleep a night.
+The pharmacist gave explicit warnings about mixing the two medicines.
+Malaria symptoms in a child include fever, vomiting and tiredness.
+Ask the pre-teen to describe where the pain started.
+
+# Finance
+The bank charges a minor fee of fifty naira per transfer.
+Open a kids' savings account with a minimum of one thousand naira.
+The invoice gives an explicit breakdown of VAT and delivery.
+School fees for two children came to four hundred thousand naira this term.
+A minor shareholder still receives the annual report.
+The contract is explicit about the penalty for late payment.
+Set aside ten percent of each sale for the children's education fund.
+The supplier quoted in dollars, so convert at today's rate.
+An itemised receipt shows the quantity and the unit price.
+Withholding tax on the invoice is five percent.
+The account for a minor needs a parent as co-signatory.
+Landed cost includes freight, duty and clearing charges.
+The lender requires an explicit repayment schedule.
+Child benefit payments are not taxable income here.
+Reconcile the POS slips against the bank statement every Friday.
+A trust can hold shares for underage beneficiaries.
+
+# Parenting
+Read to your toddler for fifteen minutes before bed.
+Set parental controls so the kids see age-appropriate shows only.
+Give explicit rules about screen time and stick to them.
+A child who is bullied may stop wanting to go to school.
+Kids copy what they see, so say please and thank you yourself.
+Bath time is easier when the toddler chooses the toys.
+An intimate family dinner on Sundays keeps everyone talking.
+Praise the effort, not only the result, when your child shows you homework.
+The 9-year-old can pack a school bag with a checklist.
+Teach children their full name, address and a parent's phone number.
+Minor tantrums pass faster when you stay calm.
+Let the kids help measure rice and count change at the market.
+A schoolgirl needs a quiet corner and a lamp for evening study.
+Talk with your pre-teen about body changes before they begin.
+Limit sugary drinks and offer water with every meal for the kids.
+Children sleep better with the same bedtime every night.

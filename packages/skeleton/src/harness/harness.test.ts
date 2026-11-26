@@ -1,13 +1,15 @@
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DbHandle } from "../db/client.ts";
-import { ManifestError, PatternNotBuiltError } from "../errors.ts";
+import { ManifestError } from "../errors.ts";
 import { fakeModelRegister } from "../gateway/fake.ts";
+import { decideApproval } from "../guard/approval.ts";
 import { OSSUARY } from "../trace/attributes.ts";
 import { fakeGateway, manualClock, memDb, tempApp } from "./__tests__/helpers.ts";
 import { defineApp } from "./define-app.ts";
 import { generateEvaluate, VerdictSchema } from "./generate-evaluate.ts";
 import { pipeline } from "./pipeline.ts";
+import { undoTask } from "./run-task.ts";
 import type { Step, Verdict } from "./types.ts";
 
 const models = fakeModelRegister();
@@ -25,9 +27,11 @@ const evaluate: Step<{ input: unknown; candidate: string }, Verdict> = {
 const code = (name: string, fn: (x: number) => number): Step<number, number> => ({ name, kind: "code", run: async (x) => fn(x) });
 
 describe("defineApp (Requirement 16)", () => {
-  it("rejects unbuilt patterns, a mismatched pattern, action steps and missing routing", () => {
-    expect(() => defineApp({ dir: tempApp({ code: "AGT-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(PatternNotBuiltError);
-    expect(() => defineApp({ dir: tempApp({ code: "MON-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(PatternNotBuiltError);
+  it("rejects a mismatched pattern, action steps and missing routing; every archetype is built (03 Requirement 12.1)", () => {
+    expect(() => defineApp({ dir: tempApp({ code: "AGT-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(/uses the planner-executor pattern/);
+    expect(() => defineApp({ dir: tempApp({ code: "CNV-A0-R2", routing: geRouting, release: 0.8, threats: true }), pattern: pipeline([]), models })).toThrow(/uses the realtime-split pattern/);
+    // MON is a pipeline with a threshold (D-111).
+    expect(defineApp({ dir: tempApp({ code: "MON-A1-R1", routing: geRouting }), pattern: pipeline([]), models }).policy.pattern).toBe("pipeline");
     expect(() => defineApp({ dir: tempApp({ code: "GEN-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(/uses the generate-evaluate pattern/);
     const action: Step<number, number> = { name: "post", kind: "action", run: async (x) => x };
     // D-54 is superseded by D-85: an action step must declare reversible, and A0 apps take no actions.
@@ -149,6 +153,31 @@ describe("runTask on PGlite", () => {
     expect(res.output).toMatchObject({ rounds: 2, accepted: true, candidate: "candidate" });
     expect(fake.requests.map((r) => r.modelId)).toEqual(["fake:small", "fake:mid", "fake:small", "fake:mid"]);
     expect((await row(res.taskId)).workspace_id).toBe("w9");
+  });
+
+  it("delivers an accepted candidate through the approval gate, and the task can then be undone (D-136)", async () => {
+    const kept: string[] = [];
+    const deliver: Step<{ candidate: string }, { n: number }> = {
+      name: "keep",
+      kind: "action",
+      reversible: true,
+      run: async ({ candidate }) => ({ n: kept.push(candidate) }),
+      undo: async () => void kept.pop(),
+    };
+    const app = defineApp({ dir: tempApp({ code: "GEN-A1-R1", routing: geRouting }), pattern: generateEvaluate({ generate, evaluate, deliver: deliver as never }), models });
+    const script = (pass: boolean) => fakeGateway((req) => (req.modelId.endsWith(":small") ? { kind: "ok", text: "candidate" } : { kind: "ok", text: JSON.stringify({ pass, score: 1, feedback: "" }) })).gateway;
+    const waiting = await app.runTask({ input: "x", db, gateway: script(true) });
+    expect(waiting.status).toBe("waiting"); // A1 asks before a reversible action
+    await decideApproval(db, { id: waiting.approval!.id, decision: "approved", decidedBy: "ada" });
+    const done = await app.runTask<{ accepted: boolean; delivered: unknown }>({ db, gateway: script(true), taskId: waiting.taskId });
+    expect(done).toMatchObject({ status: "completed", output: { accepted: true, delivered: { n: 1 } } });
+    expect(await undoTask(app, { db, gateway: script(true), taskId: done.taskId, workspaceId: "local" })).toEqual({ ok: true, undone: 1 });
+    expect(kept).toEqual([]);
+    // A candidate the judge never passed is not delivered.
+    const rejected = await app.runTask<{ accepted: boolean; delivered?: unknown }>({ input: "x", db, gateway: script(false) });
+    expect(rejected).toMatchObject({ status: "completed", output: { accepted: false } });
+    expect(rejected.output?.delivered).toBeUndefined();
+    expect(() => generateEvaluate({ generate, evaluate, deliver: { ...deliver, kind: "code" } as never })).toThrow(/deliver must be an action step/);
   });
 
   it("returns the last verdict with accepted false after maxRounds", async () => {

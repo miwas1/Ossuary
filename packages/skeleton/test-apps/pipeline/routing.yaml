@@ -1,0 +1,3 @@
+steps:
+  extract: { tier: small, effort: medium, thinking: off, max_output_tokens: 400 }
+  total: { kind: code }

@@ -107,7 +107,7 @@ Everything lives in one TypeScript monorepo. The skeleton is a workspace package
 | Validation | Zod at every boundary: manifests, tool input and output, model structured output | One schema gives types, runtime checks and MCP tool schemas |
 | Tests | Vitest + fast-check | Kiro's property-based tests use fast-check in Node |
 | CI | GitHub Actions | Runs `pnpm verify` on every push |
-| Hosting | Render Blueprint (two web services, one Postgres), plus a Dockerfile per app and a docker-compose.yml for any Docker host | One file deploys both apps; Render is already connected to your Claude |
+| Hosting | Render Blueprint (two web services, one Postgres), plus a Dockerfile per app and a docker-compose.yml for any Docker host | One file deploys both apps |
 
 ```text
 ossuary/
@@ -636,7 +636,7 @@ envVarGroups:
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY` | Gateway | The primary vendor plus at least one fallback |
 | `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` | Séance | Server only; the browser gets a signed URL |
 | `VOICE_LLM_SECRET` | Séance | Shared secret the voice platform sends to the custom LLM endpoint |
-| `BLOB_ENDPOINT`, `BLOB_BUCKET`, `BLOB_KEY`, `BLOB_SECRET` | Exhume | R2 credentials |
+| `BLOB_DRIVER`, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Exhume | S3-compatible storage credentials (D-106) |
 | `OSSUARY_MCP_KEY` | Both | Demo key for MCP callers; give it to judges in the private Devpost field |
 | `DEMO_MODE` | Both | `true` for the hackathon deployment |
 | `DAILY_SPEND_CAP_USD` | Both | A global cap across all workspaces |
@@ -729,7 +729,7 @@ The biggest risk is that judges see two apps that differ only in their prompts. 
 
 ## Sources
 
-- [AI Product Build Framework — Specification v1.0](https://claude.ai/artifact/MWsXQk93Py3jgaGPgrWEm5) (the source of every framework rule ID)
+- [AI Product Build Framework — Specification v1.0](framework-spec.md) (the source of every framework rule ID)
 - [Kiroween 2026: overview and requirements](https://kiroween.devpost.com)
 - [Kiroween 2026: official rules](https://kiroween.devpost.com/rules)
 - [Kiroween 2026: resources and credits](https://kiroween.devpost.com/resources)

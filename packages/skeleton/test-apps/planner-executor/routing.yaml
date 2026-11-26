@@ -1,0 +1,4 @@
+steps:
+  plan: { tier: small, effort: medium, thinking: off, max_output_tokens: 400 }
+  execute: { tier: small, effort: medium, thinking: off, max_output_tokens: 400 }
+  check: { tier: mid, effort: low, role: judge, thinking: off, max_output_tokens: 300 }

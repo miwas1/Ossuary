@@ -18,7 +18,8 @@ Without a vendor key in the environment, the app and the evals run on the script
 - `product.yaml`: the code and limits. `routing.yaml`: each step's tier.
 - `prompts/`, `skills/epitaph-style/SKILL.md`: the know-how.
 - `evals/tasks/core/`: five seed tasks. Add more; never edit an existing one (D-32).
-- `src/app/`: `/api/mcp`, `/api/health` and `/bones`.
+- `src/app/`: the first screen, `/api/tasks` and `/api/approvals` (the browser's routes), `/api/mcp`, `/api/health` and `/bones`.
+- `src/domain/app.ts`: the only code that is this app's own.
 
 ## Before the first release
 

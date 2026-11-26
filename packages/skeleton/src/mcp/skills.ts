@@ -15,7 +15,7 @@ export interface Skill {
 
 export const MAX_SKILL_TOKENS = 5_000;
 
-/** The Prompt token estimate's byte rule (D-60): UTF-8 bytes / 2.5, rounded up. */
+/** A size guide for Skill prose: about 2.5 UTF-8 bytes per token. Not the gateway's estimate, which never undercounts (D-133). */
 const tokenEstimate = (text: string) => Math.ceil((Buffer.byteLength(text, "utf8") * 2) / 5);
 
 export function parseSkill(folder: string, text: string, appId: string, file = `skills/${folder}/SKILL.md`): Skill {

@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { findRepoRoot, parseModels } from "../manifest/load.ts";
+import { findModelsFile, parseModels } from "../manifest/load.ts";
 import { corpusSegments, estimateCalibration, readTokenCounts } from "./calibration.ts";
 import { promptTokenEstimate } from "./estimate.ts";
 import { TOKEN_CORPUS } from "./fixtures/token-corpus.ts";
 import type { Segment } from "./types.ts";
 
-const root = findRepoRoot(path.dirname(fileURLToPath(import.meta.url)));
+const root = path.dirname(findModelsFile(path.dirname(fileURLToPath(import.meta.url))));
 const models = parseModels(parse(fs.readFileSync(path.join(root, "models.yaml"), "utf8")));
 const entries = readTokenCounts();
 const status = estimateCalibration(models, entries);

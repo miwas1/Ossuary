@@ -12,7 +12,12 @@ export type Part =
   /** An assistant's request to run a tool (03 Requirement 7.1). */
   | { type: "tool_call"; id: string; name: string; input: unknown }
   /** The answer to one tool call, sent back in a user turn. */
-  | { type: "tool_result"; id: string; content: string; isError?: boolean };
+  | { type: "tool_result"; id: string; content: string; isError?: boolean }
+  /**
+   * An assistant turn exactly as its vendor returned it, thinking blocks included. That vendor's adapter
+   * sends `blocks` unchanged in place of the turn's text and tool calls; other vendors ignore it (D-127).
+   */
+  | { type: "replay"; vendor: string; blocks: unknown[]; tokens: number };
 
 export interface ToolSpec {
   name: string;
@@ -82,6 +87,8 @@ export interface ProviderResponse {
   toolCalls: ToolCall[];
   /** The vendor's refusal category, when it gave one. */
   refusalCategory?: string;
+  /** The vendor's own content blocks, set when they hold more than text and tool calls (thinking), for replay (D-127). */
+  replay?: { vendor: string; blocks: unknown[] };
   /** All input tokens, cached ones included (OpenTelemetry's gen_ai.usage.input_tokens). */
   inputTokens: number;
   cacheReadTokens: number;

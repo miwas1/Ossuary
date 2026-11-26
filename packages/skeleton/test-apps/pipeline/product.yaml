@@ -1,0 +1,12 @@
+# Test app for the pipeline pattern (03 Requirement 12.2, D-114). Runs end to end on the fake provider.
+id: test-pipeline
+name: Test pipeline
+code: EXT-A2-R2
+users: The skeleton's own tests
+market: [NG]
+north_star: the pipeline pattern runs end to end
+pricing: { model: per_unit, unit: task, currency: USD }
+routing: ./routing.yaml
+evals: { dir: ./evals, core_set: core }
+limits: { max_steps: 12, max_tokens: 200000, max_seconds: 60, max_spend_usd: 1, max_workspace_spend_usd_per_day: 10 }
+

@@ -40,7 +40,10 @@ describe("estimateCalibration (D-71)", () => {
     expect(readTokenCounts(file).map((e) => `${e.vendor}/${e.tier}/${e.corpus_id}`)).toEqual(["fake-b/small/english", "fake/mid/json"]);
   });
 
-  it("ships with an empty, valid fixture file", () => {
-    expect(readTokenCounts()).toEqual([]);
+  it("ships with a valid fixture file: counts recorded by the smoke test, or none", () => {
+    for (const e of readTokenCounts()) {
+      expect(TOKEN_CORPUS.some((p) => p.id === e.corpus_id), e.corpus_id).toBe(true);
+      expect(e.input_tokens).toBeGreaterThan(0);
+    }
   });
 });

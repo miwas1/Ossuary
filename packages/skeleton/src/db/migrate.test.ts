@@ -14,6 +14,8 @@ const journal = JSON.parse(fs.readFileSync(new URL("./migrations/meta/_journal.j
 };
 
 const BONES_0001_SHA256 = "4a31582aa70ca8ed3bf624aaec39b86fd27cbcd3bf2cbf3ed094888a95059c57";
+// 0002 as committed at the close of 02-skeleton-complete (421bf94).
+const BONES_0002_SHA256 = "4fee57cac50e510f5c37142478ff36cbb7effd3dcdac293eb9ddf7672ff128e9";
 
 async function applied(h: DbHandle): Promise<number> {
   const rows = await h.execute(sql`select count(*)::int as n from drizzle.__drizzle_migrations`);
@@ -61,14 +63,16 @@ describe("createDb", () => {
     expect((err as Error).message).not.toMatch(/hunter2/);
   });
 
-  it("keeps migrations 0000 and 0001 unchanged and adds 0002 (Requirement 21.2; 02 Requirement 8.1)", () => {
+  it("keeps migrations 0000 to 0002 unchanged and adds 0003 (Requirement 21.2; 02 Requirement 8.1; 03 Requirement 15.1)", () => {
     const files = fs.readdirSync(new URL("./migrations", import.meta.url)).filter((f) => f.endsWith(".sql")).sort();
-    expect(files).toEqual(["0000_init.sql", "0001_bones.sql", "0002_guard_evals_mcp.sql"]);
+    expect(files).toEqual(["0000_init.sql", "0001_bones.sql", "0002_guard_evals_mcp.sql", "0003_jobs_documents.sql"]);
+    const sha2 = createHash("sha256").update(fs.readFileSync(new URL("./migrations/0002_guard_evals_mcp.sql", import.meta.url))).digest("hex");
+    expect(sha2).toBe(BONES_0002_SHA256);
     expect(fs.readFileSync(new URL("./migrations/0000_init.sql", import.meta.url), "utf8").trim()).toBe("-- Custom SQL migration file, put your code below! --");
     // 0001 as committed at the close of Phase 1 (a5dd050): its SHA-256 never changes.
     const sha = createHash("sha256").update(fs.readFileSync(new URL("./migrations/0001_bones.sql", import.meta.url))).digest("hex");
     expect(sha).toBe(BONES_0001_SHA256);
-    expect(journal.entries).toHaveLength(3);
+    expect(journal.entries).toHaveLength(4);
   });
 });
 
@@ -86,6 +90,10 @@ describe.each(targets)("migration 0002 on %s", (_name, url) => {
         eval_results: ["latency_ms", "task_id"],
         feedback: ["caller", "correction"],
         rate_limits: ["key", "window_start", "count"],
+        // 03-skeleton-hardening (Requirement 15.1)
+        jobs: ["id", "app_id", "workspace_id", "task_id", "kind", "payload", "status", "attempts", "max_attempts", "run_after", "lease_until", "heartbeat_at", "error"],
+        documents: ["id", "app_id", "workspace_id", "title", "body", "tsv"],
+        tasks: ["stop_requested"],
       };
       for (const [table, cols] of Object.entries(want)) for (const c of cols) expect(have.has(`${table}.${c}`), `${table}.${c}`).toBe(true);
     } finally {

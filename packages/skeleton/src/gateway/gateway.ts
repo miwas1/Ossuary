@@ -34,7 +34,7 @@ import { nextMove, planAttempts, type Candidate } from "./plan.ts";
 import { dbSpendStore, memorySpendStore, utcDay, type SpendStore } from "./spend.ts";
 import { parseStructured } from "./structured.ts";
 import { MAX_OUTPUT_TOKENS, thinkingFor } from "./thinking.ts";
-import type { CallRequest, Provider, ProviderRequest, ProviderResponse, Segment, StopReason, StreamEvent, ToolCall } from "./types.ts";
+import type { CallRequest, Part, Provider, ProviderRequest, ProviderResponse, Segment, StopReason, StreamEvent, ToolCall } from "./types.ts";
 
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const DEFAULT_MAX_OUTPUT_TOKENS = 1_024;
@@ -95,6 +95,8 @@ export interface CallResult<T> {
   /** `end` or `tool_use`: a truncated or refused answer is never returned (D-100, D-101). */
   stop: Extract<StopReason, "end" | "tool_use">;
   toolCalls: ToolCall[];
+  /** This answer as an assistant turn, to append when the conversation goes on: the vendor's own blocks when it thought, then the text and tool calls (D-127). */
+  assistant: Part[];
 }
 
 export type StreamItem = { type: "delta"; text: string } | ({ type: "done" } & CallResult<string>);
@@ -119,11 +121,12 @@ const SIZE_SKIPS: ReadonlySet<SkipReason> = new Set(["prompt_too_long", "no_imag
 
 function otelMessages(segments: readonly Segment[]) {
   const parts = (s: Segment) =>
-    s.parts.map((p) => {
-      if (p.type === "text") return { type: "text", content: p.text };
-      if (p.type === "image" || p.type === "document") return { type: "blob", mime_type: p.mediaType, modality: p.type === "image" ? "image" : "document" };
-      if (p.type === "tool_call") return { type: "tool_call", id: p.id, name: p.name, arguments: p.input };
-      return { type: "tool_call_response", id: p.id, response: p.content };
+    s.parts.flatMap((p): Record<string, unknown>[] => {
+      if (p.type === "text") return [{ type: "text", content: p.text }];
+      if (p.type === "image" || p.type === "document") return [{ type: "blob", mime_type: p.mediaType, modality: p.type === "image" ? "image" : "document" }];
+      if (p.type === "tool_call") return [{ type: "tool_call", id: p.id, name: p.name, arguments: p.input }];
+      if (p.type === "tool_result") return [{ type: "tool_call_response", id: p.id, response: p.content }];
+      return []; // a replayed vendor turn: its text and tool calls are already listed, and thinking is never traced
     });
   const system = segments.filter((s) => s.kind !== "turn").map((s) => ({ type: "text", content: s.parts.map((p) => (p.type === "text" ? p.text : "")).join("") }));
   const input = segments.filter((s) => s.kind === "turn").map((s) => ({ role: s.role, parts: parts(s) }));
@@ -284,7 +287,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
         throw s.budget.timeExceeded();
       }
       const timeoutMs = Math.min(stepTimeout, remaining);
-      const capBound = remaining <= stepTimeout;
+      let capBound = remaining <= stepTimeout;
       const vendor = vendorOf(cand.id);
       const modelName = modelNameOf(cand.id);
       const messages = otelMessages(ctx.segments);
@@ -309,7 +312,14 @@ export function createGateway(opts: GatewayOptions): Gateway {
         },
         async (sp: ActiveSpan) => {
           const ac = new AbortController();
-          const cancel = timer(timeoutMs, () => ac.abort());
+          let cancel = timer(timeoutMs, () => ac.abort());
+          // A stream's timeout is the longest silence allowed, so every delta starts it again (D-130).
+          const rearm = () => {
+            cancel();
+            const left = s.budget.remainingMs();
+            capBound = left <= stepTimeout;
+            cancel = timer(Math.min(stepTimeout, left), () => ac.abort());
+          };
           const onOuterAbort = () => ac.abort();
           ctx.signal?.addEventListener("abort", onOuterAbort, { once: true });
           const preq: ProviderRequest = {
@@ -326,6 +336,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
           };
           let resp: ProviderResponse | undefined;
           let sent = 0;
+          let sentBytes = 0;
           try {
             if (ctx.onDelta) {
               const events: AsyncIterable<StreamEvent> = provider.stream
@@ -339,6 +350,8 @@ export function createGateway(opts: GatewayOptions): Gateway {
                 if (e.type === "delta") {
                   if (!e.text) continue;
                   sent += 1;
+                  sentBytes += Buffer.byteLength(e.text);
+                  rearm();
                   ctx.onDelta(e.text);
                 } else resp = e.response;
               }
@@ -347,7 +360,13 @@ export function createGateway(opts: GatewayOptions): Gateway {
               resp = await provider.send(preq);
             }
           } catch (err) {
-            await hold.release();
+            if (sent > 0) {
+              // The vendor bills what it streamed, so a broken or cancelled stream is charged by estimate (D-130).
+              const usage: Usage = { inputTokens: estimate, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: Math.min(maxOut, sentBytes) };
+              const cost = costMicros(usage, pico);
+              await hold.settle(usage.inputTokens + usage.outputTokens, cost);
+              sp.set({ [OSSUARY.costMicros]: cost, [OSSUARY.costEstimated]: true });
+            } else await hold.release();
             if (ctx.signal?.aborted) throw new StreamCancelled();
             const pe = err instanceof ProviderError ? err : new ProviderError("server", err instanceof Error ? err.name : "provider failure");
             // A timeout we caused by aborting is a timeout, whatever the provider reported.
@@ -518,6 +537,11 @@ export function createGateway(opts: GatewayOptions): Gateway {
       usage: usageOf(r),
       stop: r.stop === "tool_use" ? "tool_use" : "end",
       toolCalls: r.toolCalls,
+      assistant: [
+        ...(r.replay ? [{ type: "replay" as const, vendor: r.replay.vendor, blocks: r.replay.blocks, tokens: r.outputTokens }] : []),
+        ...(r.text ? [{ type: "text" as const, text: r.text }] : []),
+        ...r.toolCalls.map((c) => ({ type: "tool_call" as const, id: c.id, name: c.name, input: c.input })),
+      ],
     });
 
     return {

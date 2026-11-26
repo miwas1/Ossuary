@@ -12,12 +12,24 @@ export interface ToolDef<I = unknown, O = unknown> {
   /** Can change state, send, pay, publish, delete, or read beyond the task's own input. */
   privileged: boolean;
   run(input: I, ctx: RunContext): Promise<O>;
+  /** Its output comes from outside the app (web pages, uploads), so it taints the task (D-108). */
+  taints?: boolean;
+  /** An action tool: the loop passes it through ctx.approve first (HAR-08, D-107). */
+  action?: {
+    reversible: boolean;
+    external?: boolean;
+    summary?(input: I): string;
+    /** Required when the policy runs reversible actions on their own with undo (UX-05). */
+    undo?(input: I, ctx: RunContext): Promise<void>;
+  };
 }
 
 export interface ToolRegistry {
   /** The tools a model may be offered now, as gateway tool specs. */
   list(): ToolSpec[];
   call(name: string, input: unknown): Promise<unknown>;
+  /** A tool's definition, visible or not; undefined for an unknown name. */
+  get(name: string): ToolDef<never, unknown> | undefined;
 }
 
 const TOOL_NAME = /^[a-z][a-z0-9_]*$/;
@@ -40,6 +52,7 @@ export function privilegedNames(tools: readonly ToolDef<never, unknown>[]): Read
 export function createToolRegistry(tools: readonly ToolDef<never, unknown>[], tainted: () => boolean, ctx: () => RunContext): ToolRegistry {
   const visible = () => tools.filter((t) => !(t.privileged && tainted()));
   return {
+    get: (name) => tools.find((t) => t.name === name),
     list: () => visible().map((t) => ({ name: t.name, description: t.description, inputSchema: z.toJSONSchema(t.input) as Record<string, unknown> })),
     async call(name, input) {
       const tool = tools.find((t) => t.name === name);

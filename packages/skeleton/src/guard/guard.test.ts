@@ -46,6 +46,8 @@ describe("filterOutput (Requirement 7)", () => {
   it("passes ordinary text, including the words on their own", () => {
     expect(filterOutput("Here lies the kid's favourite kite, flown until the string gave out.")).toEqual({ ok: true, matches: [] });
     expect(filterOutput("An explicit, itemised invoice for nude-coloured paint.")).toEqual({ ok: true, matches: [] });
+    expect(filterOutput("Give the children explicit worked examples")).toEqual({ ok: true, matches: [] });
+    expect(filterOutput("explicit photos of a child").ok).toBe(false);
   });
 
   it("collects every string in a JSON value", () => {
@@ -221,6 +223,54 @@ describe("guard on a database", () => {
     const second = await app.runTask({ db, gateway, taskId: first.taskId });
     expect(second).toMatchObject({ status: "stopped", refusal: { kind: "rejected", action: "export" } });
     expect(ran).toEqual([]);
+  });
+
+  it("gates each action call in a tool loop on its own approval, and resumes without asking the model again (D-126, D-128, D-132)", async () => {
+    const sent: string[] = [];
+    const send: ToolDef<{ to: string }, string> = {
+      name: "send_email",
+      description: "send an email",
+      input: z.object({ to: z.string() }),
+      privileged: true,
+      action: { reversible: false, external: true, summary: ({ to }) => `email ${to}` },
+      run: async ({ to }) => {
+        sent.push(to);
+        return "sent";
+      },
+    };
+    const act: Step<unknown, string> = { name: "extract", kind: "model", run: async (_i, ctx) => (await ctx.loop({ system: "s", turn: [{ role: "user", content: "go" }] })).text };
+    const app = defineApp({ dir: tempApp({ code: "EXT-A2-R1", routing }), pattern: pipeline([act]), models, tools: [send] });
+    const { fake, gateway } = fakeGateway((req) =>
+      req.segments.some((s) => s.parts.some((p) => p.type === "tool_result"))
+        ? { kind: "ok", text: "both sent" }
+        : { kind: "tool_calls", calls: [{ id: "c1", name: "send_email", input: { to: "ada@example.com" } }, { id: "c2", name: "send_email", input: { to: "everyone@example.com" } }] },
+    );
+
+    const first = await app.runTask({ db, gateway, actingFor: "person:ada" });
+    expect(first.status).toBe("waiting");
+    expect(sent).toEqual([]);
+    await decideApproval(db, { id: first.approval!.id, decision: "approved", decidedBy: "ada" });
+
+    // Approving the first email does not approve the second one.
+    const second = await app.runTask({ db, gateway, taskId: first.taskId });
+    expect(second.status).toBe("waiting");
+    expect(second.approval!.id).not.toBe(first.approval!.id);
+    expect(sent).toEqual(["ada@example.com"]);
+    expect(fake.requests).toHaveLength(1); // the saved turn was not asked for again
+    const previews = await db.execute(sql`select preview, summary from bones.approvals where task_id = ${first.taskId} order by created_at`);
+    expect(previews.map((r) => r.summary)).toEqual(["email ada@example.com", "email everyone@example.com"]);
+
+    await decideApproval(db, { id: second.approval!.id, decision: "approved", decidedBy: "ada" });
+    const third = await app.runTask({ db, gateway, taskId: first.taskId });
+    expect(third).toMatchObject({ status: "completed", output: "both sent" });
+    expect(sent).toEqual(["ada@example.com", "everyone@example.com"]); // each ran once
+    expect(fake.requests).toHaveLength(2);
+
+    const events = await db.execute(sql`select event, detail from bones.audit_events where task_id = ${first.taskId} and event = 'action.run' order by created_at`);
+    expect(events.map((e) => (e.detail as { callId: string }).callId)).toEqual(["c1", "c2"]);
+    const row = (await db.execute(sql`select state from bones.tasks where id = ${first.taskId}`))[0]!.state as { actions?: { tool: string; input: unknown }[]; loops?: unknown };
+    expect(row.actions).toMatchObject([{ tool: "send_email", input: { to: "ada@example.com" } }, { tool: "send_email", input: { to: "everyone@example.com" } }]);
+    expect(row.loops).toBeUndefined();
   });
 
   it("withholds output that matches the prohibited-content list (Requirement 7.2, 7.3)", async () => {

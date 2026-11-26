@@ -14,11 +14,18 @@ export type { CallRequest, Message, Part, Provider, ProviderRequest, ProviderRes
 
 // harness
 export { defineApp, type AppDefinition } from "./harness/define-app.ts";
-export { runTask, type RunTaskOptions, type TaskResult, type TaskStatus } from "./harness/run-task.ts";
+export { runTask, createTask, undoTask, type RunTaskOptions, type TaskResult, type TaskStatus, type UndoResult } from "./harness/run-task.ts";
 export { pipeline } from "./harness/pipeline.ts";
 export { generateEvaluate, VerdictSchema } from "./harness/generate-evaluate.ts";
+export { plannerExecutor } from "./harness/planner-executor.ts";
+export { retrievalAnswer, retrievalIndex, AnswerSchema, I_DONT_KNOW, type Answer, type Passage } from "./harness/retrieval.ts";
+export { monitor, type MonitorEvent, type MonitorOutput } from "./harness/monitor.ts";
+export { realtimeSplit, runTurn, runPlan, createSession, type SessionOptions } from "./harness/realtime.ts";
+export { openAiCompatibleHandler, VOICE_MODEL_LABEL, type VoiceHandlerOptions, type VoiceServer } from "./harness/voice/openai-compatible.ts";
+export { getSignedUrl } from "./harness/voice/signed-url.ts";
+export type { LoopRequest, LoopResult } from "./harness/tool-loop.ts";
 export { Budget, type BudgetView } from "./harness/budget.ts";
-export type { RunContext, Step, Verdict, GenerateEvaluateOutput } from "./harness/types.ts";
+export type { RunContext, Step, Verdict, GenerateEvaluateOutput, PlannerExecutorOutput, RetrievalAnswerOutput, TurnInput, Pattern } from "./harness/types.ts";
 
 // trace
 export { withTrace, span, countSpans, readTrace, type SpanRecord } from "./trace/trace.ts";
@@ -45,6 +52,11 @@ export { parseThresholds } from "./evals/thresholds.ts";
 // mcp
 export { createMcpHandler, STANDARD_TOOLS, OUTPUT_SCHEMAS as MCP_OUTPUT_SCHEMAS, type McpAppTool, type McpHandlerOptions, type McpToolContext } from "./mcp/handler.ts";
 export { loadSkills, type Skill } from "./mcp/skills.ts";
+// runtime: jobs, workspaces, events and the web routes
+export { enqueue, claimJob, finishJob, heartbeat, sweep, createWorker, nextStatus, type Job, type JobHandler, type Worker } from "./runtime/jobs.ts";
+export { createWebRuntime, type WebRuntimeOptions } from "./runtime/web.ts";
+export { signWorkspace, verifyWorkspace, workspaceOf, WORKSPACE_COOKIE } from "./runtime/workspace.ts";
+export { publish, subscribe, type TaskEvent } from "./runtime/events.ts";
 // dashboard and app server
 export { dashboardData, type DashboardData, type QualityRow } from "./trace/dashboard.ts";
 export { createAppServer, type AppServer, type AppServerOptions } from "./app-server.ts";

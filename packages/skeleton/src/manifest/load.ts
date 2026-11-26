@@ -27,15 +27,20 @@ export interface LoadedProduct {
   policy: Policy;
 }
 
-/** Walk up from `start` to the folder holding pnpm-workspace.yaml. */
-export function findRepoRoot(start: string): string {
+/**
+ * Where models.yaml is (D-124): `OSSUARY_MODELS` when set, otherwise the nearest models.yaml at or above
+ * the app folder. Needs no pnpm-workspace.yaml, so an app outside this monorepo works.
+ */
+export function findModelsFile(start: string, env: NodeJS.ProcessEnv = process.env): string {
+  if (env.OSSUARY_MODELS) return path.resolve(env.OSSUARY_MODELS);
   let dir = path.resolve(start);
-  while (!fs.existsSync(path.join(dir, "pnpm-workspace.yaml"))) {
+  for (;;) {
+    const candidate = path.join(dir, "models.yaml");
+    if (fs.existsSync(candidate)) return candidate;
     const parent = path.dirname(dir);
-    if (parent === dir) throw new ManifestError(start, [{ path: "", message: "no repo root (pnpm-workspace.yaml) above this folder" }]);
+    if (parent === dir) throw new ManifestError(start, [{ path: "", message: "no models.yaml in or above this folder; pass models or modelsFile, or set OSSUARY_MODELS" }]);
     dir = parent;
   }
-  return dir;
 }
 
 function readYaml(file: string, label: string): unknown {
@@ -79,8 +84,10 @@ export function parseModels(raw: unknown, label = "models.yaml"): Models {
 }
 
 export interface LoadOptions {
-  /** A model register to use instead of the root models.yaml (D-64). */
+  /** A model register to use instead of models.yaml (D-64). */
   models?: unknown;
+  /** The models.yaml to read; found from the app folder when omitted (D-124). */
+  modelsFile?: string;
 }
 
 export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<LoadedProduct> {
@@ -96,7 +103,7 @@ export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<Lo
   const models =
     opts.models !== undefined
       ? parseModels(opts.models, "models (given to defineApp)")
-      : parseModels(readYaml(path.join(findRepoRoot(dir), "models.yaml"), "models.yaml"));
+      : parseModels(readYaml(opts.modelsFile ? path.resolve(opts.modelsFile) : findModelsFile(dir), "models.yaml"));
 
   const policy = resolvePolicy(product.code, product.release);
 

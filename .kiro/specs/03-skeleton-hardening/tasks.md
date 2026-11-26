@@ -49,44 +49,44 @@ Ground rules for every task:
   - [x] 4.4 Write `blob/` (local and S3 stores, `sigv4`) with unit tests: the AWS signing-key example, key escapes, the local round trip, and the S3 store against a local HTTP stub.
     - _Requirements: 6.1 to 6.4_
 
-- [ ] 5. Tools and patterns
-  - [ ] 5.1 Send `tool_call` and `tool_result` parts and read Tool calls in both adapters.
+- [x] 5. Tools and patterns
+  - [x] 5.1 Send `tool_call` and `tool_result` parts and read Tool calls in both adapters.
     - _Requirements: 7.1_
-  - [ ] 5.2 Write `harness/tool-loop.ts` and `ctx.loop`, with `taints` and `action` on `ToolDef`. Unit-test hidden tools after a tainting tool, an approval wait, a refused action and the step limit.
+  - [x] 5.2 Write `harness/tool-loop.ts` and `ctx.loop`, with `taints` and `action` on `ToolDef`. Unit-test hidden tools after a tainting tool, an approval wait, a refused action and the step limit.
     - _Requirements: 7.2 to 7.7_
-  - [ ] 5.3 Property test P3-4: no tool call is dropped.
+  - [x] 5.3 Property test P3-4: no tool call is dropped.
     - _Requirements: 7.8_
-  - [ ] 5.4 Write `plannerExecutor`, `retrievalIndex`/`retrievalAnswer` (with migration 0003's `bones.documents`), and `monitor`. Let `defineApp` accept all six archetypes and check each pattern's routing.
+  - [x] 5.4 Write `plannerExecutor`, `retrievalIndex`/`retrievalAnswer` (with migration 0003's `bones.documents`), and `monitor`. Let `defineApp` accept all six archetypes and check each pattern's routing.
     - _Requirements: 8.1 to 8.3, 9.1 to 9.4, 10.1, 10.2, 12.1_
-  - [ ] 5.5 Write the Test apps for generate-evaluate, pipeline, planner-executor, retrieval-answer and monitor, and `src/test-apps.test.ts` to run them end to end.
+  - [x] 5.5 Write the Test apps for generate-evaluate, pipeline, planner-executor, retrieval-answer and monitor, and `src/test-apps.test.ts` to run them end to end.
     - _Requirements: 12.2, 12.3_
 
-- [ ] 6. Runtime: jobs, workspaces, task API, approvals, caps
-  - [ ] 6.1 Add `bones.jobs` and `bones.tasks.stop_requested` to migration 0003; write `runtime/jobs.ts` (`claimJob`, `finishJob`, `nextStatus`, `createWorker`, `sweep`) with unit tests.
+- [x] 6. Runtime: jobs, workspaces, task API, approvals, caps
+  - [x] 6.1 Add `bones.jobs` and `bones.tasks.stop_requested` to migration 0003; write `runtime/jobs.ts` (`claimJob`, `finishJob`, `nextStatus`, `createWorker`, `sweep`) with unit tests.
     - _Requirements: 15.1 to 15.5_
-  - [ ] 6.2 Property test P3-5: every claimed job ends done, failed or resumable.
+  - [x] 6.2 Property test P3-5: every claimed job ends done, failed or resumable.
     - _Requirements: 15.6_
-  - [ ] 6.3 Write `runtime/workspace.ts` (cookie sign and verify) and `runtime/events.ts` (the task channel), and `runtime/web.ts` (every route), wired into `createAppServer.handle`. Add `createTask`, the stop request, `undone` and undo to the harness.
+  - [x] 6.3 Write `runtime/workspace.ts` (cookie sign and verify) and `runtime/events.ts` (the task channel), and `runtime/web.ts` (every route), wired into `createAppServer.handle`. Add `createTask`, the stop request, `undone` and undo to the harness.
     - _Requirements: 13.1 to 13.5, 14.1 to 14.4, 16.1 to 16.4_
-  - [ ] 6.4 Property test P3-6: a workspace never sees another workspace's tasks or approvals.
+  - [x] 6.4 Property test P3-6: a workspace never sees another workspace's tasks or approvals.
     - _Requirements: 16.5_
-  - [ ] 6.5 Add `limits.max_tasks_per_workspace_per_day` and `DAILY_SPEND_CAP_USD`; unit-test the 429 and the global refusal.
+  - [x] 6.5 Add `limits.max_tasks_per_workspace_per_day` and `DAILY_SPEND_CAP_USD`; unit-test the 429 and the global refusal.
     - _Requirements: 17.1 to 17.3_
-  - [ ] 6.6 Property test P3-9: workspace and global spend never exceed their caps.
+  - [x] 6.6 Property test P3-9: workspace and global spend never exceed their caps.
     - _Requirements: 25.4_
 
-- [ ] 7. Realtime-split and voice
-  - [ ] 7.1 Write `realtimeSplit` and `runTurn`, with the `plan` job handler and `state.move`; require respond on small and plan on mid in `defineApp`.
+- [x] 7. Realtime-split and voice
+  - [x] 7.1 Write `realtimeSplit` and `runTurn`, with the `plan` job handler and `state.move`; require respond on small and plan on mid in `defineApp`.
     - _Requirements: 11.1 to 11.3_
-  - [ ] 7.2 Write `openAiCompatibleHandler` and `harness/voice/signed-url.ts`; unit-test the 401s, the chunk format and the signed-URL request.
+  - [x] 7.2 Write `openAiCompatibleHandler` and `harness/voice/signed-url.ts`; unit-test the 401s, the chunk format and the signed-URL request.
     - _Requirements: 11.4 to 11.6_
-  - [ ] 7.3 Write the realtime-split Test app and add it to the end-to-end run.
+  - [x] 7.3 Write the realtime-split Test app and add it to the end-to-end run.
     - _Requirements: 12.2, 12.3_
 
 - [ ] 8. Guard quality
-  - [ ] 8.1 Fix `filterOutput`'s false positives and write `guard/fixtures/benign.txt`; keep every prohibited case matching.
+  - [x] 8.1 Fix `filterOutput`'s false positives and write `guard/fixtures/benign.txt`; keep every prohibited case matching.
     - _Requirements: 18.1, 18.2_
-  - [ ] 8.2 Property test P3-7: the benign corpus is never blocked.
+  - [x] 8.2 Property test P3-7: the benign corpus is never blocked.
     - _Requirements: 18.3_
   - [ ] 8.3 Write `guard/classifier.ts` and the built-in `guard` routing entry; run it in quarantine and on output for R2 and above. Unit-test a flagged output, an unreadable verdict and R1 skipping it.
     - _Requirements: 18.4, 18.5_
@@ -96,10 +96,11 @@ Ground rules for every task:
     - _Requirements: 19.1, 19.2_
 
 - [ ] 10. The product screen
-  - [ ] 10.1 Update the CLI templates: the task and approval routes, the worker through the App server, and a first screen built from the UI kit. Update the scaffold tests.
+  - [x] 10.1 Update the CLI templates: the task and approval routes, the worker through the App server, and a first screen built from the UI kit. Update the scaffold tests.
     - _Requirements: 20.1, 20.2, 14.5_
   - [ ] 10.2 Re-raise `examples/epitaph` with the CLI, then add its approval step and streaming in `src/domain/`. Check it in the browser: topic in, streamed draft, verdict, approve, feedback.
     - _Requirements: 21.1 to 21.3_
+    - Done: re-raised from the templates; streaming; checked over HTTP on the dev server. Open: the approval step (D-136) and a check in a real browser.
 
 - [ ] 11. Reusable outside the monorepo
   - [ ] 11.1 Replace `findRepoRoot` with `findModelsFile` in `loadProduct`; add the build (`tsconfig.build.json`, assets) and `publishConfig.exports`.
@@ -122,3 +123,17 @@ Ground rules for every task:
 - [ ] 14. Judge review
   - [ ] 14.1 Run the judge agent on every acceptance criterion of `01-skeleton-core`, `02-skeleton-complete` and this spec. Fix what it finds, list what stays open in `docs/kiro-log.md`, run `pnpm verify` and commit.
     - _Requirements: 24.4, 25.1_
+
+- [x] 15. Fixes from the second review (D-126 to D-132)
+  - [x] 15.1 Bind each tool-loop approval to its call, and never propose a hidden or invalid call. Save the loop's place in the task state and resume from it.
+    - _Requirements: 7.2, 7.5, 14.2; D-126, D-128_
+  - [x] 15.2 Replay a vendor's own content blocks in the tool loop, and drop them when the tool list changes.
+    - _Requirements: 7.1; D-127_
+  - [x] 15.3 Trim structured-output schemas in the Anthropic adapter.
+    - _Requirements: 2.1; D-129_
+  - [x] 15.4 Audit and record action tools a loop ran.
+    - _Requirements: 14.3; D-132_
+  - [x] 15.5 Make a stream's timeout a silence limit, and charge a stream that broke after sending text.
+    - _Requirements: 4.1 to 4.3, 17.3; D-130_
+  - [x] 15.6 Return retrieval snippets from around the match, with an any-word fallback.
+    - _Requirements: 9.1; D-131_

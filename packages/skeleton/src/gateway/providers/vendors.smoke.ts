@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { findRepoRoot, parseModels } from "../../manifest/load.ts";
+import { findModelsFile, parseModels } from "../../manifest/load.ts";
 import { isPlaceholder, modelNameOf, vendorOf, type Tier } from "../../manifest/schemas.ts";
 import { corpusSegments, estimateCalibration, writeTokenCounts, type TokenCountEntry } from "../calibration.ts";
 import { TOKEN_CORPUS } from "../fixtures/token-corpus.ts";
@@ -15,7 +15,7 @@ import { createGateway, type ChargeBudget } from "../gateway.ts";
 import { createAnthropicProvider } from "./anthropic.ts";
 import { createOpenAiProvider } from "./openai.ts";
 
-const root = findRepoRoot(path.dirname(fileURLToPath(import.meta.url)));
+const root = path.dirname(findModelsFile(path.dirname(fileURLToPath(import.meta.url))));
 if (fs.existsSync(path.join(root, ".env"))) process.loadEnvFile(path.join(root, ".env"));
 const enabled = process.env.OSSUARY_SMOKE === "1";
 const models = parseModels(parse(fs.readFileSync(path.join(root, "models.yaml"), "utf8")));

@@ -32,3 +32,23 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: first eval runs. On `provider=fake` (not counted toward release), Echo core at k=3 scored pass@1 1.000, pass^3 1.000 and cost per success $0.000509 at fake prices, and Echo safety had 0 failures out of 5. No live run, because `.env` has no vendor key.
 - Cost change: none at runtime for existing calls. Rubric grading adds one judge call per graded trial, reported separately as grader cost.
 - Harness components removed: the D-54 "no action steps" rejection.
+
+### 2026-11-26 (03-skeleton-hardening: review fixes, runtime, voice and first screen)
+
+- What changed:
+  - Tool loops: each approval covers one call (D-126); the loop saves its place and resumes from it (D-128); a vendor's thinking blocks are replayed (D-127); actions a tool took are audited and kept for undo (D-132).
+  - Gateway: structured-output schemas are trimmed for Anthropic (D-129); a stream's timeout limits silence, and a stream that broke after sending text is charged (D-130); the prompt estimate is one token per byte (D-133).
+  - Runtime: a Postgres job queue with a worker and a sweep, anonymous signed-cookie workspaces, and the task, event, approval, undo, stop and feedback routes behind `server.handle` (D-116 to D-121, D-138).
+  - Patterns: realtime-split with `runTurn` and the `plan` job, the OpenAI-compatible voice endpoint and the signed-URL adapter (D-112, D-113, D-134, D-135); `generateEvaluate` takes a `deliver` action (D-136).
+  - UI: `TaskScreen` and `useTask` (D-137). The CLI template, Epitaph and Echo use them.
+  - Guard: `explicit` and `intimate` count only next to what they describe, with a benign corpus (D-115). Retrieval snippets come from around the match (D-131).
+- Eval deltas: Echo and Epitaph still pass their sampled sets on the fake provider. First live run: one Echo task on Anthropic completed and was accepted by the judge.
+- Cost change: reservations are about 2.5 times larger for prose, because of D-133; what a call is charged is unchanged. The live Echo task cost $0.0019.
+- Harness components removed: none.
+### 2026-11-26 (04-exhume: spec and scaffold)
+- What changed:
+  - Added `apps/exhume/routing.yaml`: `extract` on the small tier (Haiku 5.5) and `verify` on the mid tier (Sonnet 5.5, `role: judge`), plus four code steps. Added the scaffold's placeholder Skill, `apps/exhume/skills/exhume-style/SKILL.md`, which the app replaces in spec 04, group 6.
+  - Added an optional `models: { vendors, tiers, fallback }` block to the `product.yaml` schema (D-140). Exhume sets `vendors: [anthropic]` and `tiers: [small, mid]`. The loader and gateway don't enforce it yet (spec 04, group 2). No change under `packages/skeleton/src/harness/`.
+- Eval deltas: evals not run. Exhume has no eval tasks yet (spec 04, group 3).
+- Cost change: none yet. `max_spend_usd` is 0.25 per comparison and the workspace cap is 2.50 a day, set as starting values. No live run has measured them.
+- Harness components removed: none.

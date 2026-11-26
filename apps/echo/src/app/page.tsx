@@ -1,12 +1,11 @@
-import { AIBadge } from "@ossuary/skeleton/ui";
+import { TaskScreen } from "@ossuary/skeleton/ui";
 
 export default function Home() {
   return (
-    <main>
+    <main style={{ maxWidth: "42rem", margin: "0 auto", padding: "1.5rem 1rem" }}>
       <h1>Echo</h1>
-      <p>
-        Echo is the skeleton&apos;s test app (GEN-A1-R1). It writes one-sentence epitaphs <AIBadge detail="epitaphs are written by a model" /> and has a separate model judge them.
-      </p>
+      <p className="bone-muted">Echo is the skeleton&apos;s test app. It writes a one-sentence epitaph and has a second model judge it.</p>
+      <TaskScreen field="topic" label="Who or what is the epitaph for?" submit="Write it" textPath="candidate" verdictPath="verdict" />
       <ul>
         <li>
           <a href="/kit">/kit</a>: every UI kit component in both costumes

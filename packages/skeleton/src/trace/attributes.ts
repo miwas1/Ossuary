@@ -25,6 +25,8 @@ export const OSSUARY = {
   tier: "ossuary.tier",
   effort: "ossuary.effort",
   costMicros: "ossuary.cost.usd_micros",
+  /** True when the cost was estimated from what a broken or cancelled stream had sent (D-130). */
+  costEstimated: "ossuary.cost.estimated",
   fallback: "ossuary.fallback",
   fallbackReason: "ossuary.fallback_reason",
   retry: "ossuary.retry",

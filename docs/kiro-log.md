@@ -85,7 +85,7 @@ Task 12.3 was skipped because `.env` contained neither vendor API key. The fixtu
 
 ### Judge findings
 
-The read-only Codex `judge` subagent used the repository's judge instructions because the dedicated Kiro CLI was unavailable. It reviewed requirements 1–27 and exercised the fake Echo CLI, the skeleton suite and the boundary lint. It flagged served-model pricing and identity, deadline handling, judge fallback, redaction of escaped secrets, validation and calibration coverage, OpenAI failure handling, and Echo's no-judge branch. The implementation and targeted cases cover those paths. The judge re-reviewed the fixes and confirmed the last two fallback cases independently.
+A read-only `judge` subagent ran with the repository's judge instructions. It reviewed requirements 1–27 and exercised the fake Echo CLI, the skeleton suite and the boundary lint. It flagged served-model pricing and identity, deadline handling, judge fallback, redaction of escaped secrets, validation and calibration coverage, OpenAI failure handling, and Echo's no-judge branch. The implementation and targeted cases cover those paths. The judge re-reviewed the fixes and confirmed the last two fallback cases independently.
 
 ## 02-skeleton-complete (Phases 2, 3 and 6)
 

@@ -33,10 +33,13 @@ envVarGroups:
       - { key: ELEVENLABS_API_KEY, sync: false }
       - { key: ELEVENLABS_AGENT_ID, sync: false }
       - { key: VOICE_LLM_SECRET, sync: false }
-      - { key: BLOB_ENDPOINT, sync: false }
-      - { key: BLOB_BUCKET, sync: false }
-      - { key: BLOB_KEY, sync: false }
-      - { key: BLOB_SECRET, sync: false }
+      - { key: BLOB_DRIVER, sync: false }
+      - { key: S3_ENDPOINT, sync: false }
+      - { key: S3_REGION, sync: false }
+      - { key: S3_BUCKET, sync: false }
+      - { key: S3_ACCESS_KEY_ID, sync: false }
+      - { key: S3_SECRET_ACCESS_KEY, sync: false }
+      - { key: WORKSPACE_SECRET, sync: false }
       - { key: OSSUARY_MCP_KEY, sync: false }
       - { key: DAILY_SPEND_CAP_USD, sync: false }
       - { key: DEMO_MODE, value: "true" }

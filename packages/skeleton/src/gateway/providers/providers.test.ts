@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ProviderError } from "../../errors.ts";
 import { assemble } from "../assemble.ts";
 import type { ProviderRequest, Segment } from "../types.ts";
-import { buildAnthropicRequest, createAnthropicProvider, readAnthropicResponse } from "./anthropic.ts";
+import { anthropicSchema, buildAnthropicRequest, createAnthropicProvider, readAnthropicResponse } from "./anthropic.ts";
 import { classifyStatus, parseRetryAfter, toProviderError } from "./classify.ts";
 import { buildOpenAiRequest, createOpenAiProvider, isMessage, readOpenAiResponse } from "./openai.ts";
 
@@ -73,6 +73,59 @@ describe("Anthropic adapter (Requirement 9, D-65)", () => {
     expect(body.system?.slice(0, -1).some((b) => b.cache_control)).toBe(false);
     expect(body.messages.map((m) => [m.role, m.content[0]?.text])).toEqual([["user", "Q1"], ["assistant", "A1"], ["user", "Q2"]]);
     expect(body).toMatchObject({ model: "m", max_tokens: 64, output_config: { effort: "medium", format: { type: "json_schema" } } });
+  });
+
+  it("trims a structured-output schema to the keywords the API accepts (D-129)", () => {
+    const schema = {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        score: { type: "number", minimum: 0, maximum: 1 },
+        // A field that happens to be called "minimum" is a name, not a keyword.
+        minimum: { type: "string", minLength: 1, maxLength: 80 },
+        tags: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 },
+        one: { type: "array", items: { type: "integer", multipleOf: 5 }, minItems: 1 },
+      },
+      required: ["score", "minimum"],
+      additionalProperties: false,
+    };
+    const trimmed = {
+      type: "object",
+      properties: {
+        score: { type: "number" },
+        minimum: { type: "string" },
+        tags: { type: "array", items: { type: "string" } },
+        one: { type: "array", items: { type: "integer" }, minItems: 1 },
+      },
+      required: ["score", "minimum"],
+      additionalProperties: false,
+    };
+    expect(anthropicSchema(schema)).toEqual(trimmed);
+    expect(buildAnthropicRequest(req({ jsonSchema: schema })).output_config.format?.schema).toEqual(trimmed);
+    expect(schema.properties.score.minimum).toBe(0); // the caller's schema is left as it was
+  });
+
+  it("returns thinking blocks for replay and sends a replayed turn exactly as it came (D-127)", () => {
+    const content = [
+      { type: "thinking", thinking: "", signature: "sig" },
+      { type: "text", text: "Looking it up." },
+      { type: "tool_use", id: "t1", name: "lookup", input: { q: "x" } },
+    ];
+    const r = readAnthropicResponse({ model: "m", stop_reason: "tool_use", content, usage: { input_tokens: 4, output_tokens: 9 } });
+    expect(r.replay).toEqual({ vendor: "anthropic", blocks: content });
+    expect(readAnthropicResponse({ model: "m", stop_reason: "end_turn", content: [{ type: "text", text: "hi" }], usage: { input_tokens: 1, output_tokens: 1 } }).replay).toBeUndefined();
+
+    const turn = [
+      { role: "user" as const, content: "Q" },
+      { role: "assistant" as const, content: [{ type: "replay" as const, vendor: "anthropic", blocks: content, tokens: 9 }, { type: "text" as const, text: "Looking it up." }, { type: "tool_call" as const, id: "t1", name: "lookup", input: { q: "x" } }] },
+      { role: "user" as const, content: [{ type: "tool_result" as const, id: "t1", content: "found" }] },
+    ];
+    const mine = buildAnthropicRequest(req({ segments: assemble({ system: "S", turn }) }));
+    expect(mine.messages[1]).toEqual({ role: "assistant", content });
+    // Another vendor's blocks are never sent to Anthropic, and Anthropic's are never sent to OpenAI.
+    const foreign = turn.map((m) => (typeof m.content === "string" ? m : { ...m, content: m.content.map((p) => (p.type === "replay" ? { ...p, vendor: "openai" } : p)) }));
+    expect(buildAnthropicRequest(req({ segments: assemble({ system: "S", turn: foreign }) })).messages[1]!.content.map((b) => b.type)).toEqual(["text", "tool_use"]);
+    expect(JSON.stringify(buildOpenAiRequest(req({ segments: assemble({ system: "S", turn }) })))).not.toContain("sig");
   });
 
   it("sums the three input counts", () => {

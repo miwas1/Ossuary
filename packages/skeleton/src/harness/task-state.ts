@@ -5,7 +5,7 @@ import { TaskStateError } from "../errors.ts";
 
 export const TaskStateSchema = z.strictObject({
   version: z.literal(1),
-  pattern: z.enum(["pipeline", "generate-evaluate"]),
+  pattern: z.enum(["pipeline", "generate-evaluate", "planner-executor", "retrieval-answer", "realtime-split"]),
   completed: z.array(z.strictObject({ step: z.string(), output: z.json(), served: z.array(z.string()) })),
   round: z.int().min(0),
   budget: z.strictObject({
@@ -19,6 +19,14 @@ export const TaskStateSchema = z.strictObject({
   tainted: z.boolean().optional(),
   taintSources: z.array(z.string()).optional(),
   actingFor: z.string().optional(),
+  // 03-skeleton-hardening: realtime-split sessions (D-112).
+  move: z.json().optional(),
+  turn: z.int().min(0).optional(),
+  transcript: z.array(z.strictObject({ role: z.enum(["user", "assistant"]), content: z.string() })).optional(),
+  // Tool loops in the running step, by `<step key>/<n>`, so a resumed step goes on where it stopped (D-128).
+  loops: z.record(z.string(), z.json()).optional(),
+  // Action tools a loop ran, for the audit trail and undo (D-132).
+  actions: z.array(z.strictObject({ key: z.string(), tool: z.string(), callId: z.string(), input: z.json(), reversible: z.boolean() })).optional(),
 });
 export type TaskState = z.infer<typeof TaskStateSchema>;
 

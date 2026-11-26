@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { stringify } from "yaml";
 import { ManifestError, PolicyError } from "../errors.ts";
-import { findRepoRoot, loadProduct, parseModels } from "./load.ts";
+import { findModelsFile, loadProduct, parseModels } from "./load.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const price = { input: 1, cached_input: 0.1, output: 2, currency: "USD", source: "https://example.com/p", checked: "2026-11-26" };
@@ -64,7 +64,7 @@ describe("loadProduct (Requirement 2)", () => {
   });
 
   it("loads the real root models.yaml without error", () => {
-    const root = findRepoRoot(here);
+    const root = path.dirname(findModelsFile(here));
     const dir = app({ "product.yaml": product, "routing.yaml": routing }, path.join(root, "node_modules", ".cache"));
     expect(loadProduct(dir).models.tiers.small.primary).toMatch(/^anthropic:/);
   });

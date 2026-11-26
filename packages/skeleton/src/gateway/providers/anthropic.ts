@@ -1,7 +1,9 @@
 // Anthropic Messages API adapter (Requirement 9; 03 Requirements 2 to 7). Vendor cache order: tools,
 // then the system prompt, Skills and reference documents as system blocks, then the turn (D-65). One
 // 5-minute breakpoint ends the stable prefix. Images, PDFs, tool calls and tool results are sent as
-// native blocks; thinking is set explicitly on every request (D-102).
+// native blocks; thinking is set explicitly on every request (D-102). An assistant turn that came back
+// with thinking blocks is replayed exactly as received (D-127), and structured-output schemas are
+// trimmed to the keywords the API accepts (D-129).
 import Anthropic from "@anthropic-ai/sdk";
 import { ProviderError } from "../../errors.ts";
 import type { Part, Provider, ProviderRequest, ProviderResponse, StopReason, StreamEvent, ToolCall } from "../types.ts";
@@ -29,7 +31,7 @@ export interface AnthropicBody {
 
 const b64 = (data: Uint8Array) => Buffer.from(data).toString("base64");
 
-function block(p: Part): Block {
+function block(p: Exclude<Part, { type: "replay" }>): Block {
   switch (p.type) {
     case "text":
       return { type: "text", text: p.text };
@@ -44,6 +46,31 @@ function block(p: Part): Block {
   }
 }
 
+/** One turn's content: the vendor's own blocks when this vendor returned them, otherwise the neutral parts. */
+function content(parts: readonly Part[]): Block[] {
+  const replay = parts.find((p) => p.type === "replay" && p.vendor === "anthropic");
+  if (replay?.type === "replay") return replay.blocks as Block[];
+  return parts.filter((p) => p.type !== "replay").map(block);
+}
+
+// Keywords Anthropic's structured outputs reject. The gateway still checks them, because every reply is
+// parsed with the original Zod schema.
+const UNSUPPORTED = new Set(["$schema", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength", "maxItems", "uniqueItems"]);
+const NAME_MAPS = new Set(["properties", "$defs", "definitions", "patternProperties"]);
+
+/** Pure: a JSON Schema without the keywords Anthropic's structured outputs reject (D-129). */
+export function anthropicSchema(node: unknown, names = false): unknown {
+  if (Array.isArray(node)) return node.map((n) => anthropicSchema(n));
+  if (!node || typeof node !== "object") return node;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(node)) {
+    // Under `properties` the keys are field names, not keywords, so none is dropped.
+    if (!names && (UNSUPPORTED.has(key) || (key === "minItems" && typeof value === "number" && value > 1))) continue;
+    out[key] = anthropicSchema(value, !names && NAME_MAPS.has(key));
+  }
+  return out;
+}
+
 /** Pure: the request body for a provider request. */
 export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): AnthropicBody {
   const tools = req.segments
@@ -52,7 +79,7 @@ export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): Ant
   const system = req.segments.filter((s) => s.kind === "system" || s.kind === "skill" || s.kind === "reference").map((s) => ({ type: "text" as const, text: textOf(s.parts) }));
   const messages = req.segments
     .filter((s) => s.kind === "turn")
-    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: s.parts.map(block) }));
+    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: content(s.parts) }));
   const lastSystem = system.at(-1);
   if (lastSystem) Object.assign(lastSystem, { cache_control: CACHE });
   else if (tools.length > 0) Object.assign(tools.at(-1)!, { cache_control: CACHE });
@@ -63,7 +90,7 @@ export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): Ant
     ...(tools.length ? { tools } : {}),
     ...(system.length ? { system } : {}),
     messages,
-    output_config: { effort: req.effort, ...(req.jsonSchema ? { format: { type: "json_schema" as const, schema: req.jsonSchema } } : {}) },
+    output_config: { effort: req.effort, ...(req.jsonSchema ? { format: { type: "json_schema" as const, schema: anthropicSchema(req.jsonSchema) as Record<string, unknown> } } : {}) },
   };
 }
 
@@ -71,7 +98,7 @@ interface AnthropicMessage {
   model: string;
   stop_reason: string | null;
   stop_details?: { category?: string | null } | null;
-  content: { type: string; text?: string; id?: string; name?: string; input?: unknown }[];
+  content: ({ type: string; text?: string; id?: string; name?: string; input?: unknown } & Record<string, unknown>)[];
   usage: { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
 }
 
@@ -89,6 +116,8 @@ export function readAnthropicResponse(msg: AnthropicMessage): ProviderResponse {
   const read = msg.usage.cache_read_input_tokens ?? 0;
   const toolCalls: ToolCall[] = msg.content.filter((b) => b.type === "tool_use").map((b) => ({ id: b.id ?? "", name: b.name ?? "", input: b.input ?? {} }));
   const category = msg.stop_details?.category ?? undefined;
+  // Anything beyond text and tool calls (thinking) must go back unchanged on the next turn (D-127).
+  const replay = msg.content.some((b) => b.type !== "text" && b.type !== "tool_use");
   return {
     text: msg.content.map((b) => (b.type === "text" ? (b.text ?? "") : "")).join(""),
     model: msg.model,
@@ -96,6 +125,7 @@ export function readAnthropicResponse(msg: AnthropicMessage): ProviderResponse {
     stop: anthropicStop(msg.stop_reason),
     toolCalls,
     ...(category ? { refusalCategory: category } : {}),
+    ...(replay ? { replay: { vendor: "anthropic", blocks: msg.content } } : {}),
     inputTokens: msg.usage.input_tokens + write + read,
     cacheReadTokens: read,
     cacheWriteTokens: write,
@@ -107,26 +137,31 @@ interface AnthropicEvent {
   type: string;
   index?: number;
   message?: AnthropicMessage;
-  content_block?: { type: string; id?: string; name?: string; text?: string; input?: unknown };
-  delta?: { type?: string; text?: string; partial_json?: string; stop_reason?: string | null; stop_details?: { category?: string | null } | null };
+  content_block?: { type: string } & Record<string, unknown>;
+  delta?: { type?: string; text?: string; partial_json?: string; thinking?: string; signature?: string; stop_reason?: string | null; stop_details?: { category?: string | null } | null };
   usage?: Partial<AnthropicMessage["usage"]>;
 }
 
-/** Pure: Messages API stream events → deltas and one final response. */
+/** Pure: Messages API stream events → deltas and one final response, with every block rebuilt as it was sent. */
 export async function* readAnthropicStream(events: AsyncIterable<AnthropicEvent>): AsyncIterable<StreamEvent> {
   let msg: AnthropicMessage | undefined;
-  const blocks: { type: string; text: string; json: string; id?: string; name?: string }[] = [];
+  const blocks: ({ type: string } & Record<string, unknown>)[] = [];
+  const json: string[] = [];
   for await (const e of events) {
     if (e.type === "message_start" && e.message) msg = { ...e.message, content: [], usage: { ...e.message.usage } };
     else if (e.type === "content_block_start" && e.content_block) {
-      const cb = e.content_block;
-      blocks[e.index ?? blocks.length] = { type: cb.type, text: cb.text ?? "", json: "", ...(cb.id ? { id: cb.id } : {}), ...(cb.name ? { name: cb.name } : {}) };
+      const i = e.index ?? blocks.length;
+      blocks[i] = { ...e.content_block };
+      json[i] = "";
     } else if (e.type === "content_block_delta" && e.delta) {
-      const b = blocks[e.index ?? blocks.length - 1];
+      const i = e.index ?? blocks.length - 1;
+      const b = blocks[i];
       if (e.delta.type === "text_delta" && e.delta.text) {
-        if (b) b.text += e.delta.text;
+        if (b) b.text = `${typeof b.text === "string" ? b.text : ""}${e.delta.text}`;
         yield { type: "delta", text: e.delta.text };
-      } else if (e.delta.type === "input_json_delta" && b) b.json += e.delta.partial_json ?? "";
+      } else if (e.delta.type === "input_json_delta" && b) json[i] += e.delta.partial_json ?? "";
+      else if (e.delta.type === "thinking_delta" && b) b.thinking = `${typeof b.thinking === "string" ? b.thinking : ""}${e.delta.thinking ?? ""}`;
+      else if (e.delta.type === "signature_delta" && b) b.signature = e.delta.signature;
     } else if (e.type === "message_delta" && msg) {
       if (e.delta?.stop_reason !== undefined) msg.stop_reason = e.delta.stop_reason;
       if (e.delta?.stop_details !== undefined) msg.stop_details = e.delta.stop_details;
@@ -134,10 +169,7 @@ export async function* readAnthropicStream(events: AsyncIterable<AnthropicEvent>
     }
   }
   if (!msg) throw new ProviderError("server", "anthropic stream ended without a message");
-  msg.content = blocks.filter(Boolean).map((b) => {
-    if (b.type !== "tool_use") return { type: b.type, text: b.text };
-    return { type: "tool_use", id: b.id ?? "", name: b.name ?? "", input: parseToolInput(b.json) };
-  });
+  msg.content = blocks.flatMap((b, i) => (b ? [b.type === "tool_use" ? { ...b, input: parseToolInput(json[i]) } : b] : []));
   yield { type: "done", response: readAnthropicResponse(msg) };
 }
 

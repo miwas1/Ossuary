@@ -13,10 +13,10 @@ export type Measure = "pass@1" | "accept-rate" | "pass^3" | "pass^5";
 export const ARCHETYPES = {
   GEN: { pattern: "generate-evaluate", thresholded: false, grader: "Rubric grader", pricingUnit: "Credits per output", northStar: "Share of outputs accepted without major edits", steering: [], built: true },
   EXT: { pattern: "pipeline", thresholded: false, grader: "Field comparison against a gold set", pricingUnit: "Per document", northStar: "Field accuracy against the human baseline", steering: ["archetype-ext.md"], built: true },
-  ANS: { pattern: "retrieval-answer", thresholded: false, grader: "Correctness and groundedness", pricingUnit: "Per resolution", northStar: "Resolved without escalation", steering: [], built: false },
-  AGT: { pattern: "planner-executor", thresholded: false, grader: "Final-state check in a sandbox", pricingUnit: "Per completed task", northStar: "Task success at pass^k", steering: [], built: false },
-  CNV: { pattern: "realtime-split", thresholded: false, grader: "Simulated conversations plus latency", pricingUnit: "Per minute", northStar: "Goal completion within the latency target", steering: ["archetype-cnv.md"], built: false },
-  MON: { pattern: "pipeline", thresholded: true, grader: "Precision and recall on labelled events", pricingUnit: "Per monitored entity per month", northStar: "Precision at the target recall", steering: [], built: false },
+  ANS: { pattern: "retrieval-answer", thresholded: false, grader: "Correctness and groundedness", pricingUnit: "Per resolution", northStar: "Resolved without escalation", steering: [], built: true },
+  AGT: { pattern: "planner-executor", thresholded: false, grader: "Final-state check in a sandbox", pricingUnit: "Per completed task", northStar: "Task success at pass^k", steering: [], built: true },
+  CNV: { pattern: "realtime-split", thresholded: false, grader: "Simulated conversations plus latency", pricingUnit: "Per minute", northStar: "Goal completion within the latency target", steering: ["archetype-cnv.md"], built: true },
+  MON: { pattern: "pipeline", thresholded: true, grader: "Precision and recall on labelled events", pricingUnit: "Per monitored entity per month", northStar: "Precision at the target recall", steering: [], built: true },
 } as const satisfies Record<Archetype, { pattern: Pattern; thresholded: boolean; grader: string; pricingUnit: string; northStar: string; steering: readonly string[]; built: boolean }>;
 
 export const AUTONOMY = {

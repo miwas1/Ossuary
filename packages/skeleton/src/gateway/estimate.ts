@@ -1,6 +1,8 @@
-// The prompt token estimate (D-60, D-105): text bytes / 2.5, images and PDF pages by per-model
-// allowance, never their bytes. One estimate serves the prompt-limit check and the token and spend
-// reservations. P1-5 checks it against counts real vendors reported.
+// The prompt token estimate (D-60, D-105, D-133): one token per byte of text, images and PDF pages by
+// per-model allowance, never their bytes. A token is never shorter than a byte, so this can't undercount
+// text; the first recorded counts reached 0.98 tokens per byte (base64) where bytes / 2.5 allowed 0.4.
+// One estimate serves the prompt-limit check and the token and spend reservations, which are settled to
+// the real usage after each call. P1-5 checks it against counts real vendors reported.
 import type { Part, Segment } from "./types.ts";
 
 export const SEGMENT_ALLOWANCE = 8;
@@ -39,8 +41,19 @@ export function documentCount(segments: readonly Segment[]): number {
   return n;
 }
 
-/** ceil(bytes × 2 / 5) + one allowance per image and per PDF page + per-segment and per-request allowances, in integers. */
+/** Tokens of replayed vendor turns, as that vendor counted them when it wrote them (D-127). */
+export function replayTokens(segments: readonly Segment[]): number {
+  let n = 0;
+  for (const s of segments) for (const p of s.parts) if (p.type === "replay") n += p.tokens;
+  return n;
+}
+
+/**
+ * Text bytes + one allowance per image and per PDF page + replayed turns at their recorded count
+ * + per-segment and per-request allowances, in integers. A replayed turn's text and tool calls are counted
+ * twice, which keeps the estimate on the high side.
+ */
 export function promptTokenEstimate(segments: readonly Segment[], imageAllowance = 0, pageAllowance = 0): number {
   const bytes = textBytes(segments);
-  return Math.ceil((bytes * 2) / 5) + imageCount(segments) * imageAllowance + pageCount(segments) * pageAllowance + segments.length * SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE;
+  return bytes + imageCount(segments) * imageAllowance + pageCount(segments) * pageAllowance + replayTokens(segments) + segments.length * SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE;
 }

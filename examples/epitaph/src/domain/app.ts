@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { defineApp, generateEvaluate, VerdictSchema, type Step, type Verdict } from "@ossuary/skeleton";
 import { z } from "zod";
 
-/** What a caller sends. Validated at the MCP boundary. */
+/** What a caller sends. Validated at the MCP boundary and by POST /api/tasks. */
 export const InputSchema = z.object({ subject: z.string().min(1).max(500) });
 export type Input = z.infer<typeof InputSchema>;
 
@@ -21,8 +21,10 @@ const generate: Step<{ input: Input; feedback: string | null }, string> = {
   kind: "model",
   async run({ input, feedback }, ctx) {
     const turn = feedback ? `Subject: ${input.subject}\nFeedback on your last attempt: ${feedback}` : `Subject: ${input.subject}`;
-    const res = await ctx.gateway.call({ system: prompt("generate"), turn: [{ role: "user", content: turn }] });
-    return res.value.trim();
+    // Streamed, so the first screen shows the piece as it is written.
+    let text = "";
+    for await (const item of ctx.gateway.stream({ system: prompt("generate"), turn: [{ role: "user", content: turn }] })) if (item.type === "done") text = item.text;
+    return text.trim();
   },
 };
 

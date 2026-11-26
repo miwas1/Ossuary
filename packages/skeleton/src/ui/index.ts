@@ -11,3 +11,5 @@ export { FeedbackControl } from "./feedback-control.tsx";
 export { StopButton } from "./stop-button.tsx";
 export { StateNotice, type ViewState } from "./state-notice.tsx";
 export { BonesDashboard, CalibrationPanel } from "./bones-dashboard.tsx";
+export { useTask, nextSteps, type TaskView, type TaskState, type PendingApproval } from "./use-task.ts";
+export { TaskScreen, endedMessage, type TaskScreenProps } from "./task-screen.tsx";

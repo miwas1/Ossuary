@@ -1,1 +1,218 @@
-[]
+[
+  {
+    "corpus_id": "base64",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 2000,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "digits",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 742,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "emoji",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 1324,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "english",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 715,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "json",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 1186,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "naira",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 1235,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "pidgin",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 771,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "reference",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 15219,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "yoruba",
+    "vendor": "anthropic",
+    "tier": "frontier",
+    "slot": "primary",
+    "input_tokens": 1453,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "base64",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 1999,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "digits",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 741,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "emoji",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 1323,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "english",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 714,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "json",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 1185,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "naira",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 1234,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "pidgin",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 770,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "reference",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 15218,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "yoruba",
+    "vendor": "anthropic",
+    "tier": "mid",
+    "slot": "primary",
+    "input_tokens": 1452,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "base64",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 1999,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "digits",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 741,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "emoji",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 1323,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "english",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 714,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "json",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 1185,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "naira",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 1234,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "pidgin",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 770,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "reference",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 15218,
+    "recorded": "2026-11-26"
+  },
+  {
+    "corpus_id": "yoruba",
+    "vendor": "anthropic",
+    "tier": "small",
+    "slot": "primary",
+    "input_tokens": 1452,
+    "recorded": "2026-11-26"
+  }
+]

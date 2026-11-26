@@ -34,9 +34,9 @@ describe("assemble (Requirement 10)", () => {
 });
 
 describe("promptTokenEstimate (D-60)", () => {
-  it("divides text bytes by 2.5, rounding up, plus allowances", () => {
-    expect(promptTokenEstimate([text("hello")])).toBe(2 + SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE);
-    expect(promptTokenEstimate([text("₦")])).toBe(Math.ceil((3 * 2) / 5) + SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE);
+  it("counts one token per byte of text, plus allowances (D-133)", () => {
+    expect(promptTokenEstimate([text("hello")])).toBe(5 + SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE);
+    expect(promptTokenEstimate([text("₦")])).toBe(3 + SEGMENT_ALLOWANCE + REQUEST_ALLOWANCE);
   });
 
   it("counts an image by its allowance, never its bytes", () => {

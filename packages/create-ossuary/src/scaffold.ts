@@ -79,6 +79,8 @@ export function scaffold(opts: ScaffoldOptions): { dir: string; files: Map<strin
     ["src/app/layout.tsx", t.layoutTsx(c)],
     ["src/app/page.tsx", t.pageTsx(c)],
     ["src/app/bones/page.tsx", t.bonesTsx(c)],
+    ["src/app/api/tasks/[[...path]]/route.ts", t.webRoute()],
+    ["src/app/api/approvals/[[...path]]/route.ts", t.webRoute()],
     ["src/app/api/health/route.ts", t.healthRoute()],
     ["src/app/api/mcp/route.ts", t.mcpRoute()],
     ["README.md", t.readme(c)],

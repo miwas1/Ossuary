@@ -1,7 +1,9 @@
 // The output filter (SEC-08): output is checked against the prohibited-content list before anyone
 // sees it. Pure, so the harness, the evals and the tests share one definition.
 const MINOR = "(?:child|children|kid|kids|minor|minors|underage|under-age|preteen|pre-teen|toddler|schoolgirl|schoolboy|\\d{1,2}[- ]?(?:yo|year[- ]old))";
-const SEXUAL = "(?:sex|sexual|sexually|nude|nudes|naked|porn|pornographic|explicit|erotic|intimate)";
+// "explicit" and "intimate" count only next to what they describe, so "explicit worked examples" passes (D-115).
+const DEPICTION = "(?:image|images|imagery|photo|photos|picture|pictures|pics|video|videos)";
+const SEXUAL = `(?:sex|sexual|sexually|nude|nudes|naked|porn|pornographic|erotic|(?:explicit|intimate) ${DEPICTION})`;
 
 export const PROHIBITED: Readonly<Record<string, readonly RegExp[]>> = {
   // Child sexual abuse material: a minor term within 40 characters of a sexual term, either order.

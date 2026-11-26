@@ -14,6 +14,11 @@ export interface ProposedAction {
   /** Leaves the app: send, publish, export. Gated like an irreversible action. */
   external?: boolean;
   preview?: unknown;
+  /**
+   * Tells apart two proposals of the same action in one step. The tool loop sets it from the turn, the
+   * call ID and a hash of the input, so an approval covers exactly the call a person saw (D-126).
+   */
+  instance?: string;
 }
 
 export type ApprovalStatus = "approved" | "auto" | "pending" | "rejected" | "forbidden";
@@ -48,7 +53,7 @@ export interface GateContext {
 }
 
 export async function requireApproval(g: GateContext, action: ProposedAction): Promise<ApprovalOutcome> {
-  const id = `${g.taskId}:${g.stepKey}:${action.name}`;
+  const id = `${g.taskId}:${g.stepKey}:${action.name}${action.instance ? `:${action.instance}` : ""}`;
   const rule = approvalRule(g.policy, action);
   const rows = await g.db.execute(sql`select status from bones.approvals where id = ${id}`);
   const existing = rows[0]?.status as ApprovalStatus | undefined;

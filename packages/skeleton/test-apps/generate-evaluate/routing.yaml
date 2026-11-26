@@ -1,0 +1,3 @@
+steps:
+  generate: { tier: small, effort: low, thinking: off, max_output_tokens: 200 }
+  evaluate: { tier: mid, effort: low, role: judge, thinking: off, max_output_tokens: 300 }

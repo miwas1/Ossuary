@@ -5,6 +5,8 @@ import type { ToolRegistry } from "../guard/tools.ts";
 import type { Policy } from "../manifest/policy.ts";
 import type { span } from "../trace/trace.ts";
 import type { BudgetView } from "./budget.ts";
+import type { LoopRequest, LoopResult } from "./tool-loop.ts";
+import type { Message } from "../gateway/types.ts";
 
 export interface RunContext {
   taskId: string;
@@ -30,6 +32,8 @@ export interface RunContext {
   approve(action: ProposedAction): Promise<ApprovalOutcome>;
   /** Write an audit event as this task's agent, on behalf of the task's person or workspace (SEC-03). */
   audit(event: string, detail?: unknown): Promise<void>;
+  /** The bounded tool loop: offer ctx.tools, run every call, feed results back, stop at the step limit (D-107). */
+  loop(req: LoopRequest): Promise<LoopResult>;
 }
 
 export interface Step<I = unknown, O = unknown> {
@@ -63,13 +67,60 @@ export interface GenerateEvaluatePattern<I = unknown, C = unknown> {
   generate: Step<{ input: I; feedback: string | null; round: number }, C>;
   evaluate: Step<{ input: I; candidate: C; round: number }, Verdict>;
   maxRounds: number;
+  deliver?: Step<{ input: I; candidate: C; verdict: Verdict }, unknown>;
 }
 
-export type Pattern = PipelinePattern | GenerateEvaluatePattern<never, unknown>;
+export interface PlannerExecutorPattern<I = unknown, P = unknown, S = unknown> {
+  kind: "planner-executor";
+  plan: Step<{ input: I; feedback: string | null; round: number }, P>;
+  execute: Step<{ input: I; plan: P; round: number }, S>;
+  check: Step<{ input: I; plan: P; state: S; round: number }, Verdict>;
+  maxReplans: number;
+}
+
+export interface PlannerExecutorOutput<P = unknown, S = unknown> {
+  plan: P;
+  state: S;
+  verdict: Verdict;
+  accepted: boolean;
+  rounds: number;
+}
+
+export interface RetrievalAnswerPattern<I = unknown> {
+  kind: "retrieval-answer";
+  answer: Step<{ input: I }, { answer: string; citations: { id: string; title?: string | undefined }[] }>;
+  minRank: number;
+}
+
+export interface RetrievalAnswerOutput {
+  answer: string;
+  citations: { id: string; title: string }[];
+  escalated: boolean;
+}
+
+/** One voice turn's view of the session (HAR-09). */
+export interface TurnInput {
+  transcript: Message[];
+  /** The next move the plan step saved after the last turn; null on the first turn. */
+  move: unknown;
+  turn: number;
+}
+
+export interface RealtimeSplitPattern {
+  kind: "realtime-split";
+  /** Streams the reply on the small tier; returns the full text. */
+  respond: Step<TurnInput, string>;
+  /** Runs in the background on the mid tier; returns the next move. */
+  plan: Step<TurnInput & { reply: string }, unknown>;
+}
+
+export type Pattern = PipelinePattern | GenerateEvaluatePattern<never, unknown> | PlannerExecutorPattern<never, unknown, unknown> | RetrievalAnswerPattern<never> | RealtimeSplitPattern;
 
 export interface GenerateEvaluateOutput<C = unknown> {
   candidate: C;
   verdict: Verdict;
   rounds: number;
   accepted: boolean;
+  /** What the deliver step returned, when the pattern has one and the candidate was accepted. */
+  delivered?: unknown;
 }

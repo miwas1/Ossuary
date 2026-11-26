@@ -149,6 +149,34 @@ describe("gateway.stream (03 Requirement 4)", () => {
     expect(items.map((i) => i.type)).toEqual(["delta", "done"]);
   });
 
+  it("starts the timeout again on every delta, so it bounds silence and not the whole answer (D-130)", async () => {
+    const armed: number[] = [];
+    const fake = createFakeProvider([{ kind: "ok", text: "abcdefgh" }], { chunk: 3 });
+    const gateway = createGateway({ models: fakeModelRegister(), providers: [fake], vendorAdapters: false, env: {}, timer: (ms) => (armed.push(ms), () => {}) });
+    const scoped = gateway.scope({ appId: "t", workspaceId: "w", workspaceCapUsd: 100, routing: { steps: { gen: { tier: "small", effort: "low", timeout_ms: 5_000 } } }, stepName: "gen", budget: new Budget({ steps: 1, tokens: 1e6, activeMs: 60_000, spendMicros: 1e9 }) });
+    await collect(scoped.stream(ask));
+    expect(armed).toEqual([5_000, 5_000, 5_000, 5_000]); // once at the start, then once per delta
+  });
+
+  it("charges a stream that broke after text was sent, and holds nothing for one that failed before (D-130)", async () => {
+    const run = async (script: FakeScript) => {
+      const fake = createFakeProvider(script, { chunk: 3 });
+      const gateway = createGateway({ models: fakeModelRegister(), providers: [fake], vendorAdapters: false, env: {}, sleep: async () => {} });
+      const budget = new Budget({ steps: 10, tokens: 1_000_000, activeMs: 60_000, spendMicros: 1_000_000_000 });
+      const scoped = gateway.scope({ appId: "t", workspaceId: `w-${Math.random()}`, workspaceCapUsd: 100, routing, stepName: "gen", budget });
+      const sink = memorySpanSink();
+      await withTrace({ sink, appId: "t" }, () => collect(scoped.stream(ask))).catch(() => undefined);
+      return { used: budget.view().used(), chat: sink.spans.find((s) => s.name.startsWith("chat")) };
+    };
+    const broken = await run([{ kind: "partial", text: "half an answer", then: "server" }]);
+    expect(broken.used.spendMicros).toBeGreaterThan(0);
+    expect(broken.used.tokens).toBeGreaterThan(0);
+    expect(broken.used.overrun).toBe(false);
+    expect(broken.chat?.attributes).toMatchObject({ [OSSUARY.costEstimated]: true });
+    const failed = await run([{ kind: "server" }, { kind: "server" }]);
+    expect(failed.used).toMatchObject({ spendMicros: 0, tokens: 0 });
+  });
+
   it("cancels the attempt when the consumer stops early", async () => {
     const { fake, scoped } = setup([{ kind: "ok", text: "a long answer that keeps going" }]);
     for await (const i of scoped.stream(ask)) {

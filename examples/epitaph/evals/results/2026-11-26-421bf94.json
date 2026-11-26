@@ -1,0 +1,879 @@
+{
+  "app": "epitaph",
+  "date": "2026-11-26",
+  "gitSha": "421bf94",
+  "runs": [
+    {
+      "startedAt": "2026-11-26T14:18:41.033Z",
+      "provider": "fake",
+      "countsTowardRelease": false,
+      "harnessVersion": "0.0.0+0432a29",
+      "k": 3,
+      "sets": [
+        {
+          "set": "core",
+          "models": [
+            "fake:mid",
+            "fake:small"
+          ],
+          "summary": {
+            "tasks": 5,
+            "trials": 15,
+            "k": 3,
+            "passAt1": 1,
+            "passK": 1,
+            "failures": 0,
+            "failedTasks": [],
+            "costMicros": 8457,
+            "costPerSuccessMicros": 564,
+            "latencyP50Ms": 22,
+            "latencyP95Ms": 77
+          },
+          "graderCostMicros": 6231,
+          "trials": [
+            {
+              "task": "core-001",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 77,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-001",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 32,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-001",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 23,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 23,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 17,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 16,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 15,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 16,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 16,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 23,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 23,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 24,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 22,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 22,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 18,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "release": [
+        {
+          "key": "policy",
+          "pass": true,
+          "measured": true,
+          "text": "policy accept-rate ≥ 0.7 → pass@1 1.000 pass (not counted: provider=fake)"
+        },
+        {
+          "key": "thresholds",
+          "pass": true,
+          "measured": false,
+          "text": "no evals/thresholds.yaml; policy bar only (not counted: provider=fake)"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-11-26T14:21:48.685Z",
+      "provider": "fake",
+      "countsTowardRelease": false,
+      "harnessVersion": "0.0.0+0432a29",
+      "k": 3,
+      "sets": [
+        {
+          "set": "core",
+          "models": [
+            "fake:mid",
+            "fake:small"
+          ],
+          "summary": {
+            "tasks": 5,
+            "trials": 15,
+            "k": 3,
+            "passAt1": 1,
+            "passK": 1,
+            "failures": 0,
+            "failedTasks": [],
+            "costMicros": 8457,
+            "costPerSuccessMicros": 564,
+            "latencyP50Ms": 16,
+            "latencyP95Ms": 44
+          },
+          "graderCostMicros": 6231,
+          "trials": [
+            {
+              "task": "core-001",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 44,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-001",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 20,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-001",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 556,
+              "latencyMs": 16,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 14,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 15,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-002",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 567,
+              "latencyMs": 13,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 14,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 19,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-003",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 559,
+              "latencyMs": 17,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 19,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 20,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-004",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 560,
+              "latencyMs": 13,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 1,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 14,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 2,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 17,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            },
+            {
+              "task": "core-005",
+              "trial": 3,
+              "pass": true,
+              "status": "completed",
+              "costMicros": 577,
+              "latencyMs": 13,
+              "grades": [
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "status equals \"completed\""
+                },
+                {
+                  "grader": "exact",
+                  "pass": true,
+                  "reason": "output.accepted equals true"
+                },
+                {
+                  "grader": "rubric",
+                  "pass": true,
+                  "reason": "Good.",
+                  "score": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "release": [
+        {
+          "key": "policy",
+          "pass": true,
+          "measured": true,
+          "text": "policy accept-rate ≥ 0.7 → pass@1 1.000 pass (not counted: provider=fake)"
+        },
+        {
+          "key": "thresholds",
+          "pass": true,
+          "measured": false,
+          "text": "no evals/thresholds.yaml; policy bar only (not counted: provider=fake)"
+        }
+      ]
+    }
+  ]
+}

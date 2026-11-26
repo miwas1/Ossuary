@@ -129,15 +129,17 @@ ${c.targetRequired ? `# ${c.autonomy} products set their own pass@1 target (D-43
 
 export const routingYaml = (c: TemplateContext) =>
   c.archetype === "GEN"
-    ? `# Each step's tier and effort (MODEL-02, MODEL-04). The judge sits on a different tier from the
-# generator, so their primaries differ (HAR-02).
+    ? `# Each step's tier, effort and thinking (MODEL-02, MODEL-04). The judge sits on a different tier from the
+# generator, so their primaries differ (HAR-02). Thinking is off where the model allows it, and the
+# thinking allowance covers fallbacks that can't turn it off (D-102).
 steps:
-  generate: { tier: small, effort: low, max_output_tokens: 300 }
-  evaluate: { tier: mid, effort: low, role: judge, max_output_tokens: 300 }
+  generate: { tier: small, effort: low, thinking: off, max_output_tokens: 300, thinking_tokens: 1024 }
+  evaluate: { tier: mid, effort: low, role: judge, thinking: off, max_output_tokens: 400, thinking_tokens: 2048 }
 `
-    : `# Each step's tier and effort (MODEL-02, MODEL-04). extract reads untrusted text inside quarantine.
+    : `# Each step's tier, effort and thinking (MODEL-02, MODEL-04). extract reads untrusted text inside
+# quarantine. Thinking is off where the model allows it (D-102).
 steps:
-  extract: { tier: small, effort: medium, max_output_tokens: 600 }
+  extract: { tier: small, effort: medium, thinking: off, max_output_tokens: 600, thinking_tokens: 1024 }
   validate: { kind: code }
 `;
 
@@ -198,7 +200,7 @@ import { fileURLToPath } from "node:url";
 import { defineApp, generateEvaluate, VerdictSchema, type Step, type Verdict } from "@ossuary/skeleton";
 import { z } from "zod";
 
-/** What a caller sends. Validated at the MCP boundary. */
+/** What a caller sends. Validated at the MCP boundary and by POST /api/tasks. */
 export const InputSchema = z.object({ subject: z.string().min(1).max(500) });
 export type Input = z.infer<typeof InputSchema>;
 
@@ -214,8 +216,10 @@ const generate: Step<{ input: Input; feedback: string | null }, string> = {
   kind: "model",
   async run({ input, feedback }, ctx) {
     const turn = feedback ? \`Subject: \${input.subject}\\nFeedback on your last attempt: \${feedback}\` : \`Subject: \${input.subject}\`;
-    const res = await ctx.gateway.call({ system: prompt("generate"), turn: [{ role: "user", content: turn }] });
-    return res.value.trim();
+    // Streamed, so the first screen shows the piece as it is written.
+    let text = "";
+    for await (const item of ctx.gateway.stream({ system: prompt("generate"), turn: [{ role: "user", content: turn }] })) if (item.type === "done") text = item.text;
+    return text.trim();
   },
 };
 
@@ -300,7 +304,8 @@ export function fakeProvider() {
 }
 `;
 
-export const serverTs = () => `// The server side: one createAppServer call gives the MCP, health and dashboard handlers.
+export const serverTs = () => `// The server side: one createAppServer call gives the task and approval routes with their worker, and
+// the MCP, health and dashboard handlers.
 import { createAppServer } from "@ossuary/skeleton";
 import { createApp, InputSchema } from "./domain/app.ts";
 import { fakeProvider } from "./fake.ts";
@@ -328,29 +333,35 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 `;
 
-export const pageTsx = (c: TemplateContext) => `import { AIBadge } from "@ossuary/skeleton/ui";
+export const pageTsx = (c: TemplateContext) => `import { TaskScreen } from "@ossuary/skeleton/ui";
 
+// The first screen: type, start, watch the result arrive, approve or undo an action, stop, and rate it.
 export default function Home() {
   return (
-    <main>
+    <main style={{ maxWidth: "42rem", margin: "0 auto", padding: "1.5rem 1rem" }}>
       <h1>${c.title}</h1>
-      <p>
-        ${c.title} is an app that ${c.purpose}. <AIBadge detail="written by a model" />
+      <p className="bone-muted">${c.title} is an app that ${c.purpose}.</p>
+      <TaskScreen ${
+        c.archetype === "GEN"
+          ? 'field="subject" label="What should it be about?" submit="Write it" textPath="candidate" verdictPath="verdict"'
+          : 'field="text" label="Paste the document" submit="Read it" multiline maxLength={20000}'
+      } />
+      <p className="bone-muted">
+        <a href="/bones">Quality, cost and safety</a>
       </p>
-      <ul>
-        <li>
-          <a href="/bones">/bones</a>: quality, cost, latency and safety
-        </li>
-        <li>
-          <a href="/api/health">/api/health</a>: health check
-        </li>
-        <li>
-          <code>/api/mcp</code>: the MCP server (bearer key from <code>OSSUARY_MCP_KEY</code>)
-        </li>
-      </ul>
     </main>
   );
 }
+`;
+
+export const webRoute = () => `import { server } from "../../../../server.ts";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+// Tasks, their event streams, approvals, undo and feedback, each scoped to the visitor's workspace.
+const handle = (req: Request) => server.handle(req);
+export { handle as GET, handle as POST };
 `;
 
 export const bonesTsx = (c: TemplateContext) => `import { BonesDashboard, estimateCalibration } from "@ossuary/skeleton";
@@ -403,12 +414,34 @@ const KEY = "test-key-0123456789";
 const server = createServer({ NODE_ENV: "test", OSSUARY_MCP_KEY: KEY, OSSUARY_PROVIDER: "fake" });
 
 describe("${c.title}", () => {
-  afterAll(async () => (await server.db()).close());
+  afterAll(async () => {
+    await server.close();
+    await (await server.db()).close();
+  });
 
   it("answers its health check", { timeout: 60_000 }, async () => {
     const res = await server.health();
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ status: "ok", app: "${c.name}", code: "${c.code}", provider: "fake" });
+  });
+
+  it("runs a task from the browser's routes: start, follow the stream, read the result, rate it", { timeout: 60_000 }, async () => {
+    let cookie = "";
+    const call = async (method: string, path: string, body?: unknown) => {
+      const res = await server.handle(new Request(\`http://localhost\${path}\`, { method, headers: cookie ? { cookie } : {}, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }));
+      cookie = res.headers.get("set-cookie")?.split(";")[0] ?? cookie;
+      return res;
+    };
+    const made = await call("POST", "/api/tasks", { input: { ${c.archetype === "GEN" ? "subject" : "text"}: ${JSON.stringify(c.samples[0] ?? "a sample")} } });
+    expect(made.status).toBe(202);
+    const { id } = (await made.json()) as { id: string };
+    // The worker started with the first request; the stream ends when the task does.
+    const events = await (await call("GET", \`/api/tasks/\${id}/events\`)).text();
+    expect(events).toContain('event: done\\ndata: {"status":"completed"}');
+${c.archetype === "GEN" ? '    expect(events).toContain("event: delta");\n' : ""}    expect(await (await call("GET", \`/api/tasks/\${id}\`)).json()).toMatchObject({ status: "completed" });
+    expect((await call("POST", \`/api/tasks/\${id}/feedback\`, { rating: 1 })).status).toBe(201);
+    // Another visitor can't see it.
+    expect((await server.handle(new Request(\`http://localhost/api/tasks/\${id}\`))).status).toBe(404);
   });
 
   it("lists the four standard tools over MCP and runs a task", { timeout: 60_000 }, async () => {
@@ -463,7 +496,8 @@ Without a vendor key in the environment, the app and the evals run on the script
 - \`product.yaml\`: the code and limits. \`routing.yaml\`: each step's tier.
 - \`prompts/\`, \`skills/${c.name}-style/SKILL.md\`: the know-how.
 - \`evals/tasks/core/\`: five seed tasks. Add more; never edit an existing one (D-32).
-- \`src/app/\`: \`/api/mcp\`, \`/api/health\` and \`/bones\`.
+- \`src/app/\`: the first screen, \`/api/tasks\` and \`/api/approvals\` (the browser's routes), \`/api/mcp\`, \`/api/health\` and \`/bones\`.
+- \`src/domain/app.ts\`: the only code that is this app's own.
 
 ## Before the first release
 

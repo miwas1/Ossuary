@@ -1,0 +1,3 @@
+steps:
+  score: { tier: small, effort: low, thinking: off, max_output_tokens: 100 }
+  threshold: { kind: code }

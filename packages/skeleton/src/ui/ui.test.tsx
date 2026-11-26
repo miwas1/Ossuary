@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ActionPreview, AIBadge, ApprovalCard, BonesDashboard, Citations, diffLines, DiffView, FeedbackControl, ProgressTracker, StateNotice, StopButton } from "./index.ts";
+import { ActionPreview, AIBadge, ApprovalCard, BonesDashboard, Citations, diffLines, DiffView, endedMessage, FeedbackControl, nextSteps, ProgressTracker, StateNotice, StopButton, TaskScreen } from "./index.ts";
 
 const html = (el: ReactElement) => renderToStaticMarkup(el);
 const calibration = { calibrated: false, entries: 0, recorded: [], missing: [] };
@@ -80,6 +80,43 @@ describe("UI kit (Requirement 18)", () => {
     for (const panel of ["Quality", "Cost", "Latency", "Safety", "Calibration"]) expect(none).toContain(`>${panel}</h2>`);
     const some = html(<BonesDashboard data={data} calibration={{ calibrated: false, entries: 3, recorded: [], missing: [{ vendor: "openai", tier: "small", slot: "fallback" }] }} />);
     expect(some).toMatch(/Partly calibrated.*Missing: openai small fallback/s);
+  });
+});
+
+describe("the first screen (03 Requirement 20, D-123)", () => {
+  it("renders a labelled input and a start button before any task", () => {
+    const page = html(<TaskScreen field="subject" label="What is it for?" submit="Write it" />);
+    expect(page).toContain('data-bone="task-screen"');
+    expect(page).toMatch(/<label[^>]*>What is it for\?<\/label>/);
+    expect(page).toMatch(/<button type="submit"[^>]*disabled[^>]*>Write it<\/button>/);
+    expect(html(<TaskScreen field="text" label="Paste it" multiline />)).toContain("<textarea");
+  });
+
+  it("tracks steps across rounds and ends them with the task", () => {
+    let steps = nextSteps([], { type: "step", step: "generate" });
+    steps = nextSteps(steps, { type: "step", step: "evaluate" });
+    expect(steps).toEqual([{ name: "generate", status: "done" }, { name: "evaluate", status: "running" }]);
+    steps = nextSteps(steps, { type: "step", step: "generate" }); // a second round reuses the row
+    expect(steps).toEqual([{ name: "generate", status: "running" }, { name: "evaluate", status: "done" }]);
+    expect(nextSteps(steps, { type: "done", status: "completed" }).every((s) => s.status === "done")).toBe(true);
+    expect(nextSteps(steps, { type: "done", status: "failed" })[0]).toEqual({ name: "generate", status: "failed" });
+  });
+
+  it("explains every way a task can end, in plain words with no rule IDs", () => {
+    const base = { refusal: null, stop: null, error: null };
+    const messages = [
+      endedMessage({ ...base, status: "undone" }),
+      endedMessage({ ...base, status: "failed", error: { class: "GatewayError", message: "x" } }),
+      endedMessage({ ...base, status: "stopped", refusal: { kind: "rejected" } }),
+      endedMessage({ ...base, status: "stopped", refusal: { kind: "model_refused" } }),
+      endedMessage({ ...base, status: "stopped", refusal: { kind: "prohibited_content" } }),
+      endedMessage({ ...base, status: "stopped", stop: { kind: "user", scope: "task" } }),
+      endedMessage({ ...base, status: "stopped", stop: { kind: "spend", scope: "workspace" } }),
+      endedMessage({ ...base, status: "stopped", stop: { kind: "steps", scope: "task" } }),
+    ];
+    expect(new Set(messages).size).toBe(messages.length);
+    for (const m of messages) expect(m).not.toMatch(/\b[A-Z]{2,4}-\d+\b|GatewayError/);
+    expect(endedMessage({ ...base, status: "completed" })).toBeNull();
   });
 });
 

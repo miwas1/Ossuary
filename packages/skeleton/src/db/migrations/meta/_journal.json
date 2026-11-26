@@ -22,6 +22,13 @@
       "when": 1795699589925,
       "tag": "0002_guard_evals_mcp",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795708774244,
+      "tag": "0003_jobs_documents",
+      "breakpoints": true
     }
   ]
 }

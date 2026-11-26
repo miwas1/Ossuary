@@ -17,7 +17,8 @@ export type FakeOutcome =
   | { kind: "truncated"; text: string; usage?: Partial<Usage> }
   /** The model declined; `text` is any explanation it gave. */
   | { kind: "refused"; text?: string; category?: string }
-  | { kind: "tool_calls"; calls: readonly ToolCall[]; text?: string };
+  /** `blocks` stands in for a vendor's own content (thinking), returned for replay (D-127). */
+  | { kind: "tool_calls"; calls: readonly ToolCall[]; text?: string; blocks?: readonly unknown[] };
 
 export type FakeScript = readonly FakeOutcome[] | ((req: ProviderRequest, n: number) => FakeOutcome);
 
@@ -97,7 +98,17 @@ export function createFakeProvider(script: FakeScript, opts: FakeProviderOptions
           response: { ...base, text: outcome.text ?? "", finishReason: "refusal", stop: "refusal", ...(outcome.category ? { refusalCategory: outcome.category } : {}), ...usage(outcome.text ?? "") },
         };
       case "tool_calls":
-        return { response: { ...base, text: outcome.text ?? "", finishReason: "tool_use", stop: "tool_use", toolCalls: [...outcome.calls], ...usage(JSON.stringify(outcome.calls)) } };
+        return {
+          response: {
+            ...base,
+            text: outcome.text ?? "",
+            finishReason: "tool_use",
+            stop: "tool_use",
+            toolCalls: [...outcome.calls],
+            ...(outcome.blocks ? { replay: { vendor: req.modelId.slice(0, req.modelId.indexOf(":")), blocks: [...outcome.blocks] } } : {}),
+            ...usage(JSON.stringify(outcome.calls)),
+          },
+        };
       case "server":
         throw new ProviderError("server", "fake server error", { status: 500 });
       case "client":

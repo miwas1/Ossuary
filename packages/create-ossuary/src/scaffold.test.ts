@@ -29,6 +29,9 @@ describe("scaffold (Requirement 22)", () => {
       "src/domain/app.ts",
       "src/fake.ts",
       "src/server.ts",
+      "src/app/page.tsx",
+      "src/app/api/tasks/[[...path]]/route.ts",
+      "src/app/api/approvals/[[...path]]/route.ts",
       "src/app/api/mcp/route.ts",
       "src/app/api/health/route.ts",
       "src/app/bones/page.tsx",
@@ -43,12 +46,30 @@ describe("scaffold (Requirement 22)", () => {
     expect(files.has("THREATS.md")).toBe(false);
   });
 
+  it("starts the app with a working first screen on the browser routes (03 Requirement 20)", () => {
+    for (const code of ["GEN-A1-R1", "EXT-A2-R2"]) {
+      const { files } = scaffold({ ...base, code });
+      const page = files.get("src/app/page.tsx")!;
+      expect(page).toContain('import { TaskScreen } from "@ossuary/skeleton/ui"');
+      expect(page).toMatch(code.startsWith("GEN") ? /field="subject"[^>]*textPath="candidate"[^>]*verdictPath="verdict"/ : /field="text"[^>]*multiline/);
+      expect(page).not.toMatch(/\b[A-Z]{2,4}-\d+\b/); // no rule IDs in what people read
+      for (const route of ["tasks", "approvals"]) expect(files.get(`src/app/api/${route}/[[...path]]/route.ts`)).toContain("server.handle(req)");
+      expect(files.get("src/app.test.ts")).toContain('"/api/tasks"');
+      // Every model step sets thinking on purpose (D-102).
+      expect(files.get("routing.yaml")!.split("\n").filter((l) => l.includes("tier:")).every((l) => l.includes("thinking: off"))).toBe(true);
+    }
+    expect(scaffold(base).files.get("src/domain/app.ts")).toContain("ctx.gateway.stream(");
+  });
+
   it("fills product.yaml, routing.yaml and the seed tasks from the options", () => {
     const { files } = scaffold(base);
     const product = parse(files.get("product.yaml")!) as Record<string, unknown>;
     expect(product).toMatchObject({ id: "epitaph", name: "Epitaph", code: "GEN-A1-R1", interfaces: { skills: ["epitaph-style"] } });
     expect(parse(files.get("routing.yaml")!)).toEqual({
-      steps: { generate: { tier: "small", effort: "low", max_output_tokens: 300 }, evaluate: { tier: "mid", effort: "low", role: "judge", max_output_tokens: 300 } },
+      steps: {
+        generate: { tier: "small", effort: "low", thinking: "off", max_output_tokens: 300, thinking_tokens: 1024 },
+        evaluate: { tier: "mid", effort: "low", role: "judge", thinking: "off", max_output_tokens: 400, thinking_tokens: 2048 },
+      },
     });
     expect(parse(files.get("evals/tasks/core/core-002.yaml")!)).toMatchObject({ id: "core-002", input: { subject: "Flash Player" } });
     expect(files.get("prompts/generate.md")).toContain("writes a short, funny epitaph for a retired piece of software");

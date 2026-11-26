@@ -15,12 +15,15 @@ export function generateEvaluate<I, C>(opts: {
   generate: Step<{ input: I; feedback: string | null; round: number }, C>;
   evaluate: Step<{ input: I; candidate: C; round: number }, Verdict>;
   maxRounds?: number;
+  /** An action taken with an accepted candidate (save it, post it). It passes the approval gate like any action step. */
+  deliver?: Step<{ input: I; candidate: C; verdict: Verdict }, unknown>;
 }): GenerateEvaluatePattern<I, C> {
   const maxRounds = opts.maxRounds ?? 3;
   if (!Number.isInteger(maxRounds) || maxRounds < 1 || maxRounds > 10) {
     throw new ManifestError("generateEvaluate", [{ path: "maxRounds", message: `must be an integer from 1 to 10, got ${maxRounds}` }]);
   }
-  return { kind: "generate-evaluate", generate: opts.generate, evaluate: opts.evaluate, maxRounds };
+  if (opts.deliver && opts.deliver.kind !== "action") throw new ManifestError("generateEvaluate", [{ path: "deliver", message: "deliver must be an action step, so it passes the approval gate (HAR-08)" }]);
+  return { kind: "generate-evaluate", generate: opts.generate, evaluate: opts.evaluate, maxRounds, ...(opts.deliver ? { deliver: opts.deliver } : {}) };
 }
 
 export async function runGenerateEvaluate(
@@ -35,7 +38,12 @@ export async function runGenerateEvaluate(
     const candidate = await run(pattern.generate as never, { input, feedback, round }, { key: genKey, round });
     const raw = await run(pattern.evaluate as never, { input, candidate, round }, { key: `evaluate#${round}`, round, exclude: new Set(servedBy(genKey)) });
     const verdict = VerdictSchema.parse(raw);
-    if (verdict.pass || round >= pattern.maxRounds) return { candidate, verdict, rounds: round, accepted: verdict.pass };
+    if (verdict.pass || round >= pattern.maxRounds) {
+      const out: GenerateEvaluateOutput = { candidate, verdict, rounds: round, accepted: verdict.pass };
+      // Only an accepted candidate is delivered.
+      if (pattern.deliver && verdict.pass) out.delivered = await run(pattern.deliver as never, { input, candidate, verdict }, { key: pattern.deliver.name, round });
+      return out;
+    }
     feedback = verdict.feedback;
   }
 }
