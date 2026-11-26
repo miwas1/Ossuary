@@ -6,10 +6,11 @@ export { resolvePolicy, type Policy, type Archetype, type Autonomy, type Risk, t
 export type { Product, Routing, Models, Price, Tier, Effort } from "./manifest/schemas.ts";
 
 // gateway
-export { createGateway, type Gateway, type GatewayOptions, type ScopedGateway, type CallResult } from "./gateway/gateway.ts";
+export { createGateway, type Gateway, type GatewayOptions, type ScopedGateway, type CallResult, type StreamItem } from "./gateway/gateway.ts";
+export { prepareImage, pdfPart, fitWithin } from "./gateway/media.ts";
 export { createFakeProvider, fakeModelRegister, type FakeOutcome, type FakeProvider, type FakeScript } from "./gateway/fake.ts";
 export { estimateCalibration, type Calibration } from "./gateway/calibration.ts";
-export type { CallRequest, Message, Provider, ProviderRequest, ProviderResponse, ToolSpec } from "./gateway/types.ts";
+export type { CallRequest, Message, Part, Provider, ProviderRequest, ProviderResponse, StopReason, StreamEvent, ToolCall, ToolSpec } from "./gateway/types.ts";
 
 // harness
 export { defineApp, type AppDefinition } from "./harness/define-app.ts";
@@ -23,8 +24,9 @@ export type { RunContext, Step, Verdict, GenerateEvaluateOutput } from "./harnes
 export { withTrace, span, countSpans, readTrace, type SpanRecord } from "./trace/trace.ts";
 export { redact, createRedactor } from "./trace/redact.ts";
 
-// db
+// db and blob
 export { createDb, type DbHandle } from "./db/client.ts";
+export { createBlobStore, localBlobStore, s3BlobStore, type BlobStore } from "./blob/index.ts";
 // guard
 export { quarantine, type QuarantineResult, type UntrustedInput } from "./guard/quarantine.ts";
 export { scanForInjection } from "./guard/injection.ts";
@@ -66,4 +68,8 @@ export {
   ProviderError,
   GuardError,
   EvalConfigError,
+  Truncated,
+  Refused,
+  StopRequested,
+  BlobError,
 } from "./errors.ts";

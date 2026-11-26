@@ -1,0 +1,95 @@
+// 03-skeleton-hardening Requirement 6: the blob module.
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { BlobError } from "../errors.ts";
+import { checkKey, createBlobStore, s3BlobStore, signingKey, sigv4 } from "./index.ts";
+
+describe("SigV4 (03 Requirement 6.4, D-106)", () => {
+  it("reproduces AWS's published signing-key example", () => {
+    // AWS General Reference, "Examples of how to derive a signing key for Signature Version 4".
+    expect(signingKey("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY", "20150830", "us-east-1", "iam").toString("hex")).toBe("c4afb1cc5771d871763a393e44b703571b55cc28424d1a5e86da6ed3c154a4b9");
+  });
+
+  it("reproduces AWS's S3 GET Object example signature", () => {
+    // Amazon S3 API Reference, "Authenticating Requests: Using the Authorization Header", GET Object example.
+    const auth = sigv4({
+      method: "GET",
+      url: new URL("https://examplebucket.s3.amazonaws.com/test.txt"),
+      headers: { range: "bytes=0-9", "x-amz-content-sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "x-amz-date": "20130524T000000Z" },
+      payloadHash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      amzDate: "20130524T000000Z",
+      region: "us-east-1",
+      service: "s3",
+      accessKeyId: "AKIAIOSFODNN7EXAMPLE",
+      secretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+    });
+    expect(auth).toBe(
+      "AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request, SignedHeaders=host;range;x-amz-content-sha256;x-amz-date, Signature=f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41",
+    );
+  });
+});
+
+describe("blob keys and the local store (03 Requirement 6.1, 6.2)", () => {
+  it("refuses keys that could escape the store", () => {
+    for (const bad of ["../x", "a/../../b", "/abs", "a//b", "a/./b", "", "x.type", "a\\b", "spaced key"]) expect(() => checkKey(bad), bad).toThrow(BlobError);
+    expect(checkKey("receipts/2026/r-1.jpg")).toBe("receipts/2026/r-1.jpg");
+  });
+
+  it("round-trips bytes and content type, and returns null for a missing key", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ossuary-blob-"));
+    const store = createBlobStore({ BLOB_DIR: dir });
+    await store.put("w1/receipt.png", new Uint8Array([1, 2, 3]), "image/png");
+    expect(await store.get("w1/receipt.png")).toEqual({ bytes: new Uint8Array([1, 2, 3]), contentType: "image/png" });
+    await store.delete("w1/receipt.png");
+    expect(await store.get("w1/receipt.png")).toBeNull();
+  });
+
+  it("names missing S3 variables without echoing any value", () => {
+    const err = (() => {
+      try {
+        createBlobStore({ BLOB_DRIVER: "s3", S3_BUCKET: "b", S3_SECRET_ACCESS_KEY: "super-secret-value" });
+      } catch (e) {
+        return e as Error;
+      }
+    })();
+    expect(err).toBeInstanceOf(BlobError);
+    expect(err?.message).toContain("S3_ENDPOINT");
+    expect(err?.message).not.toContain("super-secret-value");
+    expect(() => createBlobStore({ BLOB_DRIVER: "ftp" })).toThrow(BlobError);
+  });
+});
+
+describe("the S3 store (03 Requirement 6.3)", () => {
+  it("sends signed path-style PUT, GET and DELETE requests", async () => {
+    const objects = new Map<string, { body: Buffer; type: string }>();
+    const seen: { method: string; url: string; auth: string }[] = [];
+    const server = http.createServer((req, res) => {
+      seen.push({ method: req.method!, url: req.url!, auth: String(req.headers.authorization) });
+      const chunks: Buffer[] = [];
+      req.on("data", (c: Buffer) => chunks.push(c));
+      req.on("end", () => {
+        if (req.method === "PUT") objects.set(req.url!, { body: Buffer.concat(chunks), type: String(req.headers["content-type"]) });
+        if (req.method === "DELETE") objects.delete(req.url!);
+        const o = objects.get(req.url!);
+        if (req.method === "GET" && !o) return void res.writeHead(404).end();
+        res.writeHead(200, req.method === "GET" ? { "content-type": o!.type } : {}).end(req.method === "GET" ? o!.body : undefined);
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const store = s3BlobStore({ bucket: "bones", endpoint: `http://127.0.0.1:${port}`, region: "auto", accessKeyId: "AKID", secretAccessKey: "secret" }, { now: () => new Date("2026-11-26T10:00:00Z") });
+      await store.put("w1/a.pdf", new Uint8Array([9, 9]), "application/pdf");
+      expect(await store.get("w1/a.pdf")).toEqual({ bytes: new Uint8Array([9, 9]), contentType: "application/pdf" });
+      await store.delete("w1/a.pdf");
+      expect(await store.get("w1/a.pdf")).toBeNull();
+      expect(seen.map((s) => `${s.method} ${s.url}`)).toEqual(["PUT /bones/w1/a.pdf", "GET /bones/w1/a.pdf", "DELETE /bones/w1/a.pdf", "GET /bones/w1/a.pdf"]);
+      expect(seen.every((s) => s.auth.startsWith("AWS4-HMAC-SHA256 Credential=AKID/20261126/auto/s3/aws4_request"))).toBe(true);
+    } finally {
+      server.close();
+    }
+  });
+});

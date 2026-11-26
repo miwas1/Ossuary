@@ -1,0 +1,155 @@
+// The blob module (plan §6, D-106): one interface over local disk and S3-compatible storage, chosen by
+// BLOB_DRIVER. The S3 adapter signs path-style requests with AWS Signature Version 4 over plain fetch,
+// so R2, MinIO and S3 all work without a vendor SDK. Errors name a missing variable, never its value.
+import { createHash, createHmac } from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { BlobError } from "../errors.ts";
+
+export interface BlobStore {
+  put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
+  get(key: string): Promise<{ bytes: Uint8Array; contentType: string } | null>;
+  delete(key: string): Promise<void>;
+}
+
+const KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,511}$/;
+
+/** Keys are relative paths without `..`, `.` or empty segments, so they can't escape the store. */
+export function checkKey(key: string): string {
+  if (!KEY.test(key) || key.split("/").some((seg) => seg === "" || seg === "." || seg === "..") || key.endsWith(".type")) {
+    throw new BlobError(`blob key "${key.slice(0, 80)}" is not allowed (letters, digits, . _ - and / only, no empty, . or .. segments)`);
+  }
+  return key;
+}
+
+export function localBlobStore(dir: string): BlobStore {
+  const root = path.resolve(dir);
+  const file = (key: string) => {
+    const f = path.resolve(root, checkKey(key));
+    if (!f.startsWith(root + path.sep)) throw new BlobError(`blob key "${key}" escapes the store`);
+    return f;
+  };
+  return {
+    async put(key, bytes, contentType) {
+      const f = file(key);
+      await fs.mkdir(path.dirname(f), { recursive: true });
+      await fs.writeFile(f, bytes);
+      await fs.writeFile(`${f}.type`, contentType);
+    },
+    async get(key) {
+      const f = file(key);
+      try {
+        const [bytes, type] = await Promise.all([fs.readFile(f), fs.readFile(`${f}.type`, "utf8").catch(() => "application/octet-stream")]);
+        return { bytes: new Uint8Array(bytes), contentType: type };
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
+        throw new BlobError(`blob read failed (${(err as NodeJS.ErrnoException).code ?? "error"})`);
+      }
+    },
+    async delete(key) {
+      const f = file(key);
+      await fs.rm(f, { force: true });
+      await fs.rm(`${f}.type`, { force: true });
+    },
+  };
+}
+
+export interface SigV4Input {
+  method: string;
+  url: URL;
+  /** Lower-case names; `host` is added from the URL. */
+  headers: Record<string, string>;
+  payloadHash: string;
+  /** e.g. 20261126T101500Z */
+  amzDate: string;
+  region: string;
+  service: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+}
+
+const sha256 = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
+const hmac = (key: string | Buffer, data: string) => createHmac("sha256", key).update(data).digest();
+
+/** Pure: the SigV4 signing key for a date (YYYYMMDD), region and service. */
+export function signingKey(secret: string, date: string, region: string, service: string): Buffer {
+  return hmac(hmac(hmac(hmac(`AWS4${secret}`, date), region), service), "aws4_request");
+}
+
+const encodeSegment = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+
+/** Pure: the Authorization header for one request (AWS Signature Version 4). */
+export function sigv4(i: SigV4Input): string {
+  const date = i.amzDate.slice(0, 8);
+  const headers: Record<string, string> = { ...i.headers, host: i.url.host };
+  const names = Object.keys(headers).map((h) => h.toLowerCase()).sort();
+  const canonicalHeaders = names.map((h) => `${h}:${String(headers[h]).trim().replace(/\s+/g, " ")}\n`).join("");
+  const signed = names.join(";");
+  const uri = i.url.pathname.split("/").map((seg) => encodeSegment(decodeURIComponent(seg))).join("/");
+  const query = [...i.url.searchParams.entries()]
+    .map(([k, v]) => [encodeSegment(k), encodeSegment(v)])
+    .sort(([a], [b]) => (a! < b! ? -1 : a! > b! ? 1 : 0))
+    .map(([k, v]) => `${k}=${v}`)
+    .join("&");
+  const canonical = [i.method.toUpperCase(), uri, query, canonicalHeaders, signed, i.payloadHash].join("\n");
+  const scope = `${date}/${i.region}/${i.service}/aws4_request`;
+  const toSign = ["AWS4-HMAC-SHA256", i.amzDate, scope, sha256(canonical)].join("\n");
+  const signature = createHmac("sha256", signingKey(i.secretAccessKey, date, i.region, i.service)).update(toSign).digest("hex");
+  return `AWS4-HMAC-SHA256 Credential=${i.accessKeyId}/${scope}, SignedHeaders=${signed}, Signature=${signature}`;
+}
+
+export interface S3Config {
+  bucket: string;
+  endpoint: string;
+  region: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+}
+
+export function s3BlobStore(cfg: S3Config, opts: { fetch?: typeof fetch; now?: () => Date } = {}): BlobStore {
+  const f = opts.fetch ?? fetch;
+  const now = opts.now ?? (() => new Date());
+  const base = cfg.endpoint.replace(/\/+$/, "");
+  async function send(method: string, key: string, body?: Uint8Array, contentType?: string): Promise<Response> {
+    const url = new URL(`${base}/${encodeSegment(cfg.bucket)}/${checkKey(key).split("/").map(encodeSegment).join("/")}`);
+    const amzDate = now().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const payloadHash = sha256(body ?? "");
+    const headers: Record<string, string> = { "x-amz-content-sha256": payloadHash, "x-amz-date": amzDate, ...(contentType ? { "content-type": contentType } : {}) };
+    const authorization = sigv4({ method, url, headers, payloadHash, amzDate, region: cfg.region, service: "s3", accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey });
+    try {
+      return await f(url, { method, headers: { ...headers, authorization }, ...(body ? { body: body as unknown as BodyInit } : {}) });
+    } catch (err) {
+      throw new BlobError(`S3 ${method} failed (${err instanceof Error ? err.name : "network error"})`);
+    }
+  }
+  return {
+    async put(key, bytes, contentType) {
+      const r = await send("PUT", key, bytes, contentType);
+      if (!r.ok) throw new BlobError(`S3 PUT answered ${r.status}`);
+    },
+    async get(key) {
+      const r = await send("GET", key);
+      if (r.status === 404) return null;
+      if (!r.ok) throw new BlobError(`S3 GET answered ${r.status}`);
+      return { bytes: new Uint8Array(await r.arrayBuffer()), contentType: r.headers.get("content-type") ?? "application/octet-stream" };
+    },
+    async delete(key) {
+      const r = await send("DELETE", key);
+      if (!r.ok && r.status !== 404) throw new BlobError(`S3 DELETE answered ${r.status}`);
+    },
+  };
+}
+
+/** The store the environment asks for: BLOB_DRIVER=local (default, BLOB_DIR or .blobs/) or s3. */
+export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: { fetch?: typeof fetch } = {}): BlobStore {
+  const driver = env.BLOB_DRIVER || "local";
+  if (driver === "local") return localBlobStore(env.BLOB_DIR || ".blobs");
+  if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local or s3, not "${driver.slice(0, 20)}"`);
+  const names = ["S3_BUCKET", "S3_ENDPOINT", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"] as const;
+  const missing = names.filter((n) => !env[n]);
+  if (missing.length) throw new BlobError(`BLOB_DRIVER=s3 needs ${missing.join(", ")}`);
+  return s3BlobStore(
+    { bucket: env.S3_BUCKET!, endpoint: env.S3_ENDPOINT!, region: env.S3_REGION!, accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! },
+    opts,
+  );
+}

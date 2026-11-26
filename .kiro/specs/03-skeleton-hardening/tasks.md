@@ -17,36 +17,36 @@ Ground rules for every task:
   - [x] 1.2 Delete `.kiro/hooks/capture-postfilesave.json`, `.kiro/hooks/capture-pretooluse.json` and `.agents/`, and add `.agents/` to `.gitignore`.
     - _Requirements: 24.1_
 
-- [ ] 2. Gateway correctness: fake provider, stop reasons, thinking
-  - [ ] 2.1 Extend the provider contract (`stop`, `toolCalls`, `refusalCategory`, `thinking`, `purpose`, the new parts) and the fake provider's `truncated`, `refused` and `tool_calls` outcomes and guard default. Unit-test each outcome.
+- [x] 2. Gateway correctness: fake provider, stop reasons, thinking
+  - [x] 2.1 Extend the provider contract (`stop`, `toolCalls`, `refusalCategory`, `thinking`, `purpose`, the new parts) and the fake provider's `truncated`, `refused` and `tool_calls` outcomes and guard default. Unit-test each outcome.
     - _Requirements: 1.1, 1.3, 1.4_
-  - [ ] 2.2 Map vendor stop reasons in both adapters (`readAnthropicResponse`, `readOpenAiResponse`), including Anthropic `stop_details.category` and OpenAI refusal parts. Unit-test every row of the design table.
+  - [x] 2.2 Map vendor stop reasons in both adapters (`readAnthropicResponse`, `readOpenAiResponse`), including Anthropic `stop_details.category` and OpenAI refusal parts. Unit-test every row of the design table.
     - _Requirements: 2.1_
-  - [ ] 2.3 Add `Truncated` and `Refused`, the truncation retry and the refusal stop in `gateway.ts`, and map them in `runTask`. Unit-test retry success, a retry refused by the budget, a double truncation, and a refusal that never falls back.
+  - [x] 2.3 Add `Truncated` and `Refused`, the truncation retry and the refusal stop in `gateway.ts`, and map them in `runTask`. Unit-test retry success, a retry refused by the budget, a double truncation, and a refusal that never falls back.
     - _Requirements: 2.2 to 2.5_
-  - [ ] 2.4 Property test P3-1: no truncated or refused response is returned as success.
+  - [x] 2.4 Property test P3-1: no truncated or refused response is returned as success.
     - _Requirements: 2.6_
-  - [ ] 2.5 Property test P3-2: a refusal never leads to another vendor.
+  - [x] 2.5 Property test P3-2: a refusal never leads to another vendor.
     - _Requirements: 2.7_
-  - [ ] 2.6 Add `thinking` and `thinking_tokens` to the routing schema and `thinking_off` to the models schema; write `thinkingFor`; send thinking in both adapters; record `ossuary.thinking`; set `thinking_off` in `models.yaml` and the fake register; fix Echo's and Epitaph's routing; add the repo check.
+  - [x] 2.6 Add `thinking` and `thinking_tokens` to the routing schema and `thinking_off` to the models schema; write `thinkingFor`; send thinking in both adapters; record `ossuary.thinking`; set `thinking_off` in `models.yaml` and the fake register; fix Echo's and Epitaph's routing; add the repo check.
     - _Requirements: 3.1 to 3.7_
 
-- [ ] 3. Streaming
-  - [ ] 3.1 Add `stream()` to the Provider interface, the fake provider and both adapters (SDK streaming, read from fetch stubs in tests).
+- [x] 3. Streaming
+  - [x] 3.1 Add `stream()` to the Provider interface, the fake provider and both adapters (SDK streaming, read from fetch stubs in tests).
     - _Requirements: 1.2, 4.1_
-  - [ ] 3.2 Add `ScopedGateway.stream()` with the delta gate, the stop checks, the schema refusal and task-channel publishing. Unit-test fallback before the first delta, no fallback after it, and truncation and refusal mid-stream.
+  - [x] 3.2 Add `ScopedGateway.stream()` with the delta gate, the stop checks, the schema refusal and task-channel publishing. Unit-test fallback before the first delta, no fallback after it, and truncation and refusal mid-stream.
     - _Requirements: 4.1 to 4.6_
-  - [ ] 3.3 Property test P3-3: fallback happens only before the first streamed delta.
+  - [x] 3.3 Property test P3-3: fallback happens only before the first streamed delta.
     - _Requirements: 4.7_
 
-- [ ] 4. Images, documents and files
-  - [ ] 4.1 Write `gateway/media.ts` (`fitWithin`, `prepareImage`, `pdfPart`), resize in the gateway, count documents in the estimate and planner, and send Image and Document parts natively in both adapters. Remove the "until Phase 4" blocks.
+- [x] 4. Images, documents and files
+  - [x] 4.1 Write `gateway/media.ts` (`fitWithin`, `prepareImage`, `pdfPart`), resize in the gateway, count documents in the estimate and planner, and send Image and Document parts natively in both adapters. Remove the "until Phase 4" blocks.
     - _Requirements: 5.1 to 5.6_
-  - [ ] 4.2 Set `image_input_tokens` and `pdf_page_tokens` for every model in `models.yaml` and the fake register, with sources.
+  - [x] 4.2 Set `image_input_tokens` and `pdf_page_tokens` for every model in `models.yaml` and the fake register, with sources.
     - _Requirements: 5.7_
-  - [ ] 4.3 Property test P3-8: the Resize step fits the standard resolution and never enlarges.
+  - [x] 4.3 Property test P3-8: the Resize step fits the standard resolution and never enlarges.
     - _Requirements: 25.3_
-  - [ ] 4.4 Write `blob/` (local and S3 stores, `sigv4`) with unit tests: the AWS signing-key example, key escapes, the local round trip, and the S3 store against a local HTTP stub.
+  - [x] 4.4 Write `blob/` (local and S3 stores, `sigv4`) with unit tests: the AWS signing-key example, key escapes, the local round trip, and the S3 store against a local HTTP stub.
     - _Requirements: 6.1 to 6.4_
 
 - [ ] 5. Tools and patterns
