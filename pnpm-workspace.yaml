@@ -10,6 +10,8 @@ allowBuilds:
   'esbuild@0.18.20': true
   'esbuild@0.25.12': true
   'esbuild@0.28.2': true
+  # sharp ships prebuilt binaries (@img/sharp-*); its install script is only a source-build fallback (D-104).
+  sharp: false
 
 # Shared tool versions, pinned once (D-28). Packages reference them as "catalog:".
 catalog:

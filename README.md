@@ -11,8 +11,9 @@ How much of each app is its own code, next to the shared skeleton. `pnpm bones` 
 <!-- bones:start -->
 | Package | Bone lines | App-specific share |
 | --- | ---: | ---: |
-| @ossuary/skeleton | 2443 | — |
-| echo | 102 | 4% |
+| @ossuary/skeleton | 4398 | — |
+| echo | 293 | 6% |
+| epitaph | 134 | 3% |
 | exhume | 1 | 0% |
 | seance | 1 | 0% |
 <!-- bones:end -->

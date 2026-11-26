@@ -481,10 +481,94 @@ All approved under the autonomy rule in `product.md` (27 Nov 2026). The spec is 
 ### D-99 Eval config per app
 - Decision: each app's `evals/eval.config.ts` default-exports `defineEvalSet({ app, fakeProvider })`, so the eval CLI can build any app without knowing its code.
 
+## 03-skeleton-hardening (review fixes at 421bf94)
+
+All approved under the autonomy rule in `product.md`, 26 Nov 2026.
+
+### D-100 Stop reasons and truncation
+- Decision: every provider response carries `stop` (`end`, `max_tokens`, `refusal`, `tool_use`) beside the raw `finishReason`. A `max_tokens` stop is retried once on the served model with double the output allowance (capped at 64,000) if the task budget can reserve it. Otherwise, or if the retry is truncated too, the call throws `Truncated`. A truncated response is never returned.
+
+### D-101 Refusals are typed errors
+- Decision: a `refusal` stop throws `Refused` (with the vendor's category when given) and is recorded as `ossuary.refused=true` on the span. It is never retried and never sent to the fallback vendor. The harness ends the task `stopped` with Refusal kind `model_refused`. The prompt said "a typed Refused result". A thrown type was chosen because a returned value could be read as success.
+
+### D-102 Thinking is set per step
+- Decision: routing steps take `thinking: off | adaptive` (default `off`) and `thinking_tokens` (default 2,048). `models.yaml` records each model's `thinking_off` value, the vendor setting that turns thinking off. When a step asks for `off` and the serving model can't do it, the gateway sends adaptive thinking and adds the thinking allowance to the output limit. A repo test requires `thinking` in every app's `routing.yaml`.
+- Sources, checked 26 Nov 2026: [Anthropic thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). On Claude 5 models thinking is on by default. Haiku 5.5 accepts `disabled` at high effort or below, Sonnet 5.5 rejects `disabled` but accepts `between_tools`, and Fable 5.2 and Opus 5.5 can't turn thinking off. Thinking counts toward `max_tokens`, and Haiku 5.5's default effort is medium. [OpenAI GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna): reasoning effort defaults to medium, and `none` is supported. [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) reject `none`. `max_output_tokens` includes reasoning tokens.
+- Echo and Epitaph: `generate` has `thinking: off`, `max_output_tokens: 300` and `thinking_tokens: 1024` (used only if the fallback can't turn thinking off). `evaluate` has `thinking: off`, `max_output_tokens: 400` and `thinking_tokens: 2048`. The old 200- and 300-token caps left no room for the thinking the Sonnet and Sol fallbacks do by default.
+
+### D-103 Streaming
+- Decision: `ScopedGateway.stream()` yields deltas and one final `done` record under call()'s rules. Retry and fallback are allowed only while no delta has been yielded. After that, a failure is a `GatewayError` and a truncation is `Truncated` with no retry, because the text was already shown. `stream()` doesn't take a schema. Inside a task, deltas go to the task's event channel.
+
+### D-104 Images: the resize step
+- Decision: before an image is estimated or sent, `prepareImage` (using `sharp`, with prebuilt binaries and its install script disabled in `pnpm-workspace.yaml`) fits it within 1,568 px on the long edge and 1,150,000 px in area, Anthropic's standard resolution. It never enlarges an image. Anthropic gets base64 `image` blocks. OpenAI gets `input_image` data URLs with `detail: "high"`. A 1,568 × 733 image covers 1,150 patches, well under OpenAI's 2,500-patch `high` budget.
+
+### D-105 Image and PDF allowances
+- Decision: `models.yaml` gives each model `image_input_tokens` and `pdf_page_tokens`. Anthropic: 1,568 per image, and 4,600 per page (at most 1,568 visual tokens plus up to 3,000 text tokens; [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)). OpenAI: 3,000 per image (2,500 patches × 1.2 at `high`; [images and vision](https://developers.openai.com/api/docs/guides/images-vision)), and 6,000 per page as an estimate. PDFs are counted with `pdf-lib`. Calibration against recorded counts stays a Phase 4 exit criterion (D-71).
+
+### D-106 The blob module
+- Decision: one `BlobStore` interface, chosen by `BLOB_DRIVER` (`local`, the default, or `s3`). The S3 adapter signs path-style requests with SigV4 over plain `fetch`, so it works with R2, MinIO and S3 without a vendor SDK. Keys are validated so a key can't escape the local folder.
+
+### D-107 The tool loop
+- Decision: `ctx.loop(req)` re-reads `ctx.tools.list()` every turn and answers every tool call with exactly one result. Unknown, hidden, invalid or failing calls get error results. Each turn after the first is one budget step. A tool with `action` goes through `ctx.approve`. If the loop stops with calls unanswered, their IDs go on the span.
+
+### D-108 Which tools taint
+- Decision: a tool taints the task only when it declares `taints: true` (web pages, uploads, anything from outside the app). Tools over the app's own data don't taint. The 02 glossary's "tool results are untrusted" would otherwise hide every privileged tool after the first call.
+
+### D-109 Planner-executor
+- Decision: plan, execute (the tool loop), then a separate check on the judge entry, with that round's plan and execute models excluded (HAR-02). Check's feedback drives at most `maxReplans` replans (default 1).
+
+### D-110 Retrieval-answer
+- Decision: documents live in `bones.documents` with a stored `tsvector` and a GIN index. `search` is a tool over `websearch_to_tsquery` and `ts_rank_cd`, scoped to the workspace. Citations that no search returned are dropped. If no passage reached `minRank`, the answer is "I don't know." with `escalated: true` and an audit event (UX-04).
+
+### D-111 Monitor
+- Decision: `monitor({ score, threshold, escalate })` builds a `pipeline` (score, a code threshold step, the escalate action), so the Policy's pattern stays `pipeline` (plan §5). The threshold is compared in code (HAR-06).
+
+### D-112 Realtime-split
+- Decision: a voice session is one task. Each turn streams `respond` (small tier) with the saved next move, then enqueues a `plan` job (mid tier), which writes the next move to task state. No background promise is left untracked.
+
+### D-113 The voice endpoint
+- Decision: `openAiCompatibleHandler` checks `Authorization: Bearer <VOICE_LLM_SECRET>`, the form ElevenLabs uses for a Custom LLM key, and answers 401 when the header is missing or wrong or the variable is unset. The voice adapter fetches a signed URL from `GET /v1/convai/conversation/get-signed-url` with `xi-api-key`, using plain `fetch` (D-18).
+
+### D-114 Test apps
+- Decision: one test app per pattern under `packages/skeleton/test-apps/`, importing only the public entry, run end to end on the fake provider in `pnpm verify`.
+
+### D-115 Guard quality and the classifier
+- Decision: the `csam` rule no longer treats `explicit` or `intimate` on their own as sexual terms. A benign corpus (education, health, finance, parenting) is a property-tested fixture. For R2 and above, a guard classifier (small tier, effort low, thinking off, no tools) runs after the regex pass, on quarantined input (its signals are merged) and on task output (flagged output is withheld). It fails closed on output. It uses a built-in `guard` routing entry that any step may call, an exception to D-66, and the fake provider answers it unflagged by default.
+
+### D-116 The task API
+- Decision: `POST /api/tasks` creates a `queued` task and a `run` job. The worker runs it. The browser follows `GET /api/tasks/:id/events` (SSE), which is fed by an in-process channel and backed by polling the task row.
+
+### D-117 Task views
+- Decision: `GET /api/tasks/:id` returns status, output, refusal, stop, error, steps, spend and pending approval. A task in another workspace is a 404, never a 403, so its existence isn't revealed.
+
+### D-118 Undo
+- Decision: undo runs each reversible action step's `undo` newest first, audits each as `action.undone`, and sets the task to `undone`. It refuses (409, changing nothing) if any action that ran has no `undo`, or the task isn't `completed`.
+
+### D-119 Jobs
+- Decision: `bones.jobs` with `SELECT ... FOR UPDATE SKIP LOCKED` claims, 30-second leases, heartbeats at a third of the lease, exponential back-off, and three attempts. A sweep requeues or fails expired leases and re-enqueues orphaned tasks, which resume from saved state (HAR-03).
+
+### D-120 Anonymous workspaces
+- Decision: a signed `ossuary_ws` cookie (HMAC-SHA256 with `WORKSPACE_SECRET`) names each visitor's workspace, and every query is scoped to it. In fake mode without the secret, a per-process random secret is used. In live mode without it, task routes answer 503. There are no accounts (out of scope in `product.md`).
+
+### D-121 Caps
+- Decision: `limits.max_tasks_per_workspace_per_day` (default 50) answers 429. `DAILY_SPEND_CAP_USD` is reserved per attempt against a `*` (global) spend row per app and day, after the workspace's own cap.
+
+### D-122 OTLP export
+- Decision: when `OTEL_EXPORTER_OTLP_ENDPOINT` is set, redacted spans are also posted as OTLP/HTTP JSON when a task's root span ends. Postgres stays the store of record, and an export failure never fails a task.
+
+### D-123 The first screen
+- Decision: the CLI template generates the task and approval routes and a one-screen app built from the UI kit (input, streamed output, progress, verdict, approval, undo, stop, feedback). Epitaph is re-raised with it and gains a reversible `keep` action, which A1 sends for approval. Epitaph is the README's example.
+
+### D-124 Packaging
+- Decision: the skeleton builds to `dist/` with declarations (`rewriteRelativeImportExtensions`), and `publishConfig.exports` points the packed package at `dist/` while the workspace keeps using the source. `loadProduct` finds `models.yaml` from options, `OSSUARY_MODELS`, or the nearest folder above the app, with no need for `pnpm-workspace.yaml`. A pack-and-install test runs in `pnpm verify`.
+
+### D-125 Clarity
+- Decision: `docs/glossary.md` decodes the codes and rule IDs. `pnpm verify` fails on a stale README bone table. User-facing UI text holds no rule IDs, and a test checks it. The skeleton line target rises from about 2,500 to about 4,500, to cover the six patterns, the runtime and media (supersedes D-94's target).
+
 ## Forward notes for later phases
 
 - Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).
-- Phase 4: restore `#[[file:apps/exhume/product.yaml]]` in `archetype-ext.md` (D-04); add `apps/exhume/Dockerfile` and `api/health` (D-35); choose the image maximum size, build the resize step and image sending in both adapters, and set `image_input_tokens` per model in `models.yaml` with its source (D-60); exit criterion: the token-count fixtures are fully calibrated and P1-5 passes on them, which needs one smoke run with both API keys (D-71).
+- Phase 4: restore `#[[file:apps/exhume/product.yaml]]` in `archetype-ext.md` (D-04); add `apps/exhume/Dockerfile` and `api/health` (D-35); the resize step, image and PDF sending and per-model allowances were built early in 03-skeleton-hardening (D-104, D-105); exit criterion: the token-count fixtures are fully calibrated and P1-5 passes on them, which needs one smoke run with both API keys (D-71).
 - Phase 5: restore `#[[file:apps/seance/product.yaml]]` in `archetype-cnv.md` (D-04); add `apps/seance/Dockerfile` and `api/health` (D-35); allow `@elevenlabs/react` under `apps/seance/src/app/` only (D-18); give Séance a provisional `release.threshold` and raise it after the first baseline run (D-43); set `max_retry_wait_ms: 0` on Séance's realtime `respond` step (D-70).
 - Phase 7: the compose `apps` profile and the CI image-build and compose smoke-test job (D-35); a retention purge for task inputs and saved task state (D-52, OPS-09).
 
