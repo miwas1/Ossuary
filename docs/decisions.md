@@ -102,7 +102,7 @@ Each entry gives the decision, the reason, and the plan section it overrides, if
 
 ### D-20 Create .kiro/settings/mcp.json outside Kiro
 - Status: approved (design round).
-- Decision: Kiro restricts agent writes under `.kiro/settings/`. Codex populated the file from the Phase 0 design and enabled the repository test for the required localhost URLs, disabled flags and environment reference. [Kiro permissions docs](https://kiro.dev/docs/permissions/)
+- Decision: Kiro restricts agent writes under `.kiro/settings/`. The file was populated outside the agent session from the Phase 0 design, and the repository test was enabled for the required localhost URLs, disabled flags and environment reference. [Kiro permissions docs](https://kiro.dev/docs/permissions/)
 
 ### D-21 The ElevenLabs server SDK is blocked everywhere
 - Status: approved (design round).
@@ -564,6 +564,70 @@ All approved under the autonomy rule in `product.md`, 26 Nov 2026.
 
 ### D-125 Clarity
 - Decision: `docs/glossary.md` decodes the codes and rule IDs. `pnpm verify` fails on a stale README bone table. User-facing UI text holds no rule IDs, and a test checks it. The skeleton line target rises from about 2,500 to about 4,500, to cover the six patterns, the runtime and media (supersedes D-94's target).
+
+## 03-skeleton-hardening: fixes from the second review (26 Nov 2026)
+
+All approved under the autonomy rule in `product.md`. None weakens a safety rule; D-126 and D-128 tighten the approval gate.
+
+### D-126 A tool-loop approval covers one call
+- Decision: an action tool's approval ID now ends with the loop turn, the call ID and a hash of the call's input (`ProposedAction.instance`). Before this, the ID was task, step and tool name, so approving one `send_email` approved every later `send_email` in the step, whatever its input. A hidden tool or an invalid input gets an error result and is never put to a person.
+
+### D-127 A vendor's own blocks are replayed in a tool loop
+- Decision: when a response holds more than text and tool calls (thinking blocks), the adapter returns the vendor's content blocks, and `CallResult.assistant` carries them as a `replay` part. The same vendor's adapter sends them back unchanged, and other vendors ignore them. When the offered tool list changes between turns (a taint hid privileged tools), the loop drops the replay parts and sends plain text and tool calls, because thinking blocks are valid only under the tool list they were written with.
+- Source: Anthropic's API notes for the Claude 5 models, read 26 Nov 2026: thinking blocks go back unchanged when a conversation continues, and a change to the tool list invalidates the ones already in the history. Not yet run against a live model (`docs/open-questions.md`).
+
+### D-128 A tool loop resumes from saved state
+- Decision: the loop saves its place in the task state (`loops`, by step key) after every model turn and every answered call. A resumed step uses the saved turn, so the model isn't asked again, answered calls don't run again, and the call a person approved is the call that runs. The saved place is removed when the step completes. A tool that ran just before a crash, before its answer was saved, can still run twice, so action tools should stay idempotent (HAR-07).
+
+### D-129 Structured-output schemas are trimmed for Anthropic
+- Decision: the Anthropic adapter removes the JSON Schema keywords its structured outputs reject (`minimum`, `maximum`, `multipleOf`, `minLength`, `maxLength`, `maxItems`, `uniqueItems`, `minItems` above 1, `$schema`) before sending. The reply is still parsed with the original Zod schema, so the limits are enforced, with one repair call as before. `VerdictSchema` (`score` from 0 to 1) would otherwise have failed every judge call with a client error, which never falls back.
+- Source: the JSON Schema limits in Anthropic's structured-outputs reference, read 26 Nov 2026. Not yet run against a live model (`docs/open-questions.md`).
+
+### D-130 Stream timeouts and charges
+- Decision: for `stream()`, `timeout_ms` is the longest silence allowed: it starts again on every delta, still bounded by the task's time cap. A stream that breaks or is cancelled after text was sent is charged by estimate (the prompt estimate plus the streamed bytes), marked `ossuary.cost.estimated` on the span, because the vendor bills what it sent. An attempt that fails before any text is still released in full.
+
+### D-131 Retrieval snippets
+- Decision: `search` returns the text around the matching words (`ts_headline`, up to three fragments of 60 words), not the first 600 characters of the document. Every word must match first; if nothing matches, any word may. Supersedes the snippet part of D-110.
+
+### D-132 Actions taken by tools are audited and recorded
+- Decision: an action tool that ran in a loop writes an `action.run` audit event with its tool and call ID, and is kept in the task state (`actions`) with its input, so the undo route (03 task 6.3) can reach it like an action step.
+
+### Also changed
+- The output filter's `explicit` and `intimate` now count only next to `images`, `photos`, `pictures`, `pics`, `imagery` or `videos` (D-115, 03 tasks 8.1 and 8.2). The benign corpus is `packages/skeleton/src/guard/fixtures/benign.txt`, checked by Property P3-7.
+- `.env.example` and `render.yaml` use the blob variables the code reads (`BLOB_DRIVER`, `S3_*`, D-106).
+
+## 03-skeleton-hardening: the runtime, voice and the first screen (26 Nov 2026)
+
+All approved under the autonomy rule in `product.md`.
+
+### D-133 The prompt estimate is one token per byte
+- Decision: `promptTokenEstimate` counts one token per byte of text, in place of bytes / 2.5. The first smoke run recorded real counts for the three Anthropic tier models: base64 text came to 0.98 tokens per byte, Yoruba 0.71, emoji 0.65 and JSON 0.58, all above the 0.4 the old rule allowed, so P1-5 failed on real data. A token is never shorter than a byte, so the new rule can't undercount text. Reservations are larger and are settled to real usage after each call. The Skill size guide keeps its own 2.5-byte rule. OpenAI counts are still missing (no key), so D-71's calibration stays open.
+
+### D-134 A voice reply is released a sentence at a time
+- Decision: `runTurn` holds streamed text until a sentence ends, checks everything said so far plus that sentence with `filterOutput`, and only then releases it. Speech can't be withheld after it is spoken, so the filter runs before each sentence leaves. A refused sentence ends the reply, and `guard.filtered` is audited.
+
+### D-135 Sessions
+- Decision: a realtime-split session is a task row with status `open`, so the sweep never tries to run it. Each turn gets the task's step and time limits afresh, and tokens and spend add up across the session. A turn and a plan job each change only their own parts of the state (`jsonb_set`), so neither overwrites the other. A plan for a turn the conversation has passed is skipped. The voice endpoint takes the session ID from `elevenlabs_extra_body.session` or `user`; without one, each turn is its own session, so two callers can never share a next move. `POST /api/sessions` makes a session in the visitor's workspace.
+
+### D-136 generateEvaluate can deliver
+- Decision: `generateEvaluate` takes an optional `deliver` action step, run with an accepted candidate through the approval gate, and undone like any action step. Epitaph does not use it yet: under A1 its tasks would end `waiting`, and its five seed eval tasks expect `completed`, which may not be edited (D-32). Requirement 21.2's approval step waits on a decision about approvals in eval runs (`docs/open-questions.md`).
+
+### D-137 The first screen is in the UI kit
+- Decision: `TaskScreen` and the `useTask` hook live in `@ossuary/skeleton/ui`, so a new app's page is a few lines and its bone count stays small. `TaskScreen` takes plain props (the input field, labels, where the text and the verdict are in the output), so a server page can render it. A page with its own layout, such as a file upload, uses `useTask` with the kit's components. The CLI template, Epitaph and Echo use `TaskScreen`.
+
+### D-138 Runtime details
+- Decision: the event channel keeps a task's recent events, so a browser that connects just after a task started still gets its first deltas; a new run of the task clears them. A stop asked for in the same process is seen before the next model attempt; one asked for elsewhere is read from the task row before each step. The sweep re-enqueues a queued or running task only after two minutes without a save, so a run in hand (for example one started over MCP) is not run twice. Undo covers action steps and action tools; a failure part-way leaves the task `completed`, so an undo must be safe to run twice.
+
+## Phase 4: 04-exhume
+### D-139 Exhume is the supplier quote comparer
+- Decision: `docs/exhume.md` replaces the receipt app in plan §7; where they differ, the brief wins.
+### D-140 The model allowlist names vendors and tiers
+- Decision: `product.yaml` gets an optional `models: { vendors, tiers, fallback }` block, so Exhume is Claude-only (`vendors: [anthropic]`, `tiers: [small, mid]`, `fallback: other-allowed-tier`: Haiku and Sonnet back each other up). The block holds no model IDs, because the brief's "allowlist in product.yaml" would otherwise break MODEL-07 and house rule 3; the IDs stay in `models.yaml`. The schema field is in; loader and gateway enforcement are spec 04 group 2.
+- Overrides: D-48 for Exhume only (its fallbacks are not OpenAI).
+### D-141 Exhume was scaffolded into a temporary folder and copied in
+- Decision: `apps/exhume` already held a stub with a `thresholds.yaml` and an `evals/tasks/` folder, which the guard won't let an agent delete (D-27), so `create-ossuary` ran with `--root` on a temporary folder (D-95 form) and the files were copied over the stub. The five generic seed eval tasks were left out, because task files can never be edited (D-32) and they don't fit a comparison. The stub's `evals/thresholds.yaml` is untouched.
+### D-142 Ranking puts incomplete suppliers last
+- Decision: the ranking key is (complete first, landed cost, supplier ID), so a supplier with a not-quoted charge never looks cheapest. Supplier IDs come from file hashes, not text.
 
 ## Forward notes for later phases
 

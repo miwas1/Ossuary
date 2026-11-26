@@ -41,12 +41,25 @@ export const ProductSchema = z.strictObject({
     .optional(),
   costume: z.string().optional(),
   release: z.strictObject({ threshold: z.number().min(0).max(1) }).optional(),
+  /**
+   * Restricts the app's model calls. It names vendors and tiers, never model IDs, so the IDs stay in
+   * models.yaml (MODEL-07). Enforced by the gateway in 04-exhume (design.md, "Model allowlist").
+   */
+  models: z
+    .strictObject({
+      vendors: z.array(z.string().regex(/^[a-z][a-z0-9-]*$/)).min(1),
+      tiers: z.array(z.enum(["small", "mid", "frontier"])).min(1),
+      /** models-yaml: each tier keeps its models.yaml fallback. other-allowed-tier: a tier falls back to the primary of another allowed tier. */
+      fallback: z.enum(["models-yaml", "other-allowed-tier"]).default("models-yaml"),
+    })
+    .optional(),
 });
 
 export const ModelStepSchema = z.strictObject({
   tier: z.enum(["small", "mid", "frontier"]),
   effort: z.enum(["low", "medium", "high"]),
   role: z.literal("judge").optional(),
+  /** For call(): the whole attempt. For stream(): the longest silence before the first or the next delta (D-130). */
   timeout_ms: z.int().min(1_000).max(300_000).optional(),
   max_output_tokens: z.int().min(1).max(64_000).optional(),
   max_retry_wait_ms: z.int().min(0).max(2_000).optional(),

@@ -1,0 +1,32 @@
+# Exhume: compares messy supplier quotes (PDF, email, spreadsheet) into one landed-cost comparison in naira,
+# with a citation on every figure. Brief: docs/exhume.md. Spec: .kiro/specs/04-exhume/.
+id: exhume
+name: Exhume
+code: EXT-A2-R2
+users: "Procurement officers and importers in Nigeria who compare several supplier quotes by hand, and need the landed cost in naira with a source for every figure"
+market: [NG]
+north_star: "Comparisons accepted with no edit to a cited figure, in less time than a hand-built comparison"
+# The pricing unit is one comparison of 2 to 6 quotes. Metering shows on the dashboard only.
+pricing: { model: per_unit, unit: comparison, currency: USD }
+routing: ./routing.yaml
+evals: { dir: ./evals, core_set: core }
+# Per comparison. Starting values: tune after the first live run. The Sonnet fallback costs about 20 times
+# Haiku per token, so max_spend_usd must cover a fully fallen-back run. 10 comparisons a day is the demo cap.
+limits:
+  max_steps: 40
+  max_tokens: 400000
+  max_seconds: 240
+  max_spend_usd: 0.25
+  max_workspace_spend_usd_per_day: 2.50
+  max_tasks_per_workspace_per_day: 10
+# Claude only (docs/exhume.md, D-140). Vendors and tiers, never model IDs: those stay in models.yaml
+# (MODEL-07). Tier small is Haiku 5.5 and tier mid is Sonnet 5.5; each falls back to the other. The OpenAI
+# adapter stays in the skeleton for other apps and never serves an Exhume call.
+models:
+  vendors: [anthropic]
+  tiers: [small, mid]
+  fallback: other-allowed-tier
+# The app tools (compare_quotes, get_comparison, draft_clarification) are added here with their
+# implementations in spec 04, group 7 (the loader rejects a declared tool with no implementation).
+interfaces: { mcp: { path: /api/mcp, tools: [] }, skills: [exhume-style] }
+costume: crypt
