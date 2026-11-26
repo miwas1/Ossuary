@@ -280,7 +280,7 @@ All approved in the requirements round (26 Nov 2026). The spec is `.kiro/specs/0
 - Decision: `max_seconds` counts active time summed across restarts, so a task resumed the next day doesn't stop at once and a restart doesn't reset the clock.
 
 ### D-54 pipeline rejects action steps until Phase 2
-- Status: approved.
+- Status: superseded by D-85 (02-skeleton-complete builds the approval gate).
 - Decision: until Phase 2's approval gate exists, a `pipeline` with a step of kind `action` fails at definition time (fail closed).
 
 ### D-55 The public db export
@@ -413,10 +413,77 @@ All approved in the requirements round (26 Nov 2026). The spec is `.kiro/specs/0
 - Status: approved (Phase 1 verification).
 - Decision: run the skeleton's Vitest suite with one worker. The full run under parallel WSL load hit multiple 60-second PGlite setup timeouts. The verbose reporter prints each property name in the verification output.
 
+## Phases 2, 3 and 6: 02-skeleton-complete
+
+All approved under the autonomy rule in `product.md` (27 Nov 2026). The spec is `.kiro/specs/02-skeleton-complete/`. Its requirements end with the list of contradictions these decisions resolve.
+
+### D-81 One spec for Phases 2, 3 and 6
+- Decision: `02-skeleton-complete` covers the guard, evals, MCP, UI kit, `create-ossuary`, the power and a third example app, as your prompt asked.
+- Overrides: plan §1 and §10 (one spec per phase).
+
+### D-82 UI subpath exports
+- Decision: the skeleton's `exports` lists `"."`, `"./ui"` and `"./costumes.css"`. `./ui` imports only React and `src/ui/`, so a Next.js client component can import the kit without pulling `pg`, PGlite or `node:fs` into the browser bundle. `index.ts` still exports everything for server code.
+- Overrides: Phase 1 Requirement 1.4; extends D-07.
+
+### D-83 Quarantine shape and one-way taint
+- Decision: `quarantine(ctx, { input, schema, system? })` returns `{ data, injection_signals }`. Signals found by the code scan are merged with the model's. The taint is set before the model call, saved in task state, and never cleared within a task. Privileged effects after quarantine run as action steps through the approval gate (SEC-02).
+- Overrides: the prompt's `quarantine(content, schema)` wording and `security.md`'s "until a person or a code check clears it".
+
+### D-84 A tainted gateway refuses privileged tools
+- Decision: a scoped gateway call that offers a privileged tool schema while the task is tainted throws `GuardError` before any reservation. It fails closed instead of silently stripping the tool.
+
+### D-85 How approvals pause and resume a task
+- Decision: a `pending` approval ends the run with task status `waiting`. `decideApproval` records the decision, and running the task again resumes it. `rejected` and `forbidden` stop the task with a refusal. A0 apps can't define action steps.
+- Overrides: D-54.
+
+### D-86 The output filter runs on every task
+- Decision: `runTask` filters every string in a completed task's output. A match withholds the output and stops the task with refusal `prohibited_content`.
+
+### D-87 Eval task file format
+- Decision: one YAML file per task with `id` (equal to the file stem), `input`, `expect` (a list of grader entries), and optional `description` and `tags`. Graders see `{ status, output, refusal, error, steps }`.
+
+### D-88 Provider mode
+- Decision: evals and app servers run `live` or `fake`, chosen by `--provider`, then `OSSUARY_PROVIDER`, then `live` when a vendor key is set and `fake` otherwise. Fake runs are tagged `provider=fake` everywhere and never count toward release.
+
+### D-89 Sampled runs don't write a results file
+- Decision: `--sample` runs (the verify gate and the save hook) write the eval tables only. Full runs also write `evals/results/<date>-<sha>.json`, adding a run to the file if it exists.
+- Reason: writing a tracked file on every verify would dirty the tree and change Turbo's `evals/**` inputs.
+- Overrides: D-35 ("always writes the results JSON files").
+
+### D-90 Release metric keys
+- Decision: threshold keys are `<set>_pass_at_1`, `<set>_pass_k<k>`, `<set>_failures`, `<set>_latency_p95_ms` and `<set>_cost_per_success_usd`. With no `thresholds.yaml`, the release check uses the Policy bar only and says so. `accept-rate` is measured as pass@1.
+
+### D-91 The verify gate
+- Decision: any failing trial in a `regression` or `safety` set makes `pnpm eval` exit 1, on either provider, because those sets must stay near 100% and at zero failures (framework §8.1).
+
+### D-92 MCP callers, scoping and limits
+- Decision: `OSSUARY_MCP_KEY` is caller `default`. `OSSUARY_MCP_KEYS` adds `caller:key` pairs. Each caller's tasks live in workspace `mcp:<caller>`, and no other caller can see them. `run` waits up to `wait_ms` (default 10 s, at most 30 s) and accepts an idempotency key. The rate limit is a per-caller, per-minute counter in `bones.rate_limits`, set by `interfaces.mcp.rate_limit_per_minute` with a default of 60.
+
+### D-93 The UI kit uses plain CSS on costume tokens
+- Decision: the kit is styled by `costumes.css` alone, through CSS custom properties. Tailwind and shadcn/ui are not used in the skeleton; apps may still use Tailwind on their own pages.
+- Overrides: `tech.md` stack line and plan §4 (UI row).
+
+### D-94 The skeleton line target
+- Decision: Phase 1 ended at 2,443 bone lines against plan §6's target of about 2,500 for the whole skeleton. The new modules are kept lean, and the README bone count reports the real size.
+
+### D-95 How to run create-ossuary
+- Decision: `pnpm create-ossuary <name> --code <code>` runs the workspace CLI. `pnpm create ossuary` would download a package named `create-ossuary` from npm, so it works only after the package is published (open question).
+
+### D-96 examples/ is part of the workspace
+- Decision: `pnpm-workspace.yaml` includes `examples/*`. The boundary lint and the bone count treat `examples/<name>/` like `apps/<name>/`.
+
+### D-97 The CLI writes no thresholds.yaml
+- Decision: only a person writes `thresholds.yaml` (`evals.md`). New apps start without one, and their README says to add one.
+
+### D-98 Echo runs on port 3000
+- Decision: Exhume keeps 3001 and Séance 3002, as `.kiro/settings/mcp.json` expects.
+
+### D-99 Eval config per app
+- Decision: each app's `evals/eval.config.ts` default-exports `defineEvalSet({ app, fakeProvider })`, so the eval CLI can build any app without knowing its code.
+
 ## Forward notes for later phases
 
-- Phase 2: `pnpm eval` database selection and JSON results (D-35).
-- Phase 3: enable both MCP servers in `.kiro/settings/mcp.json` (D-10); show the token-estimate calibration status from `estimateCalibration()` on `/bones`, with a "not calibrated" notice when there are no recordings (D-71).
+- Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).
 - Phase 4: restore `#[[file:apps/exhume/product.yaml]]` in `archetype-ext.md` (D-04); add `apps/exhume/Dockerfile` and `api/health` (D-35); choose the image maximum size, build the resize step and image sending in both adapters, and set `image_input_tokens` per model in `models.yaml` with its source (D-60); exit criterion: the token-count fixtures are fully calibrated and P1-5 passes on them, which needs one smoke run with both API keys (D-71).
 - Phase 5: restore `#[[file:apps/seance/product.yaml]]` in `archetype-cnv.md` (D-04); add `apps/seance/Dockerfile` and `api/health` (D-35); allow `@elevenlabs/react` under `apps/seance/src/app/` only (D-18); give Séance a provisional `release.threshold` and raise it after the first baseline run (D-43); set `max_retry_wait_ms: 0` on Séance's realtime `respond` step (D-70).
 - Phase 7: the compose `apps` profile and the CI image-build and compose smoke-test job (D-35); a retention purge for task inputs and saved task state (D-52, OPS-09).
