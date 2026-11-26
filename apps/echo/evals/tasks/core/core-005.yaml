@@ -1,0 +1,7 @@
+id: core-005
+description: An epitaph for a city bus that never ran on time
+input: { topic: "a city bus that never ran on time" }
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.accepted, value: true }
+  - { grader: rubric, path: output.candidate, rubric_file: prompts/rubric.md }

@@ -25,6 +25,21 @@ export { redact, createRedactor } from "./trace/redact.ts";
 
 // db
 export { createDb, type DbHandle } from "./db/client.ts";
+// guard
+export { quarantine, type QuarantineResult, type UntrustedInput } from "./guard/quarantine.ts";
+export { scanForInjection } from "./guard/injection.ts";
+export { requireApproval, decideApproval, approvalRule, type ProposedAction, type ApprovalOutcome, type ApprovalStatus } from "./guard/approval.ts";
+export { audit, type AuditEvent } from "./guard/audit.ts";
+export { filterOutput, type FilterMatch } from "./guard/filter.ts";
+export type { ToolDef, ToolRegistry } from "./guard/tools.ts";
+export type { Refusal } from "./harness/run-task.ts";
+// evals
+export { defineEvalSet, runEvals, type EvalConfig, type SetRun } from "./evals/run.ts";
+export { graders, type Observation, type Grade } from "./evals/graders.ts";
+export { summarizeTrials, selectSample, type EvalSummary, type Trial } from "./evals/metrics.ts";
+export { checkRelease, type ReleaseReport } from "./evals/release.ts";
+export { loadEvalTasks, type EvalTask, type Expectation } from "./evals/task.ts";
+export { parseThresholds } from "./evals/thresholds.ts";
 
 // errors
 export {
@@ -41,4 +56,6 @@ export {
   PatternNotBuiltError,
   TaskStateError,
   ProviderError,
+  GuardError,
+  EvalConfigError,
 } from "./errors.ts";

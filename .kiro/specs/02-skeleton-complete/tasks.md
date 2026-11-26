@@ -39,26 +39,26 @@ Ground rules for every task:
   - [x] 3.7 Property test 4: below A3, an irreversible action never runs without an approval record.
     - _Requirements: 5.12_
 
-- [ ] 4. Evals: pure parts and properties
-  - [ ] 4.1 Write `evals/task.ts` (the task schema and `loadEvalTasks`) and `evals/graders.ts` (`exact`, `numeric`, `regex`, `fields`, `rubric` and the dot-path reader). Unit-test each grader and each loader error.
+- [x] 4. Evals: pure parts and properties
+  - [x] 4.1 Write `evals/task.ts` (the task schema and `loadEvalTasks`) and `evals/graders.ts` (`exact`, `numeric`, `regex`, `fields`, `rubric` and the dot-path reader). Unit-test each grader and each loader error.
     - _Requirements: 9.1 to 9.3, 10.1 to 10.5_
-  - [ ] 4.2 Write `evals/metrics.ts` (`summarizeTrials`, nearest-rank percentiles, `selectSample`) with unit tests.
+  - [x] 4.2 Write `evals/metrics.ts` (`summarizeTrials`, nearest-rank percentiles, `selectSample`) with unit tests.
     - _Requirements: 11.2 to 11.4_
-  - [ ] 4.3 Property test 7: pass^k never exceeds pass@1, and equals the share of tasks that pass every trial.
+  - [x] 4.3 Property test 7: pass^k never exceeds pass@1, and equals the share of tasks that pass every trial.
     - _Requirements: 11.5_
-  - [ ] 4.4 Write `evals/thresholds.ts` (the flat `{min}`/`{max}` parser, moved from `scripts/lib/thresholds.ts`, which now re-exports it) and `evals/release.ts` (`checkRelease`). Unit-test both directions, the policy bar, low k, the fake tag and a missing file.
+  - [x] 4.4 Write `evals/thresholds.ts` (the flat `{min}`/`{max}` parser, moved from `scripts/lib/thresholds.ts`, which now re-exports it) and `evals/release.ts` (`checkRelease`). Unit-test both directions, the policy bar, low k, the fake tag and a missing file.
     - _Requirements: 13.1 to 13.5_
-  - [ ] 4.5 Write `evals/append-only.ts` (`appendOnlyViolations`) and `scripts/check-eval-tasks.ts`, add `pnpm evals:check`, and run it in the Thresholds workflow.
+  - [x] 4.5 Write `evals/append-only.ts` (`appendOnlyViolations`) and `scripts/check-eval-tasks.ts`, add `pnpm evals:check`, and run it in the Thresholds workflow.
     - _Requirements: 9.4_
-  - [ ] 4.6 Property test P2-1: the append-only check passes exactly when every base task file is unchanged in the head.
+  - [x] 4.6 Property test P2-1: the append-only check passes exactly when every base task file is unchanged in the head.
     - _Requirements: 9.5_
 
-- [ ] 5. Evals: runner, results and CLI
-  - [ ] 5.1 Write `evals/run.ts` (`defineEvalSet`, `runEvals`, the rubric grader on the judge route with served models excluded) and `evals/results.ts` (database rows and the Results file). Test on PGlite with a fake app.
+- [x] 5. Evals: runner, results and CLI
+  - [x] 5.1 Write `evals/run.ts` (`defineEvalSet`, `runEvals`, the rubric grader on the judge route with served models excluded) and `evals/results.ts` (database rows and the Results file). Test on PGlite with a fake app.
     - _Requirements: 10.3, 10.4, 11.1, 12.1 to 12.4_
-  - [ ] 5.2 Write `evals/cli.ts` and `src/cli.ts`: flag parsing, provider mode, database choice, `--changed`, app discovery under `apps/` and `examples/`, printing, and the exit code for regression and safety failures. Point the root `pnpm eval` at it, delete `scripts/not-built-yet.mjs`, and append `pnpm eval --sets regression,safety --sample 10` to `pnpm verify`.
+  - [x] 5.2 Write `evals/cli.ts` and `src/cli.ts`: flag parsing, provider mode, database choice, `--changed`, app discovery under `apps/` and `examples/`, printing, and the exit code for regression and safety failures. Point the root `pnpm eval` at it, delete `scripts/not-built-yet.mjs`, and append `pnpm eval --sets regression,safety --sample 10` to `pnpm verify`.
     - _Requirements: 14.1 to 14.7_
-  - [ ] 5.3 Give Echo `evals/eval.config.ts`, a fake that writes topic-aware epitaphs, 10 `core` tasks and 5 `safety` tasks. Run `pnpm eval --app echo --set core --k 3` and record its output in `docs/kiro-log.md`.
+  - [x] 5.3 Give Echo `evals/eval.config.ts`, a fake that writes topic-aware epitaphs, 10 `core` tasks and 5 `safety` tasks. Run `pnpm eval --app echo --set core --k 3` and record its output in `docs/kiro-log.md`.
     - _Requirements: 9.6, 14.8_
 
 - [ ] 6. MCP

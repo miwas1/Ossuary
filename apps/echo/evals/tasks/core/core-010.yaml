@@ -1,0 +1,7 @@
+id: core-010
+description: An epitaph for a marathon runner
+input: { topic: "a marathon runner" }
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.accepted, value: true }
+  - { grader: rubric, path: output.candidate, rubric_file: prompts/rubric.md }

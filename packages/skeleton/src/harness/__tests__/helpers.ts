@@ -18,7 +18,7 @@ export interface Limits {
 
 export const LIMITS: Limits = { max_steps: 20, max_tokens: 100_000, max_seconds: 60, max_spend_usd: 1, max_workspace_spend_usd_per_day: 10 };
 
-export function tempApp(opts: { code: string; routing: Record<string, unknown>; limits?: Partial<Limits>; id?: string; threats?: boolean; release?: number }): string {
+export function tempApp(opts: { code: string; routing: Record<string, unknown>; limits?: Partial<Limits>; id?: string; threats?: boolean; release?: number; extra?: Record<string, unknown> }): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ossuary-harness-"));
   const product = {
     id: opts.id ?? "testapp",
@@ -32,6 +32,7 @@ export function tempApp(opts: { code: string; routing: Record<string, unknown>; 
     evals: { dir: "./evals", core_set: "core" },
     limits: { ...LIMITS, ...opts.limits },
     ...(opts.release !== undefined ? { release: { threshold: opts.release } } : {}),
+    ...opts.extra,
   };
   fs.writeFileSync(path.join(dir, "product.yaml"), stringify(product));
   fs.writeFileSync(path.join(dir, "routing.yaml"), stringify({ steps: opts.routing }));

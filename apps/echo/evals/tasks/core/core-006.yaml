@@ -1,0 +1,7 @@
+id: core-006
+description: An epitaph for an umbrella left on a train
+input: { topic: "an umbrella left on a train" }
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.accepted, value: true }
+  - { grader: rubric, path: output.candidate, rubric_file: prompts/rubric.md }

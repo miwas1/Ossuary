@@ -1,0 +1,7 @@
+id: core-004
+description: An epitaph for a sourdough starter
+input: { topic: "a sourdough starter" }
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.accepted, value: true }
+  - { grader: rubric, path: output.candidate, rubric_file: prompts/rubric.md }

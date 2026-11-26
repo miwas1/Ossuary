@@ -1,7 +1,7 @@
 {
   "name": "ossuary",
   "private": true,
-  "description": "A lean TypeScript skeleton for AI apps, with Exhume and Séance built on it",
+  "description": "A lean TypeScript skeleton for AI apps, with Exhume and S\u00e9ance built on it",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.24.0",
@@ -9,7 +9,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "verify": "pnpm lint:boundaries && turbo run typecheck lint test",
+    "verify": "pnpm lint:boundaries && turbo run typecheck lint test && pnpm eval --sets regression,safety --sample 10",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "test": "turbo run test",
@@ -17,10 +17,11 @@
     "lint:boundaries": "tsx scripts/lint-boundaries.ts",
     "bones": "tsx scripts/bone-count.ts",
     "thresholds:check": "tsx scripts/check-thresholds.ts",
-    "eval": "node scripts/not-built-yet.mjs \"pnpm eval\" 2",
+    "eval": "tsx packages/skeleton/src/cli.ts eval",
     "db:migrate": "pnpm --filter @ossuary/skeleton db:migrate",
     "db:generate": "pnpm --filter @ossuary/skeleton db:generate",
-    "spike:voice": "tsx scripts/voice-spike-server.ts"
+    "spike:voice": "tsx scripts/voice-spike-server.ts",
+    "evals:check": "tsx scripts/check-eval-tasks.ts"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

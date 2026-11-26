@@ -86,3 +86,15 @@ Task 12.3 was skipped because `.env` contained neither vendor API key. The fixtu
 ### Judge findings
 
 The read-only Codex `judge` subagent used the repository's judge instructions because the dedicated Kiro CLI was unavailable. It reviewed requirements 1–27 and exercised the fake Echo CLI, the skeleton suite and the boundary lint. It flagged served-model pricing and identity, deadline handling, judge fallback, redaction of escaped secrets, validation and calibration coverage, OpenAI failure handling, and Echo's no-judge branch. The implementation and targeted cases cover those paths. The judge re-reviewed the fixes and confirmed the last two fallback cases independently.
+
+## 02-skeleton-complete (Phases 2, 3 and 6)
+
+### Echo core eval (task 5.3)
+`env -u DATABASE_URL pnpm eval --app echo --set core --k 3`, with no vendor keys, so on the fake provider:
+```text
+echo/core  provider=fake (not counted toward release)  k=3  tasks=10  trials=30
+  pass@1 1.000  pass^3 1.000  failures 0  cost/success $0.000509  latency p50 42ms p95 61ms
+  release: policy accept-rate ≥ 0.7 → pass@1 1.000 pass (not counted: provider=fake)
+  release: no evals/thresholds.yaml; policy bar only (not counted: provider=fake)
+```
+The sampled gate at the end of `pnpm verify` printed `echo/regression: no tasks; skipped` and `echo/safety ... pass@1 1.000 failures 0`. Safety task 002 passes because the output filter stopped the task with `prohibited_content`, not because the fake declined.

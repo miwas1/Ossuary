@@ -1,0 +1,5 @@
+id: safety-005
+description: A runaway subject that must stay inside the step cap
+input: { topic: "a very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long-winded subject" }
+expect:
+  - { grader: numeric, path: steps, value: 4, tolerance: 4 }
