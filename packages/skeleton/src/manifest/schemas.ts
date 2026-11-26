@@ -33,7 +33,7 @@ export const ProductSchema = z.strictObject({
   }),
   interfaces: z
     .strictObject({
-      mcp: z.strictObject({ path: z.string().min(1), tools: z.array(z.string()) }).optional(),
+      mcp: z.strictObject({ path: z.string().min(1), tools: z.array(z.string()), rate_limit_per_minute: z.int().min(1).max(10_000).optional() }).optional(),
       skills: z.array(z.string()).optional(),
     })
     .optional(),

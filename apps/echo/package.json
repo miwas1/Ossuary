@@ -12,10 +12,15 @@
     "task": "tsx src/cli.ts"
   },
   "dependencies": {
-    "@ossuary/skeleton": "workspace:*"
+    "@ossuary/skeleton": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

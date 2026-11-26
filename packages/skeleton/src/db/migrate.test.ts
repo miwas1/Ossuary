@@ -1,5 +1,6 @@
 // Database tests (Requirement 5.5, 5.8): always on PGlite, and on TEST_DATABASE_URL when CI sets it.
 // Tests never read DATABASE_URL, so they can't touch a development database.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -11,6 +12,8 @@ import { BONES_TABLES } from "./schema.ts";
 const journal = JSON.parse(fs.readFileSync(new URL("./migrations/meta/_journal.json", import.meta.url), "utf8")) as {
   entries: unknown[];
 };
+
+const BONES_0001_SHA256 = "4a31582aa70ca8ed3bf624aaec39b86fd27cbcd3bf2cbf3ed094888a95059c57";
 
 async function applied(h: DbHandle): Promise<number> {
   const rows = await h.execute(sql`select count(*)::int as n from drizzle.__drizzle_migrations`);
@@ -58,12 +61,35 @@ describe("createDb", () => {
     expect((err as Error).message).not.toMatch(/hunter2/);
   });
 
-  it("keeps migration 0000 unchanged and adds the bones schema as 0001 (Requirement 21.2)", () => {
+  it("keeps migrations 0000 and 0001 unchanged and adds 0002 (Requirement 21.2; 02 Requirement 8.1)", () => {
     const files = fs.readdirSync(new URL("./migrations", import.meta.url)).filter((f) => f.endsWith(".sql")).sort();
-    expect(files).toHaveLength(2);
-    expect(files[0]).toBe("0000_init.sql");
-    expect(files[1]).toMatch(/^0001_.*\.sql$/);
+    expect(files).toEqual(["0000_init.sql", "0001_bones.sql", "0002_guard_evals_mcp.sql"]);
     expect(fs.readFileSync(new URL("./migrations/0000_init.sql", import.meta.url), "utf8").trim()).toBe("-- Custom SQL migration file, put your code below! --");
-    expect(journal.entries).toHaveLength(2);
+    // 0001 as committed at the close of Phase 1 (a5dd050): its SHA-256 never changes.
+    const sha = createHash("sha256").update(fs.readFileSync(new URL("./migrations/0001_bones.sql", import.meta.url))).digest("hex");
+    expect(sha).toBe(BONES_0001_SHA256);
+    expect(journal.entries).toHaveLength(3);
+  });
+});
+
+describe.each(targets)("migration 0002 on %s", (_name, url) => {
+  it("adds every 02-skeleton-complete column (02 Requirement 8.2)", { timeout: 60_000 }, async () => {
+    const h = await createDb(url);
+    try {
+      await h.migrate();
+      const rows = await h.execute(sql`select table_name, column_name from information_schema.columns where table_schema = 'bones'`);
+      const have = new Set(rows.map((r) => `${String(r.table_name)}.${String(r.column_name)}`));
+      const want: Record<string, string[]> = {
+        approvals: ["workspace_id", "step", "reversible", "external", "rule", "summary", "preview", "reason"],
+        audit_events: ["workspace_id", "on_behalf_of"],
+        eval_runs: ["provider", "models", "harness_version", "k", "cost_micros", "finished_at"],
+        eval_results: ["latency_ms", "task_id"],
+        feedback: ["caller", "correction"],
+        rate_limits: ["key", "window_start", "count"],
+      };
+      for (const [table, cols] of Object.entries(want)) for (const c of cols) expect(have.has(`${table}.${c}`), `${table}.${c}`).toBe(true);
+    } finally {
+      await h.close();
+    }
   });
 });

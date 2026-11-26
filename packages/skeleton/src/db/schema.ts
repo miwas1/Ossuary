@@ -64,6 +64,15 @@ export const approvals = bones.table("approvals", {
   decidedBy: text("decided_by"),
   createdAt: createdAt(),
   decidedAt: timestamp("decided_at", { withTimezone: true }),
+  // 0002 (02-skeleton-complete, Requirement 8.2)
+  workspaceId: text("workspace_id"),
+  step: text("step"),
+  reversible: boolean("reversible"),
+  external: boolean("external"),
+  rule: text("rule"),
+  summary: text("summary"),
+  preview: jsonb("preview"),
+  reason: text("reason"),
 });
 
 export const auditEvents = bones.table("audit_events", {
@@ -73,6 +82,8 @@ export const auditEvents = bones.table("audit_events", {
   event: text("event").notNull(),
   detail: jsonb("detail"),
   createdAt: createdAt(),
+  workspaceId: text("workspace_id"),
+  onBehalfOf: text("on_behalf_of"),
 });
 
 export const evalRuns = bones.table("eval_runs", {
@@ -82,6 +93,12 @@ export const evalRuns = bones.table("eval_runs", {
   gitSha: text("git_sha"),
   startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
   summary: jsonb("summary"),
+  provider: text("provider"),
+  models: jsonb("models"),
+  harnessVersion: text("harness_version"),
+  k: integer("k"),
+  costMicros: bigint("cost_micros", { mode: "number" }),
+  finishedAt: timestamp("finished_at", { withTimezone: true }),
 });
 
 export const evalResults = bones.table("eval_results", {
@@ -93,6 +110,8 @@ export const evalResults = bones.table("eval_results", {
   score: doublePrecision("score"),
   costMicros: bigint("cost_micros", { mode: "number" }),
   detail: jsonb("detail"),
+  latencyMs: integer("latency_ms"),
+  taskId: text("task_id"),
 });
 
 export const feedback = bones.table("feedback", {
@@ -101,6 +120,18 @@ export const feedback = bones.table("feedback", {
   rating: integer("rating").notNull(),
   note: text("note"),
   createdAt: createdAt(),
+  caller: text("caller"),
+  correction: jsonb("correction"),
 });
+/** Per-caller request counts per minute for the MCP rate limit, shared by every instance (INT-08). */
+export const rateLimits = bones.table(
+  "rate_limits",
+  {
+    key: text("key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.windowStart] })],
+);
 
-export const BONES_TABLES = ["tasks", "spans", "approvals", "audit_events", "eval_runs", "eval_results", "feedback", "spend"] as const;
+export const BONES_TABLES = ["tasks", "spans", "approvals", "audit_events", "eval_runs", "eval_results", "feedback", "spend", "rate_limits"] as const;

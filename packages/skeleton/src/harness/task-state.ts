@@ -15,6 +15,10 @@ export const TaskStateSchema = z.strictObject({
     spendMicros: z.int().min(0),
     overrun: z.boolean(),
   }),
+  // 02-skeleton-complete: optional, so Phase 1 saved state still parses (D-83).
+  tainted: z.boolean().optional(),
+  taintSources: z.array(z.string()).optional(),
+  actingFor: z.string().optional(),
 });
 export type TaskState = z.infer<typeof TaskStateSchema>;
 

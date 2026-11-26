@@ -131,6 +131,42 @@ export class TaskStateError extends OssuaryError {
   }
 }
 
+/** A guard refusal: a privileged tool while tainted, a bad tool input, an audit with no actor, or a second decision. */
+export class GuardError extends OssuaryError {
+  constructor(message: string) {
+    super("guard", message);
+  }
+}
+
+/** An app's evals/eval.config.ts is missing or doesn't export a defineEvalSet result. */
+export class EvalConfigError extends OssuaryError {
+  constructor(message: string) {
+    super("eval_config", message);
+  }
+}
+
+/** Internal: the approval gate returned `pending`; runTask ends the run with status `waiting` (D-85). */
+export class ApprovalPending extends OssuaryError {
+  readonly approvalId: string;
+  constructor(approvalId: string, action: string) {
+    super("approval_pending", `action "${action}" is waiting for approval ${approvalId}`);
+    this.approvalId = approvalId;
+  }
+}
+
+/** Internal: the approval gate returned `rejected` or `forbidden`; runTask stops the task with a refusal (D-85). */
+export class ActionRefused extends OssuaryError {
+  readonly action: string;
+  readonly outcome: "rejected" | "forbidden";
+  readonly approvalId: string;
+  constructor(action: string, outcome: "rejected" | "forbidden", approvalId: string) {
+    super("action_refused", `action "${action}" was ${outcome}`);
+    this.action = action;
+    this.outcome = outcome;
+    this.approvalId = approvalId;
+  }
+}
+
 /** A provider's failure. `partialText` holds any text received before the failure; the gateway never reads it. */
 export class ProviderError extends OssuaryError {
   readonly failureClass: FailureClass;

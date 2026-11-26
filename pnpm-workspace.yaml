@@ -31,3 +31,6 @@ minimumReleaseAgeExclude:
   - '@vitest/mocker@5.1.2'
   - '@vitest/spy@5.1.2'
   - vitest@5.1.2
+  - '@types/react@19.3.3'
+fetchTimeout: 900000
+fetchRetries: 5
