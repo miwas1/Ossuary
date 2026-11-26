@@ -1,21 +1,47 @@
-// Anthropic Messages API adapter (Requirement 9). Vendor cache order: tools, then the system prompt,
-// Skills and reference documents as system blocks, then the turn (D-65). One 5-minute breakpoint
-// ends the stable prefix.
+// Anthropic Messages API adapter (Requirement 9; 03 Requirements 2 to 7). Vendor cache order: tools,
+// then the system prompt, Skills and reference documents as system blocks, then the turn (D-65). One
+// 5-minute breakpoint ends the stable prefix. Images, PDFs, tool calls and tool results are sent as
+// native blocks; thinking is set explicitly on every request (D-102).
 import Anthropic from "@anthropic-ai/sdk";
 import { ProviderError } from "../../errors.ts";
-import { imageCount } from "../estimate.ts";
-import { textOf, type Provider, type ProviderRequest, type ProviderResponse } from "../types.ts";
-import { toProviderError } from "./classify.ts";
+import type { Part, Provider, ProviderRequest, ProviderResponse, StopReason, StreamEvent, ToolCall } from "../types.ts";
+import { textOf } from "../types.ts";
+import { parseToolInput, toProviderError } from "./classify.ts";
 
 const CACHE = { type: "ephemeral", ttl: "5m" } as const;
+
+type Block =
+  | { type: "text"; text: string }
+  | { type: "image"; source: { type: "base64"; media_type: string; data: string } }
+  | { type: "document"; source: { type: "base64"; media_type: "application/pdf"; data: string } }
+  | { type: "tool_use"; id: string; name: string; input: unknown }
+  | { type: "tool_result"; tool_use_id: string; content: string; is_error?: boolean };
 
 export interface AnthropicBody {
   model: string;
   max_tokens: number;
+  thinking: { type: string };
   tools?: { name: string; description?: string; input_schema: Record<string, unknown>; cache_control?: typeof CACHE }[];
   system?: { type: "text"; text: string; cache_control?: typeof CACHE }[];
-  messages: { role: "user" | "assistant"; content: { type: "text"; text: string }[] }[];
+  messages: { role: "user" | "assistant"; content: (Block & { text?: string })[] }[];
   output_config: { effort: string; format?: { type: "json_schema"; schema: Record<string, unknown> } };
+}
+
+const b64 = (data: Uint8Array) => Buffer.from(data).toString("base64");
+
+function block(p: Part): Block {
+  switch (p.type) {
+    case "text":
+      return { type: "text", text: p.text };
+    case "image":
+      return { type: "image", source: { type: "base64", media_type: p.mediaType, data: b64(p.data) } };
+    case "document":
+      return { type: "document", source: { type: "base64", media_type: "application/pdf", data: b64(p.data) } };
+    case "tool_call":
+      return { type: "tool_use", id: p.id, name: p.name, input: p.input ?? {} };
+    case "tool_result":
+      return { type: "tool_result", tool_use_id: p.id, content: p.content, ...(p.isError ? { is_error: true } : {}) };
+  }
 }
 
 /** Pure: the request body for a provider request. */
@@ -26,13 +52,14 @@ export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): Ant
   const system = req.segments.filter((s) => s.kind === "system" || s.kind === "skill" || s.kind === "reference").map((s) => ({ type: "text" as const, text: textOf(s.parts) }));
   const messages = req.segments
     .filter((s) => s.kind === "turn")
-    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: [{ type: "text" as const, text: textOf(s.parts) }] }));
+    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: s.parts.map(block) }));
   const lastSystem = system.at(-1);
   if (lastSystem) Object.assign(lastSystem, { cache_control: CACHE });
   else if (tools.length > 0) Object.assign(tools.at(-1)!, { cache_control: CACHE });
   return {
     model: req.model,
     max_tokens: req.maxOutputTokens,
+    thinking: { type: req.thinking === "off" && req.thinkingOff ? req.thinkingOff : "adaptive" },
     ...(tools.length ? { tools } : {}),
     ...(system.length ? { system } : {}),
     messages,
@@ -43,18 +70,32 @@ export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): Ant
 interface AnthropicMessage {
   model: string;
   stop_reason: string | null;
-  content: { type: string; text?: string }[];
+  stop_details?: { category?: string | null } | null;
+  content: { type: string; text?: string; id?: string; name?: string; input?: unknown }[];
   usage: { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
+}
+
+/** Pure: the gateway's reading of an Anthropic stop_reason (D-100). */
+export function anthropicStop(reason: string | null): StopReason {
+  if (reason === "max_tokens" || reason === "model_context_window_exceeded") return "max_tokens";
+  if (reason === "refusal") return "refusal";
+  if (reason === "tool_use") return "tool_use";
+  return "end";
 }
 
 /** Pure: Anthropic reports input_tokens without cached tokens, so the total is the sum of the three. */
 export function readAnthropicResponse(msg: AnthropicMessage): ProviderResponse {
   const write = msg.usage.cache_creation_input_tokens ?? 0;
   const read = msg.usage.cache_read_input_tokens ?? 0;
+  const toolCalls: ToolCall[] = msg.content.filter((b) => b.type === "tool_use").map((b) => ({ id: b.id ?? "", name: b.name ?? "", input: b.input ?? {} }));
+  const category = msg.stop_details?.category ?? undefined;
   return {
     text: msg.content.map((b) => (b.type === "text" ? (b.text ?? "") : "")).join(""),
     model: msg.model,
     finishReason: msg.stop_reason ?? "unknown",
+    stop: anthropicStop(msg.stop_reason),
+    toolCalls,
+    ...(category ? { refusalCategory: category } : {}),
     inputTokens: msg.usage.input_tokens + write + read,
     cacheReadTokens: read,
     cacheWriteTokens: write,
@@ -62,17 +103,66 @@ export function readAnthropicResponse(msg: AnthropicMessage): ProviderResponse {
   };
 }
 
+interface AnthropicEvent {
+  type: string;
+  index?: number;
+  message?: AnthropicMessage;
+  content_block?: { type: string; id?: string; name?: string; text?: string; input?: unknown };
+  delta?: { type?: string; text?: string; partial_json?: string; stop_reason?: string | null; stop_details?: { category?: string | null } | null };
+  usage?: Partial<AnthropicMessage["usage"]>;
+}
+
+/** Pure: Messages API stream events → deltas and one final response. */
+export async function* readAnthropicStream(events: AsyncIterable<AnthropicEvent>): AsyncIterable<StreamEvent> {
+  let msg: AnthropicMessage | undefined;
+  const blocks: { type: string; text: string; json: string; id?: string; name?: string }[] = [];
+  for await (const e of events) {
+    if (e.type === "message_start" && e.message) msg = { ...e.message, content: [], usage: { ...e.message.usage } };
+    else if (e.type === "content_block_start" && e.content_block) {
+      const cb = e.content_block;
+      blocks[e.index ?? blocks.length] = { type: cb.type, text: cb.text ?? "", json: "", ...(cb.id ? { id: cb.id } : {}), ...(cb.name ? { name: cb.name } : {}) };
+    } else if (e.type === "content_block_delta" && e.delta) {
+      const b = blocks[e.index ?? blocks.length - 1];
+      if (e.delta.type === "text_delta" && e.delta.text) {
+        if (b) b.text += e.delta.text;
+        yield { type: "delta", text: e.delta.text };
+      } else if (e.delta.type === "input_json_delta" && b) b.json += e.delta.partial_json ?? "";
+    } else if (e.type === "message_delta" && msg) {
+      if (e.delta?.stop_reason !== undefined) msg.stop_reason = e.delta.stop_reason;
+      if (e.delta?.stop_details !== undefined) msg.stop_details = e.delta.stop_details;
+      Object.assign(msg.usage, Object.fromEntries(Object.entries(e.usage ?? {}).filter(([, v]) => v !== null && v !== undefined)));
+    }
+  }
+  if (!msg) throw new ProviderError("server", "anthropic stream ended without a message");
+  msg.content = blocks.filter(Boolean).map((b) => {
+    if (b.type !== "tool_use") return { type: b.type, text: b.text };
+    return { type: "tool_use", id: b.id ?? "", name: b.name ?? "", input: parseToolInput(b.json) };
+  });
+  yield { type: "done", response: readAnthropicResponse(msg) };
+}
+
 export function createAnthropicProvider(opts: { env?: NodeJS.ProcessEnv; fetch?: typeof fetch } = {}): Provider {
+  const client = () => {
+    const apiKey = (opts.env ?? process.env).ANTHROPIC_API_KEY;
+    if (!apiKey) throw new ProviderError("client", "ANTHROPIC_API_KEY is not set");
+    return new Anthropic({ apiKey, maxRetries: 0, ...(opts.fetch ? { fetch: opts.fetch } : {}) });
+  };
   return {
     vendors: ["anthropic"],
     async send(req) {
-      if (imageCount(req.segments) > 0) throw new ProviderError("client", "image parts are not sent until Phase 4 (D-60)");
-      const apiKey = (opts.env ?? process.env).ANTHROPIC_API_KEY;
-      if (!apiKey) throw new ProviderError("client", "ANTHROPIC_API_KEY is not set");
-      const client = new Anthropic({ apiKey, maxRetries: 0, ...(opts.fetch ? { fetch: opts.fetch } : {}) });
+      const c = client();
       try {
-        const msg = await client.messages.create(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming, { signal: req.signal });
+        const msg = await c.messages.create(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming, { signal: req.signal });
         return readAnthropicResponse(msg as unknown as AnthropicMessage);
+      } catch (err) {
+        throw toProviderError("anthropic", err);
+      }
+    },
+    async *stream(req) {
+      const c = client();
+      try {
+        const events = await c.messages.create({ ...(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming), stream: true }, { signal: req.signal });
+        yield* readAnthropicStream(events as unknown as AsyncIterable<AnthropicEvent>);
       } catch (err) {
         throw toProviderError("anthropic", err);
       }

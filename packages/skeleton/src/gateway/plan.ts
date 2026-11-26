@@ -2,7 +2,7 @@
 // candidate models may take a call, and nextMove decides what to do after a failed attempt.
 import type { FailureClass, SkipReason } from "../errors.ts";
 import { isPlaceholder, vendorOf, type Models } from "../manifest/schemas.ts";
-import { imageCount, promptTokenEstimate } from "./estimate.ts";
+import { documentCount, imageCount, promptTokenEstimate } from "./estimate.ts";
 import type { Segment } from "./types.ts";
 
 export interface Candidate {
@@ -25,14 +25,17 @@ export function planAttempts(input: PlanInput): Candidate[] {
   const ids: [string, "primary" | "fallback"][] = [[input.tier.primary, "primary"]];
   if (!isPlaceholder(input.tier.fallback)) ids.push([input.tier.fallback, "fallback"]);
   const images = imageCount(input.segments);
+  const documents = documentCount(input.segments);
   return ids.map(([id, slot]) => {
     const price = input.prices[id];
     const allowance = price?.image_input_tokens;
-    const estimate = promptTokenEstimate(input.segments, allowance ?? 0);
+    const pages = price?.pdf_page_tokens;
+    const estimate = promptTokenEstimate(input.segments, allowance ?? 0, pages ?? 0);
     const limit = price?.max_prompt_tokens ?? null;
     let skip: SkipReason | undefined;
     if (input.excluded.has(id)) skip = "judge_excluded";
     else if (images > 0 && allowance === undefined) skip = "no_image_allowance";
+    else if (documents > 0 && pages === undefined) skip = "no_document_allowance";
     else if (limit !== null && estimate > limit) skip = "prompt_too_long";
     else if (slot === "primary" && input.killedVendors.has(vendorOf(id))) skip = "killed";
     return skip ? { id, slot, estimate, limit, skip } : { id, slot, estimate, limit };

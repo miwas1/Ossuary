@@ -30,6 +30,8 @@ export const ProductSchema = z.strictObject({
     max_seconds: z.int().positive(),
     max_spend_usd: Usd.positive(),
     max_workspace_spend_usd_per_day: Usd.positive(),
+    /** Tasks one workspace may start per UTC day through the web runtime (D-121). */
+    max_tasks_per_workspace_per_day: z.int().positive().max(100_000).optional(),
   }),
   interfaces: z
     .strictObject({
@@ -48,6 +50,10 @@ export const ModelStepSchema = z.strictObject({
   timeout_ms: z.int().min(1_000).max(300_000).optional(),
   max_output_tokens: z.int().min(1).max(64_000).optional(),
   max_retry_wait_ms: z.int().min(0).max(2_000).optional(),
+  /** off: no thinking where the serving model allows it; adaptive: the model decides (D-102). */
+  thinking: z.enum(["off", "adaptive"]).default("off"),
+  /** Added to max_output_tokens whenever the serving model may think (D-102). */
+  thinking_tokens: z.int().min(256).max(32_000).default(2_048),
 });
 export const CodeStepSchema = z.strictObject({ kind: z.literal("code") });
 
@@ -66,6 +72,10 @@ export const PriceSchema = z.strictObject({
   output: Usd,
   max_prompt_tokens: z.int().positive().optional(),
   image_input_tokens: z.int().positive().optional(),
+  /** Tokens allowed for one PDF page, its image and its text (D-105). */
+  pdf_page_tokens: z.int().positive().optional(),
+  /** The vendor value that turns thinking off; absent when the model can't (D-102). */
+  thinking_off: z.enum(["disabled", "between_tools", "none"]).optional(),
   currency: z.literal("USD"),
   source: z.url(),
   checked: z.iso.date(),
@@ -77,9 +87,10 @@ export const ModelsSchema = z.strictObject({
 });
 
 export type Product = z.infer<typeof ProductSchema>;
-export type ModelStep = z.infer<typeof ModelStepSchema>;
+// Input types: a routing object built in code may leave out the defaulted fields; the gateway reads the defaults.
+export type ModelStep = z.input<typeof ModelStepSchema>;
 export type RoutingStep = ModelStep | z.infer<typeof CodeStepSchema>;
-export type Routing = z.infer<typeof RoutingSchema>;
+export type Routing = z.input<typeof RoutingSchema>;
 export type Price = z.infer<typeof PriceSchema>;
 export type Models = z.infer<typeof ModelsSchema>;
 export type Tier = keyof Models["tiers"];

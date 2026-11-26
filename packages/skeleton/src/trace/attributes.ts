@@ -41,6 +41,18 @@ export const OSSUARY = {
   guardFiltered: "ossuary.guard.filtered",
   approvalStatus: "ossuary.approval.status",
   refusal: "ossuary.refusal",
+  // 03-skeleton-hardening
+  thinking: "ossuary.thinking",
+  refused: "ossuary.refused",
+  refusalCategory: "ossuary.refusal_category",
+  truncatedRetry: "ossuary.truncated_retry",
+  stream: "ossuary.stream",
+  streamDeltas: "ossuary.stream.deltas",
+  toolCalls: "ossuary.tool.calls",
+  toolUnanswered: "ossuary.tool.unanswered",
+  purpose: "ossuary.purpose",
+  guardClassifier: "ossuary.guard.classifier",
 } as const;
 
-export const OPERATION = { workflow: "invoke_workflow", chat: "chat" } as const;
+export const OPERATION = { workflow: "invoke_workflow", chat: "chat", tool: "execute_tool" } as const;
+export const GEN_AI_TOOL = { name: "gen_ai.tool.name", callId: "gen_ai.tool.call.id" } as const;

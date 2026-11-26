@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { walkFiles } from "../lib/walk.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -30,6 +31,27 @@ describe("volatile register", () => {
     expect(hits).toEqual([]);
   });
 
+  it("every app's model steps set thinking explicitly, and the register records thinking_off (03 Requirement 3.6, D-102)", () => {
+    const routingFiles = ["apps", "examples"].flatMap((top) =>
+      fs.existsSync(path.join(root, top))
+        ? fs
+            .readdirSync(path.join(root, top))
+            .map((app) => `${top}/${app}/routing.yaml`)
+            .filter((f) => fs.existsSync(path.join(root, f)))
+        : [],
+    );
+    expect(routingFiles.length).toBeGreaterThan(0);
+    const missing: string[] = [];
+    for (const f of routingFiles) {
+      const steps = (parse(fs.readFileSync(path.join(root, f), "utf8")) as { steps: Record<string, Record<string, unknown>> }).steps;
+      for (const [name, step] of Object.entries(steps)) if (!("kind" in step) && !("thinking" in step)) missing.push(`${f}: ${name}`);
+    }
+    expect(missing).toEqual([]);
+    const models = parse(fs.readFileSync(path.join(root, "models.yaml"), "utf8")) as { tiers: Record<string, { primary: string; fallback: string }>; prices: Record<string, { thinking_off?: string }> };
+    // The small tier on both vendors can turn thinking off (D-102 sources); the register must say so.
+    expect(models.prices[models.tiers.small!.primary]?.thinking_off).toBeDefined();
+    expect(models.prices[models.tiers.small!.fallback]?.thinking_off).toBeDefined();
+  });
   it("models.yaml has the three tiers and a dated, sourced price for every tier model", () => {
     const text = fs.readFileSync(path.join(root, "models.yaml"), "utf8");
     const ids: string[] = [];

@@ -38,7 +38,7 @@ export class PolicyError extends OssuaryError {
 }
 
 export type FailureClass = "server" | "rate_limited" | "timeout" | "client";
-export type SkipReason = "killed" | "prompt_too_long" | "no_image_allowance" | "judge_excluded";
+export type SkipReason = "killed" | "prompt_too_long" | "no_image_allowance" | "no_document_allowance" | "judge_excluded";
 
 export interface AttemptRecord {
   model: string;
@@ -92,8 +92,8 @@ export class StructuredOutputError extends OssuaryError {
   }
 }
 
-export type BudgetKind = "steps" | "tokens" | "seconds" | "spend";
-export type BudgetScope = "task" | "workspace";
+export type BudgetKind = "steps" | "tokens" | "seconds" | "spend" | "user";
+export type BudgetScope = "task" | "workspace" | "global";
 
 export class BudgetExceeded extends OssuaryError {
   readonly kind: BudgetKind;
@@ -106,6 +106,47 @@ export class BudgetExceeded extends OssuaryError {
     this.scope = scope;
     this.limit = limit;
     this.used = used;
+  }
+}
+
+/** The person stopped the task (POST /api/tasks/:id/stop). A BudgetExceeded so every stop path handles it. */
+export class StopRequested extends BudgetExceeded {
+  constructor() {
+    super("user", 0, 0, "task");
+    this.message = "the task was stopped by the person";
+  }
+}
+
+/** A response cut off at its output limit that couldn't be completed (D-100). Never returned as a result. */
+export class Truncated extends OssuaryError {
+  readonly step: string;
+  readonly model: string;
+  readonly maxOutputTokens: number;
+  constructor(step: string, model: string, maxOutputTokens: number, why: string) {
+    super("truncated", `step "${step}": ${model} stopped at its output limit of ${maxOutputTokens} tokens (${why})`);
+    this.step = step;
+    this.model = model;
+    this.maxOutputTokens = maxOutputTokens;
+  }
+}
+
+/** The model declined to answer (D-101). Never retried and never sent to another vendor. */
+export class Refused extends OssuaryError {
+  readonly step: string;
+  readonly model: string;
+  readonly category: string | undefined;
+  constructor(step: string, model: string, category?: string) {
+    super("refused", `step "${step}": ${model} declined to answer${category ? ` (${category})` : ""}`);
+    this.step = step;
+    this.model = model;
+    this.category = category;
+  }
+}
+
+/** A blob store problem: a bad key, missing configuration (named, never its value) or a storage failure. */
+export class BlobError extends OssuaryError {
+  constructor(message: string) {
+    super("blob", message);
   }
 }
 

@@ -46,3 +46,13 @@ export function toProviderError(vendor: string, err: unknown, nowMs: number = Da
   }
   return new ProviderError("server", `${vendor} request failed (${name})`);
 }
+
+/** A tool call's JSON arguments; unparseable text is kept for the tool's validation to reject (D-107). */
+export function parseToolInput(json: string | undefined): unknown {
+  if (!json) return {};
+  try {
+    return JSON.parse(json) as unknown;
+  } catch {
+    return { _unparsed: json };
+  }
+}

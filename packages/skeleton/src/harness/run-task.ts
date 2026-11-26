@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { DbHandle } from "../db/client.ts";
-import { ActionRefused, ApprovalPending, BudgetExceeded, TaskStateError } from "../errors.ts";
+import { ActionRefused, ApprovalPending, BudgetExceeded, Refused, TaskStateError } from "../errors.ts";
 import type { Gateway } from "../gateway/gateway.ts";
 import { requireApproval, type ProposedAction } from "../guard/approval.ts";
 import { audit } from "../guard/audit.ts";
@@ -13,6 +13,7 @@ import { createToolRegistry, privilegedNames } from "../guard/tools.ts";
 import { capMicros } from "../money.ts";
 import { OSSUARY } from "../trace/attributes.ts";
 import { createRedactor, type Redactor } from "../trace/redact.ts";
+import { publish } from "../runtime/events.ts";
 import { currentSpan, dbSpanSink, newTraceId, span, withTrace, type ActiveSpan } from "../trace/trace.ts";
 import { Budget } from "./budget.ts";
 import type { AppDefinition } from "./define-app.ts";
@@ -39,7 +40,7 @@ export interface RunTaskOptions {
 export type TaskStatus = "completed" | "failed" | "stopped" | "waiting";
 
 export interface Refusal {
-  kind: "rejected" | "forbidden" | "prohibited_content";
+  kind: "rejected" | "forbidden" | "prohibited_content" | "model_refused";
   action?: string;
   approvalId?: string;
   categories?: string[];
@@ -140,6 +141,8 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       stepName: step.name,
       budget,
       guard: { tainted: isTainted, privileged },
+      // Streamed deltas go to the task's event channel for the SSE route (D-103).
+      onDelta: (text) => publish(taskId, { type: "delta", step: step.name, text }),
       ...(o.exclude ? { exclude: o.exclude } : {}),
     });
     const ctx: RunContext = {
@@ -177,6 +180,7 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       if (outcome.status === "rejected" || outcome.status === "forbidden") throw new ActionRefused(action.name, outcome.status, outcome.approvalId);
     }
     budget.startStep();
+    publish(taskId, { type: "step", step: step.name, round: o.round });
     const output = await span(`step ${step.name}`, { [OSSUARY.step]: step.name, [OSSUARY.taskId]: taskId }, async () => {
       const result = await step.run(stepInput, ctx);
       budget.check();
@@ -200,6 +204,7 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       update bones.tasks set status = ${result.status}, state = ${serializeState(state)}::jsonb, result = ${JSON.stringify(result)}::jsonb,
         stop_kind = ${result.stop?.kind ?? result.refusal?.kind ?? null}, error_class = ${result.error?.class ?? null}, error_message = ${result.error?.message ?? null}, updated_at = now()
       where id = ${taskId}`);
+    publish(taskId, { type: "done", status: result.status });
     return result;
   };
 
@@ -224,6 +229,11 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       if (err instanceof ActionRefused) {
         root.set({ [OSSUARY.refusal]: err.outcome });
         return finish({ ...base, status: "stopped", refusal: { kind: err.outcome, action: err.action, approvalId: err.approvalId } }, root);
+      }
+      if (err instanceof Refused) {
+        // The model declined (D-101): stopped, never completed, and never sent to another vendor.
+        root.set({ [OSSUARY.refusal]: "model_refused" });
+        return finish({ ...base, status: "stopped", refusal: { kind: "model_refused", ...(err.category ? { categories: [err.category] } : {}) } }, root);
       }
       if (err instanceof BudgetExceeded) {
         root.set({ [OSSUARY.budgetStopKind]: err.kind, [OSSUARY.budgetLimit]: err.limit, [OSSUARY.budgetUsed]: err.used });

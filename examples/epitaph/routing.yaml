@@ -1,5 +1,6 @@
-# Each step's tier and effort (MODEL-02, MODEL-04). The judge sits on a different tier from the
-# generator, so their primaries differ (HAR-02).
+# Each step's tier, effort and thinking (MODEL-02, MODEL-04). The judge sits on a different tier from the
+# generator, so their primaries differ (HAR-02). Thinking is off where the model allows it, and the
+# thinking allowance covers fallbacks that can't turn it off (D-102).
 steps:
-  generate: { tier: small, effort: low, max_output_tokens: 300 }
-  evaluate: { tier: mid, effort: low, role: judge, max_output_tokens: 300 }
+  generate: { tier: small, effort: low, thinking: off, max_output_tokens: 300, thinking_tokens: 1024 }
+  evaluate: { tier: mid, effort: low, role: judge, thinking: off, max_output_tokens: 400, thinking_tokens: 2048 }

@@ -88,6 +88,8 @@ describe.runIf(enabled)("real vendors (opt-in)", () => {
             segments: corpusSegments(p),
             effort: "low",
             maxOutputTokens: v.minOutput,
+            // Only input counts are recorded, so thinking is off wherever the model allows it (D-102).
+            ...(models.prices[m.id]?.thinking_off ? { thinking: "off" as const, thinkingOff: models.prices[m.id]!.thinking_off! } : { thinking: "adaptive" as const }),
             signal: AbortSignal.timeout(60_000),
           });
           fresh.push({ corpus_id: p.id, vendor: v.vendor, tier: m.tier, slot: m.slot, input_tokens: resp.inputTokens, recorded });

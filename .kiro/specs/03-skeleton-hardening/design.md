@@ -85,15 +85,7 @@ type Part =
 
 It runs per candidate, because a fallback can differ from its primary. Anthropic sends `thinking: { type: vendorOff }` or `{ type: "adaptive" }`, and always `output_config.effort`. OpenAI sends `reasoning.effort = vendorOff ("none")` or the step's effort.
 
-`models.yaml` values, from the vendor docs checked on 2026-11-26:
-
-| Model | Default | `thinking_off` |
-| --- | --- | --- |
-| `claude-haiku-5-5` | adaptive, effort medium | `disabled` |
-| `claude-sonnet-5-5` | adaptive, effort high | `between_tools` (no up-front thinking without tools) |
-| `claude-opus-5-5`, `claude-fable-5-2` | adaptive | none: thinking can't be turned off |
-| `gpt-6-luna` | reasoning effort medium | `none` |
-| `gpt-6.2-sol`, `gpt-6.2-astra` | reasoning on; `none` rejected | none |
+`models.yaml` records `thinking_off` per model from the vendor docs checked on 2026-11-26 (sources in D-102). On Anthropic, the small-tier model accepts `disabled`, the mid-tier model accepts `between_tools` (no up-front thinking without tools), and the frontier models can't turn thinking off. On OpenAI, the small-tier fallback accepts reasoning effort `none`, and the mid and frontier fallbacks reject it. Model names stay in `models.yaml` and `docs/decisions.md` (MODEL-07).
 
 ### Streaming (D-103)
 

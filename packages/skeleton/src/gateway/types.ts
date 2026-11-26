@@ -1,11 +1,18 @@
-// Vendor-neutral gateway contracts (plan §6, Requirement 9.1).
+// Vendor-neutral gateway contracts (plan §6, Requirement 9.1; 03 Requirements 1 to 7).
 import type { ZodType } from "zod";
 import type { Effort } from "../manifest/schemas.ts";
 
 export type SegmentKind = "system" | "skill" | "tool" | "reference" | "turn";
 export const CACHE_ORDER: readonly SegmentKind[] = ["system", "skill", "tool", "reference", "turn"];
 
-export type Part = { type: "text"; text: string } | { type: "image"; mediaType: string; data: Uint8Array };
+export type Part =
+  | { type: "text"; text: string }
+  | { type: "image"; mediaType: string; data: Uint8Array }
+  | { type: "document"; mediaType: "application/pdf"; data: Uint8Array; pages: number }
+  /** An assistant's request to run a tool (03 Requirement 7.1). */
+  | { type: "tool_call"; id: string; name: string; input: unknown }
+  /** The answer to one tool call, sent back in a user turn. */
+  | { type: "tool_result"; id: string; content: string; isError?: boolean };
 
 export interface ToolSpec {
   name: string;
@@ -27,7 +34,7 @@ export interface Message {
 }
 
 export interface CallRequest<T = string> {
-  /** The routing.yaml step; defaults to the running step's name and may not name another step (D-66). */
+  /** The routing.yaml step; defaults to the running step's name and may not name another step (D-66), except `guard` (D-115). */
   step?: string;
   system: string;
   skills?: string[];
@@ -37,6 +44,8 @@ export interface CallRequest<T = string> {
   schema?: ZodType<T>;
 }
 
+export type ThinkingMode = "off" | "adaptive";
+
 export interface ProviderRequest {
   /** The full Model ID, vendor included. */
   modelId: string;
@@ -44,15 +53,35 @@ export interface ProviderRequest {
   model: string;
   segments: readonly Segment[];
   effort: Effort;
+  /** The output limit actually sent: the answer allowance, plus the thinking allowance when the model may think (D-102). */
   maxOutputTokens: number;
+  thinking: ThinkingMode;
+  /** The vendor value that turns thinking off; set only when `thinking` is "off". */
+  thinkingOff?: string;
   jsonSchema?: Record<string, unknown>;
+  /** "guard" marks a guard-classifier call (D-115). */
+  purpose?: "guard";
   signal: AbortSignal;
+}
+
+/** The gateway's reading of why the model stopped (D-100). */
+export type StopReason = "end" | "max_tokens" | "refusal" | "tool_use";
+
+export interface ToolCall {
+  id: string;
+  name: string;
+  input: unknown;
 }
 
 export interface ProviderResponse {
   text: string;
   model: string;
+  /** The vendor's raw stop value, for the span. */
   finishReason: string;
+  stop: StopReason;
+  toolCalls: ToolCall[];
+  /** The vendor's refusal category, when it gave one. */
+  refusalCategory?: string;
   /** All input tokens, cached ones included (OpenTelemetry's gen_ai.usage.input_tokens). */
   inputTokens: number;
   cacheReadTokens: number;
@@ -60,10 +89,14 @@ export interface ProviderResponse {
   outputTokens: number;
 }
 
+export type StreamEvent = { type: "delta"; text: string } | { type: "done"; response: ProviderResponse };
+
 /** One provider interface for every vendor (MODEL-01). Failures are thrown as ProviderError. */
 export interface Provider {
   readonly vendors: readonly string[];
   send(req: ProviderRequest): Promise<ProviderResponse>;
+  /** Stream the answer. Providers without it are streamed as one delta from send() (D-103). */
+  stream?(req: ProviderRequest): AsyncIterable<StreamEvent>;
 }
 
 export function textOf(parts: readonly Part[]): string {

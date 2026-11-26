@@ -4,7 +4,7 @@ import { assemble } from "../assemble.ts";
 import type { ProviderRequest, Segment } from "../types.ts";
 import { buildAnthropicRequest, createAnthropicProvider, readAnthropicResponse } from "./anthropic.ts";
 import { classifyStatus, parseRetryAfter, toProviderError } from "./classify.ts";
-import { buildOpenAiRequest, createOpenAiProvider, readOpenAiResponse } from "./openai.ts";
+import { buildOpenAiRequest, createOpenAiProvider, isMessage, readOpenAiResponse } from "./openai.ts";
 
 const segments = assemble({
   system: "SYS",
@@ -23,6 +23,7 @@ const req = (over: Partial<ProviderRequest> = {}): ProviderRequest => ({
   segments,
   effort: "medium",
   maxOutputTokens: 64,
+  thinking: "off",
   signal: new AbortController().signal,
   ...over,
 });
@@ -90,11 +91,15 @@ describe("Anthropic adapter (Requirement 9, D-65)", () => {
     expect(limited.calls).toHaveLength(1);
   });
 
-  it("refuses images and a missing key without a request", async () => {
+  it("sends images and PDFs as native blocks, and refuses a missing key without a request (03 Requirement 5.2)", async () => {
+    const image: Segment = { kind: "turn", role: "user", parts: [{ type: "image", mediaType: "image/png", data: new Uint8Array([1, 2, 3]) }, { type: "document", mediaType: "application/pdf", data: new Uint8Array([4]), pages: 1 }, { type: "text", text: "read" }] };
+    const body = buildAnthropicRequest(req({ segments: [image] }));
+    expect(body.messages[0]?.content).toEqual([
+      { type: "image", source: { type: "base64", media_type: "image/png", data: "AQID" } },
+      { type: "document", source: { type: "base64", media_type: "application/pdf", data: "BA==" } },
+      { type: "text", text: "read" },
+    ]);
     const stub = stubFetch(200, {});
-    const image: Segment = { kind: "turn", role: "user", parts: [{ type: "image", mediaType: "image/png", data: new Uint8Array(3) }] };
-    const p = createAnthropicProvider({ env: { ANTHROPIC_API_KEY: "k-12345678" }, fetch: stub.fetch });
-    await expect(p.send(req({ segments: [image] }))).rejects.toMatchObject({ failureClass: "client" });
     await expect(createAnthropicProvider({ env: {}, fetch: stub.fetch }).send(req())).rejects.toBeInstanceOf(ProviderError);
     expect(stub.calls).toHaveLength(0);
   });
@@ -105,11 +110,14 @@ describe("OpenAI adapter (Requirement 9, D-69)", () => {
     for (const status of ["failed", "cancelled", "queued", "in_progress"]) {
       expect(() => readOpenAiResponse({ model: "m", status, output_text: "partial reply" })).toThrow("OpenAI did not complete the response");
     }
-    expect(() => readOpenAiResponse({ model: "m", status: "incomplete", incomplete_details: { reason: "content_filter" }, output_text: "partial reply" })).toThrow("OpenAI filtered the response");
+    // A content filter is a refusal now (D-101), and its partial text is never kept.
+    expect(readOpenAiResponse({ model: "m", status: "incomplete", incomplete_details: { reason: "content_filter" }, output_text: "partial reply" })).toMatchObject({ stop: "refusal", text: "", refusalCategory: "content_filter" });
     expect(readOpenAiResponse({ model: "m", status: "incomplete", incomplete_details: { reason: "max_output_tokens" }, output_text: "reply" }).finishReason).toBe("max_output_tokens");
   });
   it("builds tools, then one developer message ending in the breakpoint, then the turn; never instructions", () => {
-    const body = buildOpenAiRequest(req({ jsonSchema: { type: "object" } }));
+    const built = buildOpenAiRequest(req({ jsonSchema: { type: "object" } }));
+    const body = { ...built, input: built.input.filter(isMessage) };
+    expect(built.input.every(isMessage)).toBe(true);
     expect(body.tools?.map((t) => t.name)).toEqual(["lookup"]);
     expect(body.input[0]?.role).toBe("developer");
     expect(body.input[0]?.content.map((b) => b.text)).toEqual(["SYS", "SKILL", "REF"]);
@@ -120,7 +128,7 @@ describe("OpenAI adapter (Requirement 9, D-69)", () => {
       ["user", "input_text", "Q2"],
     ]);
     expect(body).toMatchObject({ prompt_cache_options: { mode: "explicit", ttl: "30m" }, reasoning: { effort: "medium" }, max_output_tokens: 64, text: { format: { type: "json_schema" } } });
-    expect(body).not.toHaveProperty("instructions");
+    expect(built).not.toHaveProperty("instructions");
   });
 
   it("reads total input, cache reads and cache writes", () => {

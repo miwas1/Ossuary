@@ -64,7 +64,13 @@ describe("planAttempts and nextMove (Requirements 12, 14, D-70)", () => {
     const limited = { ...models.prices, "fake:small": { ...models.prices["fake:small"]!, max_prompt_tokens: 50 } };
     expect(plan({ prices: limited, segments: [text("x".repeat(100))] }).map((c) => c.skip)).toEqual(["prompt_too_long", undefined]);
     const image: Segment = { kind: "turn", role: "user", parts: [{ type: "image", mediaType: "image/png", data: new Uint8Array(1) }] };
-    expect(plan({ segments: [image] }).map((c) => c.skip)).toEqual(["no_image_allowance", "no_image_allowance"]);
+    const noMedia = Object.fromEntries(Object.entries(models.prices).map(([id, p]) => [id, { ...p, image_input_tokens: undefined, pdf_page_tokens: undefined }]));
+    expect(plan({ prices: noMedia, segments: [image] }).map((c) => c.skip)).toEqual(["no_image_allowance", "no_image_allowance"]);
+    expect(plan({ segments: [image] }).map((c) => c.skip)).toEqual([undefined, undefined]);
+    const pdf: Segment = { kind: "turn", role: "user", parts: [{ type: "document", mediaType: "application/pdf", data: new Uint8Array(1), pages: 3 }] };
+    expect(plan({ prices: noMedia, segments: [pdf] }).map((c) => c.skip)).toEqual(["no_document_allowance", "no_document_allowance"]);
+    // Pages count at the model's page allowance (D-105).
+    expect(plan({ segments: [pdf] })[0]!.estimate - plan({ segments: [{ ...pdf, parts: [] }] })[0]!.estimate).toBe(3 * 4_600);
   });
 
   const base = { slot: "primary" as const, vendorRetried: false, retryWaitMs: 2000, remainingMs: 60_000, timeCapHit: false, fallbackAvailable: true };
@@ -106,6 +112,7 @@ describe("fake provider (Requirement 24)", () => {
   const req = (over: Partial<ProviderRequest> = {}): ProviderRequest => ({
     modelId: "fake:small",
     model: "small",
+    thinking: "off",
     segments: [text("hello")],
     effort: "low",
     maxOutputTokens: 10,
