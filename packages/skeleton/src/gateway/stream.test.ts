@@ -1,0 +1,159 @@
+// 03-skeleton-hardening Requirement 4: streaming in the adapters and the gateway.
+import { describe, expect, it } from "vitest";
+import { GatewayError, Refused, Truncated } from "../errors.ts";
+import { Budget } from "../harness/budget.ts";
+import type { Routing } from "../manifest/schemas.ts";
+import { OSSUARY } from "../trace/attributes.ts";
+import { memorySpanSink, withTrace } from "../trace/trace.ts";
+import { createFakeProvider, fakeModelRegister, type FakeScript } from "./fake.ts";
+import { createGateway, type StreamItem } from "./gateway.ts";
+import { createAnthropicProvider, readAnthropicStream } from "./providers/anthropic.ts";
+import { createOpenAiProvider, readOpenAiStream } from "./providers/openai.ts";
+import type { ProviderRequest, StreamEvent } from "./types.ts";
+
+async function collect<T>(it: AsyncIterable<T>): Promise<T[]> {
+  const out: T[] = [];
+  for await (const x of it) out.push(x);
+  return out;
+}
+async function* from<T>(items: T[]) {
+  for (const i of items) yield i;
+}
+
+function sse(events: { event?: string; data: unknown }[]) {
+  const body = events.map((e) => `${e.event ? `event: ${e.event}\n` : ""}data: ${JSON.stringify(e.data)}\n\n`).join("");
+  return (async () => new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } })) as unknown as typeof fetch;
+}
+
+const preq: ProviderRequest = { modelId: "x:m", model: "m", segments: [{ kind: "turn", role: "user", parts: [{ type: "text", text: "hi" }] }], effort: "low", maxOutputTokens: 50, thinking: "off", signal: new AbortController().signal };
+
+describe("adapter streams (03 Requirement 4.1)", () => {
+  it("reads Anthropic text deltas, tool input and the final stop", async () => {
+    const events = await collect(
+      readAnthropicStream(
+        from([
+          { type: "message_start", message: { model: "m", stop_reason: null, content: [], usage: { input_tokens: 5, output_tokens: 0 } } },
+          { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Hel" } },
+          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "lo" } },
+          { type: "content_block_start", index: 1, content_block: { type: "tool_use", id: "t1", name: "find" } },
+          { type: "content_block_delta", index: 1, delta: { type: "input_json_delta", partial_json: '{"q":' } },
+          { type: "content_block_delta", index: 1, delta: { type: "input_json_delta", partial_json: '"x"}' } },
+          { type: "message_delta", delta: { stop_reason: "tool_use" }, usage: { output_tokens: 9 } },
+          { type: "message_stop" },
+        ]),
+      ),
+    );
+    expect(events.filter((e) => e.type === "delta").map((e) => (e as { text: string }).text)).toEqual(["Hel", "lo"]);
+    expect((events.at(-1) as Extract<StreamEvent, { type: "done" }>).response).toMatchObject({ text: "Hello", stop: "tool_use", toolCalls: [{ id: "t1", name: "find", input: { q: "x" } }], inputTokens: 5, outputTokens: 9 });
+  });
+
+  it("reads OpenAI deltas and the completed response", async () => {
+    const events = await collect(
+      readOpenAiStream(
+        from([
+          { type: "response.output_text.delta", delta: "Hi " },
+          { type: "response.output_text.delta", delta: "there" },
+          { type: "response.completed", response: { model: "m", status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: "Hi there" }] }], usage: { input_tokens: 3, output_tokens: 2 } } },
+        ]),
+      ),
+    );
+    expect(events.map((e) => e.type)).toEqual(["delta", "delta", "done"]);
+    expect((events[2] as Extract<StreamEvent, { type: "done" }>).response).toMatchObject({ text: "Hi there", stop: "end" });
+    await expect(collect(readOpenAiStream(from([{ type: "response.output_text.delta", delta: "x" }])))).rejects.toMatchObject({ failureClass: "server" });
+  });
+
+  it("streams through both SDKs from server-sent events", async () => {
+    const anthropic = createAnthropicProvider({
+      env: { ANTHROPIC_API_KEY: "test-key-123" },
+      fetch: sse([
+        { event: "message_start", data: { type: "message_start", message: { id: "m1", type: "message", role: "assistant", model: "m", content: [], stop_reason: null, usage: { input_tokens: 4, output_tokens: 0 } } } },
+        { event: "content_block_start", data: { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } } },
+        { event: "content_block_delta", data: { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "ok" } } },
+        { event: "content_block_stop", data: { type: "content_block_stop", index: 0 } },
+        { event: "message_delta", data: { type: "message_delta", delta: { stop_reason: "end_turn" }, usage: { output_tokens: 1 } } },
+        { event: "message_stop", data: { type: "message_stop" } },
+      ]),
+    });
+    const a = await collect(anthropic.stream!(preq));
+    expect(a.at(-1)).toMatchObject({ type: "done", response: { text: "ok", stop: "end" } });
+    const openai = createOpenAiProvider({
+      env: { OPENAI_API_KEY: "test-key-123" },
+      fetch: sse([
+        { event: "response.output_text.delta", data: { type: "response.output_text.delta", delta: "yo", item_id: "i", output_index: 0, content_index: 0, sequence_number: 1 } },
+        { event: "response.completed", data: { type: "response.completed", sequence_number: 2, response: { id: "r", object: "response", model: "m", status: "completed", output: [{ type: "message", id: "i", role: "assistant", status: "completed", content: [{ type: "output_text", text: "yo", annotations: [] }] }], usage: { input_tokens: 2, output_tokens: 1, total_tokens: 3 } } } },
+      ]),
+    });
+    const o = await collect(openai.stream!(preq));
+    expect(o.at(-1)).toMatchObject({ type: "done", response: { text: "yo", stop: "end" } });
+  });
+});
+
+const routing: Routing = { steps: { gen: { tier: "small", effort: "low", max_output_tokens: 100 } } };
+function setup(script: FakeScript, onDelta?: (t: string) => void) {
+  const fake = createFakeProvider(script, { chunk: 3 });
+  const gateway = createGateway({ models: fakeModelRegister(), providers: [fake], vendorAdapters: false, env: {}, sleep: async () => {} });
+  const budget = new Budget({ steps: 10, tokens: 1_000_000, activeMs: 60_000, spendMicros: 1_000_000_000 });
+  const scoped = gateway.scope({ appId: "t", workspaceId: "w", workspaceCapUsd: 100, routing, stepName: "gen", budget, ...(onDelta ? { onDelta } : {}) });
+  return { fake, scoped };
+}
+const ask = { system: "s", turn: [{ role: "user" as const, content: "q" }] };
+const text = (items: StreamItem[]) => items.filter((i) => i.type === "delta").map((i) => i.text).join("");
+
+describe("gateway.stream (03 Requirement 4)", () => {
+  it("yields deltas, then one done record, and publishes each delta", async () => {
+    const published: string[] = [];
+    const { scoped } = setup([{ kind: "ok", text: "abcdefgh" }], (t) => published.push(t));
+    const sink = memorySpanSink();
+    const items = await withTrace({ sink, appId: "t" }, () => collect(scoped.stream(ask)));
+    expect(text(items)).toBe("abcdefgh");
+    expect(items.filter((i) => i.type === "done")).toHaveLength(1);
+    expect(items.at(-1)).toMatchObject({ type: "done", text: "abcdefgh", stop: "end", model: "fake:small" });
+    expect(published.join("")).toBe("abcdefgh");
+    expect(sink.spans.find((s) => s.name.startsWith("chat"))?.attributes).toMatchObject({ [OSSUARY.stream]: true, [OSSUARY.streamDeltas]: 3 });
+  });
+
+  it("falls back when the primary fails before its first delta", async () => {
+    const { fake, scoped } = setup((req) => (req.modelId === "fake:small" ? { kind: "server" } : { kind: "ok", text: "from fallback" }));
+    const items = await collect(scoped.stream(ask));
+    expect(text(items)).toBe("from fallback");
+    expect(fake.requests.map((r) => r.modelId)).toEqual(["fake:small", "fake-b:small"]);
+  });
+
+  it("never falls back or retries once a delta was sent", async () => {
+    const { fake, scoped } = setup((req) => (req.modelId === "fake:small" ? { kind: "partial", text: "half an ans", then: "server" } : { kind: "ok", text: "other" }));
+    const seen: StreamItem[] = [];
+    const err = await (async () => {
+      for await (const i of scoped.stream(ask)) seen.push(i);
+    })().catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(GatewayError);
+    expect(text(seen)).toBe("half an ans");
+    expect(fake.requests).toHaveLength(1);
+  });
+
+  it("throws Truncated mid-stream without a retry, and Refused on a refusal", async () => {
+    const t = setup([{ kind: "truncated", text: "cut off" }]);
+    await expect(collect(t.scoped.stream(ask))).rejects.toBeInstanceOf(Truncated);
+    expect(t.fake.requests).toHaveLength(1);
+    const r = setup([{ kind: "refused" }]);
+    await expect(collect(r.scoped.stream(ask))).rejects.toBeInstanceOf(Refused);
+    expect(r.fake.requests).toHaveLength(1);
+  });
+
+  it("streams a provider without stream() as one delta from send()", async () => {
+    const fake = createFakeProvider([{ kind: "ok", text: "whole" }]);
+    const plain = { vendors: fake.vendors, send: fake.send };
+    const gateway = createGateway({ models: fakeModelRegister(), providers: [plain], vendorAdapters: false, env: {} });
+    const scoped = gateway.scope({ appId: "t", workspaceId: "w", workspaceCapUsd: 100, routing, stepName: "gen", budget: new Budget({ steps: 1, tokens: 1e6, activeMs: 60_000, spendMicros: 1e9 }) });
+    const items = await collect(scoped.stream(ask));
+    expect(items.map((i) => i.type)).toEqual(["delta", "done"]);
+  });
+
+  it("cancels the attempt when the consumer stops early", async () => {
+    const { fake, scoped } = setup([{ kind: "ok", text: "a long answer that keeps going" }]);
+    for await (const i of scoped.stream(ask)) {
+      if (i.type === "delta") break;
+    }
+    expect(fake.requests).toHaveLength(1);
+  });
+});
