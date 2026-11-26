@@ -31,3 +31,23 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           THRESHOLDS_CHANGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'thresholds-change') }}
         run: pnpm thresholds:check --base "$BASE_SHA" --head "$HEAD_SHA"
+  eval-tasks:
+    # Eval tasks are append-only (D-32): no existing file under evals/tasks/ may change, move or be
+    # deleted. There is no label override.
+    name: eval tasks are append-only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Compare evals/tasks between base and head
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm evals:check "$BASE_SHA" "$HEAD_SHA"
