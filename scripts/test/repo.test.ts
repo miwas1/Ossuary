@@ -42,10 +42,10 @@ describe("repo layout", () => {
     }
   });
 
-  it("exposes the skeleton only through its entry point", () => {
+  it("exposes the skeleton only through its entry points (D-07, D-82)", () => {
     const pkg = JSON.parse(read("packages/skeleton/package.json")) as { name: string; exports: Record<string, string> };
     expect(pkg.name).toBe("@ossuary/skeleton");
-    expect(pkg.exports).toEqual({ ".": "./src/index.ts" });
+    expect(pkg.exports).toEqual({ ".": "./src/index.ts", "./ui": "./src/ui/index.ts", "./costumes.css": "./src/ui/costumes.css" });
   });
 
   it("pins Node 24", () => {
@@ -131,6 +131,27 @@ describe("Kiro layer", () => {
     for (const s of Object.values(cfg.mcpServers)) {
       expect(s.headers.Authorization).toBe("Bearer ${OSSUARY_MCP_KEY}");
       expect(s.disabled).toBe(true);
+    }
+  });
+
+  it("the power is an Agent Plugins folder with two Skills (02 Requirement 23)", () => {
+    const plugin = JSON.parse(read("power/plugin.json")) as Record<string, unknown>;
+    expect(plugin).toMatchObject({ $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", name: "ossuary", license: "MIT" });
+    expect(plugin.version).toMatch(/^\d+\.\d+\.\d+$/);
+    for (const k of ["description", "author", "keywords", "repository"]) expect(plugin, k).toHaveProperty(k);
+    expect((plugin.keywords as string[]).length).toBeGreaterThan(2);
+    const mcp = read("power/mcp.json");
+    expect(mcp).toContain("${OSSUARY_MCP_KEY}");
+    for (const s of Object.values((JSON.parse(mcp) as { mcpServers: Record<string, { headers: Record<string, string> }> }).mcpServers)) {
+      expect(s.headers.Authorization).toBe("Bearer ${OSSUARY_MCP_KEY}");
+    }
+    for (const skill of ["raise-a-body", "ossuary-rules"]) {
+      const text = read(`power/skills/${skill}/SKILL.md`);
+      const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+      expect(m, skill).not.toBeNull();
+      const meta = parse(m![1]!) as { name: string; description: string };
+      expect(meta.name).toBe(skill);
+      expect(meta.description.length).toBeGreaterThan(20);
     }
   });
 

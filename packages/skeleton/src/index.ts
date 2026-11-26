@@ -40,6 +40,14 @@ export { summarizeTrials, selectSample, type EvalSummary, type Trial } from "./e
 export { checkRelease, type ReleaseReport } from "./evals/release.ts";
 export { loadEvalTasks, type EvalTask, type Expectation } from "./evals/task.ts";
 export { parseThresholds } from "./evals/thresholds.ts";
+// mcp
+export { createMcpHandler, STANDARD_TOOLS, OUTPUT_SCHEMAS as MCP_OUTPUT_SCHEMAS, type McpAppTool, type McpHandlerOptions, type McpToolContext } from "./mcp/handler.ts";
+export { loadSkills, type Skill } from "./mcp/skills.ts";
+// dashboard and app server
+export { dashboardData, type DashboardData, type QualityRow } from "./trace/dashboard.ts";
+export { createAppServer, type AppServer, type AppServerOptions } from "./app-server.ts";
+// ui (browser code imports the same kit from @ossuary/skeleton/ui, D-82)
+export * from "./ui/index.ts";
 
 // errors
 export {

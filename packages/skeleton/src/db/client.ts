@@ -20,7 +20,8 @@ export interface DbHandle {
   close(): Promise<void>;
 }
 
-const MIGRATIONS_FOLDER = fileURLToPath(new URL("./migrations", import.meta.url));
+// A path join, not new URL(<literal>, import.meta.url), which Next.js bundlers would treat as an asset.
+const MIGRATIONS_FOLDER = path.join(path.dirname(fileURLToPath(import.meta.url)), "migrations");
 
 export const ACCEPTED_URLS = "pglite://memory, pglite://<folder> or postgres://";
 

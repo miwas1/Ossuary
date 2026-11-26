@@ -32,6 +32,34 @@ describe("public entry (Requirement 1)", () => {
     "PatternNotBuiltError",
     "TaskStateError",
     "ProviderError",
+    "quarantine",
+    "scanForInjection",
+    "requireApproval",
+    "decideApproval",
+    "audit",
+    "filterOutput",
+    "defineEvalSet",
+    "graders",
+    "runEvals",
+    "summarizeTrials",
+    "checkRelease",
+    "loadEvalTasks",
+    "createMcpHandler",
+    "loadSkills",
+    "createAppServer",
+    "dashboardData",
+    "AIBadge",
+    "ApprovalCard",
+    "ActionPreview",
+    "DiffView",
+    "Citations",
+    "ProgressTracker",
+    "FeedbackControl",
+    "StopButton",
+    "BonesDashboard",
+    "StateNotice",
+    "GuardError",
+    "EvalConfigError",
   ])("exports %s", (name) => {
     expect(skeleton).toHaveProperty(name);
   });
@@ -43,8 +71,8 @@ describe("public entry (Requirement 1)", () => {
     expect(g.killedVendors()).toEqual([]);
   });
 
-  it("lists only the package root in exports (D-07)", () => {
+  it("lists the root, the browser-safe UI kit and the costumes in exports (D-07, D-82)", () => {
     const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { exports: Record<string, string> };
-    expect(Object.keys(pkg.exports)).toEqual(["."]);
+    expect(pkg.exports).toEqual({ ".": "./src/index.ts", "./ui": "./src/ui/index.ts", "./costumes.css": "./src/ui/costumes.css" });
   });
 });

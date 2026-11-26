@@ -6,7 +6,9 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./ui": "./src/ui/index.ts",
+    "./costumes.css": "./src/ui/costumes.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",

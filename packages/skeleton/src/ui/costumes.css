@@ -1,0 +1,157 @@
+/* Ossuary costumes (plan §6, ui.md, D-93). The spooky look lives here, and only here: every kit
+   component reads these tokens and nothing else. Contrast pairs are checked by costumes.test.ts
+   against WCAG 2.2 AA (4.5:1 for text, 3:1 for focus rings, borders and accents). */
+
+[data-costume="crypt"] {
+  /* Deep slate, bone-white text, amber accents (plan §7). */
+  --bone-bg: #10141b;
+  --bone-surface: #1a212b;
+  --bone-text: #ede7d6;
+  --bone-muted: #b6ae9b;
+  --bone-accent: #f2a93b;
+  --bone-accent-text: #1a1206;
+  --bone-danger: #ff8f80;
+  --bone-ok: #93d6a2;
+  --bone-focus: #ffd27a;
+  --bone-border: #6b7483;
+  --bone-radius: 6px;
+  --bone-font: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+[data-costume="seance"] {
+  /* Candlelit dark violet (plan §8). */
+  --bone-bg: #140e22;
+  --bone-surface: #211936;
+  --bone-text: #f2ecff;
+  --bone-muted: #c4b8e2;
+  --bone-accent: #c9a2ff;
+  --bone-accent-text: #1b0f2e;
+  --bone-danger: #ff9eaa;
+  --bone-ok: #a0e4c1;
+  --bone-focus: #ffe08a;
+  --bone-border: #7a68a3;
+  --bone-radius: 14px;
+  --bone-font: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+.bone-root {
+  background: var(--bone-bg);
+  color: var(--bone-text);
+  font-family: var(--bone-font);
+  line-height: 1.5;
+  padding: 1.5rem;
+}
+.bone-root a { color: var(--bone-accent); }
+.bone-root h1, .bone-root h2, .bone-root h3 { line-height: 1.2; }
+
+.bone-card,
+.bone-panel {
+  background: var(--bone-surface);
+  border: 1px solid var(--bone-border);
+  border-radius: var(--bone-radius);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+.bone-muted { color: var(--bone-muted); }
+
+.bone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--bone-accent);
+  border-radius: 999px;
+  color: var(--bone-text);
+  background: var(--bone-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bone-button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--bone-radius);
+  border: 1px solid var(--bone-border);
+  background: var(--bone-surface);
+  color: var(--bone-text);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+.bone-button[data-variant="primary"] { background: var(--bone-accent); color: var(--bone-accent-text); border-color: var(--bone-accent); }
+.bone-button[data-variant="danger"] { color: var(--bone-danger); border-color: var(--bone-danger); }
+.bone-button:hover:not(:disabled) { transform: translateY(-1px); }
+.bone-button:disabled { cursor: not-allowed; opacity: 0.7; }
+
+.bone-root :focus-visible,
+.bone-button:focus-visible,
+.bone-input:focus-visible {
+  outline: 3px solid var(--bone-focus);
+  outline-offset: 2px;
+}
+
+.bone-input {
+  font: inherit;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--bone-radius);
+  border: 1px solid var(--bone-border);
+  background: var(--bone-bg);
+  color: var(--bone-text);
+}
+.bone-label { display: block; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+.bone-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+.bone-state { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border-radius: var(--bone-radius); border: 1px dashed var(--bone-border); }
+.bone-state[data-state="error"] { color: var(--bone-danger); border-color: var(--bone-danger); }
+.bone-state[data-state="empty"] { color: var(--bone-muted); }
+.bone-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--bone-border);
+  border-top-color: var(--bone-accent);
+  animation: bone-spin 900ms linear infinite;
+}
+@keyframes bone-spin { to { transform: rotate(360deg); } }
+
+.bone-diff { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.bone-diff li { padding: 0 0.5rem; white-space: pre-wrap; }
+.bone-diff [data-op="del"] { color: var(--bone-danger); }
+.bone-diff [data-op="add"] { color: var(--bone-ok); }
+.bone-diff [data-op="same"] { color: var(--bone-muted); }
+
+.bone-progress { list-style: none; margin: 0; padding: 0; }
+.bone-progress li { display: flex; gap: 0.5rem; padding: 0.2rem 0; }
+.bone-progress [data-status="done"] { color: var(--bone-ok); }
+.bone-progress [data-status="running"] { color: var(--bone-accent); }
+.bone-progress [data-status="failed"] { color: var(--bone-danger); }
+.bone-progress [data-status="pending"] { color: var(--bone-muted); }
+
+.bone-citations { margin: 0; padding-left: 1.25rem; }
+.bone-citations blockquote { margin: 0.25rem 0 0; color: var(--bone-muted); border-left: 2px solid var(--bone-border); padding-left: 0.5rem; }
+
+.bone-dashboard { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.bone-metric { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.bone-flag { color: var(--bone-danger); font-weight: 600; }
+.bone-ok { color: var(--bone-ok); font-weight: 600; }
+.bone-dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0; }
+.bone-dl dt { color: var(--bone-muted); }
+.bone-dl dd { margin: 0; }
+
+/* Reduced motion (WCAG 2.2 2.3.3, ui.md): no spinning, sliding or lifting at all. */
+@media (prefers-reduced-motion: reduce) {
+  .bone-root *,
+  .bone-root *::before,
+  .bone-root *::after,
+  .bone-spinner,
+  .bone-button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Text for screen readers only. */
+.bone-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

@@ -1,5 +1,6 @@
 // Whether the prompt token estimate has been checked against real counts (D-71). The smoke test
 // writes fixtures/token-counts.json; P1-5 reads it; /bones shows this status from Phase 3.
+import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -8,7 +9,8 @@ import { assemble } from "./assemble.ts";
 import { TOKEN_CORPUS, type CorpusPrompt } from "./fixtures/token-corpus.ts";
 import type { Segment } from "./types.ts";
 
-export const TOKEN_COUNTS_FILE = fileURLToPath(new URL("./fixtures/token-counts.json", import.meta.url));
+// A path join, not new URL(<literal>, import.meta.url), which Next.js bundlers would treat as an asset.
+export const TOKEN_COUNTS_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "token-counts.json");
 
 const Entry = z.strictObject({
   corpus_id: z.string(),
