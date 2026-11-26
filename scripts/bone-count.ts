@@ -19,10 +19,15 @@ function packageRow(root: string, relDir: string): Row {
 
 const root = repoRootFrom(import.meta.url);
 const skeleton = packageRow(root, "packages/skeleton");
-const apps = fs
-  .readdirSync(path.join(root, "apps"), { withFileTypes: true })
-  .filter((d) => d.isDirectory())
-  .map((d) => packageRow(root, `apps/${d.name}`));
+// Apps under apps/ and example apps under examples/ (D-96).
+const apps = ["apps", "examples"].flatMap((top) =>
+  fs.existsSync(path.join(root, top))
+    ? fs
+        .readdirSync(path.join(root, top), { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => packageRow(root, `${top}/${d.name}`))
+    : [],
+);
 
 const table = renderTable(skeleton, apps);
 const readmePath = path.join(root, "README.md");

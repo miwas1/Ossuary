@@ -21,7 +21,8 @@
     "db:migrate": "pnpm --filter @ossuary/skeleton db:migrate",
     "db:generate": "pnpm --filter @ossuary/skeleton db:generate",
     "spike:voice": "tsx scripts/voice-spike-server.ts",
-    "evals:check": "tsx scripts/check-eval-tasks.ts"
+    "evals:check": "tsx scripts/check-eval-tasks.ts",
+    "create-ossuary": "tsx packages/create-ossuary/src/index.ts"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

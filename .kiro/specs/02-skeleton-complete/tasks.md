@@ -61,38 +61,38 @@ Ground rules for every task:
   - [x] 5.3 Give Echo `evals/eval.config.ts`, a fake that writes topic-aware epitaphs, 10 `core` tasks and 5 `safety` tasks. Run `pnpm eval --app echo --set core --k 3` and record its output in `docs/kiro-log.md`.
     - _Requirements: 9.6, 14.8_
 
-- [ ] 6. MCP
-  - [ ] 6.1 Write `mcp/keys.ts` (key parsing and constant-time match) and `mcp/rate-limit.ts` (the atomic counter). Test two handlers sharing one PGlite against one limit.
+- [x] 6. MCP
+  - [x] 6.1 Write `mcp/keys.ts` (key parsing and constant-time match) and `mcp/rate-limit.ts` (the atomic counter). Test two handlers sharing one PGlite against one limit.
     - _Requirements: 16.1 to 16.4_
-  - [ ] 6.2 Write `mcp/skills.ts` (`parseSkill`, `loadSkills`) with tests for each rejection.
+  - [x] 6.2 Write `mcp/skills.ts` (`parseSkill`, `loadSkills`) with tests for each rejection.
     - _Requirements: 17.1 to 17.3_
-  - [ ] 6.3 Write `mcp/handler.ts` (`createMcpHandler`): the four Standard tools, App tools, Skills as resources, workspace scoping, idempotency, redaction, output validation and audit. Test on PGlite through web `Request` objects.
+  - [x] 6.3 Write `mcp/handler.ts` (`createMcpHandler`): the four Standard tools, App tools, Skills as resources, workspace scoping, idempotency, redaction, output validation and audit. Test on PGlite through web `Request` objects.
     - _Requirements: 15.1 to 15.9, 16.5, 16.6, 17.4_
-  - [ ] 6.4 Property test 12: every MCP tool output matches its schema and holds no secret from the environment.
+  - [x] 6.4 Property test 12: every MCP tool output matches its schema and holds no secret from the environment.
     - _Requirements: 16.7_
 
-- [ ] 7. UI kit and dashboard
-  - [ ] 7.1 Write `ui/costumes.css` with the crypt and seance tokens, kit styles and the reduced-motion block. Add a test that parses the file and checks every contrast pair of Requirement 19.2 and the reduced-motion rule.
+- [x] 7. UI kit and dashboard
+  - [x] 7.1 Write `ui/costumes.css` with the crypt and seance tokens, kit styles and the reduced-motion block. Add a test that parses the file and checks every contrast pair of Requirement 19.2 and the reduced-motion rule.
     - _Requirements: 19.1 to 19.3_
-  - [ ] 7.2 Write the eight components, `StateNotice` and `diffLines`, and the `./ui` entry. Add render tests for each component's marker, labels and states, and a test that the UI entry imports only `react` and local files.
+  - [x] 7.2 Write the eight components, `StateNotice` and `diffLines`, and the `./ui` entry. Add render tests for each component's marker, labels and states, and a test that the UI entry imports only `react` and local files.
     - _Requirements: 1.3, 18.1 to 18.9_
-  - [ ] 7.3 Write `trace/dashboard.ts` (`dashboardData`) and `ui/bones-dashboard.tsx` with the calibration panel. Test the query on PGlite after an eval run and a task.
+  - [x] 7.3 Write `trace/dashboard.ts` (`dashboardData`) and `ui/bones-dashboard.tsx` with the calibration panel. Test the query on PGlite after an eval run and a task.
     - _Requirements: 20.1 to 20.4_
-  - [ ] 7.4 Write `src/app-server.ts` (`createAppServer`) and fill `index.ts` and the `exports` map. Update the public-entry test and `repo.test.ts`.
+  - [x] 7.4 Write `src/app-server.ts` (`createAppServer`) and fill `index.ts` and the `exports` map. Update the public-entry test and `repo.test.ts`.
     - _Requirements: 1.1, 1.2, 21.1, 21.2_
 
-- [ ] 8. Echo shell
-  - [ ] 8.1 Turn Echo into a Next.js app: `next.config.ts`, the layout with the costume attribute, the home page, `/kit`, `/bones`, `/api/mcp`, `/api/health`, `src/server.ts`, the `count_words` App tool, the `epitaph-style` Skill, and `interfaces` in `product.yaml`. Keep the `task` CLI working.
+- [x] 8. Echo shell
+  - [x] 8.1 Turn Echo into a Next.js app: `next.config.ts`, the layout with the costume attribute, the home page, `/kit`, `/bones`, `/api/mcp`, `/api/health`, `src/server.ts`, the `count_words` App tool, the `epitaph-style` Skill, and `interfaces` in `product.yaml`. Keep the `task` CLI working.
     - _Requirements: 21.3, 21.4_
-  - [ ] 8.2 Write the MCP client test (SDK client over Streamable HTTP with a handler-backed `fetch`) and the `/kit` render test.
+  - [x] 8.2 Write the MCP client test (SDK client over Streamable HTTP with a handler-backed `fetch`) and the `/kit` render test.
     - _Requirements: 15.10, 21.5_
-  - [ ] 8.3 Start `pnpm --filter echo dev`, then curl `/api/health`, `/kit` and `/bones` and an unauthenticated `/api/mcp`. Record the results in `docs/kiro-log.md`.
+  - [x] 8.3 Start `pnpm --filter echo dev`, then curl `/api/health`, `/kit` and `/bones` and an unauthenticated `/api/mcp`. Record the results in `docs/kiro-log.md`.
     - _Requirements: 21.2 to 21.4, 16.2_
 
-- [ ] 9. create-ossuary and the power
-  - [ ] 9.1 Write `packages/create-ossuary/src/scaffold.ts` and `templates.ts` (GEN and EXT), and `src/index.ts` (argv and writer). Add the root `create-ossuary` script and `examples/*` to the workspace. Make the boundary lint and bone count cover `examples/`. Test the file map, THREATS.md for R2, the Dockerfile and the refusals.
+- [x] 9. create-ossuary and the power
+  - [x] 9.1 Write `packages/create-ossuary/src/scaffold.ts` and `templates.ts` (GEN and EXT), and `src/index.ts` (argv and writer). Add the root `create-ossuary` script and `examples/*` to the workspace. Make the boundary lint and bone count cover `examples/`. Test the file map, THREATS.md for R2, the Dockerfile and the refusals.
     - _Requirements: 1.5, 22.1 to 22.8_
-  - [ ] 9.2 Write `power/plugin.json`, `power/mcp.json`, `power/README.md` and the two Skills, and add repo tests for them.
+  - [x] 9.2 Write `power/plugin.json`, `power/mcp.json`, `power/README.md` and the two Skills, and add repo tests for them.
     - _Requirements: 23.1 to 23.4_
 
 - [ ] 10. Epitaph proof

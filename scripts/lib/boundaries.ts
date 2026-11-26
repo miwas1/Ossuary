@@ -127,7 +127,7 @@ export interface CheckContext {
 /** Check one file. `file` is a repo-relative POSIX path. */
 export function checkFile(file: string, text: string, ctx: CheckContext): Violation[] {
   const violations: Violation[] = [];
-  const inApp = /^apps\/[^/]+\//.test(file);
+  const inApp = /^(apps|examples)\/[^/]+\//.test(file); // examples/ apps follow the same rule (D-96)
   for (const { specifier, line } of findImports(file, text)) {
     const pkg = packageName(specifier);
     if (pkg) {

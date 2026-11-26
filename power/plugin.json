@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ossuary",
+  "version": "0.1.0",
+  "description": "Raise AI apps on the Ossuary skeleton, with evals, guardrails, cost tracking and MCP built in",
+  "author": { "name": "miwas1" },
+  "keywords": ["ossuary", "skeleton", "new ai app", "raise a body", "create-ossuary", "evals", "guardrails", "product code"],
+  "license": "MIT",
+  "repository": "https://github.com/miwas1/Ossuary"
+}

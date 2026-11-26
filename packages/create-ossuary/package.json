@@ -2,18 +2,25 @@
   "name": "create-ossuary",
   "version": "0.0.0",
   "private": true,
-  "description": "Creates a new Ossuary app from a product code (Phase 6, stretch)",
+  "description": "Raises a new Ossuary app from a product code: pnpm create-ossuary <name> --code <code> (D-95)",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "yaml": "catalog:"
+  },
+  "bin": {
+    "create-ossuary": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ossuary/skeleton": "workspace:*"
   }
 }

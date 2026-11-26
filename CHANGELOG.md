@@ -21,3 +21,14 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: the eval runner arrives in Phase 2. Echo was exercised with a fake provider against PGlite and PostgreSQL.
 - Cost change: the PostgreSQL Echo run reported $0.000504 at fake prices. Live vendor cost is unmeasured because `.env` has no vendor keys. Echo's per-task cap is $0.02 and its workspace cap is $0.50 per day.
 - Harness components removed: none.
+
+### 2026-11-27 (02-skeleton-complete: Phases 2, 3 and 6)
+- What changed:
+  - Harness: action steps now go through the approval gate (`waiting` until a person decides, `stopped` with a refusal when rejected or forbidden). Tasks carry a one-way taint, `ctx.tools` hides privileged tools while tainted, every completed output passes the prohibited-content filter, and actions, approvals and quarantine write audit events with the actor and the person acted for. D-54 is superseded by D-85.
+  - Gateway: a tainted task's call that offers a privileged tool is refused before any reservation (D-84).
+  - New skeleton modules: `guard`, `evals` (runner, graders, release check, `pnpm eval`), `mcp` (stateless Streamable HTTP, four standard tools, keys, database rate limit, Skills), `ui` (the kit, the Bones dashboard, `costumes.css`) and `createAppServer`. Migration 0002 adds the new columns and `bones.rate_limits`.
+  - Echo: now a Next.js shell (`/api/mcp`, `/api/health`, `/bones`, `/kit`), with 10 core and 5 safety eval tasks, the `count_words` MCP tool and the `epitaph-style` Skill. Its fake writes epitaphs that name their subject.
+  - `packages/create-ossuary`, `power/`, and `examples/epitaph` raised with the CLI.
+- Eval deltas: first eval runs. On `provider=fake` (not counted toward release), Echo core at k=3 scored pass@1 1.000, pass^3 1.000 and cost per success $0.000509 at fake prices, and Echo safety had 0 failures out of 5. No live run, because `.env` has no vendor key.
+- Cost change: none at runtime for existing calls. Rubric grading adds one judge call per graded trial, reported separately as grader cost.
+- Harness components removed: the D-54 "no action steps" rejection.
