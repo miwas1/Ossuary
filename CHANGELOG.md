@@ -52,3 +52,10 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: evals not run. Exhume has no eval tasks yet (spec 04, group 3).
 - Cost change: none yet. `max_spend_usd` is 0.25 per comparison and the workspace cap is 2.50 a day, set as starting values. No live run has measured them.
 - Harness components removed: none.
+### 2026-11-26 (05-seance: spec and scaffold)
+- What changed:
+  - Added `apps/seance/routing.yaml`: `respond` (live turns, with `max_retry_wait_ms: 0`) and the guard classifier on the small tier (Haiku 5.5); `plan` on the mid tier (Sonnet 5.5); `scorecard` on the mid tier with `role: judge`; and the question-bank steps (`bank_write` mid, `bank_solve` small, `bank_recheck` mid). Added the Skill `apps/seance/skills/seance-style/SKILL.md` (tone for under-18 students, original questions, no personal details).
+  - `apps/seance/product.yaml` uses the `models` block from D-140 (Anthropic, tiers small and mid) and a provisional `release.threshold` of 0.5 (D-43, D-144). Enforcement of the block is spec 05, group 2. No change under `packages/skeleton/src/harness/`.
+- Eval deltas: evals not run. Séance has no eval tasks yet (spec 05, group 10).
+- Cost change: none yet. `max_spend_usd` is 0.30 per session and the workspace cap is 2.00 a day, set as starting values with no live run behind them.
+- Harness components removed: none.

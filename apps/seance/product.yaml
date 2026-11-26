@@ -1,0 +1,36 @@
+# Séance: a WAEC (SSCE) and JAMB (UTME) practice examiner. The student answers aloud or by typing, and ends with a
+# scorecard that cites the syllabus topic for every question. Brief: docs/seance.md. Spec: .kiro/specs/05-seance/.
+id: seance
+name: Séance
+code: CNV-A0-R2
+users: "WAEC and JAMB candidates, many of them under 18, practising Mathematics and Biology aloud or by typing, with no account and no personal details"
+market: [NG]
+north_star: "Practice sessions that end with a scorecard the student found fair, with mastery rising on weak topics"
+# The pricing unit is one practice session. Metering shows on the dashboard only.
+pricing: { model: per_unit, unit: session, currency: USD }
+routing: ./routing.yaml
+evals: { dir: ./evals, core_set: core }
+# Per turn (the step and time limits restart each turn); tokens and spend add up across the session (D-135).
+# Starting values: tune after the first live run. 3 sessions per workspace per day is the demo cap; check in
+# spec 05, group 9 that max_tasks_per_workspace_per_day counts sessions and only sessions.
+limits:
+  max_steps: 12
+  max_tokens: 300000
+  max_seconds: 60
+  max_spend_usd: 0.30
+  max_workspace_spend_usd_per_day: 2.00
+  max_tasks_per_workspace_per_day: 3
+# A0 has no numeric default bar, so a provisional one is required (D-43). It is deliberately low: raise it
+# (raising is always allowed, D-44) after the first real-model baseline run. Do not lower it.
+release: { threshold: 0.5 }
+# Claude only (docs/seance.md, D-140). Vendors and tiers, never model IDs: those stay in models.yaml (MODEL-07).
+# Tier small is Haiku 5.5 and tier mid is Sonnet 5.5; each falls back to the other. The OpenAI adapter stays in
+# the skeleton for other apps and never serves a Séance call.
+models:
+  vendors: [anthropic]
+  tiers: [small, mid]
+  fallback: other-allowed-tier
+# The app tools (list_subjects, get_topics, practice_quiz, get_scorecard) are added here with their
+# implementations in spec 05, group 8 (the loader rejects a declared tool with no implementation).
+interfaces: { mcp: { path: /api/mcp, tools: [] }, skills: [seance-style] }
+costume: seance

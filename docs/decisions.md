@@ -629,6 +629,16 @@ All approved under the autonomy rule in `product.md`.
 ### D-142 Ranking puts incomplete suppliers last
 - Decision: the ranking key is (complete first, landed cost, supplier ID), so a supplier with a not-quoted charge never looks cheapest. Supplier IDs come from file hashes, not text.
 
+## Phase 5: 05-seance
+### D-143 Séance is the WAEC and JAMB practice examiner
+- Decision: `docs/seance.md` replaces the interview coach in plan §8; where they differ, the brief wins.
+### D-144 Séance stays R2 because it is practice only
+- Decision: the framework lists education among its R3 areas, but Séance has no accounts, names, schools or ages, shares no result with anyone, and feeds nothing into admission, placement, grading or certification. It also takes no action (A0). Any feature that breaks one of these (a login, a teacher view, a shareable scorecard, a leaderboard, a graded mock) moves the code to R3. `apps/seance/THREATS.md` carries the justification, and a repo test (spec 05, group 11) guards it.
+- Provisional threshold: `release.threshold` is 0.5 (D-43); raise it after the first real-model baseline, never lower it (D-44).
+- Models: same `models` block as Exhume (D-140), Claude only.
+### D-145 Séance was scaffolded from the EXT template and adapted
+- Decision: `create-ossuary` refuses CNV codes (only GEN and EXT are templated), so `apps/seance` was raised with `--root` on a temporary folder from the EXT template and copied over the stub (the stub's `evals/tasks/` folder can't be deleted, D-27). Its `app.ts`, fake, server, test, layout and page were then replaced by a realtime-split version. No seed eval tasks were copied. Teaching `create-ossuary` the CNV pattern is not part of spec 05.
+
 ## Forward notes for later phases
 
 - Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).

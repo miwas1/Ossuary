@@ -1,0 +1,21 @@
+# Each step's tier, effort and thinking (MODEL-02, MODEL-04). Claude only: tier small is Haiku 5.5 and tier mid is
+# Sonnet 5.5 (models.yaml), and product.yaml's models block makes each the other's fallback. Thinking is off where
+# the model allows it (D-102). Fixed by docs/seance.md, so no step moves tier without an eval-backed decision.
+# Spec: .kiro/specs/05-seance/design.md.
+steps:
+  # The live turn: reacts to the answer and asks the next question, streamed. It also grades short answers
+  # against the key (a second, non-streamed call on this same entry). max_retry_wait_ms 0 means a rate limit
+  # goes straight to the fallback (D-70): a voice turn cannot wait.
+  respond: { tier: small, effort: low, thinking: off, timeout_ms: 6000, max_output_tokens: 300, max_retry_wait_ms: 0, thinking_tokens: 1024 }
+  # The background planner: reads the transcript and mastery and chooses the next verified question and how to
+  # approach it. The student never waits on it (HAR-09).
+  plan: { tier: mid, effort: medium, thinking: off, timeout_ms: 30000, max_output_tokens: 500, thinking_tokens: 2048 }
+  # The scorecard, written after the session. role: judge keeps it off the model that ran the turns (HAR-02, P5-4).
+  scorecard: { tier: mid, effort: medium, role: judge, thinking: off, timeout_ms: 60000, max_output_tokens: 3000, thinking_tokens: 2048 }
+  # The question-bank pipeline (CLI, offline): Sonnet writes and revises, Haiku solves without seeing the key.
+  bank_write: { tier: mid, effort: medium, thinking: off, timeout_ms: 60000, max_output_tokens: 1500, thinking_tokens: 2048 }
+  bank_solve: { tier: small, effort: medium, thinking: off, timeout_ms: 30000, max_output_tokens: 800, thinking_tokens: 1024 }
+  # Eval only: Sonnet re-checks a sample of bank questions against their syllabus topic.
+  bank_recheck: { tier: mid, effort: low, thinking: off, timeout_ms: 30000, max_output_tokens: 400, thinking_tokens: 2048 }
+  # The guard classifier (input and output moderation for this age group, and crisis detection as a second net).
+  guard: { tier: small, effort: low, thinking: off, timeout_ms: 4000, max_output_tokens: 100, max_retry_wait_ms: 0, thinking_tokens: 1024 }
