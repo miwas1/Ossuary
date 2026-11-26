@@ -7,6 +7,7 @@ import {
   BudgetExceeded,
   DemoModeOnlyError,
   GatewayError,
+  GuardError,
   JudgeConflictError,
   PriceMissingError,
   PromptTooLongError,
@@ -66,6 +67,8 @@ export interface ScopeOptions {
   budget: ChargeBudget;
   /** Model IDs this step may not be served by (the judge exclusion, Requirement 19.7). */
   exclude?: ReadonlySet<string>;
+  /** The task's taint and its privileged tool names: a tainted call may not offer those tools (SEC-02, D-84). */
+  guard?: { tainted(): boolean; privileged: ReadonlySet<string> };
 }
 
 export interface CallResult<T> {
@@ -314,6 +317,10 @@ export function createGateway(opts: GatewayOptions): Gateway {
         const entry = s.routing.steps[step];
         if (!entry) throw new GatewayError(`step "${step}" has no entry in routing.yaml`);
         if (!isModelStep(entry)) throw new GatewayError(`step "${step}" is a code step and can't call a model (HAR-06)`);
+        if (s.guard?.tainted()) {
+          const offered = (req.tools ?? []).filter((t) => s.guard!.privileged.has(t.name)).map((t) => t.name);
+          if (offered.length > 0) throw new GuardError(`the task is tainted, so privileged tools can't be offered to a model: ${offered.join(", ")} (SEC-02)`);
+        }
         const segments = assemble(req as CallRequest<unknown>);
         const jsonSchema = req.schema ? (z.toJSONSchema(req.schema) as Record<string, unknown>) : undefined;
         const first = await run(step, entry, segments, jsonSchema);

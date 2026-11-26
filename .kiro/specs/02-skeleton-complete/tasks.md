@@ -15,28 +15,28 @@ Ground rules for every task:
   - [x] 1.1 Write `requirements.md`, `design.md` and this file. Record D-81 to D-99 in `docs/decisions.md`, mark D-54 superseded, and add the open questions (MCP servers, power install, `thresholds.yaml` for Echo and Epitaph, publishing `create-ossuary`).
     - _Requirements: 25.3, all_
 
-- [ ] 2. Dependencies, schema and types
-  - [ ] 2.1 Add `@modelcontextprotocol/sdk`, `react` and `react-dom` (exact versions) to the skeleton, with `@types/react` and `@types/react-dom` as dev dependencies. Add `next`, `react` and `react-dom` to Echo. Set `jsx: react-jsx` and `*.tsx` includes in the skeleton's `tsconfig.json`.
+- [x] 2. Dependencies, schema and types
+  - [x] 2.1 Add `@modelcontextprotocol/sdk`, `react` and `react-dom` (exact versions) to the skeleton, with `@types/react` and `@types/react-dom` as dev dependencies. Add `next`, `react` and `react-dom` to Echo. Set `jsx: react-jsx` and `*.tsx` includes in the skeleton's `tsconfig.json`.
     - _Requirements: 1.4, 15.1_
-  - [ ] 2.2 Extend `src/db/schema.ts` with the Requirement 8.2 columns and `bones.rate_limits`, then run `pnpm db:generate` for migration 0002. Extend `migrate.test.ts` to check that 0000 and 0001 are unchanged and that every new column exists.
+  - [x] 2.2 Extend `src/db/schema.ts` with the Requirement 8.2 columns and `bones.rate_limits`, then run `pnpm db:generate` for migration 0002. Extend `migrate.test.ts` to check that 0000 and 0001 are unchanged and that every new column exists.
     - _Requirements: 8.1, 8.2, 8.3_
-  - [ ] 2.3 Add `GuardError` and `EvalConfigError` to `src/errors.ts`. Add `interfaces.mcp.rate_limit_per_minute` to the product schema. Add the guard fields to `RunContext` and `Step` (`reversible`, `external`, `propose`, `undo`). Add `tainted` and `taintSources` to `TaskState` as optional fields.
+  - [x] 2.3 Add `GuardError` and `EvalConfigError` to `src/errors.ts`. Add `interfaces.mcp.rate_limit_per_minute` to the product schema. Add the guard fields to `RunContext` and `Step` (`reversible`, `external`, `propose`, `undo`). Add `tainted` and `taintSources` to `TaskState` as optional fields.
     - _Requirements: 2.1, 5.1, 16.3_
 
-- [ ] 3. Guard: pure parts and properties
-  - [ ] 3.1 Write `guard/injection.ts` (`scanForInjection`) and `guard/filter.ts` (`filterOutput`), with unit tests for every pattern family and for clean text.
+- [x] 3. Guard: pure parts and properties
+  - [x] 3.1 Write `guard/injection.ts` (`scanForInjection`) and `guard/filter.ts` (`filterOutput`), with unit tests for every pattern family and for clean text.
     - _Requirements: 3.5, 3.6, 7.1, 7.4_
-  - [ ] 3.2 Write `guard/tools.ts` (the registry: validation, visibility while tainted) and the taint check in `ScopedGateway.call`. Unit-test hidden tools, input validation and a refused call that reserves nothing.
+  - [x] 3.2 Write `guard/tools.ts` (the registry: validation, visibility while tainted) and the taint check in `ScopedGateway.call`. Unit-test hidden tools, input validation and a refused call that reserves nothing.
     - _Requirements: 4.1 to 4.5_
-  - [ ] 3.3 Write `guard/audit.ts` and `guard/approval.ts` (`approvalRule`, `requireApproval`, `decideApproval`). Unit-test each rule row and a double decision.
+  - [x] 3.3 Write `guard/audit.ts` and `guard/approval.ts` (`approvalRule`, `requireApproval`, `decideApproval`). Unit-test each rule row and a double decision.
     - _Requirements: 5.3 to 5.7, 6.1, 6.2_
-  - [ ] 3.4 Write `guard/quarantine.ts`. Unit-test the taint set before the call, no tools sent, signals merged, the delimiters, a schema failure that leaves the task tainted, and the audit row.
+  - [x] 3.4 Write `guard/quarantine.ts`. Unit-test the taint set before the call, no tools sent, signals merged, the delimiters, a schema failure that leaves the task tainted, and the audit row.
     - _Requirements: 3.1 to 3.7, 2.2_
-  - [ ] 3.5 Wire the guard into the harness: the `ctx` getters, `taint`, `tools` and `approve`; the action step flow; `waiting` and `stopped` with a refusal; the output filter on completion; audit events with `actingFor`. In `defineApp`, remove the D-54 rejection, reject A0 action steps and reversible steps without `undo` under `auto-with-undo`, and accept `tools`. Unit-test resume after a decision, a rejection and a filtered output.
+  - [x] 3.5 Wire the guard into the harness: the `ctx` getters, `taint`, `tools` and `approve`; the action step flow; `waiting` and `stopped` with a refusal; the output filter on completion; audit events with `actingFor`. In `defineApp`, remove the D-54 rejection, reject A0 action steps and reversible steps without `undo` under `auto-with-undo`, and accept `tools`. Unit-test resume after a decision, a rejection and a filtered output.
     - _Requirements: 2.1 to 2.4, 5.2, 5.8 to 5.11, 6.3, 6.4, 7.2, 7.3_
-  - [ ] 3.6 Property test 3: a tainted context never offers a privileged tool to a model.
+  - [x] 3.6 Property test 3: a tainted context never offers a privileged tool to a model.
     - _Requirements: 4.6_
-  - [ ] 3.7 Property test 4: below A3, an irreversible action never runs without an approval record.
+  - [x] 3.7 Property test 4: below A3, an irreversible action never runs without an approval record.
     - _Requirements: 5.12_
 
 - [ ] 4. Evals: pure parts and properties

@@ -35,6 +35,12 @@ export const OSSUARY = {
   budgetLimit: "ossuary.budget.limit",
   budgetUsed: "ossuary.budget.used",
   errorClass: "ossuary.error.class",
+  guardTainted: "ossuary.guard.tainted",
+  guardTaintSource: "ossuary.guard.taint_source",
+  guardSignals: "ossuary.guard.injection_signals",
+  guardFiltered: "ossuary.guard.filtered",
+  approvalStatus: "ossuary.approval.status",
+  refusal: "ossuary.refusal",
 } as const;
 
 export const OPERATION = { workflow: "invoke_workflow", chat: "chat" } as const;

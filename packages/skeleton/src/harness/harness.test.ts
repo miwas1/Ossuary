@@ -30,7 +30,10 @@ describe("defineApp (Requirement 16)", () => {
     expect(() => defineApp({ dir: tempApp({ code: "MON-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(PatternNotBuiltError);
     expect(() => defineApp({ dir: tempApp({ code: "GEN-A1-R1", routing: geRouting }), pattern: pipeline([]), models })).toThrow(/uses the generate-evaluate pattern/);
     const action: Step<number, number> = { name: "post", kind: "action", run: async (x) => x };
-    expect(() => defineApp({ dir: tempApp({ code: "EXT-A1-R1", routing: geRouting }), pattern: pipeline([action]), models })).toThrow(/Phase 2 approval gate/);
+    // D-54 is superseded by D-85: an action step must declare reversible, and A0 apps take no actions.
+    expect(() => defineApp({ dir: tempApp({ code: "EXT-A1-R1", routing: geRouting }), pattern: pipeline([action]), models })).toThrow(/must declare reversible/);
+    expect(() => defineApp({ dir: tempApp({ code: "EXT-A0-R1", routing: geRouting, release: 0.5 }), pattern: pipeline([{ ...action, reversible: true }]), models })).toThrow(/A0 products take no actions/);
+    expect(() => defineApp({ dir: tempApp({ code: "EXT-A2-R1", routing: geRouting }), pattern: pipeline([{ ...action, reversible: true }]), models })).toThrow(/needs an undo/);
     const model: Step<number, number> = { name: "extract", kind: "model", run: async (x) => x };
     expect(() => defineApp({ dir: tempApp({ code: "EXT-A1-R1", routing: geRouting }), pattern: pipeline([model]), models })).toThrow(ManifestError);
     expect(() => defineApp({ dir: tempApp({ code: "EXT-A1-R1", routing: geRouting }), pattern: pipeline([code("generate", (x) => x)]), models })).toThrow(/cannot use a model entry/);

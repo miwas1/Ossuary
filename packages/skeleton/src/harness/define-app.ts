@@ -5,12 +5,17 @@ import { ManifestError, PatternNotBuiltError } from "../errors.ts";
 import { loadProduct, type LoadedProduct } from "../manifest/load.ts";
 import { ARCHETYPES } from "../manifest/policy.ts";
 import { isModelStep } from "../manifest/schemas.ts";
+import { checkTools, type ToolDef } from "../guard/tools.ts";
 import { runTask, type RunTaskOptions, type TaskResult } from "./run-task.ts";
 import type { Pattern, Step } from "./types.ts";
 
 export interface AppDefinition<P extends Pattern = Pattern> extends Readonly<LoadedProduct> {
   readonly id: string;
   readonly pattern: P;
+  /** Tools steps may offer a model through ctx.tools (SEC-02). */
+  readonly tools: readonly ToolDef<never, unknown>[];
+  /** App terms the output filter adds to the prohibited-content list (SEC-08). */
+  readonly filterTerms: readonly string[];
   runTask<O = unknown>(opts: RunTaskOptions): Promise<TaskResult<O>>;
 }
 
@@ -18,7 +23,14 @@ function stepsOf(p: Pattern): Step<never, unknown>[] {
   return p.kind === "pipeline" ? [...p.steps] : [p.generate as Step<never, unknown>, p.evaluate as Step<never, unknown>];
 }
 
-export function defineApp<P extends Pattern>(opts: { dir: string | URL; pattern: P; models?: unknown }): AppDefinition<P> {
+export function defineApp<P extends Pattern>(opts: {
+  dir: string | URL;
+  pattern: P;
+  models?: unknown;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  tools?: readonly ToolDef<any, unknown>[];
+  filterTerms?: readonly string[];
+}): AppDefinition<P> {
   const dir = opts.dir instanceof URL ? fileURLToPath(opts.dir) : opts.dir;
   const loaded = loadProduct(dir, opts.models === undefined ? {} : { models: opts.models });
   const { policy, routing } = loaded;
@@ -33,8 +45,17 @@ export function defineApp<P extends Pattern>(opts: { dir: string | URL; pattern:
   }
 
   for (const step of stepsOf(opts.pattern)) {
-    if (step.kind === "action") throw new PatternNotBuiltError(policy.pattern, `action step "${step.name}" needs the Phase 2 approval gate (D-54)`);
     const entry = routing.steps[step.name];
+    if (step.kind === "action") {
+      const at = `pattern.${step.name}`;
+      if (policy.autonomy === "A0") throw new ManifestError(label, [{ path: at, message: `${policy.code} is A0: A0 products take no actions, so action step "${step.name}" is not allowed (framework §3.2)` }]);
+      if (typeof step.reversible !== "boolean") throw new ManifestError(label, [{ path: at, message: `action step "${step.name}" must declare reversible: true or false (HAR-08)` }]);
+      if (step.reversible && !step.external && policy.approval.reversible === "auto-with-undo" && !step.undo) {
+        throw new ManifestError(label, [{ path: at, message: `reversible action "${step.name}" runs with undo under ${policy.autonomy}, so it needs an undo() (UX-05)` }]);
+      }
+      if (entry && isModelStep(entry)) throw new ManifestError(label, [{ path: `routing.steps.${step.name}`, message: `action step "${step.name}" cannot use a model entry` }]);
+      continue;
+    }
     if (step.kind === "model" && (!entry || !isModelStep(entry))) {
       throw new ManifestError(label, [{ path: `routing.steps.${step.name}`, message: `model step "${step.name}" needs a model entry in routing.yaml` }]);
     }
@@ -67,10 +88,14 @@ export function defineApp<P extends Pattern>(opts: { dir: string | URL; pattern:
     }
   }
 
+  const tools = [...(opts.tools ?? [])] as ToolDef<never, unknown>[];
+  checkTools(tools, label);
   const app: AppDefinition<P> = {
     ...loaded,
     id: loaded.product.id,
     pattern: opts.pattern,
+    tools,
+    filterTerms: [...(opts.filterTerms ?? [])],
     runTask: <O>(o: RunTaskOptions) => runTask<O>(app, o),
   };
   return Object.freeze(app);
