@@ -1,0 +1,153 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@silverpine-trading.example",
+    "phone": "+000 555 0172"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 284,27 | CNY"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 284,27 | CNY"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 284,27 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "284,27",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 284,27 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 35.061,36 | CNY"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 35.061,36 | CNY"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 35.061,36 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "35.061,36",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 35.061,36 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "2.916,69",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight | 2.916,69"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "680,56",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance | 680,56"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "38",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 38"
+  },
+  "validUntil": {
+    "text": "21/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 21/12/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

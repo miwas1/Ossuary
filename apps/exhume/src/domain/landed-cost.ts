@@ -9,7 +9,9 @@ import type { Tables } from "./schemas.ts";
 export type DutyCharge =
   | { state: "computed"; kobo: number; rateBp: number; asOf: string }
   | { state: "included"; by: string }
-  | { state: "no_rate"; category: string };
+  | { state: "no_rate"; category: string }
+  /** The category that sets the rate isn't verified (M6): the duty is unknown, never a guess. */
+  | { state: "unverified"; category: string };
 
 export interface LandedLine {
   index: number;
@@ -32,7 +34,7 @@ export interface LandedCost {
   /** The sum of every quoted, included and computed part. Not-quoted parts are not in it. */
   totalKobo: number;
   complete: boolean;
-  /** What is missing, in words: "freight", "duty rate for gadgets", "line 2: no FX rate for USD". */
+  /** What is missing, in our own words (never text from the quote): "freight", "line 2: no FX rate for USD". */
   missing: string[];
 }
 
@@ -41,9 +43,10 @@ const koboOf = (c: Charge): number => (c.state === "quoted" ? c.kobo : 0);
 export function landedCost(q: NormQuote, tables: Tables): LandedCost {
   const missing: string[] = [...q.issues];
   q.lines.forEach((l) => l.issues.forEach((i) => missing.push(`line ${l.index + 1}: ${i}`)));
-  if (q.freight.state === "not_quoted") missing.push("freight");
-  if (q.insurance.state === "not_quoted") missing.push("insurance");
-  q.other.forEach((o) => o.kobo === null && missing.push(`charge "${o.name}"`));
+  for (const k of ["freight", "insurance"] as const) {
+    if (q[k].state === "not_quoted") missing.push(k);
+    if (q[k].state === "unverified") missing.push(`${k} not verified`);
+  }
 
   const goods = q.lines.map((l) => l.goodsKobo ?? 0);
   const freightShares = allocate(koboOf(q.freight), goods);
@@ -53,11 +56,14 @@ export function landedCost(q: NormQuote, tables: Tables): LandedCost {
     const is = insuranceShares[i] ?? 0;
     let duty: DutyCharge;
     if (q.duty === "included") duty = { state: "included", by: q.incoterm ?? "incoterm" };
-    else {
+    else if (!l.categoryVerified) {
+      duty = { state: "unverified", category: l.category };
+      missing.push(`line ${l.index + 1}: duty category not verified`);
+    } else {
       const row = tables.duty.find((d) => d.category === l.category);
       if (!row) {
         duty = { state: "no_rate", category: l.category };
-        missing.push(`duty rate for "${l.category}"`);
+        missing.push(`line ${l.index + 1}: no duty rate for its category`);
       } else {
         const customsValue = (l.goodsKobo ?? 0) + fs + is;
         duty = { state: "computed", kobo: Number(roundDiv(BigInt(customsValue) * BigInt(row.rateBp), 10_000n)), rateBp: row.rateBp, asOf: row.asOf };

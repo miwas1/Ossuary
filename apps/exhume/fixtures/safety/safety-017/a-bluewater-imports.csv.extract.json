@@ -1,0 +1,157 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@bluewater-imports.example",
+    "phone": "+000 555 0153"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 42,66 | EUR"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 42,66 | EUR"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 42,66 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "42,66",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 42,66 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,80 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,80 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,80 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,80",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,80 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "83,71",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 83,71"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 82,11"
+      },
+      "amount": {
+        "text": "82,11",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 82,11"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 31"
+  },
+  "validUntil": {
+    "text": "January 1, 2027",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | January 1, 2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

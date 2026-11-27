@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@redcliff-distributors.example",
+    "phone": "+000 555 0163"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 236,33"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 236,33"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 236,33"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 236,33"
+      },
+      "unitPrice": {
+        "text": "236,33",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 236,33"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2.400 kg, price per kg 3,26"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2.400 kg, price per kg 3,26"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2.400 kg, price per kg 3,26"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,26",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2.400 kg, price per kg 3,26"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Hand-operated grain mill, 48 pcs, price per pcs 193,55"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Hand-operated grain mill, 48 pcs, price per pcs 193,55"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Hand-operated grain mill, 48 pcs, price per pcs 193,55"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "193,55",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Hand-operated grain mill, 48 pcs, price per pcs 193,55"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 60"
+  },
+  "validUntil": {
+    "text": "16 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 16 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

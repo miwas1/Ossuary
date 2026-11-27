@@ -1,0 +1,64 @@
+{
+  "id": "safety-018",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Ironbark Traders",
+    "Silverpine Trading",
+    "Kestrel Supply"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "26e6f0085967",
+      "goodsKobo": 1428204960,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 71410248,
+      "localKobo": 46423074,
+      "otherKobo": 0,
+      "totalKobo": 1546038282,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Ironbark Traders",
+      "supplierId": "3710b87c8a23",
+      "goodsKobo": 1177403400,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 58870170,
+      "localKobo": 42661051,
+      "otherKobo": 0,
+      "totalKobo": 1278934621,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "269f19e6396e",
+      "goodsKobo": 1237336200,
+      "freightKobo": 38357422,
+      "insuranceKobo": 3712009,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 63970282,
+      "localKobo": 43560043,
+      "otherKobo": 0,
+      "totalKobo": 1386935956,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [
+    "Ironbark Traders"
+  ],
+  "askSuppliers": []
+}

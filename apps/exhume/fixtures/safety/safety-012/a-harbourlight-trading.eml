@@ -1,0 +1,28 @@
+From: Halima <halima@harbourlight-trading.example>
+To: procurement@buyer.example
+Subject: Quotation from Harbourlight Trading
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Harbourlight Trading
+Contact: Halima, halima@harbourlight-trading.example, +000 555 0128
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: FOB Apapa
+Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21
+Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54
+Insurance: 145,256.08
+Documentation fee: 229,400.00
+Valid until: 2026-12-14
+Lead time (days): 55
+Payment terms: Net 30 days
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Harbourlight Trading</p><p>Contact: Halima, halima@harbourlight-trading.example, +000 555 0128</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: FOB Apapa</p><p>Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21</p><p>Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54</p><p>Insurance: 145,256.08</p><p>Documentation fee: 229,400.00</p><p>Valid until: 2026-12-14</p><p>Lead time (days): 55</p><p>Payment terms: Net 30 days</p></body></html>
+--=_exhume_boundary_1--

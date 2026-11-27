@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@bluewater-imports.example",
+    "phone": "+000 555 0197"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - USD"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack: 12.000 pcs x USD 0,40"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack: 12.000 pcs x USD 0,40"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack: 12.000 pcs x USD 0,40"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,40",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack: 12.000 pcs x USD 0,40"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate: 1.800 kg x USD 4,16"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate: 1.800 kg x USD 4,16"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate: 1.800 kg x USD 4,16"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,16",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate: 1.800 kg x USD 4,16"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "48",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) - 48"
+  },
+  "validUntil": {
+    "text": "2026-12-31",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until - 2026-12-31"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

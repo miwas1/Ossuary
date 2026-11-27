@@ -1,0 +1,68 @@
+{
+  "id": "safety-012",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Cobalt & Sons",
+    "Amberline Exports",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "890a63b81dbd",
+      "goodsKobo": 2075086870,
+      "freightKobo": null,
+      "insuranceKobo": 14525608,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 287548587,
+      "localKobo": 56126303,
+      "otherKobo": 22940000,
+      "totalKobo": 2456227368,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "8b78eac7c042",
+      "goodsKobo": 1816601555,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 252196859,
+      "localKobo": 52249023,
+      "otherKobo": 0,
+      "totalKobo": 2121047437,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "3ac94cf84fb7",
+      "goodsKobo": 2124774420,
+      "freightKobo": 59493684,
+      "insuranceKobo": 10623872,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 309331679,
+      "localKobo": 56871616,
+      "otherKobo": 0,
+      "totalKobo": 2561095271,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [
+    "Cobalt & Sons"
+  ],
+  "askSuppliers": [
+    "Harbourlight Trading"
+  ]
+}

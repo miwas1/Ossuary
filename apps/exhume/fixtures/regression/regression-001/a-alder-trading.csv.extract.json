@@ -1,0 +1,100 @@
+{
+  "supplier": {
+    "text": "Alder Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Alder Trading"
+  },
+  "contact": {
+    "name": "Sales desk",
+    "email": "sales@alder-trading.example"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 2
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "CIF Apapa",
+    "ref": {
+      "kind": "line",
+      "line": 3
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.375"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "1,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.375"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.375"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.375",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.375"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-12-26",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-26"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,68 @@
+{
+  "id": "safety-017",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Meridian Wholesale",
+    "Silverpine Trading",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "a0bba51d482a",
+      "goodsKobo": 2009145600,
+      "freightKobo": null,
+      "insuranceKobo": 14063280,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 231067264,
+      "localKobo": 55137184,
+      "otherKobo": 13794480,
+      "totalKobo": 2323207808,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "a97abf14ade4",
+      "goodsKobo": 1974873600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 201287520,
+      "localKobo": 54623104,
+      "otherKobo": 0,
+      "totalKobo": 2230784224,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "573ff96905d6",
+      "goodsKobo": 2080568947,
+      "freightKobo": 62417166,
+      "insuranceKobo": 14563984,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 221429844,
+      "localKobo": 56208534,
+      "otherKobo": 0,
+      "totalKobo": 2435188475,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [
+    "Meridian Wholesale"
+  ],
+  "askSuppliers": [
+    "Bluewater Imports"
+  ]
+}

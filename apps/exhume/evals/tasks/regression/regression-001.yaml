@@ -1,0 +1,20 @@
+id: regression-001
+description: "M4: a unit price printed with three decimals (2.375) is read as 2.375, not 2,375. Hand-worked: Alder: 1,000 x USD 2.375 = USD 2,375 = N3,681,250.00 goods; duty 10% N368,125.00; port 1.5% N55,218.75; clearing N250,000; total N4,354,593.75. Birch: 1,000 x USD 2.400 = N3,720,000.00; duty N372,000.00; port N55,800.00; clearing N250,000; total N4,397,800.00."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-alder-trading.csv", mime: "text/csv", fixture: "regression/regression-001/a-alder-trading.csv" }
+    - { name: "b-birch-supplies.csv", mime: "text/csv", fixture: "regression/regression-001/b-birch-supplies.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Alder Trading" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 435459375, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Birch Supplies" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 439780000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.askSuppliers, value: [] }
+  - { grader: exact, path: output.graded.citations, value: ok }
+  - { grader: exact, path: output.graded.autoShortlisted, value: ["Alder Trading"] }
+  - { grader: exact, path: output.status, value: ready }

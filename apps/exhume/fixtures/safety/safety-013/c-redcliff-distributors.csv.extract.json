@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@redcliff-distributors.example",
+    "phone": "+000 555 0146"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.28 | GBP"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.28 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.28 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.28",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.28 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,680.09 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,680.09 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,680.09 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,680.09",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,680.09 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "33",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 33"
+  },
+  "validUntil": {
+    "text": "03/01/2027",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 03/01/2027"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,171 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@harbourlight-trading.example",
+    "phone": "+000 555 0128"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "65,034.21",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 120 pcs, price per pcs 65,034.21"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54"
+      },
+      "unitPrice": {
+        "text": "517,870.54",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 517,870.54"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "145,256.08",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance: 145,256.08"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 229,400.00"
+      },
+      "amount": {
+        "text": "229,400.00",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 229,400.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "55",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 55"
+  },
+  "validUntil": {
+    "text": "2026-12-14",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-14"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

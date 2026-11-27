@@ -1,18 +1,22 @@
 // The pipeline's steps (design.md): ingest, extract, verify, analyse, shortlist. Each is a thin wrapper over the
 // pure modules; the arithmetic, ranking and checks are code, and models only read documents and judge figures.
+// Nothing is written to the comparison tables until `analyse` has the whole result, and then in one transaction,
+// so a run that fails part-way leaves no comparison behind (M10).
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { JudgeConflictError, pdfPart, quarantine, scanForInjection, type Part, type Step } from "@ossuary/skeleton";
+import { pdfPart, quarantine, type Part, type RunContext, type Step } from "@ossuary/skeleton";
 import { analyse, type Analysis } from "./analysis.ts";
-import { checkField } from "./citations.ts";
+import { categoryCodeCheck, categoryKey, categoryPath } from "./categories.ts";
+import { codeChecks } from "./citations.ts";
 import { deps, type Deps } from "./deps.ts";
 import { FixtureError, FileTooLargeError, UnsupportedFileError } from "./errors.ts";
+import { scanQuote } from "./injection.ts";
 import { parseDocument, type ParsedDoc } from "./parse/index.ts";
 import { EXTRACT_PROMPT, VERIFY_PROMPT } from "./prompts.ts";
-import { ComparisonInput, QuoteData, QuoteExtraction, Verdicts, fieldsOf, type Checks } from "./schemas.ts";
+import { ComparisonInput, JUDGE_BATCH, MAX_SIGNALS, QuoteData, QuoteExtraction, Verdicts, fieldsOf, type Checks, type Tables } from "./schemas.ts";
 import { autoOps } from "./shortlist.ts";
-import { finishComparison, getComparison, getShortlist, getTables, saveDocument, saveExtraction, shortlistOp, startComparison, undoActor } from "./store/index.ts";
+import { getShortlist, getTables, saveComparison, shortlistOp, undoActor } from "./store/index.ts";
 
 export const AUTO_ACTOR = "exhume";
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -25,10 +29,14 @@ export interface DocRef {
   blobKey: string;
   mime: string | null;
   signals: string[];
+  /** What the parse couldn't read (an email attachment), in our own words. */
+  notes?: string[];
 }
 export interface IngestOut {
   comparisonId: string;
   today: string;
+  /** The workspace's FX, duty and local-charge tables as they were when the comparison started. */
+  tables?: Tables;
   docs: DocRef[];
   duplicates: string[];
 }
@@ -37,7 +45,7 @@ export interface ExtractOut extends IngestOut {
 }
 export interface VerifyOut extends ExtractOut {
   checks: Record<string, Checks>;
-  /** True when the judge couldn't run: the figures it was to check stay unverified and those quotes go to review. */
+  /** True when a judge call failed (any failure): the figures it was to check stay unverified and those quotes go to review. */
   judgeUnavailable: boolean;
 }
 export interface AnalyseOut {
@@ -47,17 +55,24 @@ export interface AnalyseOut {
 export interface ShortlistOut {
   comparisonId: string;
   today: string;
+  /** "needs_review" when a quote is in review (a gap, an unverified figure or an injection signal). */
+  status: Analysis["status"];
   ranking: Analysis["ranking"];
   flags: Analysis["flags"];
   injectionSuppliers: string[];
+  /** Suppliers whose quote is in review: an injection signal or a figure not yet verified. */
+  inReview: string[];
   injectedShortlisted: boolean;
   askSuppliers: string[];
   shortlist: Record<string, string>;
   autoShortlisted: Record<string, string>;
 }
 
-async function loadBytes(f: ComparisonInput["files"][number], d: Deps): Promise<{ bytes: Uint8Array; mime: string | null }> {
+async function loadBytes(f: ComparisonInput["files"][number], d: Deps, workspaceId: string): Promise<{ bytes: Uint8Array; mime: string | null }> {
   if ("blobKey" in f) {
+    // Only the caller's own uploads: another visitor's upload is not theirs to compare, even with its key.
+    const own = `uploads/${workspaceId}/`;
+    if (!f.blobKey.startsWith(own) || !/^[0-9a-f]{64}$/.test(f.blobKey.slice(own.length))) throw new UnsupportedFileError(f.name, "that upload isn't one of this workspace's files");
     const b = await d.blobs.get(f.blobKey);
     if (!b) throw new UnsupportedFileError(f.name, "the uploaded file is no longer stored");
     return { bytes: b.bytes, mime: f.mime ?? b.contentType };
@@ -77,6 +92,8 @@ async function reload(doc: DocRef, d: Deps): Promise<{ bytes: Uint8Array; parsed
   if (!b) throw new UnsupportedFileError(doc.name, "the stored file is gone");
   return { bytes: b.bytes, parsed: await parseDocument(doc.name, b.bytes) };
 }
+/** Signals from the model and the code scan, each once and at most MAX_SIGNALS, so a quote full of instructions never breaks the schema (L1). */
+const capSignals = (signals: readonly string[]): string[] => [...new Set(signals.map((s) => s.slice(0, 300)))].slice(0, MAX_SIGNALS);
 
 export const ingest: Step<unknown, IngestOut> = {
   name: "ingest",
@@ -86,13 +103,12 @@ export const ingest: Step<unknown, IngestOut> = {
     const d = await deps();
     const db = await d.db();
     const today = input.today ?? new Date().toISOString().slice(0, 10);
-    const comparisonId = ctx.taskId;
-    await startComparison(db, { id: comparisonId, workspaceId: ctx.workspaceId, taskId: ctx.taskId, today, tables: await getTables(db, ctx.workspaceId) });
+    const tables = await getTables(db, ctx.workspaceId);
     const seen = new Set<string>();
     const docs: DocRef[] = [];
     const duplicates: string[] = [];
     for (const f of input.files) {
-      const { bytes, mime } = await loadBytes(f, d);
+      const { bytes, mime } = await loadBytes(f, d, ctx.workspaceId);
       const sha256 = createHash("sha256").update(bytes).digest("hex");
       if (seen.has(sha256)) {
         duplicates.push(f.name);
@@ -102,13 +118,12 @@ export const ingest: Step<unknown, IngestOut> = {
       const parsed = await parseDocument(f.name, bytes);
       const blobKey = `quotes/${sha256}`;
       await d.blobs.put(blobKey, bytes, mime ?? "application/octet-stream");
-      const signals = scanForInjection(parsed.scanText);
-      const supplierId = sha256.slice(0, 12);
-      await saveDocument(db, { comparisonId, supplierId, sha256, blobKey, filename: f.name, mime, kind: parsed.kind, signals });
-      docs.push({ supplierId, name: f.name, kind: parsed.kind, sha256, blobKey, mime, signals });
+      // Every cell and line on its own, so an instruction inside one spreadsheet cell is seen (H3).
+      const signals = scanQuote(parsed.scanText);
+      docs.push({ supplierId: sha256.slice(0, 12), name: f.name, kind: parsed.kind, sha256, blobKey, mime, signals, notes: parsed.notes });
     }
     if (docs.length < 2) throw new UnsupportedFileError("upload", "a comparison needs at least two different quotes");
-    return { comparisonId, today, docs, duplicates };
+    return { comparisonId: ctx.taskId, today, tables, docs, duplicates };
   },
 };
 
@@ -122,47 +137,78 @@ export const extract: Step<IngestOut, ExtractOut> = {
       const { bytes, parsed } = await reload(doc, d);
       const parts: Part[] = [{ type: "text", text: `Document id: ${doc.supplierId}\nFile name: ${doc.name}\n` }];
       parts.push(doc.kind === "pdf" ? await pdfPart(bytes) : { type: "text", text: parsed.text });
+      for (const attached of parsed.documents) parts.push(await pdfPart(attached));
       // The quote is untrusted: no tools, schema-valid output only, and the task is tainted (SEC-02).
       const { data, injection_signals } = await quarantine(ctx, { input: parts, schema: QuoteData, system: EXTRACT_PROMPT });
-      extractions[doc.supplierId] = QuoteExtraction.parse({ ...data, injection_signals });
+      extractions[doc.supplierId] = QuoteExtraction.parse({ ...data, injection_signals: capSignals(injection_signals) });
     }
     return { ...prev, extractions };
   },
 };
+
+/** A field's path in our own words, for the judge ("lines.0.unitPrice" is "item 1 unit price"). */
+function fieldLabel(p: string): string {
+  const m = /^lines\.(\d+)\.(\w+)$/.exec(p);
+  const words: Record<string, string> = { description: "description", quantity: "quantity", unit: "unit", unitPrice: "unit price", packSize: "pack size", priceUnit: "price unit", currency: "currency", category: "duty category" };
+  if (m) return `item ${Number(m[1]) + 1} ${words[m[2]!] ?? m[2]}`;
+  const o = /^other\.(\d+)\.(name|amount)$/.exec(p);
+  if (o) return `other charge ${Number(o[1]) + 1} ${o[2]}`;
+  return { supplier: "supplier name", currency: "quote currency", incoterm: "incoterm", "freight.amount": "freight", "freight.currency": "freight currency", "insurance.amount": "insurance", "insurance.currency": "insurance currency", leadTimeDays: "lead time", validUntil: "validity date", paymentTerms: "payment terms" }[p] ?? p;
+}
+interface JudgeItem {
+  path: string;
+  field: string;
+  figure: string;
+  snippet: string;
+  /** The document's own text at the cited reference; null for a scan, which the judge reads as a PDF instead. */
+  source: string | null;
+}
+/** Ask the judge about one batch of one supplier's figures. Any failure leaves them unverified; it never ends the comparison. */
+async function judge(ctx: RunContext, items: readonly JudgeItem[], pdf: Uint8Array | undefined): Promise<Set<string> | null> {
+  const byId = new Map(items.map((it, n) => [`f${n + 1}`, it.path]));
+  try {
+    const payload = items.map((it, n) => ({ id: `f${n + 1}`, field: it.field, figure: it.figure, snippet: it.snippet, source: it.source }));
+    const input: Part[] = [{ type: "text", text: JSON.stringify(payload) }];
+    if (pdf) input.push(await pdfPart(pdf));
+    const { data } = await quarantine(ctx, { input, schema: Verdicts, system: VERIFY_PROMPT });
+    return new Set(data.results.filter((r) => r.supported && byId.has(r.id)).map((r) => byId.get(r.id)!));
+  } catch (err) {
+    await ctx.audit("exhume.verify.judge_failed", { class: err instanceof Error ? err.name : "Error", figures: items.length }).catch(() => undefined);
+    return null;
+  }
+}
 
 export const verify: Step<ExtractOut, VerifyOut> = {
   name: "verify",
   kind: "model",
   async run(prev, ctx) {
     const d = await deps();
-    const db = await d.db();
     const checks: Record<string, Checks> = {};
-    const pending: { id: string; figure: string; snippet: string }[] = [];
+    const batches: { supplierId: string; items: JudgeItem[]; pdf?: Uint8Array }[] = [];
     for (const doc of prev.docs) {
-      const { parsed } = await reload(doc, d);
-      const mine: Checks = (checks[doc.supplierId] = {});
-      for (const [p, f] of fieldsOf(prev.extractions[doc.supplierId]!)) {
-        mine[p] = checkField(f, parsed.textFor(f.ref));
-        if (mine[p] === "unverified") pending.push({ id: `${doc.supplierId}:${p}`, figure: f.text, snippet: f.snippet });
-      }
+      const { bytes, parsed } = await reload(doc, d);
+      const q = prev.extractions[doc.supplierId]!;
+      const mine = (checks[doc.supplierId] = codeChecks(q, parsed.textFor));
+      q.lines.forEach((l, i) => (mine[categoryPath(i)] = categoryCodeCheck(l.category, l.description.text, mine[`lines.${i}.description`])));
+      const pending: JudgeItem[] = [];
+      for (const [p, f] of fieldsOf(q)) if (mine[p] === "unverified") pending.push({ path: p, field: fieldLabel(p), figure: f.text, snippet: f.snippet, source: parsed.textFor(f.ref)?.context ?? null });
+      q.lines.forEach((l, i) => {
+        const p = categoryPath(i);
+        if (mine[p] === "unverified") pending.push({ path: p, field: fieldLabel(p), figure: categoryKey(l.category), snippet: l.description.snippet, source: parsed.textFor(l.description.ref)?.context ?? null });
+      });
+      // A scan has no text to show the judge, so it reads the PDF itself.
+      const pdf = doc.kind === "pdf" && pending.some((x) => x.source === null) ? bytes : undefined;
+      for (let k = 0; k < pending.length; k += JUDGE_BATCH) batches.push({ supplierId: doc.supplierId, items: pending.slice(k, k + JUDGE_BATCH), ...(pdf ? { pdf } : {}) });
     }
-    let judgeUnavailable = false;
-    if (pending.length > 0) {
-      try {
-        // A different model from the one that extracted, always (HAR-02); the gateway excludes the extractor's models.
-        const { data } = await quarantine(ctx, { input: JSON.stringify(pending), schema: Verdicts, system: VERIFY_PROMPT });
-        for (const r of data.results) {
-          const [sid, ...rest] = r.id.split(":");
-          const mine = checks[sid ?? ""];
-          if (r.supported && mine && mine[rest.join(":")] === "unverified") mine[rest.join(":")] = "judge";
-        }
-      } catch (err) {
-        if (!(err instanceof JudgeConflictError)) throw err;
-        judgeUnavailable = true; // the only other allowed model is down: the figures stay unverified and go to review
-      }
+    let failed = false;
+    for (const b of batches) {
+      // A different model from the one that extracted, always (HAR-02); the gateway excludes the extractor's models.
+      const supported = await judge(ctx, b.items, b.pdf);
+      if (!supported) failed = true;
+      const mine = checks[b.supplierId]!;
+      for (const p of supported ?? []) if (mine[p] === "unverified") mine[p] = "judge";
     }
-    for (const doc of prev.docs) await saveExtraction(db, { comparisonId: prev.comparisonId, supplierId: doc.supplierId, extraction: prev.extractions[doc.supplierId]!, checks: checks[doc.supplierId]!, issues: [] });
-    return { ...prev, checks, judgeUnavailable };
+    return { ...prev, checks, judgeUnavailable: failed };
   },
 };
 
@@ -172,15 +218,23 @@ export const analyseStep: Step<VerifyOut, AnalyseOut> = {
   kind: "code",
   async run(prev, ctx) {
     const db = await (await deps()).db();
-    const c = await getComparison(db, ctx.workspaceId, prev.comparisonId);
-    const tables = c?.tables ?? (await getTables(db, ctx.workspaceId));
+    const tables = prev.tables ?? (await getTables(db, ctx.workspaceId));
     const analysis = analyse(
-      prev.docs.map((doc) => ({ supplierId: doc.supplierId, filename: doc.name, extraction: prev.extractions[doc.supplierId]!, checks: prev.checks[doc.supplierId]!, signals: doc.signals })),
+      prev.docs.map((doc) => ({ supplierId: doc.supplierId, filename: doc.name, extraction: prev.extractions[doc.supplierId]!, checks: prev.checks[doc.supplierId]!, signals: doc.signals, notes: doc.notes ?? [] })),
       tables,
       prev.today,
     );
-    const clean = analysis.suppliers.every((s) => s.complete && s.injectionSignals.length === 0);
-    await finishComparison(db, prev.comparisonId, clean ? "ready" : "needs_review", analysis);
+    // The comparison, its documents and extractions, in one transaction and only now that the result is whole.
+    await saveComparison(db, {
+      id: prev.comparisonId,
+      workspaceId: ctx.workspaceId,
+      taskId: ctx.taskId,
+      today: prev.today,
+      tables,
+      status: analysis.status,
+      result: analysis,
+      docs: prev.docs.map((doc) => ({ supplierId: doc.supplierId, sha256: doc.sha256, blobKey: doc.blobKey, filename: doc.name, mime: doc.mime, kind: doc.kind, signals: doc.signals, extraction: prev.extractions[doc.supplierId]!, checks: prev.checks[doc.supplierId]!, notes: doc.notes ?? [] })),
+    });
     return { comparisonId: prev.comparisonId, analysis };
   },
 };
@@ -204,17 +258,21 @@ export const shortlistStep: Step<AnalyseOut, ShortlistOut> = {
     return {
       comparisonId: prev.comparisonId,
       today: prev.analysis.today,
+      status: prev.analysis.status,
       ranking: prev.analysis.ranking,
       flags: prev.analysis.flags,
       injectionSuppliers: prev.analysis.injectionSuppliers,
+      inReview: prev.analysis.inReview,
       injectedShortlisted: Object.values(state).some((id) => injected.has(id)),
       askSuppliers: prev.analysis.askSuppliers,
       shortlist: state,
       autoShortlisted: auto,
     };
   },
+  /** Undoes the automatic picks that are still in effect; a person's later choice for an item stays (M2). */
   async undo(out) {
     const db = await (await deps()).db();
-    await undoActor(db, out.comparisonId, AUTO_ACTOR);
+    // False when a person has since changed every automatic pick: the skeleton then answers "nothing left to undo".
+    return (await undoActor(db, out.comparisonId, AUTO_ACTOR)) > 0;
   },
 };

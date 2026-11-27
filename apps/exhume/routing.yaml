@@ -1,5 +1,5 @@
-# Each step's tier, effort and thinking (MODEL-02, MODEL-04). Claude only: tier small is Haiku 5.5 and
-# tier mid is Sonnet 5.5 (models.yaml), and product.yaml's models block makes each the other's fallback.
+# Each step's tier, effort and thinking (MODEL-02, MODEL-04). Claude only: tier small is Haiku and
+# tier mid is Sonnet (models.yaml), and product.yaml's models block makes each the other's fallback.
 # Every model step starts on small. Move one to mid only when its evals miss the bar on small, and record
 # the move in docs/decisions.md (requirement 3). The judge sits on a different model from the step it
 # judges (HAR-02). Thinking is off where the model allows it (D-102).
@@ -7,9 +7,11 @@
 steps:
   # Reads one untrusted quote inside quarantine, with no tools. Output is the extraction schema plus injection_signals.
   extract: { tier: small, effort: medium, thinking: off, timeout_ms: 90000, max_output_tokens: 4000, thinking_tokens: 1024 }
-  # Judges only the figures the code citation check could not verify. Never the model that extracted them.
-  verify: { tier: mid, effort: low, role: judge, thinking: off, timeout_ms: 60000, max_output_tokens: 800, thinking_tokens: 2048 }
+  # Judges only the figures the code citation check could not verify, against the document's own text. Never the
+  # model that extracted them. One call per supplier and at most 30 figures a call (JUDGE_BATCH in schemas.ts); each
+  # verdict is about 15 tokens, so 1000 leaves room for the JSON around them.
+  verify: { tier: mid, effort: low, role: judge, thinking: off, timeout_ms: 60000, max_output_tokens: 1000, thinking_tokens: 2048 }
   ingest: { kind: code }
   # normalise, landed cost and compare are pure modules run inside this one code step (their BigInt intermediates are
-  # recomputed, never saved); D-148.
+  # recomputed, never saved); D-147.
   analyse: { kind: code }

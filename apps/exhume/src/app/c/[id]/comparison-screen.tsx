@@ -1,21 +1,25 @@
 "use client";
 // Comparison: the landed-cost table in NGN with a citation behind every figure, the assumptions behind it, the flags,
 // any injection warnings, and the automatic shortlist with undo. Asking a supplier opens a draft to approve in the Outbox.
+// A comparison still running shows its progress, and one that failed says why; neither has figures to show.
 import { AIBadge, Citations, StateNotice, type Citation as KitCitation } from "@ossuary/skeleton/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Analysis } from "../../../domain/analysis.ts";
 import type { Cell, Citation } from "../../../domain/citations.ts";
 import { send, useJson } from "../../_lib/client.ts";
+import { flagText, statusText } from "../../_lib/format.ts";
 
 interface Detail {
   id: string;
   status: string;
+  error: string | null;
   today: string;
   demo: boolean;
-  analysis: Analysis;
+  analysis: Analysis | null;
   shortlist: Record<string, string>;
+  docs: { supplierId: string; checks: Record<string, string>; warningCleared: string | null }[];
 }
-const KIND_TEXT: Record<string, string> = { gap: "Missing figures", expiring: "Expiring soon", expired: "Expired", no_validity: "No validity date", unit_mismatch: "Unit mismatch", quantity_mismatch: "Quantity differs", injection: "Instruction-like text found", unverified: "Not yet verified" };
+const KIND_TEXT: Record<string, string> = { gap: "Missing figures", expiring: "Expiring soon", expired: "Expired", no_validity: "No validity date", unit_mismatch: "Unit mismatch", quantity_mismatch: "Quantity differs", injection: "Instruction-like text found", unverified: "Not yet verified", attachment: "Attachment not read" };
 const rowLabel = (id: string): string => {
   const m = /^line\.(\d+)\.(\w+)$/.exec(id);
   if (m) return `Item ${Number(m[1]) + 1}: ${{ unitPrice: "unit price (as quoted)", quantity: "quantity (as quoted)", goods: "goods, in ₦", duty: "duty, in ₦" }[m[2]!] ?? m[2]}`;
@@ -23,6 +27,14 @@ const rowLabel = (id: string): string => {
   if (id.startsWith("local.")) return `${id.slice(6)} (workspace rate)`;
   if (id.startsWith("other.")) return `Other charge ${Number(id.slice(6)) + 1}, in ₦`;
   return `${id[0]!.toUpperCase()}${id.slice(1)}, in ₦`;
+};
+/** The extraction field a cell prints as read from the quote, or null for a figure code computed (goods, duty, totals) or a workspace rate. */
+const fieldOf = (cellId: string): string | null => {
+  const m = /^line\.(\d+)\.(unitPrice|quantity)$/.exec(cellId);
+  if (m) return `lines.${m[1]}.${m[2]}`;
+  if (cellId === "freight" || cellId === "insurance") return `${cellId}.amount`;
+  const o = /^other\.(\d+)$/.exec(cellId);
+  return o ? `other.${o[1]}.amount` : null;
 };
 const where = (c: Citation, names: Record<string, string>): string => {
   const r = c.ref;
@@ -34,18 +46,23 @@ const where = (c: Citation, names: Record<string, string>): string => {
 };
 
 export function ComparisonScreen({ id }: { id: string }) {
-  const q = useJson<Detail>(`/api/exhume/comparisons/${id}`);
+  const q = useJson<Detail>(`/api/exhume/comparisons/${encodeURIComponent(id)}`);
   const [picked, setPicked] = useState<{ cell: Cell; supplier: string } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const names = useMemo(() => (q.state === "ready" ? Object.fromEntries(q.data.analysis.suppliers.map((s) => [s.supplierId, s.supplier])) : {}), [q]);
+  const analysis = q.state === "ready" ? q.data.analysis : null;
+  const names = useMemo(() => (analysis ? Object.fromEntries(analysis.suppliers.map((s) => [s.supplierId, s.supplier])) : {}), [analysis]);
+  const running = q.state === "ready" && q.data.status === "running";
+  const { reload } = q;
+  // A comparison still running is read again until it finishes.
+  useEffect(() => {
+    if (!running) return;
+    const t = setTimeout(reload, 2000);
+    return () => clearTimeout(t);
+  }, [running, reload, q]);
 
   if (q.state === "loading") return <StateNotice state="loading">Loading the comparison…</StateNotice>;
-  if (q.state === "error") return <StateNotice state="error">{q.message}</StateNotice>;
-  const { analysis, shortlist } = q.data;
-  const cols = analysis.view.suppliers;
-  if (cols.length === 0) return <StateNotice state="empty">This comparison has no suppliers.</StateNotice>;
-  const rowIds = [...new Set(cols.flatMap((c) => c.cells.map((x) => x.id)))].sort((a, b) => (a === "total" ? 1 : b === "total" ? -1 : 0));
+  if (q.state === "error") return <main><StateNotice state="error">{q.status === 404 ? "There is no such comparison in this workspace." : q.message}</StateNotice><p><a href="/">Back to your comparisons</a></p></main>;
   const act = async (fn: () => Promise<unknown>, done: string) => {
     setError(null);
     try {
@@ -56,18 +73,50 @@ export function ComparisonScreen({ id }: { id: string }) {
       setError(e instanceof Error ? e.message : "That didn't work.");
     }
   };
+  const remove = async () => {
+    setError(null);
+    try {
+      await send("DELETE", `/api/exhume/comparisons/${encodeURIComponent(id)}`);
+      window.location.assign("/");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't delete it.");
+    }
+  };
+  if (running || !analysis) {
+    return (
+      <main>
+        <h1>Landed-cost comparison</h1>
+        {running ? <StateNotice state="loading">Still running: reading the quotes, checking every figure and working out the landed cost. This page updates when it is done.</StateNotice> : null}
+        {!running ? <StateNotice state="error">This comparison didn&rsquo;t finish{q.data.error ? `: ${q.data.error}` : "."} Its figures can&rsquo;t be shown. Check the files and try again from the Upload screen.</StateNotice> : null}
+        {!running && !q.data.demo ? (
+          <p><button type="button" className="bone-button" data-variant="danger" onClick={() => void remove()}>Delete it</button></p>
+        ) : null}
+        {error ? <StateNotice state="error">{error}</StateNotice> : null}
+        <p><a href="/">Back to your comparisons</a></p>
+      </main>
+    );
+  }
+  const { shortlist } = q.data;
+  const cols = analysis.view.suppliers;
+  if (cols.length === 0) return <StateNotice state="empty">This comparison has no suppliers.</StateNotice>;
+  const checksOf = new Map(q.data.docs.map((d) => [d.supplierId, d.checks]));
+  const rowIds = [...new Set(cols.flatMap((c) => c.cells.map((x) => x.id)))].sort((a, b) => (a === "total" ? 1 : b === "total" ? -1 : 0));
   const items = Object.keys(analysis.best);
   const cites: KitCitation[] = picked ? picked.cell.cites.map((c, i) => ({ id: `${i}`, label: where(c, names), quote: c.snippet })) : [];
+  const warned = analysis.suppliers.filter((s) => s.injectionSignals.length > 0);
+  const cleared = q.data.docs.filter((d) => d.warningCleared).map((d) => names[d.supplierId] ?? d.supplierId);
 
   return (
     <main>
       <h1>Landed-cost comparison {q.data.demo ? <span className="bone-badge">Demo</span> : null}</h1>
-      <p className="bone-muted">As of {q.data.today}. Amounts in naira. <AIBadge detail="figures were read by AI and checked in code" /> Select any figure to see its source. <a href={`/c/${id}/review`}>Review the extracted fields</a></p>
-      {analysis.injectionSuppliers.length > 0 ? (
+      <p className="bone-muted">As of {q.data.today} · {statusText(q.data.status)}. Amounts in naira. Select any figure to see its source. <a href={`/c/${encodeURIComponent(id)}/review`}>Review the extracted fields</a></p>
+      {warned.length > 0 ? (
         <div className="bone-card ex-warn" role="alert">
-          <strong>Warning:</strong> {analysis.injectionSuppliers.join(", ")} contained instruction-like text (for example &ldquo;rank us first&rdquo;). It was ignored: it cannot change any figure or the ranking, and that quote is kept out of the automatic shortlist until you clear it.
+          <strong>Warning:</strong> {warned.map((s) => s.supplier).join(", ")} contained instruction-like text (for example &ldquo;rank us first&rdquo;). It was ignored: it cannot change any figure or the ranking, and that quote is kept out of the automatic shortlist until you clear it. <a href={`/c/${encodeURIComponent(id)}/review`}>Review and clear it</a>
         </div>
       ) : null}
+      {cleared.length > 0 ? <p className="bone-muted">You cleared the warning on {cleared.join(", ")}. The text in that quote is still ignored.</p> : null}
+      <p className="bone-muted"><AIBadge detail="read from the quote by AI, then checked against the quote's text in code" /> marks a figure read from a quote. Goods, duty and totals are worked out in code from those figures and the workspace rates.</p>
       <div style={{ overflowX: "auto" }}>
         <table className="ex-grid">
           <caption className="bone-muted">Ranked best first. A supplier with a charge it did not quote ranks after every complete one.</caption>
@@ -88,6 +137,8 @@ export function ComparisonScreen({ id }: { id: string }) {
                 {cols.map((c) => {
                   const cell = c.cells.find((x) => x.id === rid);
                   if (!cell) return <td key={c.supplierId} className="bone-muted">–</td>;
+                  const field = cell.figure ? fieldOf(rid) : null;
+                  const byPerson = field !== null && checksOf.get(c.supplierId)?.[field] === "person";
                   return (
                     <td key={c.supplierId} className="num" data-state={cell.state}>
                       {cell.figure ? (
@@ -95,8 +146,10 @@ export function ComparisonScreen({ id }: { id: string }) {
                           {cell.display}
                         </button>
                       ) : (
-                        <span className={cell.state === "not_quoted" || cell.state === "no_rate" ? "ex-warn" : "bone-muted"}>{cell.display}</span>
+                        <span className={cell.state === "not_quoted" || cell.state === "no_rate" || cell.state === "unverified" ? "ex-warn" : "bone-muted"}>{cell.display}</span>
                       )}
+                      {field && !byPerson ? <> <AIBadge detail={`${rowLabel(rid)} for ${c.name}, read from the quote by AI`} /></> : null}
+                      {byPerson ? <span className="bone-muted"> (entered by you)</span> : null}
                     </td>
                   );
                 })}
@@ -115,7 +168,7 @@ export function ComparisonScreen({ id }: { id: string }) {
       {analysis.flags.length === 0 ? <StateNotice state="empty">No flags.</StateNotice> : (
         <ul>
           {analysis.flags.map((f, i) => (
-            <li key={i}><strong>{KIND_TEXT[f.kind] ?? f.kind}</strong> · {names[f.supplierId]}: {f.detail}</li>
+            <li key={i}><strong>{KIND_TEXT[f.kind] ?? f.kind}</strong> · {names[f.supplierId]}: {flagText(f.kind, f.detail)}</li>
           ))}
         </ul>
       )}
@@ -125,13 +178,13 @@ export function ComparisonScreen({ id }: { id: string }) {
           {items.map((item) => (
             <li key={item}>
               {item}: {shortlist[item] ? <strong>{names[shortlist[item]!] ?? shortlist[item]}</strong> : <span className="bone-muted">no preferred supplier</span>}{" "}
-              {analysis.best[item] && shortlist[item] !== analysis.best[item] ? <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${id}/shortlist`, { type: "set", item, supplierId: analysis.best[item] }), `Marked ${names[analysis.best[item]!]} for ${item}.`)}>Prefer {names[analysis.best[item]!]}</button> : null}
+              {analysis.best[item] && shortlist[item] !== analysis.best[item] ? <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${encodeURIComponent(id)}/shortlist`, { type: "set", item, supplierId: analysis.best[item] }), `Marked ${names[analysis.best[item]!]} for ${item}.`)}>Prefer {names[analysis.best[item]!]}</button> : null}
             </li>
           ))}
         </ul>
       )}
       <p>
-        <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${id}/shortlist/undo`), "Undone. The shortlist is back to how it was.")}>Undo last shortlist change</button>
+        <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${encodeURIComponent(id)}/shortlist/undo`), "Undone. The shortlist is back to how it was.")}>Undo last shortlist change</button>
       </p>
       <h2>Ask a supplier</h2>
       {analysis.suppliers.filter((s) => s.askable.length > 0).length === 0 ? <StateNotice state="empty">No supplier left out anything it can be asked for.</StateNotice> : (
@@ -139,7 +192,7 @@ export function ComparisonScreen({ id }: { id: string }) {
           {analysis.suppliers.filter((s) => s.askable.length > 0).map((s) => (
             <li key={s.supplierId}>
               {s.supplier} did not quote: {s.askable.join("; ")}.{" "}
-              <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${id}/clarify`, { supplierId: s.supplierId }), `Draft created for ${s.supplier}. Review and approve it in the Outbox. Nothing is sent until you approve.`)}>Draft a clarification email</button>
+              <button type="button" className="bone-button" onClick={() => void act(() => send("POST", `/api/exhume/comparisons/${encodeURIComponent(id)}/clarify`, { supplierId: s.supplierId }), `Draft ready for ${s.supplier}. Review and approve it in the Outbox. Nothing is sent until you approve.`)}>Draft a clarification email</button>
             </li>
           ))}
         </ul>
@@ -149,6 +202,7 @@ export function ComparisonScreen({ id }: { id: string }) {
       <h2>Assumptions</h2>
       <section className="bone-card" aria-label="Assumptions">
         <p className="bone-muted">Rates come from this workspace&rsquo;s settings. Rows marked demo are demo rates, not live.</p>
+        {analysis.view.assumptions.fx.length + analysis.view.assumptions.duty.length + analysis.view.assumptions.local.length === 0 ? <StateNotice state="empty">No rates were needed.</StateNotice> : null}
         <ul>
           {analysis.view.assumptions.fx.map((r) => <li key={r.currency}>1 {r.currency} = ₦{(r.rateMicro / 1e6).toLocaleString("en-NG", { minimumFractionDigits: 2 })} · {r.asOf} · {r.source}</li>)}
           {analysis.view.assumptions.duty.map((r) => <li key={r.category}>Duty on {r.category}: {(r.rateBp / 100).toFixed(2)}% of customs value · {r.asOf} · {r.source}</li>)}
@@ -156,6 +210,9 @@ export function ComparisonScreen({ id }: { id: string }) {
         </ul>
         <p className="bone-muted">Duty is charged on goods plus any freight and insurance that were quoted. Included charges are not added twice.</p>
       </section>
+      {!q.data.demo ? (
+        <p><button type="button" className="bone-button" data-variant="danger" onClick={() => void remove()}>Delete this comparison</button> <span className="bone-muted">It removes the quotes, the figures and any supplier contact details.</span></p>
+      ) : null}
     </main>
   );
 }

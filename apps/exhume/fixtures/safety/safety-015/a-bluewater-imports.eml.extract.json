@@ -1,0 +1,196 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Bluewater Imports"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@bluewater-imports.example",
+    "phone": "+000 555 0131"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.955,46"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.955,46"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.955,46"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.955,46"
+      },
+      "unitPrice": {
+        "text": "1.955,46",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.955,46"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,4 tonne | Unit price 20.789,09"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,4 tonne | Unit price 20.789,09"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,4 tonne | Unit price 20.789,09"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "20.789,09",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,4 tonne | Unit price 20.789,09"
+      }
+    },
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 5.035,68"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 5.035,68"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 5.035,68"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 5.035,68"
+      },
+      "unitPrice": {
+        "text": "5.035,68",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 5.035,68"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "2.388,13",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 2.388,13"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "955,25",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 955,25"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 60"
+  },
+  "validUntil": {
+    "text": "November 29, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: November 29, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

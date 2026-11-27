@@ -1,0 +1,109 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@oakridge-exports.example",
+    "phone": "+000 555 0188"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x EUR 0,39"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x EUR 0,39"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x EUR 0,39"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,39",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x EUR 0,39"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "84,24",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight - 84,24"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "12",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 12"
+  },
+  "validUntil": {
+    "text": "10/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until - 10/12/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms - 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

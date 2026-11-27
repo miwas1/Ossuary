@@ -1,0 +1,116 @@
+{
+  "supplier": {
+    "text": "Gum Tree Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Gum Tree Exports"
+  },
+  "contact": {
+    "name": "Sales desk",
+    "email": "sales@gum-tree-exports.example"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 2
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "FOB Shenzhen",
+    "ref": {
+      "kind": "line",
+      "line": 3
+    },
+    "snippet": "Incoterm | FOB Shenzhen"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.00"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "1,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.00"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.00"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.00",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 2.00"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "HK$ 120.00",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight | HK$ 120.00"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "10.00",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 10.00"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-12-26",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-26"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

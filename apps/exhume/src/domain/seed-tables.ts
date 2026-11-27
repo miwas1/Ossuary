@@ -4,6 +4,8 @@ import type { Tables } from "./schemas.ts";
 
 export const DEMO_AS_OF = "2026-11-20";
 export const DEMO_SOURCE = "demo rates, not live";
+/** The date the synthetic quotes were written for (TODAY in scripts/quote-spec.ts): their validity dates count from it. */
+export const FIXTURE_TODAY = "2026-11-26";
 /** NGN per one major unit, times 10^6. */
 const FX: [string, number][] = [
   ["NGN", 1_000_000],

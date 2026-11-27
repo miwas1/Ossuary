@@ -1,0 +1,170 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Northfield Supply"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@northfield-supply.example",
+    "phone": "+000 555 0165"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 309,12 | USD"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 309,12 | USD"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 309,12 | USD"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 309,12 | USD"
+      },
+      "unitPrice": {
+        "text": "309,12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 309,12 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Steel storage cabinet | 5 | ctn | 24 | 1.000,45 | USD"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Steel storage cabinet | 5 | ctn | 24 | 1.000,45 | USD"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Steel storage cabinet | 5 | ctn | 24 | 1.000,45 | USD"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Steel storage cabinet | 5 | ctn | 24 | 1.000,45 | USD"
+      },
+      "unitPrice": {
+        "text": "1.000,45",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Steel storage cabinet | 5 | ctn | 24 | 1.000,45 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 118,00"
+      },
+      "amount": {
+        "text": "118,00",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 118,00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "16",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 16"
+  },
+  "validUntil": {
+    "text": "2026-12-05",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 2026-12-05"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

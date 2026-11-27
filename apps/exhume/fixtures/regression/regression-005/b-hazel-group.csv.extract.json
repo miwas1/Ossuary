@@ -1,0 +1,100 @@
+{
+  "supplier": {
+    "text": "Hazel Group",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Hazel Group"
+  },
+  "contact": {
+    "name": "Sales desk",
+    "email": "sales@hazel-group.example"
+  },
+  "currency": {
+    "text": "RMB",
+    "ref": {
+      "kind": "line",
+      "line": 2
+    },
+    "snippet": "Currency | RMB"
+  },
+  "incoterm": {
+    "text": "CIF Apapa",
+    "ref": {
+      "kind": "line",
+      "line": 3
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 15.00"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "1,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 15.00"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 15.00"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "15.00",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 1,000 | pcs | 15.00"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-12-26",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-26"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

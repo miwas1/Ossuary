@@ -1,0 +1,117 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@silverpine-trading.example",
+    "phone": "+000 555 0167"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,874.09 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,874.09 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,874.09 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,874.09",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,874.09 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "383,574.22",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight | 383,574.22"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "37,120.09",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance | 37,120.09"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "40",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 40"
+  },
+  "validUntil": {
+    "text": "13/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 13/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

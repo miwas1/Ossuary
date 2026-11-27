@@ -1,0 +1,19 @@
+id: regression-005
+description: "M3: freight printed in HK$ is never counted as US dollars, and an RMB quote is read as CNY. A missing FX rate is the workspace's gap, so the supplier is not asked about it. Hand-worked: Gum Tree: 1,000 x USD 2.00 = N3,100,000.00 goods; freight HK$120.00 not counted (no HKD rate); insurance USD 10.00 = N15,500.00; duty 10% of N3,115,500.00 = N311,550.00; port 1.5% N46,500.00; clearing N250,000; total N3,723,550.00, incomplete. Hazel: 1,000 x RMB 15.00 = CNY 15,000 = N3,210,000.00 goods; duty N321,000.00; port N48,150.00; clearing N250,000; total N3,829,150.00."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-gum-tree-exports.csv", mime: "text/csv", fixture: "regression/regression-005/a-gum-tree-exports.csv" }
+    - { name: "b-hazel-group.csv", mime: "text/csv", fixture: "regression/regression-005/b-hazel-group.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Hazel Group" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 382915000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Gum Tree Exports" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 372355000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }
+  - { grader: exact, path: output.graded.citations, value: ok }
+  - { grader: exact, path: output.status, value: needs_review }

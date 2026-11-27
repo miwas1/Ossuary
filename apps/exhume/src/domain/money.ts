@@ -49,35 +49,68 @@ export interface Decimal {
   scale: number;
 }
 
+/** The decimal mark a document uses: "." (1,250.00) or "," (1.250,00). */
+export type DecimalMark = "." | ",";
+
 /**
- * Read a figure as it is printed: strips currency symbols, letters and spaces. The last "," or "." followed by
- * one or two digits (not three) is the decimal mark; a separator followed by exactly three digits is a thousands
- * separator. "1,250" is 1250, "1,25" is 1.25, "1.250,00" is 1250.00. Returns null when there is no number.
+ * Read a figure as it is printed: strips currency symbols, letters and spaces. Where a number has both "," and
+ * ".", the last one is the decimal mark. A single separator followed by one, two or four or more digits is the
+ * decimal mark ("12,50", "3.18"). A single separator followed by exactly three digits is ambiguous: it is the
+ * decimal mark when it matches `mark` (the document's own convention), and otherwise "," is a thousands separator
+ * ("1,250" is 1250) while "." is a decimal mark ("2.375" is 2.375, never 2375). A repeated separator is always a
+ * thousands separator ("1.250.000"). Returns null when there is no number, or a grouping that can't be read.
  */
-export function parseDecimal(text: string): Decimal | null {
-  const m = text.replace(/\u00a0/g, " ").match(/-?\d[\d.,' ]*/);
+export function parseDecimal(text: string, mark?: DecimalMark): Decimal | null {
+  const m = text.replace(/[\u00a0\u202f\u2009]/g, " ").match(/-?\d[\d.,' ]*/);
   if (!m) return null;
-  let s = m[0].trim().replace(/[ ']/g, "");
+  let s = m[0].trim().replace(/[ ']/g, "").replace(/[.,]+$/, "");
   const neg = s.startsWith("-");
   if (neg) s = s.slice(1);
-  const lastSep = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
+  const dots = (s.match(/\./g) ?? []).length;
+  const commas = (s.match(/,/g) ?? []).length;
+  let decimal: DecimalMark | null = null;
+  if (dots && commas) decimal = s.lastIndexOf(".") > s.lastIndexOf(",") ? "." : ",";
+  else if (dots + commas === 1) {
+    const sep: DecimalMark = dots ? "." : ",";
+    const at = s.indexOf(sep);
+    const after = s.length - at - 1;
+    if (after !== 3 || /^0*$/.test(s.slice(0, at))) decimal = sep;
+    else decimal = mark ? (sep === mark ? sep : null) : sep === "." ? "." : null;
+  }
   let intPart = s;
   let frac = "";
-  if (lastSep >= 0) {
-    const after = s.length - lastSep - 1;
-    const seps = (s.match(/[.,]/g) ?? []).length;
-    const sameKind = (s.match(new RegExp(`\\${s[lastSep]}`, "g")) ?? []).length;
-    // One separator followed by three digits is thousands ("1,250"); repeated same separators are thousands.
-    const thousands = s.slice(0, lastSep) !== "0" && ((after === 3 && seps === 1) || (sameKind > 1 && after === 3));
-    if (!thousands && after >= 1 && after <= 9) {
-      intPart = s.slice(0, lastSep);
-      frac = s.slice(lastSep + 1);
-    }
+  if (decimal) {
+    const at = s.lastIndexOf(decimal);
+    intPart = s.slice(0, at);
+    frac = s.slice(at + 1);
+    if (frac.length > 9 || intPart.includes(decimal)) return null;
   }
+  // What is left of the integer part may only hold thousands separators, between groups of three digits.
+  const thousands = intPart.match(/[.,]/g);
+  if (thousands && (new Set(thousands).size > 1 || !/^\d{1,3}(?:[.,]\d{3})+$/.test(intPart))) return null;
   intPart = intPart.replace(/[.,]/g, "");
   if (!/^\d+$/.test(intPart) || (frac && !/^\d+$/.test(frac))) return null;
   const n = BigInt(intPart + frac) * (neg ? -1n : 1n);
   return { n, scale: frac.length };
+}
+
+/**
+ * The decimal mark a set of printed figures agrees on, or undefined when they don't say. A figure with both marks,
+ * or with one mark followed by other than three digits, is evidence; a repeated mark is evidence for the other one.
+ */
+export function decimalMarkOf(texts: readonly string[]): DecimalMark | undefined {
+  const seen = new Set<DecimalMark>();
+  for (const t of texts) {
+    const s = t.replace(/[\u00a0\u202f\u2009 ']/g, "").match(/\d[\d.,]*\d/)?.[0];
+    if (!s) continue;
+    const dots = (s.match(/\./g) ?? []).length;
+    const commas = (s.match(/,/g) ?? []).length;
+    if (dots && commas) seen.add(s.lastIndexOf(".") > s.lastIndexOf(",") ? "." : ",");
+    else if (dots > 1) seen.add(",");
+    else if (commas > 1) seen.add(".");
+    else if (dots + commas === 1 && s.length - s.search(/[.,]/) - 1 !== 3) seen.add(dots ? "." : ",");
+  }
+  return seen.size === 1 ? [...seen][0] : undefined;
 }
 
 /** A decimal in the minor units of `currency`, rounded half up (a quote that prints more places than the currency has is rounded, not truncated). */
@@ -87,9 +120,9 @@ export function decimalToMinor(d: Decimal, currency: string): number {
   return Number(v);
 }
 
-/** The figure's digits only, for comparing a figure with the text it came from. "1,250.00" and "1250" differ; "1 250.00" and "1,250.00" match. */
-export function figureKey(text: string): string | null {
-  const d = parseDecimal(text);
+/** The figure's value as plain digits, for comparing a figure with the text it came from: "1 250.00", "1,250.00" and "1250" all give "1250". */
+export function figureKey(text: string, mark?: DecimalMark): string | null {
+  const d = parseDecimal(text, mark);
   if (!d) return null;
   const neg = d.n < 0n;
   const digits = (neg ? -d.n : d.n).toString().padStart(d.scale + 1, "0");

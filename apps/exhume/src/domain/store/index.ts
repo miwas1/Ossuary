@@ -1,11 +1,17 @@
 // Queries for Exhume's own tables. I/O only: the logic lives in the pure modules beside this folder.
 import { applyAppMigrations, sql, type DbHandle } from "@ossuary/skeleton";
+import { z } from "zod";
+import { categoryKey } from "../categories.ts";
 import { applyShortlist, undoShortlist, type Shortlist, type ShortlistOp } from "../shortlist.ts";
 import type { DutyRow, FxRow, LocalRow, QuoteExtraction, Tables, Checks } from "../schemas.ts";
 import { demoTables } from "../seed-tables.ts";
 import { APP_ID, MIGRATIONS } from "./schema.ts";
 
-export type Db = Pick<DbHandle, "execute">;
+type Exec = Pick<DbHandle, "execute">;
+/** A database handle; every DbHandle can also run a transaction. */
+export type Db = Exec & { transaction?<T>(fn: (tx: Exec) => Promise<T>): Promise<T> };
+/** Run `fn` in one transaction when the handle can (every real one can), so its writes commit together or not at all. */
+export const atomically = <T,>(db: Db, fn: (tx: Exec) => Promise<T>): Promise<T> => (db.transaction ? db.transaction(fn) : fn(db));
 export const ensureSchema = (db: Db) => applyAppMigrations(db, APP_ID, MIGRATIONS);
 const json = (v: unknown) => JSON.stringify(v ?? null);
 const asObj = <T,>(v: unknown, fallback: T): T => (v && typeof v === "object" ? (v as T) : typeof v === "string" ? (JSON.parse(v) as T) : fallback);
@@ -93,11 +99,65 @@ export async function listComparisons(db: Db, workspaceId: string): Promise<Pick
   const rows = await db.execute(sql`select id, status, today, demo, created_at from exhume.comparisons where workspace_id = ${workspaceId} order by created_at desc limit 50`);
   return rows.map((r) => ({ id: String(r.id), status: String(r.status), today: String(r.today), demo: r.demo === true, createdAt: new Date(String(r.created_at)).toISOString() }));
 }
-/** Deletes the comparison and, by cascade, its documents, extractions (with contact data), outbox rows and shortlist log. Returns the blob keys to remove. */
-export async function deleteComparison(db: Db, workspaceId: string, id: string): Promise<string[]> {
-  const keys = (await db.execute(sql`select d.blob_key from exhume.documents d join exhume.comparisons c on c.id = d.comparison_id where c.id = ${id} and c.workspace_id = ${workspaceId}`)).map((r) => String(r.blob_key));
+/** What deleting a comparison leaves for retention.ts to remove outside these tables (requirement 19). */
+export interface DeletedComparison {
+  id: string;
+  workspaceId: string;
+  taskId: string;
+  demo: boolean;
+  /** The file hashes of its documents: the visitor's upload blobs are `uploads/<workspace>/<sha256>`. */
+  sha256s: string[];
+  /** Its quote blobs that no remaining document names. Quote blobs are content-addressed and shared (every workspace's demo uses the same ones), so the rest stay. */
+  orphanBlobKeys: string[];
+}
+/** Deletes the comparison and, by cascade, its documents, extractions (with contact data), outbox rows and shortlist log. Null when it isn't in this workspace. */
+export async function deleteComparison(db: Db, workspaceId: string, id: string): Promise<DeletedComparison | null> {
+  const row = (await db.execute(sql`select task_id, demo from exhume.comparisons where id = ${id} and workspace_id = ${workspaceId}`))[0];
+  if (!row) return null;
+  const docs = await db.execute(sql`select sha256, blob_key from exhume.documents where comparison_id = ${id}`);
   await db.execute(sql`delete from exhume.comparisons where id = ${id} and workspace_id = ${workspaceId}`);
-  return keys;
+  const orphanBlobKeys: string[] = [];
+  for (const key of new Set(docs.map((d) => String(d.blob_key)))) {
+    if ((await db.execute(sql`select 1 as x from exhume.documents where blob_key = ${key} limit 1`)).length === 0) orphanBlobKeys.push(key);
+  }
+  return { id, workspaceId, taskId: String(row.task_id), demo: row.demo === true, sha256s: [...new Set(docs.map((d) => String(d.sha256)))], orphanBlobKeys };
+}
+
+/** One quote of a finished comparison, as saveComparison writes it. */
+export interface SavedDoc {
+  supplierId: string;
+  sha256: string;
+  blobKey: string;
+  filename: string;
+  mime: string | null;
+  kind: string;
+  signals: string[];
+  extraction: QuoteExtraction;
+  checks: Checks;
+  /** What the parse couldn't read, in our own words (kept in extractions.issues). */
+  notes?: string[];
+}
+/**
+ * Write a finished comparison with its documents and extractions in one transaction (design.md "Errors", M10). The
+ * pipeline calls it last, from `analyse`, so a run that fails earlier leaves no row at all: never a comparison stuck
+ * at "running", and never a partial set of documents. Writing again (a retried step) replaces the result and keeps
+ * the shortlist.
+ */
+export async function saveComparison(db: Db, c: { id: string; workspaceId: string; taskId: string; today: string; tables: Tables; status: "ready" | "needs_review"; result: unknown; demo?: boolean; docs: readonly SavedDoc[] }): Promise<void> {
+  await atomically(db, async (tx) => {
+    await tx.execute(sql`insert into exhume.comparisons (id, workspace_id, task_id, status, today, tables_snapshot, result, demo)
+      values (${c.id}, ${c.workspaceId}, ${c.taskId}, ${c.status}, ${c.today}, ${json(c.tables)}::jsonb, ${json(c.result)}::jsonb, ${c.demo ?? false})
+      on conflict (id) do update set status = excluded.status, today = excluded.today, tables_snapshot = excluded.tables_snapshot, result = excluded.result`);
+    for (const d of c.docs) {
+      const id = `${c.id}:${d.supplierId}`;
+      await tx.execute(sql`insert into exhume.documents (id, supplier_id, comparison_id, sha256, blob_key, filename, mime, kind, injection_signals)
+        values (${id}, ${d.supplierId}, ${c.id}, ${d.sha256}, ${d.blobKey}, ${d.filename}, ${d.mime}, ${d.kind}, ${json(d.signals)}::jsonb)
+        on conflict (id) do update set injection_signals = excluded.injection_signals`);
+      await tx.execute(sql`insert into exhume.extractions (document_id, extraction, checks, issues, contact)
+        values (${id}, ${json(d.extraction)}::jsonb, ${json(d.checks)}::jsonb, ${json(d.notes ?? [])}::jsonb, ${json(d.extraction.contact ?? null)}::jsonb)
+        on conflict (document_id) do update set extraction = excluded.extraction, checks = excluded.checks, issues = excluded.issues, contact = excluded.contact`);
+    }
+  });
 }
 
 // ---- documents and extractions -----------------------------------------------------------------------------
@@ -120,9 +180,11 @@ export interface StoredDoc {
   extraction: QuoteExtraction;
   checks: Checks;
   edits: Record<string, string>;
+  /** What the parse couldn't read (an email attachment), in our own words. */
+  notes: string[];
 }
 export async function getDocs(db: Db, comparisonId: string): Promise<StoredDoc[]> {
-  const rows = await db.execute(sql`select d.supplier_id, d.filename, d.kind, d.blob_key, d.injection_signals, e.extraction, e.checks, e.edits
+  const rows = await db.execute(sql`select d.supplier_id, d.filename, d.kind, d.blob_key, d.injection_signals, e.extraction, e.checks, e.edits, e.issues
     from exhume.documents d join exhume.extractions e on e.document_id = d.id where d.comparison_id = ${comparisonId} order by d.supplier_id`);
   return rows.map((r) => ({
     supplierId: String(r.supplier_id),
@@ -133,6 +195,7 @@ export async function getDocs(db: Db, comparisonId: string): Promise<StoredDoc[]
     extraction: asObj(r.extraction, {} as QuoteExtraction),
     checks: asObj(r.checks, {} as Checks),
     edits: asObj(r.edits, {} as Record<string, string>),
+    notes: asObj(r.issues, [] as string[]),
   }));
 }
 export async function updateExtraction(db: Db, comparisonId: string, supplierId: string, extraction: QuoteExtraction, checks: Checks, edits: Record<string, string>): Promise<void> {
@@ -143,36 +206,82 @@ export async function updateExtraction(db: Db, comparisonId: string, supplierId:
 export async function getShortlist(db: Db, comparisonId: string): Promise<Shortlist> {
   return asObj((await db.execute(sql`select shortlist from exhume.comparisons where id = ${comparisonId}`))[0]?.shortlist, {} as Shortlist);
 }
-/** Apply one shortlist operation and log it, so it can be undone (P4-3). */
+/**
+ * What a shortlist operation may name in this comparison: an item some supplier quotes, and for "set" a supplier
+ * that quotes it. A ZodError otherwise, which the routes answer as a bad request.
+ */
+async function checkOp(tx: Exec, comparisonId: string, op: ShortlistOp): Promise<void> {
+  const quotes = new Map<string, Set<string>>();
+  for (const r of await tx.execute(sql`select d.supplier_id, e.extraction from exhume.documents d join exhume.extractions e on e.document_id = d.id where d.comparison_id = ${comparisonId}`)) {
+    const q = asObj(r.extraction, {} as Partial<QuoteExtraction>);
+    quotes.set(String(r.supplier_id), new Set((q.lines ?? []).map((l) => categoryKey(l.category))));
+  }
+  const items = new Set([...quotes.values()].flatMap((s) => [...s]));
+  z.object({ type: z.enum(["set", "clear"]), item: z.string(), supplierId: z.string().optional() })
+    .superRefine((o, ctx) => {
+      if (!items.has(o.item)) ctx.addIssue({ code: "custom", path: ["item"], message: "no supplier in this comparison quotes that item" });
+      else if (o.type === "set" && !quotes.has(o.supplierId ?? "")) ctx.addIssue({ code: "custom", path: ["supplierId"], message: "no such supplier in this comparison" });
+      else if (o.type === "set" && !quotes.get(o.supplierId ?? "")!.has(o.item)) ctx.addIssue({ code: "custom", path: ["supplierId"], message: "that supplier didn't quote this item" });
+    })
+    .parse(op);
+}
+/**
+ * Apply one shortlist operation and log it, so it can be undone (P4-3). The state and its log entry are written in
+ * one transaction that holds the comparison's row, so two operations at once take turns and never leave the log
+ * and the state apart.
+ */
 export async function shortlistOp(db: Db, comparisonId: string, op: ShortlistOp, actor: string): Promise<{ seq: number; state: Shortlist }> {
-  const cur = (await db.execute(sql`select shortlist from exhume.comparisons where id = ${comparisonId}`))[0];
-  if (!cur) throw new Error("comparison not found");
-  const { state, undo } = applyShortlist(asObj(cur.shortlist, {} as Shortlist), op);
-  const seq = Number((await db.execute(sql`select coalesce(max(seq), 0) + 1 as n from exhume.shortlist_log where comparison_id = ${comparisonId}`))[0]?.n ?? 1);
-  await db.execute(sql`update exhume.comparisons set shortlist = ${json(state)}::jsonb where id = ${comparisonId}`);
-  await db.execute(sql`insert into exhume.shortlist_log (comparison_id, seq, actor, item, before_supplier, after_supplier) values (${comparisonId}, ${seq}, ${actor}, ${op.item}, ${undo.before ?? null}, ${op.type === "set" ? op.supplierId : null})`);
-  return { seq, state };
+  return atomically(db, async (tx) => {
+    const cur = (await tx.execute(sql`select shortlist from exhume.comparisons where id = ${comparisonId} for update`))[0];
+    if (!cur) throw new Error("comparison not found");
+    await checkOp(tx, comparisonId, op);
+    const { state, undo } = applyShortlist(asObj(cur.shortlist, {} as Shortlist), op);
+    const seq = Number((await tx.execute(sql`select coalesce(max(seq), 0) + 1 as n from exhume.shortlist_log where comparison_id = ${comparisonId}`))[0]?.n ?? 1);
+    await tx.execute(sql`update exhume.comparisons set shortlist = ${json(state)}::jsonb where id = ${comparisonId}`);
+    await tx.execute(sql`insert into exhume.shortlist_log (comparison_id, seq, actor, item, before_supplier, after_supplier) values (${comparisonId}, ${seq}, ${actor}, ${op.item}, ${undo.before ?? null}, ${op.type === "set" ? op.supplierId : null})`);
+    return { seq, state };
+  });
+}
+/** Undo one logged operation inside a transaction: restore what its item held before, and mark it undone. */
+async function undoEntry(tx: Exec, comparisonId: string, entry: Record<string, unknown>): Promise<Shortlist> {
+  const cur = (await tx.execute(sql`select shortlist from exhume.comparisons where id = ${comparisonId} for update`))[0];
+  const state = undoShortlist(asObj(cur?.shortlist, {} as Shortlist), { item: String(entry.item), before: entry.before_supplier === null ? undefined : String(entry.before_supplier) });
+  await tx.execute(sql`update exhume.comparisons set shortlist = ${json(state)}::jsonb where id = ${comparisonId}`);
+  await tx.execute(sql`update exhume.shortlist_log set undone = true where comparison_id = ${comparisonId} and seq = ${Number(entry.seq)}`);
+  return state;
 }
 /** Undo the latest operation that isn't undone yet, restoring the earlier state exactly. */
 export async function undoLatestShortlist(db: Db, comparisonId: string, actor = "person"): Promise<{ undone: number; state: Shortlist } | null> {
-  const last = (await db.execute(sql`select seq, item, before_supplier from exhume.shortlist_log where comparison_id = ${comparisonId} and undone = false order by seq desc limit 1`))[0];
-  if (!last) return null;
-  const cur = (await db.execute(sql`select shortlist from exhume.comparisons where id = ${comparisonId}`))[0];
-  const state = undoShortlist(asObj(cur?.shortlist, {} as Shortlist), { item: String(last.item), before: last.before_supplier === null ? undefined : String(last.before_supplier) });
-  await db.execute(sql`update exhume.comparisons set shortlist = ${json(state)}::jsonb where id = ${comparisonId}`);
-  await db.execute(sql`update exhume.shortlist_log set undone = true where comparison_id = ${comparisonId} and seq = ${Number(last.seq)}`);
   void actor;
-  return { undone: Number(last.seq), state };
+  return atomically(db, async (tx) => {
+    await tx.execute(sql`select 1 as x from exhume.comparisons where id = ${comparisonId} for update`);
+    const last = (await tx.execute(sql`select seq, item, before_supplier from exhume.shortlist_log where comparison_id = ${comparisonId} and undone = false order by seq desc limit 1`))[0];
+    if (!last) return null;
+    return { undone: Number(last.seq), state: await undoEntry(tx, comparisonId, last) };
+  });
 }
-/** Undo every operation an actor made, newest first: the automatic shortlist step's undo. */
+/**
+ * The automatic shortlist step's undo (M2): undo each of the actor's operations that is still in effect, newest
+ * first. An operation is in effect when no later operation (by anyone) that isn't undone touched the same item,
+ * so a person's later choice is never undone or overwritten. Returns how many it undid, which is 0 when a person
+ * has since changed every item the step set.
+ */
 export async function undoActor(db: Db, comparisonId: string, actor: string): Promise<number> {
-  let n = 0;
-  for (;;) {
-    const last = (await db.execute(sql`select actor from exhume.shortlist_log where comparison_id = ${comparisonId} and undone = false order by seq desc limit 1`))[0];
-    if (!last || String(last.actor) !== actor) return n;
-    await undoLatestShortlist(db, comparisonId, actor);
-    n++;
-  }
+  return atomically(db, async (tx) => {
+    await tx.execute(sql`select 1 as x from exhume.comparisons where id = ${comparisonId} for update`);
+    const live = await tx.execute(sql`select seq, actor, item, before_supplier from exhume.shortlist_log where comparison_id = ${comparisonId} and undone = false order by seq desc`);
+    const touched = new Set<string>();
+    let n = 0;
+    for (const e of live) {
+      const item = String(e.item);
+      if (String(e.actor) === actor && !touched.has(item)) {
+        await undoEntry(tx, comparisonId, e);
+        n++;
+      }
+      touched.add(item);
+    }
+    return n;
+  });
 }
 
 // ---- outbox -------------------------------------------------------------------------------------------------
@@ -205,13 +314,13 @@ export async function listOutbox(db: Db, workspaceId: string): Promise<OutboxRow
 export const setOutboxStatus = (db: Db, id: string, status: OutboxRow["status"]) => db.execute(sql`update exhume.outbox set status = ${status} where id = ${id}`);
 
 // ---- retention ----------------------------------------------------------------------------------------------
-/** Delete demo comparisons (and their contact data) older than `hours`. Returns the blob keys to remove. */
-export async function purgeOlderThan(db: Db, hours: number): Promise<string[]> {
-  const ids = (await db.execute(sql`select id from exhume.comparisons where created_at < now() - (${hours} * interval '1 hour')`)).map((r) => String(r.id));
-  const keys: string[] = [];
-  for (const id of ids) {
-    keys.push(...(await db.execute(sql`select blob_key from exhume.documents where comparison_id = ${id}`)).map((r) => String(r.blob_key)));
-    await db.execute(sql`delete from exhume.comparisons where id = ${id}`);
+/** Delete every comparison (demo or not, with its contact data) older than `hours`, oldest first and at most `limit` a call. retention.ts removes the rest. */
+export async function purgeOlderThan(db: Db, hours: number, limit = 200): Promise<DeletedComparison[]> {
+  const rows = await db.execute(sql`select id, workspace_id from exhume.comparisons where created_at < now() - (${hours} * interval '1 hour') order by created_at limit ${limit}`);
+  const out: DeletedComparison[] = [];
+  for (const r of rows) {
+    const gone = await deleteComparison(db, String(r.workspace_id), String(r.id));
+    if (gone) out.push(gone);
   }
-  return keys;
+  return out;
 }

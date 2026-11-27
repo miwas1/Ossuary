@@ -1,0 +1,189 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@bluewater-imports.example",
+    "phone": "+000 555 0173"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 270.89"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 270.89"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 270.89"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 270.89"
+      },
+      "unitPrice": {
+        "text": "270.89",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 270.89"
+      }
+    },
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Stackable office chair | Qty 120 pcs | Unit price 29.31"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Stackable office chair | Qty 120 pcs | Unit price 29.31"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Stackable office chair | Qty 120 pcs | Unit price 29.31"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "29.31",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Stackable office chair | Qty 120 pcs | Unit price 29.31"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "51.45",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Insurance: 51.45"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 103.60"
+      },
+      "amount": {
+        "text": "103.60",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 103.60"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "55",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 55"
+  },
+  "validUntil": {
+    "text": "December 19, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: December 19, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

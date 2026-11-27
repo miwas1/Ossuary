@@ -1,0 +1,100 @@
+{
+  "supplier": {
+    "text": "Cedar Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Cedar Imports"
+  },
+  "contact": {
+    "name": "Sales desk",
+    "email": "sales@cedar-imports.example"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 2
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "CIF Apapa",
+    "ref": {
+      "kind": "line",
+      "line": 3
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 100,000.00"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 100,000.00"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 100,000.00"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "100,000.00",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 100,000.00"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-11-20",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-11-20"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

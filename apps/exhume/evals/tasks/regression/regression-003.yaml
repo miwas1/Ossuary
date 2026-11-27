@@ -1,0 +1,19 @@
+id: regression-003
+description: "M1: an expired quote is never shortlisted automatically, however cheap; it still ranks by cost. Hand-worked: Cedar: 10 x N100,000.00 = N1,000,000.00 goods; duty 5% N50,000.00; port N15,000.00; clearing N250,000; total N1,315,000.00 (expired 2026-11-20). Dogwood: 10 x N110,000.00 = N1,100,000.00; duty N55,000.00; port N16,500.00; clearing N250,000; total N1,421,500.00."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-cedar-imports.csv", mime: "text/csv", fixture: "regression/regression-003/a-cedar-imports.csv" }
+    - { name: "b-dogwood-ltd.csv", mime: "text/csv", fixture: "regression/regression-003/b-dogwood-ltd.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Cedar Imports" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 131500000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Dogwood Ltd" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 142150000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.askSuppliers, value: [] }
+  - { grader: exact, path: output.graded.citations, value: ok }
+  - { grader: exact, path: output.graded.autoShortlisted, value: ["Dogwood Ltd"] }

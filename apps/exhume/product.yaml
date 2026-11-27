@@ -20,7 +20,7 @@ limits:
   max_workspace_spend_usd_per_day: 2.50
   max_tasks_per_workspace_per_day: 10
 # Claude only (docs/exhume.md, D-140). Vendors and tiers, never model IDs: those stay in models.yaml
-# (MODEL-07). Tier small is Haiku 5.5 and tier mid is Sonnet 5.5; each falls back to the other. The OpenAI
+# (MODEL-07). Tier small is Haiku and tier mid is Sonnet; each falls back to the other. The OpenAI
 # adapter stays in the skeleton for other apps and never serves an Exhume call.
 models:
   vendors: [anthropic]

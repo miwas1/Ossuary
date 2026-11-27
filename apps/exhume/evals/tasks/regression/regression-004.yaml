@@ -1,0 +1,20 @@
+id: regression-004
+description: "L4: a negative quantity is a gap to ask about, never zero goods counted as complete. Hand-worked: Elm: quantity -10 can't be counted, so no goods, duty N0 on a customs value of N0, port N0, clearing N250,000; total N250,000.00, incomplete. Fir: 10 x N60,000.00 = N600,000.00 goods; duty 5% N30,000.00; port N9,000.00; clearing N250,000; total N889,000.00."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-elm-traders.csv", mime: "text/csv", fixture: "regression/regression-004/a-elm-traders.csv" }
+    - { name: "b-fir-co.csv", mime: "text/csv", fixture: "regression/regression-004/b-fir-co.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Fir & Co" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 88900000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Elm Traders" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 25000000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Elm Traders"] }
+  - { grader: exact, path: output.graded.citations, value: ok }
+  - { grader: exact, path: output.status, value: needs_review }
+  - { grader: exact, path: output.graded.autoShortlisted, value: ["Fir & Co"] }

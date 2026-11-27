@@ -145,7 +145,7 @@ describe("compare", () => {
     const q = quote();
     q.lines[0]!.unitPrice = field("13.00");
     const b = input("b", q);
-    expect(bestPerItem([a, b])).toEqual({ electronics: "b" });
+    expect(bestPerItem([a, b], "2026-11-26")).toEqual({ electronics: "b" });
   });
 });
 

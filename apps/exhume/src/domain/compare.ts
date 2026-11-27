@@ -3,6 +3,7 @@
 // ranking (P4-2, SEC-02). Pure: no I/O.
 import { daysBetween } from "./dates.ts";
 import type { LandedCost } from "./landed-cost.ts";
+import { allocate } from "./money.ts";
 import type { NormQuote } from "./normalise.ts";
 import { toNumber, type Family } from "./units.ts";
 
@@ -24,7 +25,7 @@ export function rank(quotes: readonly NumericQuote[]): string[] {
 }
 
 export const EXPIRING_DAYS = 14;
-export type FlagKind = "gap" | "expiring" | "expired" | "no_validity" | "unit_mismatch" | "quantity_mismatch" | "injection" | "unverified";
+export type FlagKind = "gap" | "expiring" | "expired" | "no_validity" | "unit_mismatch" | "quantity_mismatch" | "injection" | "unverified" | "attachment";
 export interface Flag {
   supplierId: string;
   kind: FlagKind;
@@ -48,14 +49,14 @@ export function flagsFor(inputs: readonly CompareInput[], today: string): Flag[]
   for (const i of inputs) {
     const id = i.supplierId;
     if (i.landed.missing.length) flags.push({ supplierId: id, kind: "gap", detail: `missing: ${i.landed.missing.join("; ")}` });
-    if (i.unverifiedFields) flags.push({ supplierId: id, kind: "unverified", detail: `${i.unverifiedFields} figure(s) not yet verified` });
-    if (i.injectionSignals) flags.push({ supplierId: id, kind: "injection", detail: `${i.injectionSignals} instruction-like passage(s) found in this quote; they were ignored` });
+    if (i.unverifiedFields) flags.push({ supplierId: id, kind: "unverified", detail: `${i.unverifiedFields} figure(s) not yet verified; they are left out of the total until checked` });
+    if (i.injectionSignals) flags.push({ supplierId: id, kind: "injection", detail: `${i.injectionSignals} instruction-like passage(s) found in this quote; they were ignored, and the quote is in review` });
     const v = i.norm.validUntil;
-    if (!v) flags.push({ supplierId: id, kind: "no_validity", detail: "no validity date" });
+    if (!v) flags.push({ supplierId: id, kind: "no_validity", detail: i.norm.validity === "unverified" ? "the validity date is not verified" : i.norm.validity === "unreadable" ? "the validity date can't be read" : "no validity date" });
     else {
       const left = daysBetween(today, v);
-      if (left < 0) flags.push({ supplierId: id, kind: "expired", detail: `expired ${-left} day(s) ago` });
-      else if (left <= EXPIRING_DAYS) flags.push({ supplierId: id, kind: "expiring", detail: `valid for ${left} more day(s)` });
+      if (left < 0) flags.push({ supplierId: id, kind: "expired", detail: `expired ${-left} ${left === -1 ? "day" : "days"} ago` });
+      else if (left <= EXPIRING_DAYS) flags.push({ supplierId: id, kind: "expiring", detail: left === 0 ? "expires today" : `valid for ${left} more ${left === 1 ? "day" : "days"}` });
     }
   }
   // Unit and quantity mismatches: compare each item (category) across suppliers.
@@ -87,15 +88,24 @@ export function flagsFor(inputs: readonly CompareInput[], today: string): Flag[]
   return flags;
 }
 
-/** The best complete, verified, signal-free supplier per item (category), by that item's landed cost; or none. */
-export function bestPerItem(inputs: readonly CompareInput[]): Record<string, string> {
+/**
+ * The best supplier per item (category) for the automatic shortlist (requirement 17): only a complete, verified,
+ * signal-free quote that is still valid on `today` (a quote with no usable validity date is not picked either).
+ * An item's cost is its lines' landed cost plus its share of the supplier-level charges (other charges and local
+ * charges), split by goods value, so a supplier whose line is cheap but whose fees are dear never wins on the line
+ * alone (M1). When every supplier quotes the same items, the pick is the one with the lowest total.
+ */
+export function bestPerItem(inputs: readonly CompareInput[], today: string): Record<string, string> {
   const best: Record<string, { id: string; total: number }> = {};
   for (const i of inputs) {
     if (!i.landed.complete || i.unverifiedFields > 0 || i.injectionSignals > 0) continue;
+    if (!i.norm.validUntil || daysBetween(today, i.norm.validUntil) < 0) continue;
+    const supplierLevel = i.landed.other.reduce((a, o) => a + (o.kobo ?? 0), 0) + i.landed.local.reduce((a, l) => a + l.kobo, 0);
+    const shares = allocate(supplierLevel, i.landed.lines.map((l) => l.goodsKobo ?? 0));
     const totals = new Map<string, number>();
-    for (const l of i.landed.lines) {
+    for (const [n, l] of i.landed.lines.entries()) {
       const cat = i.norm.lines[l.index]!.category;
-      totals.set(cat, (totals.get(cat) ?? 0) + (l.totalKobo ?? 0));
+      totals.set(cat, (totals.get(cat) ?? 0) + (l.totalKobo ?? 0) + (shares[n] ?? 0));
     }
     for (const [cat, total] of totals) {
       const cur = best[cat];

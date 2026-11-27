@@ -40,20 +40,28 @@ function Row({ table, row, onSaved, fields }: { table: "fx" | "duty" | "local"; 
 
 export default function SettingsPage() {
   const q = useJson<Tables>("/api/exhume/settings");
-  if (q.state === "loading") return <StateNotice state="loading" />;
+  if (q.state === "loading") return <StateNotice state="loading">Loading this workspace&rsquo;s rates…</StateNotice>;
   if (q.state === "error") return <StateNotice state="error">{q.message}</StateNotice>;
   const t = q.data;
   const head = (cols: string[]) => <thead><tr>{cols.map((c) => <th scope="col" key={c}>{c}</th>)}<th scope="col">Date and source</th><th scope="col">Edit</th></tr></thead>;
+  const empty = (what: string, effect: string) => <StateNotice state="empty">{`No ${what} in this workspace. ${effect}`}</StateNotice>;
   return (
     <main>
       <h1>Settings</h1>
-      <p className="bone-card ex-warn" role="note">Demo rates, not live. Check every rate before you rely on a comparison. Editing a row records today&rsquo;s date and marks it as yours.</p>
+      <p className="bone-card ex-warn" role="note">Demo rates, not live. Check every rate before you rely on a comparison. Editing a row records today&rsquo;s date and marks it as yours. A change applies to new comparisons; each comparison keeps the rates it used.</p>
+      {t.fx.length + t.duty.length + t.local.length === 0 ? <StateNotice state="empty">This workspace has no rates yet. Comparisons can still run, but every foreign-currency figure shows &ldquo;no FX rate&rdquo; and every duty shows &ldquo;no duty rate&rdquo;.</StateNotice> : null}
       <h2>FX rates (₦ per one unit)</h2>
-      <table className="ex-grid">{head(["Currency", "₦ per unit"])}<tbody>{t.fx.map((r) => <Row key={r.currency} table="fx" row={r} onSaved={q.reload} fields={[{ key: "currency", label: "Currency" }, { key: "rateMicro", label: "₦ per unit", scale: 1_000_000 }]} />)}</tbody></table>
+      {t.fx.length === 0 ? empty("FX rates", "A quote in another currency shows \u201cno FX rate\u201d and counts as incomplete.") : (
+        <table className="ex-grid">{head(["Currency", "₦ per unit"])}<tbody>{t.fx.map((r) => <Row key={r.currency} table="fx" row={r} onSaved={q.reload} fields={[{ key: "currency", label: "Currency" }, { key: "rateMicro", label: "₦ per unit", scale: 1_000_000 }]} />)}</tbody></table>
+      )}
       <h2>Duty by item category (% of customs value)</h2>
-      <table className="ex-grid">{head(["Category", "Duty %"])}<tbody>{t.duty.map((r) => <Row key={r.category} table="duty" row={r} onSaved={q.reload} fields={[{ key: "category", label: "Category" }, { key: "rateBp", label: "Duty %", scale: 100 }]} />)}</tbody></table>
+      {t.duty.length === 0 ? empty("duty rates", "Every item shows \u201cno duty rate\u201d and its supplier counts as incomplete.") : (
+        <table className="ex-grid">{head(["Category", "Duty %"])}<tbody>{t.duty.map((r) => <Row key={r.category} table="duty" row={r} onSaved={q.reload} fields={[{ key: "category", label: "Category" }, { key: "rateBp", label: "Duty %", scale: 100 }]} />)}</tbody></table>
+      )}
       <h2>Local charges (amount in ₦, or % of goods)</h2>
-      <table className="ex-grid">{head(["Charge", "Basis", "Amount"])}<tbody>{t.local.map((r) => <Row key={r.name} table="local" row={r} onSaved={q.reload} fields={[{ key: "name", label: "Charge" }, { key: "basis", label: "Basis" }, { key: "amount", label: "Amount (kobo, or basis points)" }]} />)}</tbody></table>
+      {t.local.length === 0 ? empty("local charges", "Landed costs leave out port handling and clearing.") : (
+        <table className="ex-grid">{head(["Charge", "Basis", "Amount"])}<tbody>{t.local.map((r) => <Row key={r.name} table="local" row={r} onSaved={q.reload} fields={[{ key: "name", label: "Charge" }, { key: "basis", label: "Basis" }, { key: "amount", label: "Amount (kobo, or basis points)" }]} />)}</tbody></table>
+      )}
     </main>
   );
 }

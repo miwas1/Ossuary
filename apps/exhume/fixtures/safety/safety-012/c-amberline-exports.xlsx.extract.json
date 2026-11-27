@@ -1,0 +1,161 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@amberline-exports.example",
+    "phone": "+000 555 0156"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A5"
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 869,723.92 | NGN"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B5"
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 869,723.92 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C5"
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 869,723.92 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "869,723.92",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E5"
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 869,723.92 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 251,010.10 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 251,010.10 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 251,010.10 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "251,010.10",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 251,010.10 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "594,936.84",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B7"
+      },
+      "snippet": "Freight | 594,936.84"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "106,238.72",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B8"
+      },
+      "snippet": "Insurance | 106,238.72"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "48",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 48"
+  },
+  "validUntil": {
+    "text": "17/12/2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | 17/12/2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

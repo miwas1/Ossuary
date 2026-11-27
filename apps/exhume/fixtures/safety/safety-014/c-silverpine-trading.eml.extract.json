@@ -1,0 +1,120 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Silverpine Trading"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@silverpine-trading.example",
+    "phone": "+000 555 0157"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 7,712.69"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 7,712.69"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 7,712.69"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,712.69",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 7,712.69"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee: 226,300.00"
+      },
+      "amount": {
+        "text": "226,300.00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee: 226,300.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "54",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 54"
+  },
+  "validUntil": {
+    "text": "14 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 14 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

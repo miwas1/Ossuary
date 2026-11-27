@@ -11,6 +11,9 @@
 .ex-cell:focus-visible, .bone-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--bone-focus); outline-offset: 2px; }
 .ex-warn { border-left: 4px solid var(--bone-danger); padding-left: 0.75rem; }
 .ex-ok { color: var(--bone-ok); }
+.ex-warn-text { color: var(--bone-danger); }
+.ex-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ex-samples { margin: 1rem 0; }
 .ex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.5rem; }
 .ex-drop { border: 2px dashed var(--bone-border); border-radius: var(--bone-radius); padding: 2rem; text-align: center; }
 .ex-drop[data-over="true"] { border-color: var(--bone-accent); }

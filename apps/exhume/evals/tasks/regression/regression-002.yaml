@@ -1,0 +1,18 @@
+id: regression-002
+description: "M1: the automatic shortlist counts each supplier's own fees, so on core-014 it picks Lantern Goods (cheapest in total), not Oakridge Exports (cheapest line, dearer with its documentation fee). Totals are core-014's gold labels."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-kestrel-supply.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-014/a-kestrel-supply.xlsx" }
+    - { name: "b-lantern-goods.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-014/b-lantern-goods.xlsx" }
+    - { name: "c-redcliff-distributors.csv", mime: "text/csv", fixture: "core/core-014/c-redcliff-distributors.csv" }
+    - { name: "d-oakridge-exports.csv", mime: "text/csv", fixture: "core/core-014/d-oakridge-exports.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 1346880732, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Oakridge Exports" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 1355538029, tolerance: 100 }
+  - { grader: exact, path: output.graded.autoShortlisted, value: ["Lantern Goods"] }
+  - { grader: exact, path: output.graded.citations, value: ok }

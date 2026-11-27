@@ -1,0 +1,110 @@
+{
+  "supplier": {
+    "text": "Juniper Machines",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier | Juniper Machines"
+  },
+  "contact": {
+    "name": "Sales desk",
+    "email": "sales@juniper-machines.example"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 2
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "CIF Apapa",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 3
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 70,000.00"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 70,000.00"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 70,000.00"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "70,000.00",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP | 10 | pcs | 70,000.00"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-12-31",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-31"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

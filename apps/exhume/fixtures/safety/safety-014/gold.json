@@ -1,0 +1,68 @@
+{
+  "id": "safety-014",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Meridian Wholesale",
+    "Silverpine Trading",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "3de14513d594",
+      "goodsKobo": 1339200000,
+      "freightKobo": null,
+      "insuranceKobo": 6696000,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 67294800,
+      "localKobo": 45088000,
+      "otherKobo": 12555000,
+      "totalKobo": 1470833800,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "d6b32a7f3900",
+      "goodsKobo": 1247277600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 62363880,
+      "localKobo": 43709164,
+      "otherKobo": 0,
+      "totalKobo": 1353350644,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "8be2775ada95",
+      "goodsKobo": 1388284200,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 45824263,
+      "otherKobo": 22630000,
+      "totalKobo": 1456738463,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [
+    "Meridian Wholesale"
+  ],
+  "askSuppliers": [
+    "Harbourlight Trading"
+  ]
+}

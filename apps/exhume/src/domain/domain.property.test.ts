@@ -1,12 +1,14 @@
 // Property tests for Exhume's pure logic: P4-1, P4-1b, P4-2, P4-3, P4-4, P4-5 (plan §11 properties 9 and 10 replaced by docs/exhume.md).
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { analyse } from "./analysis.ts";
+import { categoryPath } from "./categories.ts";
 import { buildComparisonView, snippetContains } from "./citations.ts";
 import { rank, numericOf, type CompareInput } from "./compare.ts";
 import { landedCost, partsOf } from "./landed-cost.ts";
 import { normalise } from "./normalise.ts";
 import { demoTables } from "./seed-tables.ts";
-import type { QuoteExtraction } from "./schemas.ts";
+import { fieldsOf, type Checks, type QuoteExtraction } from "./schemas.ts";
 import { applyShortlist, undoShortlist, type Shortlist, type ShortlistOp } from "./shortlist.ts";
 import { eq, fromBase, rat, toBase } from "./units.ts";
 import { extractionArb, field } from "./__tests__/arbs.ts";
@@ -17,6 +19,8 @@ const run = (q: QuoteExtraction, id: string) => {
   return { norm, landed: landedCost(norm, tables) };
 };
 const RUNS = { numRuns: 150 };
+/** Every field and every line category of a quote checked in code. */
+const allCode = (q: QuoteExtraction): Checks => Object.fromEntries([...fieldsOf(q).map(([p]) => p), ...q.lines.map((_, i) => categoryPath(i))].map((p) => [p, "code"]));
 
 describe("landed cost properties", () => {
   it("P4-1: every landed-cost total equals the sum of its parts in kobo", () => {
@@ -96,6 +100,11 @@ describe("ranking ignores text", () => {
       fc.property(fc.array(extractionArb, { minLength: 2, maxLength: 5 }), fc.string({ maxLength: 80 }), (qs, s) => {
         const rankOf = (list: QuoteExtraction[]) => rank(list.map((q, i) => numericOf({ supplierId: `s${i}`, ...(() => { const r = run(q, `s${i}`); return { norm: r.norm, landed: r.landed, injectionSignals: 0, unverifiedFields: 0 } satisfies Omit<CompareInput, "supplierId">; })() })));
         expect(rankOf(qs.map((q) => scrub(q, s)))).toEqual(rankOf(qs));
+        // Through the whole analysis too, with the checks held fixed: the category (which sets the duty) is checked
+        // like a figure (M6), so it is not free text and stays; everything that is free text changes.
+        const viaAnalysis = (list: QuoteExtraction[], checks: Checks[]) => analyse(list.map((q, i) => ({ supplierId: `s${i}`, filename: `f${i}.pdf`, extraction: q, checks: checks[i]!, signals: [] })), tables, "2026-11-26").ranking.map((r) => r.supplierId);
+        const checks = qs.map(allCode);
+        expect(viaAnalysis(qs.map((q) => scrub(q, s)), checks)).toEqual(viaAnalysis(qs, checks));
       }),
       RUNS,
     );
@@ -132,7 +141,7 @@ describe("citations", () => {
     // Feature: 04-exhume, Property P4-4: every figure on the Comparison screen has a citation whose source text contains that figure.
     fc.assert(
       fc.property(fc.array(extractionArb, { minLength: 1, maxLength: 4 }), (qs) => {
-        const inputs = qs.map((q, i) => ({ supplierId: `s${i}`, docId: `doc${i}`, extraction: q, checks: {}, ...run(q, `s${i}`) }));
+        const inputs = qs.map((q, i) => ({ supplierId: `s${i}`, docId: `doc${i}`, extraction: q, checks: allCode(q), ...run(q, `s${i}`) }));
         const ranking = rank(inputs.map((i) => ({ supplierId: i.supplierId, totalKobo: i.landed.totalKobo, complete: i.landed.complete })));
         const view = buildComparisonView(inputs, ranking, tables);
         expect(view.suppliers).toHaveLength(qs.length);

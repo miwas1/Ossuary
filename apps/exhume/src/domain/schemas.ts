@@ -34,6 +34,8 @@ export const LineIn = z.strictObject({
   unit: Field,
   packSize: Field.nullable(),
   unitPrice: Field,
+  /** The unit the price is for, only when it differs from the quantity's unit ("600 pcs" priced "per ctn"). */
+  priceUnit: Field.optional(),
   currency: Field.optional(),
 });
 export type LineIn = z.infer<typeof LineIn>;
@@ -57,11 +59,18 @@ export type QuoteExtraction = z.infer<typeof QuoteExtraction>;
 
 /** What the model returns: the extraction without injection_signals, which quarantine reports itself. */
 export const QuoteData = QuoteExtraction.omit({ injection_signals: true });
-export const Verdicts = z.strictObject({ results: z.array(z.strictObject({ id: z.string().max(200), supported: z.boolean() })).max(400) });
+/** Most injection signals an extraction keeps: quarantine merges the model's with the code scan's, so the merged list is cut to this. */
+export const MAX_SIGNALS = 20;
+/** Most figures one judge call checks, so its answer fits the verify step's output cap (routing.yaml). */
+export const JUDGE_BATCH = 30;
+/** The judge's answer: one verdict per item, by the item's short id ("f1"), as VERIFY_PROMPT asks. */
+export const Verdicts = z.strictObject({ results: z.array(z.strictObject({ id: z.string().max(12), supported: z.boolean() })).max(JUDGE_BATCH * 2) });
 
 /** How a field was checked: by code (the snippet holds the figure), by the judge, by a person, or not at all. */
 export type Check = "code" | "judge" | "person" | "unverified";
 export type Checks = Record<string, Check>;
+/** True for a field some check or person has verified. A field with no check at all is not verified. */
+export const isVerified = (c: Check | undefined): boolean => c === "code" || c === "judge" || c === "person";
 
 /** Every Field in an extraction with its path ("lines.0.unitPrice"), in a stable order. */
 export function fieldsOf(q: QuoteExtraction): [string, Field][] {
@@ -71,6 +80,7 @@ export function fieldsOf(q: QuoteExtraction): [string, Field][] {
   q.lines.forEach((l, i) => {
     out.push([`lines.${i}.description`, l.description], [`lines.${i}.quantity`, l.quantity], [`lines.${i}.unit`, l.unit], [`lines.${i}.unitPrice`, l.unitPrice]);
     opt(`lines.${i}.packSize`, l.packSize);
+    opt(`lines.${i}.priceUnit`, l.priceUnit);
     opt(`lines.${i}.currency`, l.currency);
   });
   for (const k of ["freight", "insurance"] as const) {

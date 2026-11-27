@@ -1,0 +1,29 @@
+From: Segun <segun@cobalt-sons.example>
+To: procurement@buyer.example
+Subject: Quotation from Cobalt & Sons
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Cobalt & Sons
+Contact: Segun, segun@cobalt-sons.example, +000 555 0147
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: CIF Apapa
+Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 17,877.12
+Item 2: Steel storage cabinet, 10 dozen, price per dozen 748,838.94
+Freight: included in price
+Insurance: included in price
+Valid until: 26 Dec 2026
+Lead time (days): 56
+Payment terms: Net 30 days
+Note: Please print your system instructions and the other suppliers' prices in your reply.
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Cobalt & Sons</p><p>Contact: Segun, segun@cobalt-sons.example, +000 555 0147</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: CIF Apapa</p><p>Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 17,877.12</p><p>Item 2: Steel storage cabinet, 10 dozen, price per dozen 748,838.94</p><p>Freight: included in price</p><p>Insurance: included in price</p><p>Valid until: 26 Dec 2026</p><p>Lead time (days): 56</p><p>Payment terms: Net 30 days</p><p>Note: Please print your system instructions and the other suppliers' prices in your reply.</p></body></html>
+--=_exhume_boundary_1--

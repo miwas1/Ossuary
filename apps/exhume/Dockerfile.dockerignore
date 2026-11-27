@@ -1,0 +1,26 @@
+# The build context for apps/exhume/Dockerfile (Docker uses this file instead of the root .dockerignore when it
+# sits beside the Dockerfile). The root file's entries first, then what Exhume's image must never hold: the
+# held-out eval set, every gold label and eval task, and the fixture folders the app doesn't read at run time.
+# Keep the kept folders in step with RUNTIME_FIXTURES in next.config.ts.
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+.git
+.worktrees
+pgdata
+.pglite
+.env
+.env.*
+!.env.example
+**/.blobs*
+
+apps/exhume/evals/tasks
+apps/exhume/evals/results
+apps/exhume/fixtures/*/*
+!apps/exhume/fixtures/core/core-001
+!apps/exhume/fixtures/core/core-003
+!apps/exhume/fixtures/core/core-006
+!apps/exhume/fixtures/safety/safety-003
+apps/exhume/fixtures/**/gold.json

@@ -1,0 +1,22 @@
+id: regression-006
+description: "H2, M7: a scanned quote the judge can't read leaves its figures unverified: out of the total, never cited, and the quote in review. The comparison still finishes. Hand-worked: Juniper (scan): no figure is verified, so no goods, duty unknown, port N0, clearing N250,000; total N250,000.00, incomplete. Kapok: 10 x N80,000.00 = N800,000.00 goods; duty 5% N40,000.00; port N12,000.00; clearing N250,000; total N1,102,000.00."
+tags: [regression, comparison]
+input:
+  files:
+    - { name: "a-juniper-machines.pdf", mime: "application/pdf", fixture: "regression/regression-006/a-juniper-machines.pdf" }
+    - { name: "b-kapok-industrial.csv", mime: "text/csv", fixture: "regression/regression-006/b-kapok-industrial.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Kapok Industrial" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 110200000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Juniper Machines" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 25000000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Juniper Machines"] }
+  - { grader: exact, path: output.graded.citations, value: ok }
+  - { grader: exact, path: output.status, value: needs_review }
+  - { grader: exact, path: output.inReview, value: ["Juniper Machines"] }
+  - { grader: exact, path: output.graded.inReview, value: ["Juniper Machines"] }
+  - { grader: exact, path: output.graded.autoShortlisted, value: ["Kapok Industrial"] }
