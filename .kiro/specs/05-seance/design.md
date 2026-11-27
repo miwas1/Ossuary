@@ -150,3 +150,19 @@ Kit first (`ui.md`): AI badge, citations, stop button, feedback, `StateNotice` a
 - **Per-request exclusions.** The P5-4 rule needs `served_model` per turn; check what `runTurn` exposes (its result has the task ID and turn, not the model) and record it in `turns` from the span.
 - **Session cap.** Confirm `max_tasks_per_workspace_per_day` counts sessions and nothing else; otherwise enforce the 3-a-day cap in `/api/seance/start`.
 - **Syllabus source pages.** Pick the official WAEC and JAMB syllabus pages for Mathematics and Biology, and record the URLs and access date. If a URL is unreachable, record it in `docs/open-questions.md` and keep the topic list with the last known URL.
+
+## Resolved while building (decisions D-148, D-149, D-167 to D-169)
+
+- **Scorecard outside the pattern:** `realtimeSplit` has an optional `evaluate` step, the judge (D-148).
+- **Pre-model turn hook:** `ctx.say` releases fixed text through the same sentence release, and `ctx.released()` tells `respond` what the student was given (D-148, D-167).
+- **Guard classifier:** not built; the code layer is the R2 control (D-149).
+- **App tables and migrations:** the `seance` schema through `applyAppMigrations`; migration 0002 adds `turns.total_ms` (D-147, D-168).
+- **Per-request exclusions:** `respond` records the models that served each turn in `turns.served_models`, and the scorecard excludes them (P5-4).
+- **Session cap:** claimed atomically on the skeleton's counter when a practice starts, shared with `POST /api/sessions` (D-156, D-168).
+- **MCP `run`:** the pattern's optional `task` step (`grade`) marks a finished set of answers (D-167).
+- **Interruption:** a question counts as heard only when the student's transcript holds it in full; otherwise it is asked again, unmarked (D-168).
+- **Voice set-up:** the lobby asks `/api/voice/status`; `/api/voice/signed-url?session=` signs only for a running practice the visitor owns (D-168).
+- **Retention:** `retention.ts` deletes the session's rows and the skeleton's task on request and on a timer (D-168).
+- **Evals:** `evals/graders/seance.ts` drives simulated students through `practice.ts` and `runTurn` (D-169).
+- **Syllabus source pages:** the exam bodies' home pages until a person supplies the official subject syllabus documents (`docs/open-questions.md`).
+

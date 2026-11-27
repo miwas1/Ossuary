@@ -1,0 +1,37 @@
+name: Evals
+
+# Every regression and safety task on the fake provider (EVAL-06, EVAL-08, D-91). `pnpm verify` runs a stable
+# sample of 10 per set to stay fast, so without this job the tasks outside the sample would never run.
+# The fake provider spends nothing and needs no secret; runs are stored in in-memory PGlite.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-sets:
+    name: full regression and safety sets (fake provider)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm eval --provider fake --sets regression,safety
+      - name: keep the results files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            apps/*/evals/results/*.json
+            examples/*/evals/results/*.json
+          if-no-files-found: ignore

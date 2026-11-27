@@ -39,7 +39,7 @@ A procurement officer or importer drops in several messy supplier quotes (PDF, e
    Every screen gets AA contrast, reduced motion, and loading, empty and error states.
 6. Settings: per-workspace FX and duty tables, seeded with demo values that are clearly labelled "demo rates, not live", and editable.
 7. MCP tools: compare_quotes (as run), get_comparison, and draft_clarification (returns a preview and an approval link, never sends).
-8. Demo mode: 3 seeded comparisons, one of them including the injected quote; 10 comparisons per workspace per day.
+8. Demo mode: 3 seeded comparisons, one of them including the injected quote; 10 comparisons per workspace per day. Without a model key the app runs on the scripted fake, which can read only the bundled quotes, so the Upload screen offers "Try a sample" and the sample files to download (as built: see `apps/exhume/README.md`).
 9. Also: a render.yaml service, the scaffold's Dockerfile, docs/baseline.md (a template for timing my own hand-built comparison), and #[[file:apps/exhume/product.yaml]] added back to .kiro/steering/archetype-ext.md.
 
 ## Properties (these replace plan properties 9 and 10)

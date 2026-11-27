@@ -3,8 +3,9 @@
 //
 // Reads one hook payload ({ tool_name, tool_input, cwd?, ... }) from stdin and exits:
 //   2  to block the tool call (reasons on stderr): any write, delete or move of a
-//      **/evals/thresholds.yaml, or any change, move or delete of an existing file
-//      under **/evals/tasks/ (eval tasks are append-only);
+//      **/evals/thresholds.yaml, any change, move or delete of an existing file
+//      under **/evals/tasks/ (eval tasks are append-only), or a product.yaml edit that
+//      points evals.dir away from ./evals, the only folder this guard protects;
 //   0  otherwise, printing nothing to stdout.
 // It fails closed: an unreadable payload or an internal error also exits 2.
 // Node built-ins only, so a broken install can't disable it.
@@ -57,6 +58,19 @@ export function isTaskPath(normPath) {
   return /(^|\/)evals\/tasks(\/|$)/.test(normPath.toLowerCase());
 }
 
+export function isProductManifest(normPath) {
+  return /(^|\/)product\.ya?ml$/.test(normPath.toLowerCase());
+}
+
+// product.yaml's evals.dir: the guard and the CI checks protect evals/ by path, so no other folder is allowed.
+const ALLOWED_EVALS_DIRS = new Set(["./evals", "evals"]);
+const DIR_SETTING = /(?:^|[\s{,])dir\s*:\s*(?:"([^"]*)"|'([^']*)'|([^\s,}#]*))/g;
+
+/** Every evals dir value a piece of YAML text sets (product.yaml has no other `dir` key). */
+export function evalsDirSettings(text) {
+  return [...String(text).matchAll(DIR_SETTING)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
+}
+
 // ---------------------------------------------------------------------------
 // Tools
 
@@ -94,6 +108,32 @@ function collectPaths(value, key = "", out = []) {
     for (const [k, v] of Object.entries(value)) collectPaths(v, k, out);
   }
   return out;
+}
+
+/** Collect the non-path string values of tool_input (the text a tool would write), with their keys. */
+function collectTexts(value, key = "", out = []) {
+  if (typeof value === "string") {
+    if (!PATH_KEY.test(key)) out.push({ key, value });
+  } else if (Array.isArray(value)) {
+    for (const v of value) collectTexts(v, key, out);
+  } else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) collectTexts(v, k, out);
+  }
+  return out;
+}
+
+/** Why a write to a product.yaml would move evals.dir off ./evals, or [] when it wouldn't. */
+function evalsDirReasons(tool, file, input) {
+  const texts = collectTexts(input);
+  const bad = texts.flatMap((t) => evalsDirSettings(t.value)).filter((v) => !ALLOWED_EVALS_DIRS.has(v));
+  if (bad.length > 0) return [`${tool} would set evals.dir to ${JSON.stringify(bad[0])} in ${file}; it must stay ./evals, the only folder the guards protect.`];
+  // An edit whose old text touches the evals setting must leave an allowed evals.dir in its new text.
+  const olds = texts.filter((t) => /old/i.test(t.key));
+  const news = texts.filter((t) => /new/i.test(t.key));
+  if (olds.some((t) => /evals/i.test(t.value)) && !news.some((t) => evalsDirSettings(t.value).length > 0)) {
+    return [`${tool} would change the evals setting in ${file}; evals.dir must stay ./evals, the only folder the guards protect.`];
+  }
+  return [];
 }
 
 // ---------------------------------------------------------------------------
@@ -382,6 +422,12 @@ export function analyseShell(command, cwd, fsProbe, depth = 0) {
       reasons.push(`${label} changes an existing eval task under evals/tasks/ (tasks are append-only).`);
     }
 
+    // product.yaml: a command that may write it and mentions evals could move evals.dir off ./evals.
+    const namesProduct = seg.redirects.some((r) => isProductManifest(norm(r))) || cmdWords.slice(1).some((w) => isProductManifest(norm(w)));
+    if (namesProduct && /evals/i.test(seg.raw) && (seg.redirects.length > 0 || !isReadOnly(cmdWords, { forTasks: false }))) {
+      reasons.push(`${label} may change evals.dir in a product.yaml; it must stay ./evals, the only folder the guards protect.`);
+    }
+
     // Deleting or moving anything that is, or contains, an eval task path or threshold file.
     if (isDeleteOrMove(cmdWords)) {
       const hit = operands.find((t) => {
@@ -459,6 +505,11 @@ export function decide(stdinText, opts = {}) {
 
       if (isThresholdFile(n)) {
         reasons.push(`${tool} would ${kind} ${n}, a protected thresholds file.`);
+        continue;
+      }
+      if (kind === "write" && isProductManifest(n)) reasons.push(...evalsDirReasons(tool, n, input));
+      if (kind === "move" && asTarget && isProductManifest(n)) {
+        reasons.push(`${tool} would replace ${n}; its evals.dir can't be checked, and it must stay ./evals.`);
         continue;
       }
       if (asSource && (isTaskPath(n) || contains())) {

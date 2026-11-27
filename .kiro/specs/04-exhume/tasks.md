@@ -63,10 +63,10 @@ Ground rules for every task:
   - [x] 4.11 `clarify.ts` template. Unit-test that a draft names only its own supplier's missing figures and no other supplier's prices.
     - _Requirements: 18_
 
-- [ ] 5. Data layer
+- [x] 5. Data layer
   - [x] 5.1 Decide how an app adds tables and a migration (design.md, known unknowns). Add the `exhume` schema and migration for the tables in design.md, and `store.ts`. Test on PGlite: create, dedupe by (`comparison_id`, `sha256`), and cascade delete of a comparison with its documents, extractions and outbox rows.
     - _Requirements: 7, 19, 23_
-  - [ ] 5.2 Retention: delete supplier contact data with the comparison and by age (the Phase 7 purge, D-52, calls this).
+  - [x] 5.2 Retention: delete supplier contact data with the comparison and by age (the Phase 7 purge, D-52, calls this).
     - _Requirements: 19_
 
 - [x] 6. Parsing and the pipeline
@@ -89,7 +89,7 @@ Ground rules for every task:
   - [x] 7.2 MCP tools `compare_quotes`, `get_comparison`, `draft_clarification` (preview and approval link, never sends); declare them in `product.yaml`; keep the four standard tools. Test over the SDK client as `app.test.ts` does.
     - _Requirements: 24_
 
-- [ ] 8. Screens
+- [x] 8. Screens
   - [x] 8.1 Upload, with the three demo comparisons and `useTask` progress.
     - _Requirements: 22, 25_
   - [x] 8.2 Review: fields beside snippets, editable, injection and unverified markers.
@@ -98,13 +98,13 @@ Ground rules for every task:
     - _Requirements: 17, 18, 20_
   - [x] 8.4 Outbox, Settings and Bones.
     - _Requirements: 22, 23, 26_
-  - [ ] 8.5 Loading, empty and error states on every screen, AA contrast check over the costume tokens, reduced motion, AI badges.
+  - [x] 8.5 Loading, empty and error states on every screen, AA contrast check over the costume tokens, reduced motion, AI badges.
     - _Requirements: 22_
 
-- [ ] 9. Demo mode and settings seed
+- [x] 9. Demo mode and settings seed
   - [x] 9.1 `seed.ts`: demo FX, duty and local-charge rows labelled "demo rates, not live"; 3 seeded comparisons per new workspace (one with an injected quote), built from fixtures without a model call.
     - _Requirements: 23, 25_
-  - [ ] 9.2 Enforce 10 new comparisons per workspace per day (`max_tasks_per_workspace_per_day`) and show the remaining count. Test.
+  - [x] 9.2 Enforce 10 new comparisons per workspace per day (`max_tasks_per_workspace_per_day`) and show the remaining count. Test.
     - _Requirements: 25_
 
 - [x] 10. Evals and dashboard

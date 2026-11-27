@@ -43,9 +43,11 @@ describe("repo layout", () => {
   });
 
   it("exposes the skeleton only through its entry points (D-07, D-82)", () => {
-    const pkg = JSON.parse(read("packages/skeleton/package.json")) as { name: string; exports: Record<string, string> };
+    const pkg = JSON.parse(read("packages/skeleton/package.json")) as { name: string; exports: Record<string, string>; publishConfig: { exports: Record<string, unknown> } };
     expect(pkg.name).toBe("@ossuary/skeleton");
     expect(pkg.exports).toEqual({ ".": "./src/index.ts", "./ui": "./src/ui/index.ts", "./costumes.css": "./src/ui/costumes.css" });
+    // The packed package exposes the same entry points, built into dist/ (03 Requirement 22.1, D-124).
+    expect(Object.keys(pkg.publishConfig.exports)).toEqual(Object.keys(pkg.exports));
   });
 
   it("pins Node 24", () => {

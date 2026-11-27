@@ -7,8 +7,8 @@ Ossuary is a lean TypeScript skeleton for AI apps, built for Kiroween 2026 (Skel
 
 ## The two apps
 
-- **Exhume** (`apps/exhume`, code `EXT-A2-R2`): turns a photo or PDF of a receipt, invoice or POS slip into a naira ledger entry. It posts clean entries with undo, and asks before anything leaves the app.
-- **Séance** (`apps/seance`, code `CNV-A0-R2`): a live voice mock interview with a spectral interviewer. Practice only; scores never go to an employer.
+- **Exhume** (`apps/exhume`, code `EXT-A2-R2`): compares messy supplier quotes (PDF, email, spreadsheet) into one landed-cost comparison in naira, with a citation on every figure. It shortlists a supplier with undo, and drafts a clarification email that goes to a demo outbox only after a person approves it (`docs/exhume.md`).
+- **Séance** (`apps/seance`, code `CNV-A0-R2`): a WAEC and JAMB practice examiner for Mathematics and Biology, aloud or typed. The Spectral Examiner asks original, verified questions on official syllabus topics, adapts to weak topics, and ends with a scorecard that cites the syllabus topic for every question. Many students are under 18; it is practice only, with no accounts and nothing shared (`docs/seance.md`, D-143, D-144).
 
 Each app is a thin layer: it declares a code in `product.yaml` and imports `@ossuary/skeleton`, which resolves the code into a policy and does the rest. The differences between the apps are structural (pipeline versus realtime-split), not just prompts.
 

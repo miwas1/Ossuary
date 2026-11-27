@@ -1,4 +1,4 @@
-# Render Blueprint. Exhume (port 3001 locally) is finished by spec 04; Séance by spec 05.
+# Render Blueprint. Exhume (port 3001 locally) is finished by spec 04; Séance (port 3002 locally) by spec 05.
 # Check field names against Render's Blueprint spec before the first deploy (plan §12).
 services:
   - type: web
@@ -10,15 +10,46 @@ services:
     envVars:
       - key: DATABASE_URL
         fromDatabase: { name: ossuary-db, property: connectionString }
+      # Fake or live is a choice made here, not by whichever key the shared group happens to hold. On fake, the
+      # demo reads only its bundled sample quotes and spends nothing. To go live, set this to live and put
+      # ANTHROPIC_API_KEY in the ossuary-keys group; DAILY_SPEND_CAP_USD below then caps the spend.
+      - key: OSSUARY_PROVIDER
+        value: fake
+      # Signs the workspace cookie and the MCP approval links. Generated once by Render, so visitors keep their
+      # workspace across deploys; set on the service, it takes the place of the group's value for Exhume.
+      - key: WORKSPACE_SECRET
+        generateValue: true
+      # The whole app's model spend per UTC day, in US dollars. Required in live mode (without it the server
+      # refuses to serve and its health check fails); unused on fake. Review it before going live.
+      - key: DAILY_SPEND_CAP_USD
+        value: "5"
       - fromGroup: ossuary-keys
   - type: web
     name: ossuary-seance
     runtime: node
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm turbo build --filter=seance
-    startCommand: pnpm --filter seance start
+    startCommand: pnpm --filter seance exec next start -p $PORT
+    healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
         fromDatabase: { name: ossuary-db, property: connectionString }
+      # Fake or live is chosen here, never by whichever key the shared group holds. On fake, Séance serves the
+      # placeholder bank and spends nothing. To go live, generate the real bank (docs/open-questions.md), set this to
+      # live and put ANTHROPIC_API_KEY in the ossuary-keys group; an OpenAI key never makes Séance live (D-140, D-168).
+      - key: OSSUARY_PROVIDER
+        value: fake
+      # Signs the anonymous workspace cookie, so a student keeps their scorecards and their 3 sessions a day across
+      # deploys. Generated once by Render for this service.
+      - key: WORKSPACE_SECRET
+        generateValue: true
+      # The whole app's model spend per UTC day, in US dollars. Required in live mode; unused on fake.
+      - key: DAILY_SPEND_CAP_USD
+        value: "5"
+      # Demo caps: 5-minute sessions and 3 a day per workspace (05 Requirement 10).
+      - key: DEMO_MODE
+        value: "true"
+      # Voice needs ELEVENLABS_API_KEY, ELEVENLABS_AGENT_ID and VOICE_LLM_SECRET from the group; without them the
+      # lobby offers typing only.
       - fromGroup: ossuary-keys
 
 databases:

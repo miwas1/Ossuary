@@ -156,3 +156,44 @@ describe("thresholds:check against a git history", () => {
     expect(r.output.join("\n")).toMatch(/format errors/);
   });
 });
+
+describe("thresholds:check on product.yaml", () => {
+  let repo: string;
+  const sha: Record<string, string> = {};
+  const g = (...args: string[]) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim();
+  const product = (dir: string, threshold: number) => `id: a\nevals: { dir: ${dir}, core_set: core }\nrelease: { threshold: ${threshold} }\n`;
+  const commit = (name: string, text: string) => {
+    fs.mkdirSync(path.join(repo, "apps/a"), { recursive: true });
+    fs.writeFileSync(path.join(repo, "apps/a/product.yaml"), text);
+    g("add", "-A");
+    g("commit", "-q", "--allow-empty", "-m", name);
+    sha[name] = g("rev-parse", "HEAD");
+  };
+
+  beforeAll(() => {
+    repo = fs.mkdtempSync(path.join(os.tmpdir(), "thresholds-product-"));
+    g("init", "-q", "-b", "main");
+    g("config", "user.email", "test@example.com");
+    g("config", "user.name", "test");
+    commit("base", product("./evals", 0.8));
+    commit("raised", product("evals", 0.9));
+    commit("lowered", product("./evals", 0.5));
+    commit("moved", product("./elsewhere", 0.8));
+  });
+  afterAll(() => fs.rmSync(repo, { recursive: true, force: true }));
+
+  it("passes when release.threshold rises", () => {
+    expect(runCheck({ cwd: repo, base: sha.base!, head: sha.raised!, labelled: false }).exit).toBe(0);
+  });
+  it("treats a lowered release.threshold as a loosened min", () => {
+    const r = runCheck({ cwd: repo, base: sha.base!, head: sha.lowered!, labelled: false });
+    expect(r.exit).toBe(1);
+    expect(r.output.join("\n")).toMatch(/apps\/a\/product\.yaml \| release\.threshold \| min-lowered/);
+    expect(runCheck({ cwd: repo, base: sha.base!, head: sha.lowered!, labelled: true }).exit).toBe(0);
+  });
+  it("fails, label or not, when evals.dir leaves ./evals (D-05)", () => {
+    const r = runCheck({ cwd: repo, base: sha.base!, head: sha.moved!, labelled: true });
+    expect(r.exit).toBe(1);
+    expect(r.output.join("\n")).toMatch(/apps\/a\/product\.yaml: evals\.dir is "\.\/elsewhere"/);
+  });
+});

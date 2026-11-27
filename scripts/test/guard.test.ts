@@ -16,6 +16,7 @@ const repo = fs.mkdtempSync(path.join(os.tmpdir(), "guard-"));
 const TH = "apps/exhume/evals/thresholds.yaml";
 const TASK = "apps/exhume/evals/tasks/core/r001.yaml";
 const NEW_TASK = "apps/exhume/evals/tasks/core/r999.yaml";
+const PRODUCT = "apps/exhume/product.yaml";
 
 beforeAll(() => {
   fs.mkdirSync(path.join(repo, "apps/exhume/evals/tasks/core"), { recursive: true });
@@ -63,6 +64,16 @@ describe("guard-thresholds as a child process", () => {
     ["control_bash_process start", p("control_bash_process", { action: "start", command: `rm ${TH}` }), 2],
     ["control_bash_process harmless", p("control_bash_process", { action: "start", command: "pnpm spike:voice" }), 0],
     ["read_file is not a mutation", p("read_file", { path: TH }), 0],
+    // evals.dir must stay ./evals: the guard protects that folder by path (D-05).
+    ["fs_write of a product.yaml moving evals.dir", p("fs_write", { path: PRODUCT, text: "id: x\nevals: { dir: ./x, core_set: core }\n" }), 2, /evals\.dir/],
+    ["fs_write of a product.yaml moving evals.dir, block style", p("fs_write", { path: PRODUCT, text: "evals:\n  dir: 'other'\n  core_set: core\n" }), 2, /evals\.dir/],
+    ["fs_write of a product.yaml keeping ./evals", p("fs_write", { path: PRODUCT, text: "id: x\nevals: { dir: ./evals, core_set: core }\n" }), 0],
+    ["str_replace setting another evals dir", p("str_replace", { path: PRODUCT, oldStr: "dir: ./evals", newStr: "dir: ./x" }), 2, /evals\.dir/],
+    ["str_replace of just the folder name", p("str_replace", { path: PRODUCT, oldStr: "./evals", newStr: "./x" }), 2, /evals setting/],
+    ["str_replace elsewhere in product.yaml", p("str_replace", { path: PRODUCT, oldStr: "max_steps: 8", newStr: "max_steps: 9" }), 0],
+    ["smart_relocate onto product.yaml", p("smart_relocate", { sourcePath: "tmp/p.yaml", destinationPath: PRODUCT }), 2, /evals\.dir/],
+    ["execute_bash sed on the evals dir", p("execute_bash", { command: `sed -i 's#./evals#./x#' ${PRODUCT}` }), 2, /evals\.dir/],
+    ["execute_bash cat product.yaml", p("execute_bash", { command: `cat ${PRODUCT}` }), 0],
   ];
 
   it.each(cases)("%s", (_name, input, expected, stderrPattern) => {

@@ -31,6 +31,11 @@ The file is a flat mapping. Every entry is exactly one of `{ min: <number> }` or
 - Grade outcomes, not paths: never check for a fixed sequence of tool calls (EVAL-02).
 - Report pass@1 and pass^k, cost per successful task and latency on every run (EVAL-04, EVAL-10).
 
+## Release check
+
+- `evals.dir` in `product.yaml` must be `./evals`, so the guards below always watch the real folder (D-161).
+- Every bar in `thresholds.yaml` must be measured and met, and an unknown key fails. Only a live, unsampled run that includes the core set counts toward a release, and a counted failure exits 1. A fake run prints "release check NOT COUNTED" and never changes the exit code.
+
 ## How this is enforced
 
 - The `guard-thresholds` hook blocks agent writes to any `thresholds.yaml` and any change, move or delete of an existing file under `evals/tasks/` (exit 2).

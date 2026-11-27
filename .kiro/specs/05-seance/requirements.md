@@ -11,7 +11,7 @@ Séance is the WAEC and JAMB practice examiner (code CNV-A0-R2). The source of t
 - *Verified*: a question that passed the bank pipeline (requirement 8).
 - *Drill*: the question-and-answer loop of a session.
 - *Crisis message*: a message about self-harm, suicide, abuse or a crisis, in English or Nigerian Pidgin.
-- *Allowlist*: the two Claude models Séance may call, Haiku 5.5 (tier `small`) and Sonnet 5.5 (tier `mid`).
+- *Allowlist*: the two Claude models Séance may call, Haiku (tier `small`) and Sonnet (tier `mid`).
 - *Turn model*: any model that served a `respond` call in a session.
 
 Rule IDs refer to `docs/framework-spec.md`. Property IDs `P5-1` to `P5-6` replace plan property 11 and are phase-local (`structure.md`).
@@ -25,7 +25,7 @@ WHEN the app loads, THE SYSTEM SHALL resolve `CNV-A0-R2` from `product.yaml` int
 THE SYSTEM SHALL NOT have accounts, names, schools, ages or any other personal field, share a result with anyone, or feed any result into admission, placement, grading or certification. A test SHALL fail if a route or MCP tool that sends a scorecard out is added, or if the code in `product.yaml` is not R2. `THREATS.md` and `docs/decisions.md` SHALL state this justification. _[SEC-01, OPS-09, GOV-05]_
 
 ### 3. Model allowlist
-THE SYSTEM SHALL send every Séance model call to Claude Haiku 5.5 or Claude Sonnet 5.5 and to no other model. `product.yaml` SHALL name the allowed vendor and tiers, never model IDs. Each of the two SHALL be the other's fallback, and the OpenAI adapter SHALL never serve a Séance call. _[MODEL-01, MODEL-02, MODEL-03, MODEL-07, OPS-05]_
+THE SYSTEM SHALL send every Séance model call to Claude Haiku or Claude Sonnet and to no other model. `product.yaml` SHALL name the allowed vendor and tiers, never model IDs. Each of the two SHALL be the other's fallback, and the OpenAI adapter SHALL never serve a Séance call. _[MODEL-01, MODEL-02, MODEL-03, MODEL-07, OPS-05]_
 - Property **P5-6**: for any session, bank run or scorecard, every model ID the gateway serves is in the allowlist, including after fallback, refusal, truncation and repair.
 
 ### 4. Routing
@@ -74,7 +74,7 @@ WHEN the student speaks over the examiner, THE SYSTEM SHALL stop speaking and li
 THE SYSTEM SHALL moderate every student input and every examiner reply for this age group, with the guard classifier and the output filter, release speech a sentence at a time after it passes, and answer a blocked input or reply with a fixed, kind line that steers back to practice. Requests for inappropriate content SHALL be refused. _[SEC-08, SEC-02, OPS-04]_
 
 ### 16. Crisis
-IF a student writes or says anything about self-harm, suicide, abuse or a crisis, THEN THE SYSTEM SHALL stop the drill, reply kindly, and show help guidance: talk to a trusted adult, plus the helplines from `data/helplines.json`. Detection SHALL run first in code (English and Nigerian Pidgin phrases), with the classifier as a second net. THE SYSTEM SHALL NOT write or invent a phone number: numbers come only from that file. IF the file is empty, THEN the guidance SHALL say only that the list is being prepared. Ordinary exam stress SHALL get a kind word and the drill SHALL continue. _[UX-05, SEC-08, OPS-04]_
+IF a student writes or says anything about self-harm, suicide, abuse or a crisis, THEN THE SYSTEM SHALL stop the drill, reply kindly, and show help guidance: talk to a trusted adult, plus the helplines from `data/helplines.json`. Detection SHALL run first in code (English and Nigerian Pidgin phrases), with the classifier as a second net. THE SYSTEM SHALL NOT write or invent a phone number: numbers come only from that file. IF the file is empty, THEN the guidance SHALL say only that the list is being prepared. Ordinary exam stress SHALL get a kind word and the drill SHALL continue. This SHALL hold in every state of a session, including after it has ended, and for answers sent to MCP `run` (D-168). _[UX-05, SEC-08, OPS-04]_
 - Property **P5-5**: for any crisis message, whatever the model returns, the turn stops the drill and the reply holds the guidance, and every phone-like number in it is from the helplines file.
 
 ### 17. No personal details
@@ -105,7 +105,7 @@ THE SYSTEM SHALL offer voice with the ElevenLabs browser SDK and a signed URL fe
 THE SYSTEM SHALL provide the Lobby, the Exam room (captions, stop button, time left, an orb that reacts to voice level), the Scorecard, `/safety` and Bones in the `seance` costume, with the AI badge on examiner output. Every screen SHALL meet WCAG AA contrast, honour reduced motion, and have loading, empty and error states. _[UX-01, UX-03, UX-07]_
 
 ### 25. MCP
-THE SYSTEM SHALL expose the four standard tools plus `list_subjects`, `get_topics`, `practice_quiz` (text only, verified questions only) and `get_scorecard`, with per-caller authorization. `run` SHALL grade a finished transcript. _[INT-01, INT-08, SEC-06]_
+THE SYSTEM SHALL expose the four standard tools plus `list_subjects`, `get_topics`, `practice_quiz` (text only, verified questions only) and `get_scorecard`, with per-caller authorization. `run` SHALL grade a finished transcript, given as the question IDs `practice_quiz` served and what the student answered, and `get_scorecard` SHALL read back only the caller's own scorecards (D-167). _[INT-01, INT-08, SEC-06]_
 
 ## Evals, deploy and threats
 

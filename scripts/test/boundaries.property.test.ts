@@ -69,6 +69,12 @@ const forms: { render: (s: string) => string; tsOnly: boolean }[] = [
   { render: (s) => `import type { T } from "${s}";\nexport type U = T;`, tsOnly: true },
   { render: (s) => `import x = require("${s}");\nx;`, tsOnly: true },
   { render: (s) => `export type M = typeof import("${s}");`, tsOnly: true },
+  // Ways around a plain import that the lint follows (review finding: boundary-lint bypasses).
+  { render: (s) => `const m = module.require("${s}");\nm;`, tsOnly: false },
+  { render: (s) => `import { createRequire as cr } from "node:module"; const r = cr(import.meta.url); const m = r("${s}");\nm;`, tsOnly: false },
+  { render: (s) => `import { createRequire } from "module"; const m = createRequire(import.meta.url)("${s}");\nm;`, tsOnly: false },
+  { render: (s) => `const m = await import("${s.slice(0, 1)}" + "${s.slice(1)}");\nm;`, tsOnly: false },
+  { render: (s) => `const name = "${s}"; const m = await import(\`${"${name}"}\`);\nm;`, tsOnly: false },
 ];
 
 const ctx = { skeletonExports: ["."] };

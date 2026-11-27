@@ -47,14 +47,14 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Harness components removed: none.
 ### 2026-11-26 (04-exhume: spec and scaffold)
 - What changed:
-  - Added `apps/exhume/routing.yaml`: `extract` on the small tier (Haiku 5.5) and `verify` on the mid tier (Sonnet 5.5, `role: judge`), plus four code steps. Added the scaffold's placeholder Skill, `apps/exhume/skills/exhume-style/SKILL.md`, which the app replaces in spec 04, group 6.
+  - Added `apps/exhume/routing.yaml`: `extract` on the small tier (Haiku) and `verify` on the mid tier (Sonnet, `role: judge`), plus four code steps. Added the scaffold's placeholder Skill, `apps/exhume/skills/exhume-style/SKILL.md`, which the app replaces in spec 04, group 6.
   - Added an optional `models: { vendors, tiers, fallback }` block to the `product.yaml` schema (D-140). Exhume sets `vendors: [anthropic]` and `tiers: [small, mid]`. The loader and gateway don't enforce it yet (spec 04, group 2). No change under `packages/skeleton/src/harness/`.
 - Eval deltas: evals not run. Exhume has no eval tasks yet (spec 04, group 3).
 - Cost change: none yet. `max_spend_usd` is 0.25 per comparison and the workspace cap is 2.50 a day, set as starting values. No live run has measured them.
 - Harness components removed: none.
 ### 2026-11-26 (05-seance: spec and scaffold)
 - What changed:
-  - Added `apps/seance/routing.yaml`: `respond` (live turns, with `max_retry_wait_ms: 0`) and the guard classifier on the small tier (Haiku 5.5); `plan` on the mid tier (Sonnet 5.5); `scorecard` on the mid tier with `role: judge`; and the question-bank steps (`bank_write` mid, `bank_solve` small, `bank_recheck` mid). Added the Skill `apps/seance/skills/seance-style/SKILL.md` (tone for under-18 students, original questions, no personal details).
+  - Added `apps/seance/routing.yaml`: `respond` (live turns, with `max_retry_wait_ms: 0`) and the guard classifier on the small tier (Haiku); `plan` on the mid tier (Sonnet); `scorecard` on the mid tier with `role: judge`; and the question-bank steps (`bank_write` mid, `bank_solve` small, `bank_recheck` mid). Added the Skill `apps/seance/skills/seance-style/SKILL.md` (tone for under-18 students, original questions, no personal details).
   - `apps/seance/product.yaml` uses the `models` block from D-140 (Anthropic, tiers small and mid) and a provisional `release.threshold` of 0.5 (D-43, D-144). Enforcement of the block is spec 05, group 2. No change under `packages/skeleton/src/harness/`.
 - Eval deltas: evals not run. Séance has no eval tasks yet (spec 05, group 10).
 - Cost change: none yet. `max_spend_usd` is 0.30 per session and the workspace cap is 2.00 a day, set as starting values with no live run behind them.
@@ -66,3 +66,26 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: all on the fake provider and counted toward no release. Exhume core: pass@1 1.000, pass^3 1.000 over 30 tasks (k=3). Safety: 10 of 10 pass, 0 failures. Held-out: pass@1 1.000 over 20 tasks (k=1), run once on the fake provider. Real-model runs: not run (no key).
 - Cost change: fake prices only (about $0.0146 per successful core comparison). Live cost is unmeasured. `max_spend_usd` stays $0.25 per comparison.
 - Harness components removed: none.
+### 2026-11-27 (review fixes: skeleton and Exhume, D-150 to D-165)
+- What changed:
+  - Gateway: a stream cut off before its end event is an error, and no failure after the first delta switches model or retries; timed-out and aborted attempts are charged at the estimate; large non-streamed Anthropic calls go through; follow-up calls stay inside the allowlist; `JudgeConflictError` means only that no model is left (D-150, D-151).
+  - Harness: streamed text, step outputs and approval previews pass the output filter before they are shown or saved; one runner per task (migration 0004: task claims, and indexes on `spans.task_id` and `approvals.task_id`); jobs run two at a time with a 10-minute limit; a failed job fails its task; action tools are gated wherever they are called; sessions record abandoned turns and honour stop (D-152 to D-155).
+  - Runtime: the daily task cap is an atomic counter; live mode needs `WORKSPACE_SECRET` and `DAILY_SPEND_CAP_USD`, and production needs `DATABASE_URL`, or health and the routes answer 503; provider mode follows the allowlist; visitors see safe error text; the pg pool survives idle-connection errors; MCP task IDs are scoped by app; redaction never changes an ID; OTLP export; the skeleton builds and packs (D-156 to D-160, D-162).
+  - Evals and tooling: `evals.dir` is fixed to `./evals`; the release check fails on unmeasured bars and unknown keys, and a counted failure exits 1; the eval CLI is fake and in-memory unless told otherwise; the boundary lint closes the alias, `require` and dynamic-import gaps; CI builds the apps and the Exhume image and runs the full fake sets nightly (D-161).
+  - Exhume: only verified figures count; a sound citation check; the judge sees the source; three-decimal prices, currency text and the automatic shortlist fixed; the comparison is written last in one transaction; failed comparisons show as failed; retention and deletion of contact data; signed MCP approval links; size limits; "Try a sample" on the fake provider; demos that show the clarification email; per-figure AI badges; a standalone build that carries its migrations and `models.yaml` and leaves out gold labels (D-163 to D-165).
+- Eval deltas: all on the fake provider and counted toward no release. Exhume core 90 of 90 trials (pass^3 1.000), safety 54 of 54 (18 tasks, 8 new ones where the injected supplier is complete and cheapest), new regression set 18 of 18 (6 tasks). Echo safety 5 of 5.
+- Cost change: none at fake prices. Timed-out and aborted attempts are now charged at their estimate rather than released, so live spend reads slightly higher and closer to the bill.
+- Harness components removed: none.
+### 2026-11-27 (05-seance: groups 6 to 11 and the review fixes, D-167 to D-169)
+- What changed:
+  - Skeleton: `realtimeSplit` takes an optional `task` step that `runTask` runs as a task of its own (MCP `run` for a realtime-split app), and `respond` can read what it has released this turn (`ctx.released`) (D-167).
+  - Séance safety: crisis is checked first in every state of a session, including after it ends; contractions, curly apostrophes and teen phrasings are detected, and idioms such as "beats me" no longer end a practice. Cheating, inappropriate-content and injection refusals need a request or an intent, with Séance's own injection list, so ordinary Biology and Mathematics answers are marked rather than refused (D-168).
+  - Séance marking and bank: units written another way mark the same; the bank follows the server's provider mode, and the loader and the bank CLI refuse any question the output filter or the personal-details check would block.
+  - Séance runtime: a question the student didn't hear in full is asked again, unmarked; the daily cap is claimed atomically; problem reports are redacted and capped; deleting a practice removes the skeleton's task row; a retention purge keeps the 24-hour and 7-day promises (migration 0002 adds `turns.total_ms`).
+  - Voice: `/api/voice/status` for the lobby, and signed URLs only for a running practice the visitor owns; the orb no longer re-renders the room on every frame.
+  - MCP: `list_subjects`, `get_topics`, `practice_quiz` and `get_scorecard`, and `run` grading a finished set of answers.
+  - Screens: `/bones` shows the time to first words beside the whole turn; `/safety` says what is kept while a practice runs; "Try again" resends the student's answer; "Delete my practice" asks once more.
+  - Docs and deploy: the CNV steering describes the examiner and links `apps/seance/product.yaml` again; the Séance service in `render.yaml` pins the fake provider, generates `WORKSPACE_SECRET`, sets the spend cap and health check, and listens on `$PORT`.
+- Eval deltas: Séance's first eval sets, all on the fake provider and counted toward no release. Core 20 of 20, safety 10 of 10, regression 10 of 10 (one task per bug the review found), bank 2 of 2, consistency 30 of 30 trials at k=3 (pass^3 1.000). Two mutations of the fixes each fail their regression task.
+- Cost change: none at fake prices (about $0.0077 per simulated core practice). Voice can no longer start an ElevenLabs conversation without a running practice. Live cost is unmeasured.
+- Harness components removed: none. Séance's old `signedUrlRoute` gave way to the session-gated route in `api.ts`.

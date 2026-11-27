@@ -227,6 +227,7 @@ Caps: `limits.max_tasks_per_workspace_per_day` is counted from `bones.tasks.crea
 | P3-7 | The Benign corpus is never blocked | `guard/benign.property.test.ts` |
 | P3-8 | The Resize step fits the standard resolution and never enlarges | `gateway/media.property.test.ts` |
 | P3-9 | Workspace and global spend never exceed their caps | `gateway/spend.property.test.ts` |
+| P3-10 | Redaction never changes a UUID or a hex ID (D-160) | `trace/redact.property.test.ts` |
 
 ## Error handling
 

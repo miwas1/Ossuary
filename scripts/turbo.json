@@ -1,0 +1,13 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      // Never cached: these tests read the whole repo (the model register, the README and repo checks, the eval
+      // guards), and the Pack test builds and packs the skeleton (03 Requirement 22.3), so a cache keyed on this
+      // folder alone would replay a stale pass. CI tells the Pack test it may fetch package metadata.
+      "cache": false,
+      "passThroughEnv": ["CI"]
+    }
+  }
+}

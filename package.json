@@ -9,7 +9,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "verify": "pnpm lint:boundaries && turbo run typecheck lint test && pnpm eval --sets regression,safety --sample 10",
+    "verify": "pnpm lint:boundaries && turbo run typecheck lint test && pnpm eval --provider fake --sets regression,safety --sample 10",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "test": "turbo run test",

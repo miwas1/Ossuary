@@ -91,8 +91,8 @@ Ground rules for every task:
   - [ ] 8.3 Write `guard/classifier.ts` and the built-in `guard` routing entry; run it in quarantine and on output for R2 and above. Unit-test a flagged output, an unreadable verdict and R1 skipping it.
     - _Requirements: 18.4, 18.5_
 
-- [ ] 9. Trace export
-  - [ ] 9.1 Write `trace/otlp.ts` and tee it into `withTrace` when `OTEL_EXPORTER_OTLP_ENDPOINT` is set; test against a local HTTP stub and a failing endpoint.
+- [x] 9. Trace export
+  - [x] 9.1 Write `trace/otlp.ts` and tee it into `withTrace` when `OTEL_EXPORTER_OTLP_ENDPOINT` is set; test against a local HTTP stub and a failing endpoint.
     - _Requirements: 19.1, 19.2_
 
 - [ ] 10. The product screen
@@ -102,10 +102,10 @@ Ground rules for every task:
     - _Requirements: 21.1 to 21.3_
     - Done: re-raised from the templates; streaming; checked over HTTP on the dev server. Open: the approval step (D-136) and a check in a real browser.
 
-- [ ] 11. Reusable outside the monorepo
-  - [ ] 11.1 Replace `findRepoRoot` with `findModelsFile` in `loadProduct`; add the build (`tsconfig.build.json`, assets) and `publishConfig.exports`.
+- [x] 11. Reusable outside the monorepo
+  - [x] 11.1 Replace `findRepoRoot` with `findModelsFile` in `loadProduct`; add the build (`tsconfig.build.json`, assets) and `publishConfig.exports`.
     - _Requirements: 22.1, 22.2_
-  - [ ] 11.2 Write the Pack test and add it to `pnpm verify`.
+  - [x] 11.2 Write the Pack test and add it to `pnpm verify`.
     - _Requirements: 22.3, 25.1_
 
 - [ ] 12. Clarity

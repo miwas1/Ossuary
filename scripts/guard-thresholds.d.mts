@@ -15,6 +15,8 @@ export interface ShellSegment {
 export function normalizePath(p: string, cwd: string): string;
 export function isThresholdFile(normPath: string): boolean;
 export function isTaskPath(normPath: string): boolean;
+export function isProductManifest(normPath: string): boolean;
+export function evalsDirSettings(text: string): string[];
 export function classifyTool(toolName: string): "write" | "delete" | "move" | "shell" | "other";
 export function splitShell(command: string): ShellSegment[];
 export function analyseShell(command: string, cwd: string, fsProbe: FsProbe, depth?: number): string[];

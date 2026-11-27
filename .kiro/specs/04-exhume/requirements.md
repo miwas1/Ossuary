@@ -10,7 +10,7 @@ Exhume is the supplier quote comparer (code EXT-A2-R2). The source of truth is `
 - *Citation*: a document ID, a reference (page and line, or sheet and cell, or email line) and the snippet of source text.
 - *Not quoted*: a charge the supplier did not state. It is never zero.
 - *Included*: a charge the incoterm puts inside the quoted price (for example freight under CIF). It is a legitimate zero and is shown as "included (CIF)".
-- *Allowlist*: the two Claude models Exhume may call, Haiku 5.5 (tier `small`) and Sonnet 5.5 (tier `mid`).
+- *Allowlist*: the two Claude models Exhume may call, Haiku (tier `small`) and Sonnet (tier `mid`).
 
 Rule IDs refer to `docs/framework-spec.md`. Property IDs `P4-1` to `P4-6` replace plan properties 9 and 10 and are phase-local (`structure.md`).
 
@@ -20,7 +20,7 @@ Rule IDs refer to `docs/framework-spec.md`. Property IDs `P4-1` to `P4-6` replac
 WHEN the app loads, THE SYSTEM SHALL resolve `EXT-A2-R2` from `product.yaml` into a Policy, take its pricing unit as `comparison`, and import only from `@ossuary/skeleton`. _[MODEL-01, MODEL-07, INT-01]_
 
 ### 2. Model allowlist
-THE SYSTEM SHALL send every Exhume model call to Claude Haiku 5.5 or Claude Sonnet 5.5 and to no other model. `product.yaml` SHALL name the allowed vendor and tiers, never model IDs. Each of the two models SHALL be the other's fallback, and the OpenAI adapter SHALL never serve an Exhume call. _[MODEL-01, MODEL-02, MODEL-03, MODEL-07, OPS-05]_
+THE SYSTEM SHALL send every Exhume model call to Claude Haiku or Claude Sonnet and to no other model. `product.yaml` SHALL name the allowed vendor and tiers, never model IDs. Each of the two models SHALL be the other's fallback, and the OpenAI adapter SHALL never serve an Exhume call. _[MODEL-01, MODEL-02, MODEL-03, MODEL-07, OPS-05]_
 - Property **P4-6**: for any task, every model ID the gateway serves is in the allowlist, including after fallback, a refusal, truncation and a repair call.
 
 ### 3. Routing

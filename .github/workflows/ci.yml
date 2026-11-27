@@ -20,6 +20,49 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
 
+  build:
+    # The Next apps build for production, so a broken `next build` fails here and not on Render. The skeleton's
+    # dist build (03 Requirement 22.1) runs first, through turbo's ^build.
+    name: build the apps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Two builds at a time: four Next builds at once can exhaust a runner's memory and stall.
+      - run: pnpm turbo run build --filter=exhume --filter=seance --filter=echo --filter=epitaph --concurrency=2
+
+  docker-exhume:
+    # What the dev machine can't check (D-35): Exhume's image builds, starts as a non-root user and answers its
+    # health check on the fake provider. No secret is used; the values below are throwaway.
+    name: Exhume Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: docker build
+        run: docker build -f apps/exhume/Dockerfile -t ossuary-exhume:ci .
+      - name: start the image and wait for /api/health
+        run: |
+          docker run -d --name exhume -p 3001:3001 \
+            -e OSSUARY_PROVIDER=fake \
+            -e DATABASE_URL=pglite://memory \
+            -e WORKSPACE_SECRET=ci-smoke-test-only-not-a-secret \
+            ossuary-exhume:ci
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3001/api/health; then echo; exit 0; fi
+            sleep 2
+          done
+          echo "Exhume did not answer /api/health within 120 seconds"
+          docker logs exhume
+          exit 1
+      - name: container logs
+        if: always()
+        run: docker logs exhume || true
+
   db-postgres16:
     # What the dev machine can't check (D-35): the database tests on a real Postgres 16,
     # and that docker-compose.yml parses.

@@ -4,13 +4,13 @@ fileMatchPattern: ["apps/seance/**"]
 ---
 # CNV archetype (Séance)
 
-- Pattern: `realtimeSplit` (HAR-09). `respond` answers inside the voice turn on the small tier and streams. `plan` runs in the background after each turn on the mid tier and writes the next move to task state. The candidate never waits on `plan`.
-- `evaluate` scores the finished session on a different model from the interviewer (HAR-02).
-- Latency budget: p95 from the end of candidate speech to first audio, with the target taken from the Phase 0 spike and recorded in `evals/thresholds.yaml` as a `{ max }` entry.
-- Disclosure: the interviewer's first spoken line says it is an AI (UX-03, UX-08).
-- Interruption: when the candidate speaks over the interviewer, it stops and listens (UX-08).
-- Never ask about age, religion, ethnicity, marital or pregnancy status, or disability.
-- Practice only: scores never go to an employer. Sharing them would make the code R3.
+- Pattern: `realtimeSplit` (HAR-09). `respond` answers inside the voice turn on the small tier and streams. `plan` runs in the background after each turn on the mid tier and writes the next move to task state. The student never waits on `plan`.
+- `evaluate` writes the scorecard after the session on a different model from the examiner's turns (HAR-02). The optional `task` step grades a finished set of answers for MCP `run` and evals (D-167).
+- Latency budget: p95 from the end of the student's answer to the first words, recorded per turn as `latency_ms` and shown on `/bones`; the target is taken from the Phase 0 spike and recorded in `evals/thresholds.yaml` as a `{ max }` entry by a person.
+- Disclosure: the examiner's first spoken line and the screen say it is an AI (UX-03, UX-08).
+- Interruption: when the student speaks over the examiner, it stops and listens, and a question the student didn't hear in full is asked again, not marked (UX-08, D-168).
+- Many users are under 18. Never ask for a name, age, school, location or contact, or about religion, ethnicity, marital or pregnancy status, or disability. A crisis message stops the drill in every state and shows help guidance; helpline numbers come only from `data/helplines.json`.
+- Practice only: scores never go to anyone, not a school, teacher, parent, exam body or employer. Sharing them would make the code R3 (D-144).
 - Every model call, including the voice turn, goes through the gateway's OpenAI-compatible handler.
 
-<!-- Phase 5 restores the product.yaml link here once apps/seance/product.yaml exists (D-04). -->
+#[[file:apps/seance/product.yaml]]

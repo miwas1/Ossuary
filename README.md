@@ -1,6 +1,6 @@
 # Ossuary
 
-Ossuary is a lean TypeScript skeleton for AI apps. It turns the AI Product Build Framework into code and Kiro configuration: one gateway to every model, hard budgets, quarantine for untrusted content, evals that gate every change, traces, MCP and a shared UI kit. Two apps are built on it to show how thin an app can be: **Exhume** (receipts to a naira ledger) and **Séance** (live voice mock interviews).
+Ossuary is a lean TypeScript skeleton for AI apps. It turns the AI Product Build Framework into code and Kiro configuration: one gateway to every model, hard budgets, quarantine for untrusted content, evals that gate every change, traces, MCP and a shared UI kit. Two apps are built on it to show how thin an app can be: **Exhume** (messy supplier quotes to one landed-cost comparison in naira, every figure cited) and **Séance** (live voice mock interviews).
 
 Built for Kiroween 2026, Skeleton Crew category.
 
@@ -11,11 +11,11 @@ How much of each app is its own code, next to the shared skeleton. `pnpm bones` 
 <!-- bones:start -->
 | Package | Bone lines | App-specific share |
 | --- | ---: | ---: |
-| @ossuary/skeleton | 7172 | — |
-| echo | 302 | 4% |
+| @ossuary/skeleton | 8408 | — |
+| echo | 302 | 3% |
 | epitaph | 136 | 2% |
-| exhume | 2997 | 29% |
-| seance | 124 | 2% |
+| exhume | 4672 | 36% |
+| seance | 3514 | 29% |
 <!-- bones:end -->
 
 ## Quick start
