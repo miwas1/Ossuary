@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Greystone Procurement",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Greystone Procurement"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@greystone-procurement.example",
+    "phone": "+000 555 0116"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.884,46"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.884,46"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.884,46"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.884,46",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.884,46"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "53",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 53"
+  },
+  "validUntil": {
+    "text": "January 2, 2027",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: January 2, 2027"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

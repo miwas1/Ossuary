@@ -1,0 +1,27 @@
+id: core-010
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-sandstone-industrial.pdf", mime: "application/pdf", fixture: "core/core-010/a-sandstone-industrial.pdf" }
+    - { name: "b-meridian-wholesale.eml", mime: "message/rfc822", fixture: "core/core-010/b-meridian-wholesale.eml" }
+    - { name: "c-amberline-exports.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-010/c-amberline-exports.xlsx" }
+    - { name: "d-harbourlight-trading.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-010/d-harbourlight-trading.xlsx" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 2704994162, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 2811817272, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Amberline Exports" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 3135302754, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Harbourlight Trading" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 3183601733, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

@@ -1,0 +1,128 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@redcliff-distributors.example",
+    "phone": "+000 555 0174"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 189.52 | USD"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 189.52 | USD"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 189.52 | USD"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 189.52 | USD"
+      },
+      "unitPrice": {
+        "text": "189.52",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 189.52 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "18.19",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B7"
+      },
+      "snippet": "Insurance | 18.19"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "58",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Lead time (days) | 58"
+  },
+  "validUntil": {
+    "text": "29 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B8"
+    },
+    "snippet": "Valid until | 29 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

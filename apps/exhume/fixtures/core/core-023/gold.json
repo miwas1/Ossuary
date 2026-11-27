@@ -1,0 +1,62 @@
+{
+  "id": "core-023",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Silverpine Trading",
+    "Sandstone Industrial",
+    "Cobalt & Sons"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "6c6339fdf11f",
+      "goodsKobo": 1829876550,
+      "freightKobo": 36597638,
+      "insuranceKobo": 14639098,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 221165130,
+      "localKobo": 52448148,
+      "otherKobo": 0,
+      "totalKobo": 2154726564,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "d1b755802459",
+      "goodsKobo": 1890584200,
+      "freightKobo": 35921100,
+      "insuranceKobo": 7562337,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 226943773,
+      "localKobo": 53358763,
+      "otherKobo": 0,
+      "totalKobo": 2214370173,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "cb7b1fc4f2c4",
+      "goodsKobo": 1674505060,
+      "freightKobo": 31815594,
+      "insuranceKobo": 8372536,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 200722222,
+      "localKobo": 50117576,
+      "otherKobo": 0,
+      "totalKobo": 1965532988,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

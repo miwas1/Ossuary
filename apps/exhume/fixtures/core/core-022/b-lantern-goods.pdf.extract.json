@@ -1,0 +1,191 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Lantern Goods"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@lantern-goods.example",
+    "phone": "+000 555 0153"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 25,819.44"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 25,819.44"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 25,819.44"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "25,819.44",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 25,819.44"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,187.94"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,187.94"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,187.94"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,187.94",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,187.94"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Refined sugar | Qty 5 tonne | Unit price 5,682.14"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Refined sugar | Qty 5 tonne | Unit price 5,682.14"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Refined sugar | Qty 5 tonne | Unit price 5,682.14"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,682.14",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Refined sugar | Qty 5 tonne | Unit price 5,682.14"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "25",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 25"
+  },
+  "validUntil": {
+    "text": "28/12/2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 28/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

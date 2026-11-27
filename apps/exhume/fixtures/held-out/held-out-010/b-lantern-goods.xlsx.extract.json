@@ -1,0 +1,132 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Lantern Goods"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@lantern-goods.example",
+    "phone": "+000 555 0164"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 198,984.34 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 198,984.34 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 198,984.34 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "198,984.34",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 198,984.34 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Documentation fee | 227,850.00"
+      },
+      "amount": {
+        "text": "227,850.00",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Documentation fee | 227,850.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "47",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 47"
+  },
+  "validUntil": {
+    "text": "2026-12-23",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | 2026-12-23"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,79 @@
+{
+  "id": "core-010",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Sandstone Industrial",
+    "Meridian Wholesale",
+    "Amberline Exports",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "76e72f83ad13",
+      "goodsKobo": 2507984640,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 125399232,
+      "localKobo": 62619770,
+      "otherKobo": 8990520,
+      "totalKobo": 2704994162,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "4376cd5d0107",
+      "goodsKobo": 2722726376,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 65840896,
+      "otherKobo": 23250000,
+      "totalKobo": 2811817272,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "b3be4a9e7fbb",
+      "goodsKobo": 2900533440,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 145026672,
+      "localKobo": 68508002,
+      "otherKobo": 21234640,
+      "totalKobo": 3135302754,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "e3daf06bbbe9",
+      "goodsKobo": 2877866400,
+      "freightKobo": 74824700,
+      "insuranceKobo": 14388650,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 148353987,
+      "localKobo": 68167996,
+      "otherKobo": 0,
+      "totalKobo": 3183601733,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

@@ -1,0 +1,172 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@bluewater-imports.example",
+    "phone": "+000 555 0174"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 10.95 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 10.95 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 10.95 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "10.95",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 10.95 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 3.90 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 3.90 | GBP"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 3.90 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.90",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 3.90 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Documentation fee | 106.76"
+      },
+      "amount": {
+        "text": "106.76",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Documentation fee | 106.76"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "44",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 44"
+  },
+  "validUntil": {
+    "text": "December 20, 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | December 20, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

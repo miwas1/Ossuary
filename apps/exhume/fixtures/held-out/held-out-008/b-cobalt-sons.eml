@@ -1,0 +1,30 @@
+From: Chidi <chidi@cobalt-sons.example>
+To: procurement@buyer.example
+Subject: Quotation from Cobalt & Sons
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Cobalt & Sons
+Contact: Chidi, chidi@cobalt-sons.example, +000 555 0146
+Date: 26 Nov 2026
+Currency: CNY
+Incoterm: FOB Apapa
+Item 1: Hand-operated grain mill, 48 pcs, price per pcs 1,194.18
+Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 1,463.70
+Item 3: Long grain parboiled rice, 5,000 kg, price per kg 6.92
+Freight: 2,922.14
+Insurance: 762.30
+Documentation fee: 956.07
+Valid until: 29/12/2026
+Lead time (days): 26
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Cobalt & Sons</p><p>Contact: Chidi, chidi@cobalt-sons.example, +000 555 0146</p><p>Date: 26 Nov 2026</p><p>Currency: CNY</p><p>Incoterm: FOB Apapa</p><p>Item 1: Hand-operated grain mill, 48 pcs, price per pcs 1,194.18</p><p>Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 1,463.70</p><p>Item 3: Long grain parboiled rice, 5,000 kg, price per kg 6.92</p><p>Freight: 2,922.14</p><p>Insurance: 762.30</p><p>Documentation fee: 956.07</p><p>Valid until: 29/12/2026</p><p>Lead time (days): 26</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

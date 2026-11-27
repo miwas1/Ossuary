@@ -91,6 +91,7 @@ async function gradeRubric(
     appId: opts.app.id,
     workspaceId: "eval",
     workspaceCapUsd: limits.max_workspace_spend_usd_per_day,
+    ...(opts.app.product.models ? { allow: opts.app.product.models } : {}),
     routing: opts.app.routing,
     stepName: judge[0],
     budget,

@@ -1,0 +1,200 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@sandstone-industrial.example",
+    "phone": "+000 555 0187"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 416.88 | GBP"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 416.88 | GBP"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 416.88 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "416.88",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 416.88 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,443.58 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,443.58 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,443.58 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,443.58",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,443.58 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 132.21 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 132.21 | GBP"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 132.21 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "132.21",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 132.21 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "135.82",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Insurance | 135.82"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "36",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 36"
+  },
+  "validUntil": {
+    "text": "December 18, 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | December 18, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

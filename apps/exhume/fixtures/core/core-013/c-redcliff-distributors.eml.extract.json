@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@redcliff-distributors.example",
+    "phone": "+000 555 0110"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,030,441.59",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "25",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Lead time (days): 25"
+  },
+  "validUntil": {
+    "text": "25/11/2026",
+    "ref": {
+      "kind": "line",
+      "line": 7
+    },
+    "snippet": "Valid until: 25/11/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

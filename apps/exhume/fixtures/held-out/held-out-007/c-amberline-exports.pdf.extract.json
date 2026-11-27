@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Amberline Exports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@amberline-exports.example",
+    "phone": "+000 555 0120"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 600 pcs | Unit price 16.831,16"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 600 pcs | Unit price 16.831,16"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 600 pcs | Unit price 16.831,16"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "16.831,16",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 600 pcs | Unit price 16.831,16"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "15",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 15"
+  },
+  "validUntil": {
+    "text": "4 Jan 2027",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 4 Jan 2027"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

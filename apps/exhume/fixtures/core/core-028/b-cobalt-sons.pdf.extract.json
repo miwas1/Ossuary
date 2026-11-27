@@ -1,0 +1,120 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@cobalt-sons.example",
+    "phone": "+000 555 0145"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 655,70"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 655,70"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 655,70"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "655,70",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 655,70"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "13,11",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Insurance: 13,11"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "40",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 40"
+  },
+  "validUntil": {
+    "text": "2026-12-23",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 2026-12-23"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

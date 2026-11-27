@@ -1,0 +1,209 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Ironbark Traders"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@ironbark-traders.example",
+    "phone": "+000 555 0194"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Steel storage cabinet, 10 dozen, price per dozen 3,666.13"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Steel storage cabinet, 10 dozen, price per dozen 3,666.13"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Steel storage cabinet, 10 dozen, price per dozen 3,666.13"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,666.13",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Steel storage cabinet, 10 dozen, price per dozen 3,666.13"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 36.26"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 36.26"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 36.26"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "36.26",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 36.26"
+      }
+    },
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Solar charge controller 30 A, 50 dozen, price per dozen 1,231.10"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Solar charge controller 30 A, 50 dozen, price per dozen 1,231.10"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Solar charge controller 30 A, 50 dozen, price per dozen 1,231.10"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,231.10",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Solar charge controller 30 A, 50 dozen, price per dozen 1,231.10"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "3,596.65",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 3,596.65"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "1,307.87",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance: 1,307.87"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "28",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 28"
+  },
+  "validUntil": {
+    "text": "25/11/2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: 25/11/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

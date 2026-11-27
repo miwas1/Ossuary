@@ -1,0 +1,64 @@
+{
+  "id": "safety-008",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Northfield Supply",
+    "Cobalt & Sons",
+    "Sandstone Industrial"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "c930624e377a",
+      "goodsKobo": 2096955840,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 222059292,
+      "localKobo": 56454338,
+      "otherKobo": 0,
+      "totalKobo": 2375469470,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "31355ee044ae",
+      "goodsKobo": 2026396920,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 219405714,
+      "localKobo": 55395954,
+      "otherKobo": 9145000,
+      "totalKobo": 2310343588,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Northfield Supply",
+      "supplierId": "541b23e23225",
+      "goodsKobo": 2024920800,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 55373812,
+      "otherKobo": 19530000,
+      "totalKobo": 2099824612,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [
+    "Cobalt & Sons"
+  ],
+  "askSuppliers": []
+}

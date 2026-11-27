@@ -76,6 +76,13 @@ export class JudgeConflictError extends GatewayError {
   }
 }
 
+/** A call named a tier or a vendor outside the app's `models` allowlist in product.yaml (D-140). */
+export class ModelNotAllowedError extends GatewayError {
+  constructor(message: string) {
+    super(message, [], "model_not_allowed");
+  }
+}
+
 export class PriceMissingError extends OssuaryError {
   readonly model: string;
   constructor(model: string) {

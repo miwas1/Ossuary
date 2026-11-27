@@ -1,0 +1,110 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@meridian-wholesale.example",
+    "phone": "+000 555 0182"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.56 | CNY"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.56 | CNY"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.56 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6.56",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.56 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "492.00",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight | 492.00"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "196.80",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 196.80"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "17",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 17"
+  },
+  "validUntil": {
+    "text": "December 4, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | December 4, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

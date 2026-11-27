@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@sandstone-industrial.example",
+    "phone": "+000 555 0162"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,705.57 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,705.57 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,705.57 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,705.57",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,705.57 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "35",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 35"
+  },
+  "validUntil": {
+    "text": "December 27, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | December 27, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

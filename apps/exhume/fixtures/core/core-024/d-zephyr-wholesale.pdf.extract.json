@@ -1,0 +1,177 @@
+{
+  "supplier": {
+    "text": "Zephyr Wholesale",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Zephyr Wholesale"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@zephyr-wholesale.example",
+    "phone": "+000 555 0194"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 5,563.32"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 5,563.32"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 5,563.32"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 5,563.32"
+      },
+      "unitPrice": {
+        "text": "5,563.32",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 5,563.32"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,800 kg, price per kg 28.41"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,800 kg, price per kg 28.41"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,800 kg, price per kg 28.41"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "28.41",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,800 kg, price per kg 28.41"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "1,886.37",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Freight: 1,886.37"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "589.49",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance: 589.49"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "19",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 19"
+  },
+  "validUntil": {
+    "text": "2026-12-02",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-02"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

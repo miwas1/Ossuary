@@ -1,0 +1,220 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@silverpine-trading.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 253,848.87 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 253,848.87 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 253,848.87 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "253,848.87",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 253,848.87 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,918.75 | NGN"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,918.75 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,918.75 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,918.75",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,918.75 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Stackable office chair | 5 | ctn | 24 | 1,770,588.67 | NGN"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Stackable office chair | 5 | ctn | 24 | 1,770,588.67 | NGN"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Stackable office chair | 5 | ctn | 24 | 1,770,588.67 | NGN"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D8"
+        },
+        "snippet": "Stackable office chair | 5 | ctn | 24 | 1,770,588.67 | NGN"
+      },
+      "unitPrice": {
+        "text": "1,770,588.67",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Stackable office chair | 5 | ctn | 24 | 1,770,588.67 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A9"
+        },
+        "snippet": "Documentation fee | 86,800.00"
+      },
+      "amount": {
+        "text": "86,800.00",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B9"
+        },
+        "snippet": "Documentation fee | 86,800.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "54",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 54"
+  },
+  "validUntil": {
+    "text": "2027-01-02",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | 2027-01-02"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

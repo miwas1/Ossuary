@@ -1,0 +1,217 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Ironbark Traders"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@ironbark-traders.example",
+    "phone": "+000 555 0115"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 6,166,891.93 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 6,166,891.93 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 6,166,891.93 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,166,891.93",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 6,166,891.93 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,253,807.72 | NGN"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,253,807.72 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,253,807.72 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,253,807.72",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,253,807.72 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 453,748.37 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 453,748.37 | NGN"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 453,748.37 | NGN"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D8"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 453,748.37 | NGN"
+      },
+      "unitPrice": {
+        "text": "453,748.37",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 453,748.37 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "803,968.29",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Freight | 803,968.29"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "86,139.46",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B10"
+      },
+      "snippet": "Insurance | 86,139.46"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "46",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 46"
+  },
+  "validUntil": {
+    "text": "25 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 25 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@oakridge-exports.example",
+    "phone": "+000 555 0178"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.81"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.81"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.81"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.81",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.81"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99"
+      },
+      "unitPrice": {
+        "text": "195.99",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 4.63"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 4.63"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 4.63"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.63",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 4.63"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days): 31"
+  },
+  "validUntil": {
+    "text": "2027-01-04",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until: 2027-01-04"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

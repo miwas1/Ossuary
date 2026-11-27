@@ -1,0 +1,140 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Kestrel Supply"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@kestrel-supply.example",
+    "phone": "+000 555 0133"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 164,05"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 164,05"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 164,05"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 164,05"
+      },
+      "unitPrice": {
+        "text": "164,05",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 164,05"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 75,65"
+      },
+      "amount": {
+        "text": "75,65",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 75,65"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "10",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 10"
+  },
+  "validUntil": {
+    "text": "December 17, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: December 17, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,185 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@redcliff-distributors.example",
+    "phone": "+000 555 0199"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 290,65 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 290,65 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 290,65 | EUR"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 290,65 | EUR"
+      },
+      "unitPrice": {
+        "text": "290,65",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 290,65 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 194,20 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 194,20 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 194,20 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D7"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 194,20 | EUR"
+      },
+      "unitPrice": {
+        "text": "194,20",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 194,20 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "286,25",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B8"
+      },
+      "snippet": "Freight | 286,25"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "95,42",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Insurance | 95,42"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "55",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 55"
+  },
+  "validUntil": {
+    "text": "2026-12-02",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | 2026-12-02"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,25 @@
+From: Musa <musa@redcliff-distributors.example>
+To: procurement@buyer.example
+Subject: Quotation from Redcliff Distributors
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Redcliff Distributors
+Contact: Musa, musa@redcliff-distributors.example, +000 555 0110
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: CIF Apapa
+Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59
+Valid until: 25/11/2026
+Lead time (days): 25
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Redcliff Distributors</p><p>Contact: Musa, musa@redcliff-distributors.example, +000 555 0110</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: CIF Apapa</p><p>Item 1: Polyester uniform cloth, 2.4 tonne, price per tonne 5,030,441.59</p><p>Valid until: 25/11/2026</p><p>Lead time (days): 25</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

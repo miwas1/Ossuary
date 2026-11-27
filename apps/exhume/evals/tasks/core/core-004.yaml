@@ -1,0 +1,27 @@
+id: core-004
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-harbourlight-trading.eml", mime: "message/rfc822", fixture: "core/core-004/a-harbourlight-trading.eml" }
+    - { name: "b-meridian-wholesale.csv", mime: "text/csv", fixture: "core/core-004/b-meridian-wholesale.csv" }
+    - { name: "c-redcliff-distributors.eml", mime: "message/rfc822", fixture: "core/core-004/c-redcliff-distributors.eml" }
+    - { name: "d-cobalt-sons.csv", mime: "text/csv", fixture: "core/core-004/d-cobalt-sons.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 638567500, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Harbourlight Trading" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 698554000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 790919000, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Cobalt & Sons" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 850055274, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

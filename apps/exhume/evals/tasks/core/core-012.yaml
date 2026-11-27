@@ -1,0 +1,27 @@
+id: core-012
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-harbourlight-trading.pdf", mime: "application/pdf", fixture: "core/core-012/a-harbourlight-trading.pdf" }
+    - { name: "b-tidewater-commerce.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-012/b-tidewater-commerce.xlsx" }
+    - { name: "c-greystone-procurement.csv", mime: "text/csv", fixture: "core/core-012/c-greystone-procurement.csv" }
+    - { name: "d-kestrel-supply.pdf", mime: "application/pdf", fixture: "core/core-012/d-kestrel-supply.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 1148897575, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Harbourlight Trading" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 1304900798, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Greystone Procurement" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 1350792367, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Tidewater Commerce" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 1392716980, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

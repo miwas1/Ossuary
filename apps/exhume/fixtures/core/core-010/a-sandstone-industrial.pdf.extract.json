@@ -1,0 +1,172 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@sandstone-industrial.example",
+    "phone": "+000 555 0169"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 3.44"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 3.44"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 3.44"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.44",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 3.44"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 48 pcs, price per pcs 137.58"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 48 pcs, price per pcs 137.58"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 48 pcs, price per pcs 137.58"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "137.58",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 48 pcs, price per pcs 137.58"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 45.87"
+      },
+      "amount": {
+        "text": "45.87",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 45.87"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "53",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 53"
+  },
+  "validUntil": {
+    "text": "2026-12-30",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-30"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,27 @@
+id: core-016
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-kestrel-supply.csv", mime: "text/csv", fixture: "core/core-016/a-kestrel-supply.csv" }
+    - { name: "b-ironbark-traders.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-016/b-ironbark-traders.xlsx" }
+    - { name: "c-redcliff-distributors.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-016/c-redcliff-distributors.xlsx" }
+    - { name: "d-sandstone-industrial.pdf", mime: "application/pdf", fixture: "core/core-016/d-sandstone-industrial.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3140318439, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Ironbark Traders" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3299522751, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 3752628530, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 3443431133, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Sandstone Industrial"] }

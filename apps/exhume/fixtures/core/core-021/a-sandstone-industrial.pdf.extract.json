@@ -1,0 +1,217 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@sandstone-industrial.example",
+    "phone": "+000 555 0163"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 289,41"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 289,41"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 289,41"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 289,41"
+      },
+      "unitPrice": {
+        "text": "289,41",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 289,41"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2,4 tonne, price per tonne 2.602,78"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2,4 tonne, price per tonne 2.602,78"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2,4 tonne, price per tonne 2.602,78"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.602,78",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Cotton poplin fabric, 2,4 tonne, price per tonne 2.602,78"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Long grain parboiled rice, 5.000 kg, price per kg 0,88"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Long grain parboiled rice, 5.000 kg, price per kg 0,88"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Long grain parboiled rice, 5.000 kg, price per kg 0,88"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,88",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Item 3: Long grain parboiled rice, 5.000 kg, price per kg 0,88"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "679,51",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 679,51"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "89,41",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance: 89,41"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "55",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 55"
+  },
+  "validUntil": {
+    "text": "December 31, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: December 31, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

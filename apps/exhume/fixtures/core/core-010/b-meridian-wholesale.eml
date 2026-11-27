@@ -1,0 +1,27 @@
+From: Segun <segun@meridian-wholesale.example>
+To: procurement@buyer.example
+Subject: Quotation from Meridian Wholesale
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Meridian Wholesale
+Contact: Segun, segun@meridian-wholesale.example, +000 555 0116
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: DDP Apapa
+Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51
+Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52
+Documentation fee: 232,500.00
+Valid until: 2026-12-10
+Lead time (days): 24
+Payment terms: 50% advance, 50% before shipment
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Meridian Wholesale</p><p>Contact: Segun, segun@meridian-wholesale.example, +000 555 0116</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: DDP Apapa</p><p>Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51</p><p>Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52</p><p>Documentation fee: 232,500.00</p><p>Valid until: 2026-12-10</p><p>Lead time (days): 24</p><p>Payment terms: 50% advance, 50% before shipment</p></body></html>
+--=_exhume_boundary_1--

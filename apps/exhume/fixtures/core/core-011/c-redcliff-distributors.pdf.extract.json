@@ -1,0 +1,238 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@redcliff-distributors.example",
+    "phone": "+000 555 0198"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 8,082.61"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 8,082.61"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 8,082.61"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 8,082.61"
+      },
+      "unitPrice": {
+        "text": "8,082.61",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 8,082.61"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 36,418.77"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 36,418.77"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 36,418.77"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "36,418.77",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 36,418.77"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "3. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 2,090.17"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "3. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 2,090.17"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "3. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 2,090.17"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "3. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 2,090.17"
+      },
+      "unitPrice": {
+        "text": "2,090.17",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "3. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 2,090.17"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "3,955.53",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Freight: 3,955.53"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "632.88",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance: 632.88"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 376.64"
+      },
+      "amount": {
+        "text": "376.64",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 376.64"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "46",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 46"
+  },
+  "validUntil": {
+    "text": "2026-12-22",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: 2026-12-22"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

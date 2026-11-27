@@ -1,0 +1,66 @@
+{
+  "id": "held-out-008",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Kestrel Supply",
+    "Cobalt & Sons",
+    "Greystone Procurement"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "753ed17c5056",
+      "goodsKobo": 2677744336,
+      "freightKobo": 61588130,
+      "insuranceKobo": 10710914,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 237270830,
+      "localKobo": 65166165,
+      "otherKobo": 0,
+      "totalKobo": 3052480375,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "6f76fc620467",
+      "goodsKobo": 2718858016,
+      "freightKobo": 62533796,
+      "insuranceKobo": 16313220,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 254754395,
+      "localKobo": 65782870,
+      "otherKobo": 20459898,
+      "totalKobo": 3138702195,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Greystone Procurement",
+      "supplierId": "2af38984ad55",
+      "goodsKobo": 2812454400,
+      "freightKobo": 56249760,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 250574989,
+      "localKobo": 67186816,
+      "otherKobo": 7749840,
+      "totalKobo": 3194215805,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Greystone Procurement"
+  ]
+}

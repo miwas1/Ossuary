@@ -1,0 +1,189 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Kestrel Supply"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@kestrel-supply.example",
+    "phone": "+000 555 0163"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP: 48 pcs x CNY 1,289.33"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP: 48 pcs x CNY 1,289.33"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP: 48 pcs x CNY 1,289.33"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,289.33",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Submersible water pump 1 HP: 48 pcs x CNY 1,289.33"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1,487.10"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1,487.10"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1,487.10"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1,487.10"
+      },
+      "unitPrice": {
+        "text": "1,487.10",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1,487.10"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 5.51"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 5.51"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 5.51"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5.51",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 5.51"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "2,877.95",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight - 2,877.95"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "500.51",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance - 500.51"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "13",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 13"
+  },
+  "validUntil": {
+    "text": "December 15, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - December 15, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

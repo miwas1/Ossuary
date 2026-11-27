@@ -1,0 +1,84 @@
+{
+  "id": "core-018",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Northfield Supply",
+    "Bluewater Imports",
+    "Tidewater Commerce",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "4def43f21e15",
+      "goodsKobo": 3844353673,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 82665305,
+      "otherKobo": 0,
+      "totalKobo": 3927018978,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "bbf4614f3146",
+      "goodsKobo": 4014040800,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 461360460,
+      "localKobo": 85210612,
+      "otherKobo": 15654956,
+      "totalKobo": 4576266828,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Northfield Supply",
+      "supplierId": "abcb84fabd76",
+      "goodsKobo": 3382818096,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 383408105,
+      "localKobo": 75742271,
+      "otherKobo": 12244120,
+      "totalKobo": 3854212592,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "1caf92a725bd",
+      "goodsKobo": 3809890546,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "not_quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 437387259,
+      "localKobo": 82148358,
+      "otherKobo": 0,
+      "totalKobo": 4329426163,
+      "complete": false,
+      "missing": [
+        "freight",
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Oakridge Exports"
+  ]
+}

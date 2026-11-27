@@ -1,0 +1,206 @@
+{
+  "supplier": {
+    "text": "Zephyr Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Zephyr Wholesale"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@zephyr-wholesale.example",
+    "phone": "+000 555 0130"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54"
+      },
+      "unitPrice": {
+        "text": "2,435.54",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Industrial cleaning concentrate | Qty 1.8 tonne | Unit price 30,868.15"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Industrial cleaning concentrate | Qty 1.8 tonne | Unit price 30,868.15"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Industrial cleaning concentrate | Qty 1.8 tonne | Unit price 30,868.15"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "30,868.15",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Industrial cleaning concentrate | Qty 1.8 tonne | Unit price 30,868.15"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10"
+      },
+      "unitPrice": {
+        "text": "4,627.10",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 796.73"
+      },
+      "amount": {
+        "text": "796.73",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 796.73"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "59",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 59"
+  },
+  "validUntil": {
+    "text": "2026-12-21",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-21"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

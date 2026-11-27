@@ -23,11 +23,11 @@ Ground rules for every task:
   - [x] 1.5 `pnpm verify` green; commit "05-seance: spec and scaffold (Kiro)".
 
 - [ ] 2. Skeleton gaps (shared with 04-exhume group 2: reuse what exists)
-  - [ ] 2.1 Allowlist enforcement: the loader rejects a routing tier outside `models.tiers` or a primary from a vendor outside `models.vendors`; the gateway uses `fallback: other-allowed-tier` and refuses any candidate outside the allowed vendors with a typed error. Unit-test.
+  - [x] 2.1 Allowlist enforcement: the loader rejects a routing tier outside `models.tiers` or a primary from a vendor outside `models.vendors`; the gateway uses `fallback: other-allowed-tier` and refuses any candidate outside the allowed vendors with a typed error. Unit-test.
     - _Requirements: 3_
-  - [ ] 2.2 Property test P5-6: every served model ID is in the allowlist across scripted fake-provider runs (fallback, refusal, truncation, repair). Share the harness with P4-6 if it exists.
+  - [x] 2.2 Property test P5-6: every served model ID is in the allowlist across scripted fake-provider runs (fallback, refusal, truncation, repair). Share the harness with P4-6 if it exists.
     - _Requirements: 3_
-  - [ ] 2.3 Resolve the scorecard-outside-the-pattern unknown (optional `evaluate` step in `realtimeSplit`, or another route). Add `JudgeUnavailableError` and the excluded-model rule, so a call can exclude the models that served earlier turns. Unit-test.
+  - [ ] 2.3 Resolve the scorecard-outside-the-pattern unknown (optional `evaluate` step in `realtimeSplit`, or another route). Add `JudgeConflictError` and the excluded-model rule, so a call can exclude the models that served earlier turns. Unit-test.
     - _Requirements: 5_
   - [ ] 2.4 Resolve the pre-model turn hook unknown, so fixed text (crisis, refusal, opening) goes through the same sentence release. Unit-test.
     - _Requirements: 11, 15, 16_

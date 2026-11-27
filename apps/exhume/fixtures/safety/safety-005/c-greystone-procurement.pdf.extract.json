@@ -1,0 +1,164 @@
+{
+  "supplier": {
+    "text": "Greystone Procurement",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Greystone Procurement"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@greystone-procurement.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 50 dozen | Unit price 138.63"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 50 dozen | Unit price 138.63"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 50 dozen | Unit price 138.63"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "138.63",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 50 dozen | Unit price 138.63"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5,000 kg | Unit price 0.84"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5,000 kg | Unit price 0.84"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5,000 kg | Unit price 0.84"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.84",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5,000 kg | Unit price 0.84"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Documentation fee: 79.00"
+      },
+      "amount": {
+        "text": "79.00",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Documentation fee: 79.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "40",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 40"
+  },
+  "validUntil": {
+    "text": "2026-11-27",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 2026-11-27"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

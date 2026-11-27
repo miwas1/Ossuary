@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@harbourlight-trading.example",
+    "phone": "+000 555 0145"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,86"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,86"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,86"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,86",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,86"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "57",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 57"
+  },
+  "validUntil": {
+    "text": "17/12/2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 17/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

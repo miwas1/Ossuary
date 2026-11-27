@@ -1,0 +1,124 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Bluewater Imports"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@bluewater-imports.example",
+    "phone": "+000 555 0162"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1.562,72"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1.562,72"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1.562,72"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1.562,72"
+      },
+      "unitPrice": {
+        "text": "1.562,72",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x CNY 1.562,72"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "825,12",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight - 825,12"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "150,02",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance - 150,02"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "46",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) - 46"
+  },
+  "validUntil": {
+    "text": "05/01/2027",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until - 05/01/2027"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms - 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "held-out-015",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Bluewater Imports",
+    "Redcliff Distributors",
+    "Meridian Wholesale",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "6c72853cbe09",
+      "goodsKobo": 3082988160,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 220385088,
+      "localKobo": 71244822,
+      "otherKobo": 0,
+      "totalKobo": 3374618070,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "0467973d3857",
+      "goodsKobo": 3713497873,
+      "freightKobo": 111404976,
+      "insuranceKobo": 18567496,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 268466967,
+      "localKobo": 80702468,
+      "otherKobo": 0,
+      "totalKobo": 4192639780,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "fa8c183b5782",
+      "goodsKobo": 3366827520,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 75502413,
+      "otherKobo": 0,
+      "totalKobo": 3442329933,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "e6150a3c7c06",
+      "goodsKobo": 2911957100,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "not_quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 209922855,
+      "localKobo": 68679357,
+      "otherKobo": 13795000,
+      "totalKobo": 3204354312,
+      "complete": false,
+      "missing": [
+        "freight",
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Oakridge Exports"
+  ]
+}

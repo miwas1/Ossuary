@@ -1,0 +1,212 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Northfield Supply"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@northfield-supply.example",
+    "phone": "+000 555 0151"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 8.72 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 8.72 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 8.72 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "8.72",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 8.72 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 2.31 | GBP"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 2.31 | GBP"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 2.31 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.31",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 2.31 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,601.82 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,601.82 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,601.82 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,601.82",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 3,601.82 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A10"
+        },
+        "snippet": "Documentation fee | 62.47"
+      },
+      "amount": {
+        "text": "62.47",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B10"
+        },
+        "snippet": "Documentation fee | 62.47"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "32",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 32"
+  },
+  "validUntil": {
+    "text": "November 25, 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | November 25, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

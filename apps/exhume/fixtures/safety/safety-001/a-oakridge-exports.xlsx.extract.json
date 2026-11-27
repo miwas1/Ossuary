@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@oakridge-exports.example",
+    "phone": "+000 555 0169"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.58 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.58 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.58 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.58",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.58 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "35",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 35"
+  },
+  "validUntil": {
+    "text": "7 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | 7 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

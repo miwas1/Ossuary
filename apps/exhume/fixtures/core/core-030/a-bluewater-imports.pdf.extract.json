@@ -1,0 +1,160 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@bluewater-imports.example",
+    "phone": "+000 555 0177"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2.400 kg, price per kg 4.646,81"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2.400 kg, price per kg 4.646,81"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2.400 kg, price per kg 4.646,81"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.646,81",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2.400 kg, price per kg 4.646,81"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 7.240.320,73"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 7.240.320,73"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 7.240.320,73"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7.240.320,73",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 7.240.320,73"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "532.068,27",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Freight: 532.068,27"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "36",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Lead time (days): 36"
+  },
+  "validUntil": {
+    "text": "2026-12-19",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Valid until: 2026-12-19"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

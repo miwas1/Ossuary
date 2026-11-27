@@ -1,0 +1,109 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@kestrel-supply.example",
+    "phone": "+000 555 0193"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 1,278,036.00 | NGN"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 1,278,036.00 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 1,278,036.00 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,278,036.00",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 1,278,036.00 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "140,583.96",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight | 140,583.96"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 60"
+  },
+  "validUntil": {
+    "text": "06/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 06/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

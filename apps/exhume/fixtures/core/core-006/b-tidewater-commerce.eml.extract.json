@@ -1,0 +1,153 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@tidewater-commerce.example",
+    "phone": "+000 555 0179"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "805.876,92",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43"
+      },
+      "unitPrice": {
+        "text": "330.142,43",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "447.501,25",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight: 447.501,25"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "111.875,31",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance: 111.875,31"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "12",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 12"
+  },
+  "validUntil": {
+    "text": "December 25, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: December 25, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

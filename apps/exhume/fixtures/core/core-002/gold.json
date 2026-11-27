@@ -1,0 +1,79 @@
+{
+  "id": "core-002",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Amberline Exports",
+    "Cobalt & Sons",
+    "Kestrel Supply",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "aa93b2e0e6c1",
+      "goodsKobo": 2059680000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 166824000,
+      "localKobo": 55895200,
+      "otherKobo": 0,
+      "totalKobo": 2282399200,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "bfb8141b3260",
+      "goodsKobo": 1949371200,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 54240568,
+      "otherKobo": 23094960,
+      "totalKobo": 2026706728,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "0b3f0012ea36",
+      "goodsKobo": 1825488000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 52382320,
+      "otherKobo": 21855120,
+      "totalKobo": 1899725440,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "f5b35861a7c7",
+      "goodsKobo": 2165677090,
+      "freightKobo": 73633120,
+      "insuranceKobo": 12994080,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 186393859,
+      "localKobo": 57485156,
+      "otherKobo": 0,
+      "totalKobo": 2496183305,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

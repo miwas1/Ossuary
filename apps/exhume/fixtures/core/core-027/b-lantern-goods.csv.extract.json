@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Lantern Goods"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@lantern-goods.example",
+    "phone": "+000 555 0135"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 17,124.90 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 17,124.90 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 17,124.90 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "17,124.90",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 17,124.90 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,207.24 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,207.24 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,207.24 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,207.24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 6,207.24 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "22",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 22"
+  },
+  "validUntil": {
+    "text": "January 5, 2027",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | January 5, 2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

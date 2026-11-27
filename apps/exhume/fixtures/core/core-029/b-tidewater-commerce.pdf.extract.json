@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@tidewater-commerce.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 3,213.35"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 3,213.35"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 3,213.35"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,213.35",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 3,213.35"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "42",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 42"
+  },
+  "validUntil": {
+    "text": "December 1, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: December 1, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@tidewater-commerce.example",
+    "phone": "+000 555 0176"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.997,79"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.997,79"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.997,79"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.997,79"
+      },
+      "unitPrice": {
+        "text": "1.997,79",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Wi-Fi router, dual band | Qty 25 ctn (24 pcs per ctn) | Unit price 1.997,79"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.400 kg | Unit price 22,25"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.400 kg | Unit price 22,25"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.400 kg | Unit price 22,25"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "22,25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.400 kg | Unit price 22,25"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Woven polypropylene sack | Qty 12.000 pcs | Unit price 2,99"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Woven polypropylene sack | Qty 12.000 pcs | Unit price 2,99"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Woven polypropylene sack | Qty 12.000 pcs | Unit price 2,99"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,99",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Woven polypropylene sack | Qty 12.000 pcs | Unit price 2,99"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Lead time (days): 60"
+  },
+  "validUntil": {
+    "text": "December 13, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Valid until: December 13, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

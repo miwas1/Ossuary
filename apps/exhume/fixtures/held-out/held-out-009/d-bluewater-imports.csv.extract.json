@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@bluewater-imports.example",
+    "phone": "+000 555 0112"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 511.84 | NGN"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 511.84 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 511.84 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "511.84",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 511.84 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "34",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 34"
+  },
+  "validUntil": {
+    "text": "2027-01-02",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 2027-01-02"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,220 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@amberline-exports.example",
+    "phone": "+000 555 0164"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 768.11 | USD"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 768.11 | USD"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 768.11 | USD"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 768.11 | USD"
+      },
+      "unitPrice": {
+        "text": "768.11",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 768.11 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 37.71 | USD"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 37.71 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 37.71 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "37.71",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 37.71 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.33 | USD"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.33 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.33 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.33",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.33 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A10"
+        },
+        "snippet": "Documentation fee | 148.00"
+      },
+      "amount": {
+        "text": "148.00",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B10"
+        },
+        "snippet": "Documentation fee | 148.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "11",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 11"
+  },
+  "validUntil": {
+    "text": "25/12/2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 25/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

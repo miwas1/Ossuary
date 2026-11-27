@@ -1,0 +1,140 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Kestrel Supply"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@kestrel-supply.example",
+    "phone": "+000 555 0176"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 398.799,13"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 398.799,13"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 398.799,13"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 398.799,13"
+      },
+      "unitPrice": {
+        "text": "398.799,13",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: LED floodlight 50 W, 25 ctn (pack size 24), price per ctn 398.799,13"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Documentation fee: 122.450,00"
+      },
+      "amount": {
+        "text": "122.450,00",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Documentation fee: 122.450,00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "23",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Lead time (days): 23"
+  },
+  "validUntil": {
+    "text": "20 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Valid until: 20 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

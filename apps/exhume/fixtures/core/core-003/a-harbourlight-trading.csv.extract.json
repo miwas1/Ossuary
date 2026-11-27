@@ -1,0 +1,138 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@harbourlight-trading.example",
+    "phone": "+000 555 0158"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,323.96 | NGN"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,323.96 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,323.96 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,323.96",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 4,323.96 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 21,615.20 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 21,615.20 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 21,615.20 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "21,615.20",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 21,615.20 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "186,772.99",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 186,772.99"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "24",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 24"
+  },
+  "validUntil": {
+    "text": "26 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 26 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

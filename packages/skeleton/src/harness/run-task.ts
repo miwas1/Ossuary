@@ -164,6 +164,7 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       appId: app.id,
       workspaceId,
       workspaceCapUsd: limits.max_workspace_spend_usd_per_day,
+      ...(app.product.models ? { allow: app.product.models } : {}),
       routing: app.routing,
       stepName: step.name,
       budget,
@@ -277,7 +278,7 @@ export async function runTask<O = unknown>(app: AppDefinition<Pattern>, opts: Ru
       let output: unknown;
       switch (pattern.kind) {
         case "pipeline":
-          output = await runPipeline(pattern, input, runStep);
+          output = await runPipeline(pattern, input, runStep, { servedBy, isJudge: (n) => { const e = app.routing.steps[n]; return e !== undefined && "role" in e && e.role === "judge"; } });
           break;
         case "generate-evaluate":
           output = await runGenerateEvaluate(pattern as never, input, runStep, servedBy);
@@ -400,7 +401,7 @@ export async function undoTask(
         workspaceId,
         policy: app.policy,
         budget: budget.view(),
-        gateway: opts.gateway.scope({ appId: app.id, workspaceId, workspaceCapUsd: limits.max_workspace_spend_usd_per_day, routing: app.routing, stepName: item.name, budget }),
+        gateway: opts.gateway.scope({ appId: app.id, workspaceId, workspaceCapUsd: limits.max_workspace_spend_usd_per_day, ...(app.product.models ? { allow: app.product.models } : {}), routing: app.routing, stepName: item.name, budget }),
         span,
         step: item.name,
         round: 0,

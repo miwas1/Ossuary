@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@silverpine-trading.example",
+    "phone": "+000 555 0131"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 47,52 | USD"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 47,52 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 47,52 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "47,52",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 47,52 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 4,81 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 4,81 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 4,81 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,81",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 4,81 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 164,00 | USD"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 164,00 | USD"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 164,00 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "164,00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 164,00 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "23",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days) | 23"
+  },
+  "validUntil": {
+    "text": "January 4, 2027",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until | January 4, 2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

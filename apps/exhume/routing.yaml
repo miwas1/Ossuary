@@ -10,6 +10,6 @@ steps:
   # Judges only the figures the code citation check could not verify. Never the model that extracted them.
   verify: { tier: mid, effort: low, role: judge, thinking: off, timeout_ms: 60000, max_output_tokens: 800, thinking_tokens: 2048 }
   ingest: { kind: code }
-  normalise: { kind: code }
-  landed_cost: { kind: code }
-  compare: { kind: code }
+  # normalise, landed cost and compare are pure modules run inside this one code step (their BigInt intermediates are
+  # recomputed, never saved); D-148.
+  analyse: { kind: code }

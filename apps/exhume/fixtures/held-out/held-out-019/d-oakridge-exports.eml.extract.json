@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@oakridge-exports.example",
+    "phone": "+000 555 0159"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W: 50 dozen x NGN 230,176.94"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W: 50 dozen x NGN 230,176.94"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W: 50 dozen x NGN 230,176.94"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "230,176.94",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W: 50 dozen x NGN 230,176.94"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x NGN 5,278,525.06"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x NGN 5,278,525.06"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x NGN 5,278,525.06"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,278,525.06",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x NGN 5,278,525.06"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack: 12,000 pcs x NGN 644.54"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack: 12,000 pcs x NGN 644.54"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack: 12,000 pcs x NGN 644.54"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "644.54",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack: 12,000 pcs x NGN 644.54"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "42",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 42"
+  },
+  "validUntil": {
+    "text": "23/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - 23/12/2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

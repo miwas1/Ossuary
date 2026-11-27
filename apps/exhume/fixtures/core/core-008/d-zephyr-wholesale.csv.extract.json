@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Zephyr Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Zephyr Wholesale"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@zephyr-wholesale.example",
+    "phone": "+000 555 0185"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 11,86 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 11,86 | EUR"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 11,86 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "11,86",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 11,86 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 3.107,12 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 3.107,12 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 3.107,12 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.107,12",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 3.107,12 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 185,95 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 185,95 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 185,95 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 185,95 | EUR"
+      },
+      "unitPrice": {
+        "text": "185,95",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 185,95 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "15",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days) | 15"
+  },
+  "validUntil": {
+    "text": "2026-11-27",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until | 2026-11-27"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

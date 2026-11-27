@@ -1,0 +1,20 @@
+From: Musa <musa@zephyr-wholesale.example>
+To: procurement@buyer.example
+Subject: Quotation from Zephyr Wholesale
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Zephyr Wholesale
+Contact: Musa, musa@zephyr-wholesale.example, +000 555 0130
+Date: 26 Nov 2026
+Currency: CNY
+Incoterm: FOB Apapa
+1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 2,435.54
+2. Industrial cleaning concentrate | Qty 1.8 tonne | Unit price 30,868.15
+3. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 4,627.10
+Documentation fee: 796.73
+Valid until: 2026-12-21
+Lead time (days): 59
+Payment terms: 30% advance, balance against documents

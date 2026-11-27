@@ -1,0 +1,121 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@amberline-exports.example",
+    "phone": "+000 555 0110"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,398,511.06 | NGN"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,398,511.06 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,398,511.06 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,398,511.06",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar | 5 | tonne | 1,398,511.06 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "202,784.10",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight | 202,784.10"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Documentation fee | 158,100.00"
+      },
+      "amount": {
+        "text": "158,100.00",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Documentation fee | 158,100.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "10",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 10"
+  },
+  "validUntil": {
+    "text": "2026-12-27",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-27"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,121 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@harbourlight-trading.example",
+    "phone": "+000 555 0199"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 50 dozen | Unit price 145.39"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 50 dozen | Unit price 145.39"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 50 dozen | Unit price 145.39"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "145.39",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 50 dozen | Unit price 145.39"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "109.04",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 6
+      },
+      "snippet": "Freight: 109.04"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "29.08",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Insurance: 29.08"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "51",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 51"
+  },
+  "validUntil": {
+    "text": "2027-01-01",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 2027-01-01"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

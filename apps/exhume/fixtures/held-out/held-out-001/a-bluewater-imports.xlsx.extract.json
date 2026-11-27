@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@bluewater-imports.example",
+    "phone": "+000 555 0156"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 254,410.81 | NGN"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 254,410.81 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 254,410.81 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "254,410.81",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 254,410.81 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 62,903.62 | NGN"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "120",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 62,903.62 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 62,903.62 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "62,903.62",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Steel storage cabinet | 120 | pcs | 62,903.62 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 311,918.42 | NGN"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 311,918.42 | NGN"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 311,918.42 | NGN"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 311,918.42 | NGN"
+      },
+      "unitPrice": {
+        "text": "311,918.42",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 311,918.42 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "44",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 44"
+  },
+  "validUntil": {
+    "text": "18 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | 18 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,228 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@silverpine-trading.example",
+    "phone": "+000 555 0126"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 240,55 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 240,55 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 240,55 | EUR"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 240,55 | EUR"
+      },
+      "unitPrice": {
+        "text": "240,55",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 240,55 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,87 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,87 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,87 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,87",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,87 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 172,43 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 172,43 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 172,43 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 172,43 | EUR"
+      },
+      "unitPrice": {
+        "text": "172,43",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 172,43 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A10"
+        },
+        "snippet": "Documentation fee | 110,71"
+      },
+      "amount": {
+        "text": "110,71",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B10"
+        },
+        "snippet": "Documentation fee | 110,71"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "54",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 54"
+  },
+  "validUntil": {
+    "text": "9 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 9 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

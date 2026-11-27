@@ -1,0 +1,28 @@
+From: Ife <ife@sandstone-industrial.example>
+To: procurement@buyer.example
+Subject: Quotation from Sandstone Industrial
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Sandstone Industrial
+Contact: Ife, ife@sandstone-industrial.example, +000 555 0186
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: FOB Apapa
+Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55
+Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50
+Freight: 398,256.41
+Insurance: 79,651.28
+Valid until: 30 Nov 2026
+Lead time (days): 37
+Payment terms: 100% irrevocable letter of credit
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Sandstone Industrial</p><p>Contact: Ife, ife@sandstone-industrial.example, +000 555 0186</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: FOB Apapa</p><p>Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55</p><p>Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50</p><p>Freight: 398,256.41</p><p>Insurance: 79,651.28</p><p>Valid until: 30 Nov 2026</p><p>Lead time (days): 37</p><p>Payment terms: 100% irrevocable letter of credit</p></body></html>
+--=_exhume_boundary_1--

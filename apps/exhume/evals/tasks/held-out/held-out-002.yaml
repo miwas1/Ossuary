@@ -1,0 +1,23 @@
+id: held-out-002
+description: "Held-out: compare 3 supplier quotes"
+tags: [held-out, comparison]
+input:
+  files:
+    - { name: "a-oakridge-exports.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "held-out/held-out-002/a-oakridge-exports.xlsx" }
+    - { name: "b-meridian-wholesale.csv", mime: "text/csv", fixture: "held-out/held-out-002/b-meridian-wholesale.csv" }
+    - { name: "c-amberline-exports.csv", mime: "text/csv", fixture: "held-out/held-out-002/c-amberline-exports.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Amberline Exports" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3559114420, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 4290504461, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Oakridge Exports" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 4469060730, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

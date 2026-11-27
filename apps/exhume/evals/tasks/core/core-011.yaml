@@ -1,0 +1,23 @@
+id: core-011
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-kestrel-supply.csv", mime: "text/csv", fixture: "core/core-011/a-kestrel-supply.csv" }
+    - { name: "b-ironbark-traders.pdf", mime: "application/pdf", fixture: "core/core-011/b-ironbark-traders.pdf" }
+    - { name: "c-redcliff-distributors.pdf", mime: "application/pdf", fixture: "core/core-011/c-redcliff-distributors.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3067961900, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3933199876, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Ironbark Traders" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 4050228257, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

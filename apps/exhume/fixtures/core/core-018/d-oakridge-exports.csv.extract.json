@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@oakridge-exports.example",
+    "phone": "+000 555 0176"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 20,599.26 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 20,599.26 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 20,599.26 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "20,599.26",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 20,599.26 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 5,141,526.44 | NGN"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 5,141,526.44 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 5,141,526.44 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,141,526.44",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 5,141,526.44 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 7,444.27 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 7,444.27 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 7,444.27 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,444.27",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 7,444.27 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "59",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 59"
+  },
+  "validUntil": {
+    "text": "13 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 13 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

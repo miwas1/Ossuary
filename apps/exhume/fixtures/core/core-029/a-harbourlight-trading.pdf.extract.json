@@ -1,0 +1,150 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@harbourlight-trading.example",
+    "phone": "+000 555 0179"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2,400 kg, price per kg 2.91"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2,400 kg, price per kg 2.91"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2,400 kg, price per kg 2.91"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.91",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Cotton poplin fabric, 2,400 kg, price per kg 2.91"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "272.38",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Freight: 272.38"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "20.95",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Insurance: 20.95"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 128.00"
+      },
+      "amount": {
+        "text": "128.00",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 128.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "11",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 11"
+  },
+  "validUntil": {
+    "text": "24 Nov 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 24 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

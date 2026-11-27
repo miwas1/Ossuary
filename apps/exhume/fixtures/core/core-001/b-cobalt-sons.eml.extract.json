@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@cobalt-sons.example",
+    "phone": "+000 555 0170"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,800 kg x NGN 7,140.20"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,800 kg x NGN 7,140.20"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,800 kg x NGN 7,140.20"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,140.20",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,800 kg x NGN 7,140.20"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "58",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Lead time (days) - 58"
+  },
+  "validUntil": {
+    "text": "26 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 7
+    },
+    "snippet": "Valid until - 26 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

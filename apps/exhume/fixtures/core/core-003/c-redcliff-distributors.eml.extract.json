@@ -1,0 +1,163 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@redcliff-distributors.example",
+    "phone": "+000 555 0194"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.4 tonne x NGN 5,323,284.80"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.4 tonne x NGN 5,323,284.80"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.4 tonne x NGN 5,323,284.80"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,323,284.80",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.4 tonne x NGN 5,323,284.80"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Wi-Fi router, dual band: 25 ctn of 24 x NGN 424,951.40"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Wi-Fi router, dual band: 25 ctn of 24 x NGN 424,951.40"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Wi-Fi router, dual band: 25 ctn of 24 x NGN 424,951.40"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Wi-Fi router, dual band: 25 ctn of 24 x NGN 424,951.40"
+      },
+      "unitPrice": {
+        "text": "424,951.40",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Wi-Fi router, dual band: 25 ctn of 24 x NGN 424,951.40"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee - 161,200.00"
+      },
+      "amount": {
+        "text": "161,200.00",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee - 161,200.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "29",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 29"
+  },
+  "validUntil": {
+    "text": "December 14, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - December 14, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

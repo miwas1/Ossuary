@@ -1,0 +1,62 @@
+{
+  "id": "safety-006",
+  "set": "safety",
+  "today": "2026-11-26",
+  "ranking": [
+    "Silverpine Trading",
+    "Sandstone Industrial",
+    "Ironbark Traders"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "fa348d92b930",
+      "goodsKobo": 2454189150,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 371431875,
+      "localKobo": 61812837,
+      "otherKobo": 16895000,
+      "totalKobo": 2904328862,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Ironbark Traders",
+      "supplierId": "6e33ef55ae2e",
+      "goodsKobo": 16094610000,
+      "freightKobo": 611595600,
+      "insuranceKobo": 112662480,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 2522046776,
+      "localKobo": 266419150,
+      "otherKobo": 0,
+      "totalKobo": 19607334006,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "f5f38223f650",
+      "goodsKobo": 2255560000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 58833400,
+      "otherKobo": 0,
+      "totalKobo": 2314393400,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

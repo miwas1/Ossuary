@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@cobalt-sons.example",
+    "phone": "+000 555 0156"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 132.40 | USD"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 132.40 | USD"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 132.40 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "132.40",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 132.40 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "21",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Lead time (days) | 21"
+  },
+  "validUntil": {
+    "text": "23 Nov 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B8"
+    },
+    "snippet": "Valid until | 23 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

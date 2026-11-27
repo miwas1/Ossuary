@@ -1,0 +1,171 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@meridian-wholesale.example",
+    "phone": "+000 555 0171"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14"
+      },
+      "unitPrice": {
+        "text": "2.252,14",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 12.000 pcs | Unit price 2,91"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 12.000 pcs | Unit price 2,91"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 12.000 pcs | Unit price 2,91"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,91",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 12.000 pcs | Unit price 2,91"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "2.371,81",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 2.371,81"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 738,79"
+      },
+      "amount": {
+        "text": "738,79",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 738,79"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "15",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 15"
+  },
+  "validUntil": {
+    "text": "28 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 28 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

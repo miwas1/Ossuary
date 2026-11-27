@@ -1,0 +1,189 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Lantern Goods"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@lantern-goods.example",
+    "phone": "+000 555 0126"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 126,66"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 126,66"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 126,66"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "126,66",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 126,66"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.256,20"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.256,20"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.256,20"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.256,20",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.256,20"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24"
+      },
+      "unitPrice": {
+        "text": "150,24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "491,32",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 491,32"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "92,12",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 92,12"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "42",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 42"
+  },
+  "validUntil": {
+    "text": "31/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 31/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

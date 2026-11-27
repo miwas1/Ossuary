@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@kestrel-supply.example",
+    "phone": "+000 555 0184"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 35,322.23 | CNY"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 35,322.23 | CNY"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 35,322.23 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "35,322.23",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 35,322.23 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.71 | CNY"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.71 | CNY"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.71 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6.71",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 6.71 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 1,851.77 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 1,851.77 | CNY"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 1,851.77 | CNY"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 1,851.77 | CNY"
+      },
+      "unitPrice": {
+        "text": "1,851.77",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 1,851.77 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "21",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 21"
+  },
+  "validUntil": {
+    "text": "25 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 25 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

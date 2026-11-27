@@ -1,0 +1,109 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@sandstone-industrial.example",
+    "phone": "+000 555 0183"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 600 pcs | Unit price 10.90"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 600 pcs | Unit price 10.90"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 600 pcs | Unit price 10.90"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "10.90",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 600 pcs | Unit price 10.90"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "189.66",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight: 189.66"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "35",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days): 35"
+  },
+  "validUntil": {
+    "text": "27/11/2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until: 27/11/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

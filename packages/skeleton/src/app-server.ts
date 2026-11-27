@@ -42,6 +42,8 @@ export interface AppServer {
   mcp(req: Request): Promise<Response>;
   /** The web runtime: task, event, approval, undo and feedback routes, scoped to the visitor's workspace. */
   handle(req: Request): Promise<Response>;
+  /** The visitor's workspace for a request (and the cookie to set when it is new), for an app's own routes. */
+  workspace(req: Request): { id: string; setCookie?: string } | undefined;
   /** The worker that runs this app's jobs; started by the first `handle` call. */
   worker(): Worker;
   /** Stop the worker and wait for the job in hand. */
@@ -133,6 +135,7 @@ export function createAppServer(o: AppServerOptions): AppServer {
       if (o.autoStart !== false) await startWorker();
       return web(req);
     },
+    workspace: (req) => web.workspace(req),
     worker: () => worker,
     async close() {
       await started;

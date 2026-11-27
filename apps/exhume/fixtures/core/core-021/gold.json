@@ -1,0 +1,62 @@
+{
+  "id": "core-021",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Northfield Supply",
+    "Lantern Goods",
+    "Sandstone Industrial"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "df6376122092",
+      "goodsKobo": 3004162896,
+      "freightKobo": 114157680,
+      "insuranceKobo": 15020880,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 461340091,
+      "localKobo": 70062443,
+      "otherKobo": 0,
+      "totalKobo": 3664743990,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "0197c8b0264d",
+      "goodsKobo": 2925417600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 422600640,
+      "localKobo": 68881264,
+      "otherKobo": 21700560,
+      "totalKobo": 3438600064,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Northfield Supply",
+      "supplierId": "5513fb74c2da",
+      "goodsKobo": 2803973917,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 418419209,
+      "localKobo": 67059609,
+      "otherKobo": 17515000,
+      "totalKobo": 3306967735,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

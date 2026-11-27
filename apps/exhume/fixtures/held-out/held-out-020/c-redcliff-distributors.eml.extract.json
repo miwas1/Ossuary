@@ -1,0 +1,124 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@redcliff-distributors.example",
+    "phone": "+000 555 0141"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - GBP"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Submersible water pump 1 HP: 12 ctn of 4 x GBP 655.91"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Submersible water pump 1 HP: 12 ctn of 4 x GBP 655.91"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Submersible water pump 1 HP: 12 ctn of 4 x GBP 655.91"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Submersible water pump 1 HP: 12 ctn of 4 x GBP 655.91"
+      },
+      "unitPrice": {
+        "text": "655.91",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Submersible water pump 1 HP: 12 ctn of 4 x GBP 655.91"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "212.51",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight - 212.51"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "39.35",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance - 39.35"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "12",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) - 12"
+  },
+  "validUntil": {
+    "text": "17/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until - 17/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

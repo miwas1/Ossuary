@@ -1,0 +1,208 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Silverpine Trading"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@silverpine-trading.example",
+    "phone": "+000 555 0185"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 4,351.14 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 4,351.14 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 4,351.14 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,351.14",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate | 1.8 | tonne | 4,351.14 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 881.97 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 881.97 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 881.97 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "881.97",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 881.97 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 3,390.75 | USD"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 3,390.75 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 3,390.75 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,390.75",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 3,390.75 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "489.11",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Freight | 489.11"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "163.04",
+      "ref": {
+        "kind": "line",
+        "line": 10
+      },
+      "snippet": "Insurance | 163.04"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 114.00"
+      },
+      "amount": {
+        "text": "114.00",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 114.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "57",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Lead time (days) | 57"
+  },
+  "validUntil": {
+    "text": "December 27, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Valid until | December 27, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 14
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

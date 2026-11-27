@@ -1,0 +1,87 @@
+{
+  "id": "held-out-013",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Harbourlight Trading",
+    "Meridian Wholesale",
+    "Lantern Goods",
+    "Amberline Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "67e173872f22",
+      "goodsKobo": 627300500,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 94095075,
+      "localKobo": 34409508,
+      "otherKobo": 0,
+      "totalKobo": 755805083,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "236384724ecd",
+      "goodsKobo": 701920000,
+      "freightKobo": 10528800,
+      "insuranceKobo": 4211520,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 107499048,
+      "localKobo": 35528800,
+      "otherKobo": 0,
+      "totalKobo": 859688168,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "8f09d1a208d0",
+      "goodsKobo": 699255530,
+      "freightKobo": 20278410,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 107930091,
+      "localKobo": 35488833,
+      "otherKobo": 15810000,
+      "totalKobo": 878762864,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "f8947cc0c7da",
+      "goodsKobo": 624955970,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "not_quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 93743396,
+      "localKobo": 34374340,
+      "otherKobo": 0,
+      "totalKobo": 753073706,
+      "complete": false,
+      "missing": [
+        "freight",
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Amberline Exports",
+    "Lantern Goods"
+  ]
+}

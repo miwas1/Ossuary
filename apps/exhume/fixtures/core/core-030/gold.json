@@ -1,0 +1,83 @@
+{
+  "id": "core-030",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Sandstone Industrial",
+    "Tidewater Commerce",
+    "Silverpine Trading",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "378f3cd6a5af",
+      "goodsKobo": 2418492131,
+      "freightKobo": 53206827,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 294550381,
+      "localKobo": 61277382,
+      "otherKobo": 0,
+      "totalKobo": 2827526721,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "5813984e633a",
+      "goodsKobo": 2442552000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 294294000,
+      "localKobo": 61638280,
+      "otherKobo": 0,
+      "totalKobo": 2798484280,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "eb2ad66b4917",
+      "goodsKobo": 2531106144,
+      "freightKobo": 70870800,
+      "insuranceKobo": 17717280,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 316897162,
+      "localKobo": 62966592,
+      "otherKobo": 0,
+      "totalKobo": 2999557978,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "07eb237675f0",
+      "goodsKobo": 2469755400,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 62046331,
+      "otherKobo": 0,
+      "totalKobo": 2531801731,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Bluewater Imports"
+  ]
+}

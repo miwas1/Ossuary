@@ -1,0 +1,128 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier - Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@redcliff-distributors.example",
+    "phone": "+000 555 0130"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency - USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm - FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x USD 193.91"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x USD 193.91"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x USD 193.91"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x USD 193.91"
+      },
+      "unitPrice": {
+        "text": "193.91",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 24 pack of 500 x USD 193.91"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "121.00",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Freight - 121.00"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "56",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 56"
+  },
+  "validUntil": {
+    "text": "22 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until - 22 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms - 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

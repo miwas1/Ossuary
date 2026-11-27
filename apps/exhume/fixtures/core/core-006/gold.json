@@ -1,0 +1,83 @@
+{
+  "id": "core-006",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Kestrel Supply",
+    "Tidewater Commerce",
+    "Oakridge Exports",
+    "Silverpine Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "78356c40ec2b",
+      "goodsKobo": 1609285440,
+      "freightKobo": 64372280,
+      "insuranceKobo": 4827480,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 260110991,
+      "localKobo": 49139282,
+      "otherKobo": 0,
+      "totalKobo": 1987735473,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "a31b12d4fb56",
+      "goodsKobo": 1598218752,
+      "freightKobo": 44750125,
+      "insuranceKobo": 11187531,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 248823902,
+      "localKobo": 48973281,
+      "otherKobo": 0,
+      "totalKobo": 1951953591,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "a7ce11f118cb",
+      "goodsKobo": 1414748160,
+      "freightKobo": 39612720,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 217785237,
+      "localKobo": 46221222,
+      "otherKobo": 0,
+      "totalKobo": 1718367339,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "e0667bfd1850",
+      "goodsKobo": 1478181040,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 223730864,
+      "localKobo": 47172716,
+      "otherKobo": 0,
+      "totalKobo": 1749084620,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Silverpine Trading"
+  ]
+}

@@ -1,0 +1,25 @@
+From: Zainab <zainab@sandstone-industrial.example>
+To: procurement@buyer.example
+Subject: Quotation from Sandstone Industrial
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Sandstone Industrial
+Contact: Zainab, zainab@sandstone-industrial.example, +000 555 0139
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: DDP Apapa
+Item 1: Solar charge controller 30 A, 600 pcs, price per pcs 18,443.76
+Valid until: 16/12/2026
+Lead time (days): 30
+Payment terms: 50% advance, 50% before shipment
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Sandstone Industrial</p><p>Contact: Zainab, zainab@sandstone-industrial.example, +000 555 0139</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: DDP Apapa</p><p>Item 1: Solar charge controller 30 A, 600 pcs, price per pcs 18,443.76</p><p>Valid until: 16/12/2026</p><p>Lead time (days): 30</p><p>Payment terms: 50% advance, 50% before shipment</p></body></html>
+--=_exhume_boundary_1--

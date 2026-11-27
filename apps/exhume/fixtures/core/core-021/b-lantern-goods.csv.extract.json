@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Lantern Goods"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@lantern-goods.example",
+    "phone": "+000 555 0173"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 313,36 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 313,36 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 313,36 | EUR"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 313,36 | EUR"
+      },
+      "unitPrice": {
+        "text": "313,36",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 25 | ctn | 24 | 313,36 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,46 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,46 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,46 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,46",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,46 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Refined sugar | 5 | tonne | 735,04 | EUR"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Refined sugar | 5 | tonne | 735,04 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Refined sugar | 5 | tonne | 735,04 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "735,04",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Refined sugar | 5 | tonne | 735,04 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 129,17"
+      },
+      "amount": {
+        "text": "129,17",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 129,17"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "16",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Lead time (days) | 16"
+  },
+  "validUntil": {
+    "text": "01/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Valid until | 01/12/2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 14
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

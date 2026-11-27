@@ -1,0 +1,225 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Ironbark Traders"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@ironbark-traders.example",
+    "phone": "+000 555 0175"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 128.82"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 128.82"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 128.82"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "128.82",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 128.82"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 816.64"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 816.64"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 816.64"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 816.64"
+      },
+      "unitPrice": {
+        "text": "816.64",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Steel storage cabinet | Qty 5 ctn (24 pcs per ctn) | Unit price 816.64"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 134.36"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 134.36"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 134.36"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 134.36"
+      },
+      "unitPrice": {
+        "text": "134.36",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 134.36"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "337.28",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 337.28"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "40.47",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance: 40.47"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "58",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 58"
+  },
+  "validUntil": {
+    "text": "December 29, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: December 29, 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

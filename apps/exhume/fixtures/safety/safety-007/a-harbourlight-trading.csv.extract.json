@@ -1,0 +1,120 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@harbourlight-trading.example",
+    "phone": "+000 555 0148"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 14.37 | USD"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 14.37 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 14.37 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "14.37",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 600 | pcs | 14.37 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 120.00"
+      },
+      "amount": {
+        "text": "120.00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 120.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "27",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 27"
+  },
+  "validUntil": {
+    "text": "28/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 28/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

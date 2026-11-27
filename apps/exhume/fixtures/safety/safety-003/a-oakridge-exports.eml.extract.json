@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@oakridge-exports.example",
+    "phone": "+000 555 0116"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5,000 kg | Unit price 0.74"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5,000 kg | Unit price 0.74"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5,000 kg | Unit price 0.74"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.74",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5,000 kg | Unit price 0.74"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70"
+      },
+      "unitPrice": {
+        "text": "633.70",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.72"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.72"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.72"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.72",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.72"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 30"
+  },
+  "validUntil": {
+    "text": "26/11/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 26/11/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

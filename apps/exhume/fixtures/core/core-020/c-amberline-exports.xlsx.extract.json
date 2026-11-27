@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@amberline-exports.example",
+    "phone": "+000 555 0122"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 105.60 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 105.60 | GBP"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 105.60 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "105.60",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 105.60 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "56",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Lead time (days) | 56"
+  },
+  "validUntil": {
+    "text": "21/12/2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B8"
+    },
+    "snippet": "Valid until | 21/12/2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

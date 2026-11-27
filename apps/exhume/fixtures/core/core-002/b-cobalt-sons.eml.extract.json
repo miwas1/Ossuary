@@ -1,0 +1,156 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@cobalt-sons.example",
+    "phone": "+000 555 0163"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 769,08"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 769,08"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 769,08"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "769,08",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 769,08"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.800 kg | Unit price 4,31"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.800 kg | Unit price 4,31"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.800 kg | Unit price 4,31"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,31",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.800 kg | Unit price 4,31"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 137,47"
+      },
+      "amount": {
+        "text": "137,47",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 137,47"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "11",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 11"
+  },
+  "validUntil": {
+    "text": "29 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 29 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

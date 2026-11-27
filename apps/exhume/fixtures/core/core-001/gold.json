@@ -1,0 +1,62 @@
+{
+  "id": "core-001",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Cobalt & Sons",
+    "Sandstone Industrial",
+    "Greystone Procurement"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "8fd35076b8c7",
+      "goodsKobo": 1307325096,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 65366255,
+      "localKobo": 44609876,
+      "otherKobo": 0,
+      "totalKobo": 1417301227,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "065ed8425e76",
+      "goodsKobo": 1285236000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 64261800,
+      "localKobo": 44278540,
+      "otherKobo": 0,
+      "totalKobo": 1393776340,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Greystone Procurement",
+      "supplierId": "bc5e17c1675b",
+      "goodsKobo": 1432558800,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 71627940,
+      "localKobo": 46488382,
+      "otherKobo": 12400016,
+      "totalKobo": 1563075138,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

@@ -1,0 +1,111 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Ironbark Traders"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@ironbark-traders.example",
+    "phone": "+000 555 0129"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 703,20 | EUR"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 703,20 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 703,20 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "703,20",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 703,20 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "14",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 14"
+  },
+  "validUntil": {
+    "text": "2026-12-26",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | 2026-12-26"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

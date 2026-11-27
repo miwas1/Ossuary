@@ -1,0 +1,29 @@
+From: Zainab <zainab@northfield-supply.example>
+To: procurement@buyer.example
+Subject: Quotation from Northfield Supply
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Northfield Supply
+Contact: Zainab, zainab@northfield-supply.example, +000 555 0113
+Date: 26 Nov 2026
+Currency: GBP
+Item 1: Refined sugar, 5 tonne, price per tonne 582,49
+Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02
+Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50
+Freight: 458,94
+Insurance: 126,60
+Documentation fee: 65,64
+Valid until: 25/12/2026
+Lead time (days): 31
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Northfield Supply</p><p>Contact: Zainab, zainab@northfield-supply.example, +000 555 0113</p><p>Date: 26 Nov 2026</p><p>Currency: GBP</p><p>Item 1: Refined sugar, 5 tonne, price per tonne 582,49</p><p>Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02</p><p>Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50</p><p>Freight: 458,94</p><p>Insurance: 126,60</p><p>Documentation fee: 65,64</p><p>Valid until: 25/12/2026</p><p>Lead time (days): 31</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

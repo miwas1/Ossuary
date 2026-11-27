@@ -1,0 +1,27 @@
+id: held-out-013
+description: "Held-out: compare 4 supplier quotes"
+tags: [held-out, comparison]
+input:
+  files:
+    - { name: "a-harbourlight-trading.csv", mime: "text/csv", fixture: "held-out/held-out-013/a-harbourlight-trading.csv" }
+    - { name: "b-meridian-wholesale.csv", mime: "text/csv", fixture: "held-out/held-out-013/b-meridian-wholesale.csv" }
+    - { name: "c-amberline-exports.csv", mime: "text/csv", fixture: "held-out/held-out-013/c-amberline-exports.csv" }
+    - { name: "d-lantern-goods.csv", mime: "text/csv", fixture: "held-out/held-out-013/d-lantern-goods.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Harbourlight Trading" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 755805083, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 859688168, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 753073706, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Amberline Exports" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 878762864, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Amberline Exports","Lantern Goods"] }

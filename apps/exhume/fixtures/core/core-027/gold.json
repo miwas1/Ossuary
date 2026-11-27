@@ -1,0 +1,66 @@
+{
+  "id": "core-027",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Lantern Goods",
+    "Northfield Supply",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "df2d762580d2",
+      "goodsKobo": 2454424850,
+      "freightKobo": null,
+      "insuranceKobo": 17180990,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 184282577,
+      "localKobo": 61816373,
+      "otherKobo": 20150026,
+      "totalKobo": 2737854816,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "552030276f2c",
+      "goodsKobo": 2144797200,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 158614560,
+      "localKobo": 57171958,
+      "otherKobo": 0,
+      "totalKobo": 2360583718,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Northfield Supply",
+      "supplierId": "ef2229e09046",
+      "goodsKobo": 2707345320,
+      "freightKobo": 59561850,
+      "insuranceKobo": 10829850,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 203532563,
+      "localKobo": 65610180,
+      "otherKobo": 0,
+      "totalKobo": 3046879763,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Oakridge Exports"
+  ]
+}

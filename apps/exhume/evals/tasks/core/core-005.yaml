@@ -1,0 +1,23 @@
+id: core-005
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-sandstone-industrial.pdf", mime: "application/pdf", fixture: "core/core-005/a-sandstone-industrial.pdf" }
+    - { name: "b-meridian-wholesale.eml", mime: "message/rfc822", fixture: "core/core-005/b-meridian-wholesale.eml" }
+    - { name: "c-redcliff-distributors.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-005/c-redcliff-distributors.xlsx" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 2040317459, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 2329707622, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 2273326447, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Meridian Wholesale"] }

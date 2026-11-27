@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@harbourlight-trading.example",
+    "phone": "+000 555 0157"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 809.42 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 809.42 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 809.42 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "809.42",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 809.42 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "26",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 26"
+  },
+  "validUntil": {
+    "text": "01/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 01/12/2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

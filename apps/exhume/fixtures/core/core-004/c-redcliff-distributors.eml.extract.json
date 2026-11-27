@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@redcliff-distributors.example",
+    "phone": "+000 555 0188"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - GBP"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice: 5,000 kg x GBP 0.77"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice: 5,000 kg x GBP 0.77"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice: 5,000 kg x GBP 0.77"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.77",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice: 5,000 kg x GBP 0.77"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "17",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 17"
+  },
+  "validUntil": {
+    "text": "2026-12-20",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until - 2026-12-20"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms - 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

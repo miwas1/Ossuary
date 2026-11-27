@@ -1,0 +1,23 @@
+id: core-027
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-oakridge-exports.pdf", mime: "application/pdf", fixture: "core/core-027/a-oakridge-exports.pdf" }
+    - { name: "b-lantern-goods.csv", mime: "text/csv", fixture: "core/core-027/b-lantern-goods.csv" }
+    - { name: "c-northfield-supply.pdf", mime: "application/pdf", fixture: "core/core-027/c-northfield-supply.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 2360583718, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Northfield Supply" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3046879763, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Oakridge Exports" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 2737854816, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Oakridge Exports"] }

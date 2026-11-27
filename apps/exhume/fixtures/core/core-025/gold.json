@@ -1,0 +1,66 @@
+{
+  "id": "core-025",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Bluewater Imports",
+    "Redcliff Distributors",
+    "Lantern Goods"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "38b31c84ae4c",
+      "goodsKobo": 3382944768,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 75744172,
+      "otherKobo": 0,
+      "totalKobo": 3458688940,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "8a6bd39382fa",
+      "goodsKobo": 3129755521,
+      "freightKobo": null,
+      "insuranceKobo": 9389250,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 197049359,
+      "localKobo": 71946333,
+      "otherKobo": 12089930,
+      "totalKobo": 3420230393,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "ff3367e22265",
+      "goodsKobo": 3384218880,
+      "freightKobo": 135369360,
+      "insuranceKobo": 20304480,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 219173571,
+      "localKobo": 75763283,
+      "otherKobo": 0,
+      "totalKobo": 3834829574,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Lantern Goods"
+  ]
+}

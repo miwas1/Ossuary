@@ -10,7 +10,7 @@ const config: NextConfig = {
   outputFileTracingRoot: repoRoot,
   turbopack: { root: repoRoot },
   transpilePackages: ["@ossuary/skeleton"],
-  serverExternalPackages: ["@electric-sql/pglite", "pg"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg", "exceljs", "unpdf", "pdf-lib"],
 };
 
 export default config;

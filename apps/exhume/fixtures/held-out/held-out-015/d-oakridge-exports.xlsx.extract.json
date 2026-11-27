@@ -1,0 +1,212 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@oakridge-exports.example",
+    "phone": "+000 555 0174"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,925.70 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,925.70 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,925.70 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,925.70",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,925.70 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.83",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 157.72 | USD"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 157.72 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 157.72 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "157.72",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Submersible water pump 1 HP | 48 | pcs | 157.72 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A9"
+        },
+        "snippet": "Documentation fee | 89.00"
+      },
+      "amount": {
+        "text": "89.00",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B9"
+        },
+        "snippet": "Documentation fee | 89.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "34",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 34"
+  },
+  "validUntil": {
+    "text": "2026-12-15",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | 2026-12-15"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

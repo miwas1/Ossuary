@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@amberline-exports.example",
+    "phone": "+000 555 0172"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.38 | USD"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.38 | USD"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.38 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.38",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 0.38 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 0.98 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 0.98 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 0.98 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.98",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5,000 | kg | 0.98 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "42",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 42"
+  },
+  "validUntil": {
+    "text": "2026-12-31",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 2026-12-31"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

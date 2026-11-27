@@ -1,0 +1,27 @@
+From: Halima <halima@lantern-goods.example>
+To: procurement@buyer.example
+Subject: Quotation from Lantern Goods
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Lantern Goods
+Contact: Halima, halima@lantern-goods.example, +000 555 0129
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96
+Freight: 217.38
+Insurance: 62.11
+Valid until: 01/01/2027
+Lead time (days): 58
+Payment terms: Net 30 days
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Lantern Goods</p><p>Contact: Halima, halima@lantern-goods.example, +000 555 0129</p><p>Date: 26 Nov 2026</p><p>Currency: USD</p><p>Incoterm: EXW Apapa</p><p>Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96</p><p>Freight: 217.38</p><p>Insurance: 62.11</p><p>Valid until: 01/01/2027</p><p>Lead time (days): 58</p><p>Payment terms: Net 30 days</p></body></html>
+--=_exhume_boundary_1--

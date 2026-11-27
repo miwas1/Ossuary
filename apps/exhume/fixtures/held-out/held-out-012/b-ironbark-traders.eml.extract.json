@@ -1,0 +1,143 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Ironbark Traders"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@ironbark-traders.example",
+    "phone": "+000 555 0153"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47"
+      },
+      "unitPrice": {
+        "text": "173.47",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "149.88",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight: 149.88"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "29.14",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance: 29.14"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 64.00"
+      },
+      "amount": {
+        "text": "64.00",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 64.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "35",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 35"
+  },
+  "validUntil": {
+    "text": "7 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 7 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

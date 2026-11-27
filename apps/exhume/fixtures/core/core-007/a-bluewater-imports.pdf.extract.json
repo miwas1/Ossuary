@@ -1,0 +1,208 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Bluewater Imports"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@bluewater-imports.example",
+    "phone": "+000 555 0199"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 29.95"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 29.95"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 29.95"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "29.95",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,800 kg | Unit price 29.95"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Woven polypropylene sack | Qty 24 pack (500 pcs per pack) | Unit price 1,412.06"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Woven polypropylene sack | Qty 24 pack (500 pcs per pack) | Unit price 1,412.06"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Woven polypropylene sack | Qty 24 pack (500 pcs per pack) | Unit price 1,412.06"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Woven polypropylene sack | Qty 24 pack (500 pcs per pack) | Unit price 1,412.06"
+      },
+      "unitPrice": {
+        "text": "1,412.06",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Woven polypropylene sack | Qty 24 pack (500 pcs per pack) | Unit price 1,412.06"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Steel storage cabinet | Qty 10 dozen | Unit price 3,698.72"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Steel storage cabinet | Qty 10 dozen | Unit price 3,698.72"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Steel storage cabinet | Qty 10 dozen | Unit price 3,698.72"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,698.72",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Steel storage cabinet | Qty 10 dozen | Unit price 3,698.72"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "374.36",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance: 374.36"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "45",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 45"
+  },
+  "validUntil": {
+    "text": "2027-01-01",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 2027-01-01"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

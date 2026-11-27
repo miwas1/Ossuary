@@ -1,0 +1,187 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@bluewater-imports.example",
+    "phone": "+000 555 0124"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 757,35 | EUR"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 757,35 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 757,35 | EUR"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 757,35 | EUR"
+      },
+      "unitPrice": {
+        "text": "757,35",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 757,35 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 158,78 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 158,78 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 158,78 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 158,78 | EUR"
+      },
+      "unitPrice": {
+        "text": "158,78",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 158,78 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 4.020,92 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 4.020,92 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 4.020,92 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.020,92",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Industrial cleaning concentrate | 1,8 | tonne | 4.020,92 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "13",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 13"
+  },
+  "validUntil": {
+    "text": "2026-11-30",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 2026-11-30"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,192 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@kestrel-supply.example",
+    "phone": "+000 555 0149"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 1,225.11 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 1,225.11 | CNY"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 1,225.11 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,225.11",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 50 | dozen | 1,225.11 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,377.83 | CNY"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,377.83 | CNY"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,377.83 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "24,377.83",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,377.83 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 2.76 | CNY"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 2.76 | CNY"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 2.76 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.76",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 12,000 | pcs | 2.76 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 825.70"
+      },
+      "amount": {
+        "text": "825.70",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 825.70"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "44",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 44"
+  },
+  "validUntil": {
+    "text": "28/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 28/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

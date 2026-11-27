@@ -1,0 +1,229 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier - Lantern Goods"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@lantern-goods.example",
+    "phone": "+000 555 0140"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm - FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill: 48 pcs x CNY 1,195.64"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill: 48 pcs x CNY 1,195.64"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill: 48 pcs x CNY 1,195.64"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,195.64",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Hand-operated grain mill: 48 pcs x CNY 1,195.64"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack: 24 pack of 500 x CNY 1,556.55"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack: 24 pack of 500 x CNY 1,556.55"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack: 24 pack of 500 x CNY 1,556.55"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack: 24 pack of 500 x CNY 1,556.55"
+      },
+      "unitPrice": {
+        "text": "1,556.55",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack: 24 pack of 500 x CNY 1,556.55"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Water treatment powder: 1.8 tonne x CNY 28,612.41"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Water treatment powder: 1.8 tonne x CNY 28,612.41"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Water treatment powder: 1.8 tonne x CNY 28,612.41"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "28,612.41",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Water treatment powder: 1.8 tonne x CNY 28,612.41"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "438.75",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance - 438.75"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee - 564.95"
+      },
+      "amount": {
+        "text": "564.95",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee - 564.95"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "38",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days) - 38"
+  },
+  "validUntil": {
+    "text": "January 3, 2027",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until - January 3, 2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

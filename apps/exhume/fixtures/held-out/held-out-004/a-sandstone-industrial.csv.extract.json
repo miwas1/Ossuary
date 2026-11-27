@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@sandstone-industrial.example",
+    "phone": "+000 555 0169"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 95.35 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 95.35 | CNY"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 95.35 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "95.35",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 600 | pcs | 95.35 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,137.06 | CNY"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,137.06 | CNY"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,137.06 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "24,137.06",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth | 2.4 | tonne | 24,137.06 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "52",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 52"
+  },
+  "validUntil": {
+    "text": "2026-12-25",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 2026-12-25"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

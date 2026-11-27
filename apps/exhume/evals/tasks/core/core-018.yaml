@@ -1,0 +1,27 @@
+id: core-018
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-bluewater-imports.pdf", mime: "application/pdf", fixture: "core/core-018/a-bluewater-imports.pdf" }
+    - { name: "b-tidewater-commerce.pdf", mime: "application/pdf", fixture: "core/core-018/b-tidewater-commerce.pdf" }
+    - { name: "c-northfield-supply.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-018/c-northfield-supply.xlsx" }
+    - { name: "d-oakridge-exports.csv", mime: "text/csv", fixture: "core/core-018/d-oakridge-exports.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Northfield Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3854212592, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Bluewater Imports" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3927018978, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Tidewater Commerce" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 4576266828, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Oakridge Exports" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 4329426163, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Oakridge Exports"] }

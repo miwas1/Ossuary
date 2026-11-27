@@ -1,0 +1,79 @@
+{
+  "id": "core-008",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Zephyr Wholesale",
+    "Silverpine Trading",
+    "Lantern Goods",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "72e7b1d4aa96",
+      "goodsKobo": 3051905472,
+      "freightKobo": 73246320,
+      "insuranceKobo": 21362880,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 437996076,
+      "localKobo": 70778582,
+      "otherKobo": 0,
+      "totalKobo": 3655289330,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "0ca16fe933f0",
+      "goodsKobo": 3009313440,
+      "freightKobo": 96298720,
+      "insuranceKobo": 18055520,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 422531431,
+      "localKobo": 70139702,
+      "otherKobo": 0,
+      "totalKobo": 3616338813,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "bf86a5a121dc",
+      "goodsKobo": 2862731760,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 401991576,
+      "localKobo": 67940976,
+      "otherKobo": 18599280,
+      "totalKobo": 3351263592,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Zephyr Wholesale",
+      "supplierId": "9287561efa81",
+      "goodsKobo": 3198029184,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 72970438,
+      "otherKobo": 0,
+      "totalKobo": 3270999622,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

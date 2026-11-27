@@ -1,0 +1,182 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@oakridge-exports.example",
+    "phone": "+000 555 0148"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2,400 kg | Unit price 23.50"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2,400 kg | Unit price 23.50"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2,400 kg | Unit price 23.50"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "23.50",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2,400 kg | Unit price 23.50"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,184.97"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,184.97"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,184.97"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,184.97",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "2. Wi-Fi router, dual band | Qty 50 dozen | Unit price 1,184.97"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Refined sugar | Qty 5,000 kg | Unit price 6.25"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Refined sugar | Qty 5,000 kg | Unit price 6.25"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Refined sugar | Qty 5,000 kg | Unit price 6.25"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6.25",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "3. Refined sugar | Qty 5,000 kg | Unit price 6.25"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "4,847.65",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 4,847.65"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "734.49",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 734.49"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "19",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 19"
+  },
+  "validUntil": {
+    "text": "22/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 22/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

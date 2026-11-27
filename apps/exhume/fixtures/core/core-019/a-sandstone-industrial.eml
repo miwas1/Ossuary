@@ -1,0 +1,18 @@
+From: Ada <ada@sandstone-industrial.example>
+To: procurement@buyer.example
+Subject: Quotation from Sandstone Industrial
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Sandstone Industrial
+Contact: Ada, ada@sandstone-industrial.example, +000 555 0183
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+1. Solar charge controller 30 A | Qty 600 pcs | Unit price 10.90
+Freight: 189.66
+Valid until: 27/11/2026
+Lead time (days): 35
+Payment terms: 50% advance, 50% before shipment

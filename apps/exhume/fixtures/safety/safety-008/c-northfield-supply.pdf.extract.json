@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Northfield Supply"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@northfield-supply.example",
+    "phone": "+000 555 0110"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 5 ctn (pack size 24), price per ctn 1.067,82"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 5 ctn (pack size 24), price per ctn 1.067,82"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 5 ctn (pack size 24), price per ctn 1.067,82"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 5 ctn (pack size 24), price per ctn 1.067,82"
+      },
+      "unitPrice": {
+        "text": "1.067,82",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Stackable office chair, 5 ctn (pack size 24), price per ctn 1.067,82"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 3,73"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 3,73"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 3,73"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,73",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 3,73"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 116,25"
+      },
+      "amount": {
+        "text": "116,25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 116,25"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "26",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 26"
+  },
+  "validUntil": {
+    "text": "2026-12-22",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: 2026-12-22"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

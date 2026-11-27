@@ -1,0 +1,83 @@
+{
+  "id": "held-out-007",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Amberline Exports",
+    "Tidewater Commerce",
+    "Sandstone Industrial",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "64d9d90a68fb",
+      "goodsKobo": 1062060000,
+      "freightKobo": 18054400,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 108011440,
+      "localKobo": 40930900,
+      "otherKobo": 0,
+      "totalKobo": 1229056740,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "75f169b81976",
+      "goodsKobo": 1052569000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 105256900,
+      "localKobo": 40788535,
+      "otherKobo": 0,
+      "totalKobo": 1198614435,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "e3c49f61bea2",
+      "goodsKobo": 1009869600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 100986960,
+      "localKobo": 40148044,
+      "otherKobo": 0,
+      "totalKobo": 1151004604,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "92956218f8c9",
+      "goodsKobo": 1032721825,
+      "freightKobo": 37177986,
+      "insuranceKobo": 6196331,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 107609614,
+      "localKobo": 40490827,
+      "otherKobo": 0,
+      "totalKobo": 1224196583,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Bluewater Imports"
+  ]
+}

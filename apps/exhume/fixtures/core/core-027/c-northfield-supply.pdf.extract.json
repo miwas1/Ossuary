@@ -1,0 +1,169 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Northfield Supply"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@northfield-supply.example",
+    "phone": "+000 555 0156"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 13.55"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 13.55"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 13.55"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "13.55",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Wi-Fi router, dual band, 600 pcs, price per pcs 13.55"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1.8 tonne, price per tonne 5,187.08"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1.8 tonne, price per tonne 5,187.08"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1.8 tonne, price per tonne 5,187.08"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,187.08",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1.8 tonne, price per tonne 5,187.08"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "384.27",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Freight: 384.27"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "69.87",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance: 69.87"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "16",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 16"
+  },
+  "validUntil": {
+    "text": "December 5, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: December 5, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

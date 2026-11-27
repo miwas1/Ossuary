@@ -1,0 +1,156 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@harbourlight-trading.example",
+    "phone": "+000 555 0117"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 18,310.07 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 18,310.07 | NGN"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 18,310.07 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "18,310.07",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 18,310.07 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 744,995.43 | NGN"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 744,995.43 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 744,995.43 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "744,995.43",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 744,995.43 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 134,850.00"
+      },
+      "amount": {
+        "text": "134,850.00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 134,850.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "10",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 10"
+  },
+  "validUntil": {
+    "text": "28/11/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 28/11/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

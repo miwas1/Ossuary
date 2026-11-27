@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@sandstone-industrial.example",
+    "phone": "+000 555 0125"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 4.679,20 | NGN"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 4.679,20 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 4.679,20 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.679,20",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 4.679,20 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 7.481,93 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 7.481,93 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 7.481,93 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7.481,93",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 7.481,93 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "46",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 46"
+  },
+  "validUntil": {
+    "text": "15/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 15/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

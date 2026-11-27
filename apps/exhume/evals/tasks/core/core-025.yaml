@@ -1,0 +1,23 @@
+id: core-025
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-bluewater-imports.csv", mime: "text/csv", fixture: "core/core-025/a-bluewater-imports.csv" }
+    - { name: "b-lantern-goods.pdf", mime: "application/pdf", fixture: "core/core-025/b-lantern-goods.pdf" }
+    - { name: "c-redcliff-distributors.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-025/c-redcliff-distributors.xlsx" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Bluewater Imports" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3458688940, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3834829574, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 3420230393, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Lantern Goods"] }

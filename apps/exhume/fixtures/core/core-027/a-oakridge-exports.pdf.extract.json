@@ -1,0 +1,189 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@oakridge-exports.example",
+    "phone": "+000 555 0176"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 2,253.47"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 2,253.47"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 2,253.47"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 2,253.47"
+      },
+      "unitPrice": {
+        "text": "2,253.47",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 2,253.47"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 32.42"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 32.42"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 32.42"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "32.42",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 32.42"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "802.85",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Insurance: 802.85"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 941.59"
+      },
+      "amount": {
+        "text": "941.59",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 9
+        },
+        "snippet": "Documentation fee: 941.59"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 60"
+  },
+  "validUntil": {
+    "text": "November 29, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: November 29, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

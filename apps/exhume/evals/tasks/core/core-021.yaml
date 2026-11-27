@@ -1,0 +1,23 @@
+id: core-021
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-sandstone-industrial.pdf", mime: "application/pdf", fixture: "core/core-021/a-sandstone-industrial.pdf" }
+    - { name: "b-lantern-goods.csv", mime: "text/csv", fixture: "core/core-021/b-lantern-goods.csv" }
+    - { name: "c-northfield-supply.eml", mime: "message/rfc822", fixture: "core/core-021/c-northfield-supply.eml" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Northfield Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3306967735, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3438600064, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 3664743990, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

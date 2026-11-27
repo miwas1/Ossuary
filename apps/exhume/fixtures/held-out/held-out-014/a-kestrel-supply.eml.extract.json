@@ -1,0 +1,156 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Kestrel Supply"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@kestrel-supply.example",
+    "phone": "+000 555 0120"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band: 600 pcs x CNY 89.05"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band: 600 pcs x CNY 89.05"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band: 600 pcs x CNY 89.05"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "89.05",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band: 600 pcs x CNY 89.05"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x CNY 21,789.66"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x CNY 21,789.66"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x CNY 21,789.66"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "21,789.66",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2.4 tonne x CNY 21,789.66"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee - 1,014.02"
+      },
+      "amount": {
+        "text": "1,014.02",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee - 1,014.02"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "17",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 17"
+  },
+  "validUntil": {
+    "text": "December 4, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - December 4, 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

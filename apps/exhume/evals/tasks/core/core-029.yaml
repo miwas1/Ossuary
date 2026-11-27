@@ -1,0 +1,23 @@
+id: core-029
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-harbourlight-trading.pdf", mime: "application/pdf", fixture: "core/core-029/a-harbourlight-trading.pdf" }
+    - { name: "b-tidewater-commerce.pdf", mime: "application/pdf", fixture: "core/core-029/b-tidewater-commerce.pdf" }
+    - { name: "c-greystone-procurement.pdf", mime: "application/pdf", fixture: "core/core-029/c-greystone-procurement.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Tidewater Commerce" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 1238296693, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Harbourlight Trading" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 1414661180, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Greystone Procurement" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 1438062340, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

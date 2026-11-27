@@ -1,0 +1,208 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@meridian-wholesale.example",
+    "phone": "+000 555 0165"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 125,03 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 125,03 | EUR"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 125,03 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "125,03",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A | 50 | dozen | 125,03 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,76 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,76 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,76 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,76",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,76 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,86 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,86 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,86 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,86",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2.400 | kg | 2,86 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "715,56",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Freight | 715,56"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "86,73",
+      "ref": {
+        "kind": "line",
+        "line": 10
+      },
+      "snippet": "Insurance | 86,73"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 62,74"
+      },
+      "amount": {
+        "text": "62,74",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee | 62,74"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "52",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Lead time (days) | 52"
+  },
+  "validUntil": {
+    "text": "8 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Valid until | 8 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 14
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Bluewater Imports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@bluewater-imports.example",
+    "phone": "+000 555 0169"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - EUR"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,62"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,62"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,62"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,62",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,62"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 31"
+  },
+  "validUntil": {
+    "text": "2026-12-07",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until - 2026-12-07"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

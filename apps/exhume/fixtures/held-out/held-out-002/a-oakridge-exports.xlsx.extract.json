@@ -1,0 +1,217 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@oakridge-exports.example",
+    "phone": "+000 555 0197"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,382.85 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,382.85 | CNY"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,382.85 | CNY"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,382.85 | CNY"
+      },
+      "unitPrice": {
+        "text": "2,382.85",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,382.85 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 34.78 | CNY"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 34.78 | CNY"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 34.78 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "34.78",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 34.78 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.06 | CNY"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.06 | CNY"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.06 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "24.06",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.06 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "3,058.63",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Freight | 3,058.63"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "899.60",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B10"
+      },
+      "snippet": "Insurance | 899.60"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "59",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 59"
+  },
+  "validUntil": {
+    "text": "28 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 28 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,160 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@cobalt-sons.example",
+    "phone": "+000 555 0116"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "168,03",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03"
+      }
+    },
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24"
+      },
+      "unitPrice": {
+        "text": "904,24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "297,22",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 297,22"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "90,46",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 90,46"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "50",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 50"
+  },
+  "validUntil": {
+    "text": "2026-12-23",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-23"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

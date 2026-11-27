@@ -1,0 +1,19 @@
+From: Ife <ife@kestrel-supply.example>
+To: procurement@buyer.example
+Subject: Quotation from Kestrel Supply
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Kestrel Supply
+Contact: Ife, ife@kestrel-supply.example, +000 555 0134
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: DDP Apapa
+1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49
+2. Refined sugar | Qty 5,000 kg | Unit price 0.77
+Freight: included in price
+Valid until: 25 Nov 2026
+Lead time (days): 13
+Payment terms: Net 30 days

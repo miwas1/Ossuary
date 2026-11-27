@@ -1,0 +1,133 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier - Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@harbourlight-trading.example",
+    "phone": "+000 555 0132"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency - GBP"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 50 dozen x GBP 117.94"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 50 dozen x GBP 117.94"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 50 dozen x GBP 117.94"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "117.94",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 50 dozen x GBP 117.94"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "47.18",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 6
+      },
+      "snippet": "Insurance - 47.18"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Documentation fee - 43.49"
+      },
+      "amount": {
+        "text": "43.49",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Documentation fee - 43.49"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "25",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 25"
+  },
+  "validUntil": {
+    "text": "27 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until - 27 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,117 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@sandstone-industrial.example",
+    "phone": "+000 555 0192"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5,000 kg, price per kg 0.58"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5,000 kg, price per kg 0.58"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5,000 kg, price per kg 0.58"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.58",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Refined sugar, 5,000 kg, price per kg 0.58"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "107.30",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight: 107.30"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "20.30",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance: 20.30"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "52",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 52"
+  },
+  "validUntil": {
+    "text": "2026-12-01",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 2026-12-01"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,146 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@oakridge-exports.example",
+    "phone": "+000 555 0162"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 6.63"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 6.63"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 6.63"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6.63",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Refined sugar: 5,000 kg x CNY 6.63"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1.8 tonne x CNY 37,805.48"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1.8 tonne x CNY 37,805.48"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1.8 tonne x CNY 37,805.48"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "37,805.48",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1.8 tonne x CNY 37,805.48"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "3,440.80",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight - 3,440.80"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "607.20",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance - 607.20"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "29",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) - 29"
+  },
+  "validUntil": {
+    "text": "2026-12-20",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until - 2026-12-20"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms - 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

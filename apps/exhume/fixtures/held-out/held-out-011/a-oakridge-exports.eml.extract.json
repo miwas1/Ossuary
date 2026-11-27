@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@oakridge-exports.example",
+    "phone": "+000 555 0159"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 135,12"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 135,12"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 135,12"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "135,12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 135,12"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1,8 tonne | Unit price 4.648,88"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1,8 tonne | Unit price 4.648,88"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1,8 tonne | Unit price 4.648,88"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.648,88",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1,8 tonne | Unit price 4.648,88"
+      }
+    },
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55"
+      },
+      "unitPrice": {
+        "text": "760,55",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 58,13"
+      },
+      "amount": {
+        "text": "58,13",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 58,13"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "18",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 18"
+  },
+  "validUntil": {
+    "text": "10 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 10 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

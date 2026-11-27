@@ -1,0 +1,163 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@tidewater-commerce.example",
+    "phone": "+000 555 0127"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 708,70"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 708,70"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 708,70"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 708,70"
+      },
+      "unitPrice": {
+        "text": "708,70",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 708,70"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 3.674,48"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 3.674,48"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 3.674,48"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.674,48",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Water treatment powder, 1,8 tonne, price per tonne 3.674,48"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 114,40"
+      },
+      "amount": {
+        "text": "114,40",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee: 114,40"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "26",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 26"
+  },
+  "validUntil": {
+    "text": "05/01/2027",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 05/01/2027"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

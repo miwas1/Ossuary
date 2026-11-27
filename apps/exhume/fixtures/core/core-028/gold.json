@@ -1,0 +1,89 @@
+{
+  "id": "core-028",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Sandstone Industrial",
+    "Silverpine Trading",
+    "Cobalt & Sons",
+    "Kestrel Supply"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "54ed95dc1ff9",
+      "goodsKobo": 568400000,
+      "freightKobo": 21030800,
+      "insuranceKobo": 3978800,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 89011440,
+      "localKobo": 33526000,
+      "otherKobo": 0,
+      "totalKobo": 715947040,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "ea2fe5f05999",
+      "goodsKobo": 642586000,
+      "freightKobo": null,
+      "insuranceKobo": 2569560,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 96773334,
+      "localKobo": 34638790,
+      "otherKobo": 0,
+      "totalKobo": 776567684,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "88f2721f714f",
+      "goodsKobo": 627750000,
+      "freightKobo": null,
+      "insuranceKobo": 3766500,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 94727475,
+      "localKobo": 34416250,
+      "otherKobo": 0,
+      "totalKobo": 760660225,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "fc3168b76dbe",
+      "goodsKobo": 639018000,
+      "freightKobo": 14058396,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 97961459,
+      "localKobo": 34585270,
+      "otherKobo": 0,
+      "totalKobo": 785623125,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Cobalt & Sons",
+    "Kestrel Supply",
+    "Silverpine Trading"
+  ]
+}

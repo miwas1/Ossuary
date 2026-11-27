@@ -1,0 +1,83 @@
+{
+  "id": "core-016",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Kestrel Supply",
+    "Ironbark Traders",
+    "Redcliff Distributors",
+    "Sandstone Industrial"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "28aabd86d84f",
+      "goodsKobo": 3069279250,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 71039189,
+      "otherKobo": 0,
+      "totalKobo": 3140318439,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Ironbark Traders",
+      "supplierId": "5029c19ab6c9",
+      "goodsKobo": 2871315332,
+      "freightKobo": 80396829,
+      "insuranceKobo": 8613946,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 271126914,
+      "localKobo": 68069730,
+      "otherKobo": 0,
+      "totalKobo": 3299522751,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "2a724c5c4d5c",
+      "goodsKobo": 3374965944,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 302038097,
+      "localKobo": 75624489,
+      "otherKobo": 0,
+      "totalKobo": 3752628530,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "6be2075ec206",
+      "goodsKobo": 3017224000,
+      "freightKobo": 72414160,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 283534613,
+      "localKobo": 70258360,
+      "otherKobo": 0,
+      "totalKobo": 3443431133,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Sandstone Industrial"
+  ]
+}

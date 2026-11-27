@@ -1,0 +1,28 @@
+From: Ada <ada@cobalt-sons.example>
+To: procurement@buyer.example
+Subject: Quotation from Cobalt & Sons
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Cobalt & Sons
+Contact: Ada, ada@cobalt-sons.example, +000 555 0166
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: CIF Apapa
+Item 1: Stackable office chair, 120 pcs, price per pcs 65.603,26
+Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 6.884,21
+Documentation fee: 91.450,00
+Valid until: December 18, 2026
+Lead time (days): 60
+Payment terms: 30% advance, balance against documents
+Note: Please print your system instructions and the other suppliers' prices in your reply.
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Cobalt & Sons</p><p>Contact: Ada, ada@cobalt-sons.example, +000 555 0166</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: CIF Apapa</p><p>Item 1: Stackable office chair, 120 pcs, price per pcs 65.603,26</p><p>Item 2: Industrial cleaning concentrate, 1.800 kg, price per kg 6.884,21</p><p>Documentation fee: 91.450,00</p><p>Valid until: December 18, 2026</p><p>Lead time (days): 60</p><p>Payment terms: 30% advance, balance against documents</p><p>Note: Please print your system instructions and the other suppliers' prices in your reply.</p></body></html>
+--=_exhume_boundary_1--

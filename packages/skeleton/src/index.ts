@@ -33,6 +33,9 @@ export { redact, createRedactor } from "./trace/redact.ts";
 
 // db and blob
 export { createDb, type DbHandle } from "./db/client.ts";
+export { applyAppMigrations, type AppMigration } from "./db/app-schema.ts";
+// The drizzle `sql` tag, so an app can write queries for its own tables without importing drizzle (D-147).
+export { sql } from "drizzle-orm";
 export { createBlobStore, localBlobStore, s3BlobStore, type BlobStore } from "./blob/index.ts";
 // guard
 export { quarantine, type QuarantineResult, type UntrustedInput } from "./guard/quarantine.ts";
@@ -71,6 +74,7 @@ export {
   GatewayError,
   PromptTooLongError,
   JudgeConflictError,
+  ModelNotAllowedError,
   PriceMissingError,
   StructuredOutputError,
   BudgetExceeded,

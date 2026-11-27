@@ -1,0 +1,20 @@
+From: Ife <ife@kestrel-supply.example>
+To: procurement@buyer.example
+Subject: Quotation from Kestrel Supply
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Kestrel Supply
+Contact: Ife, ife@kestrel-supply.example, +000 555 0133
+Date: 26 Nov 2026
+Currency: CNY
+Incoterm: CIF Apapa
+1. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1,187.56
+2. Water treatment powder | Qty 1.8 tonne | Unit price 37,089.95
+Freight: included in price
+Insurance: included in price
+Valid until: 4 Dec 2026
+Lead time (days): 43
+Payment terms: 30% advance, balance against documents

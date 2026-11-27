@@ -6,11 +6,13 @@ import { parseDocument } from "yaml";
 import type { ZodType } from "zod";
 import { ManifestError, type ManifestIssue } from "../errors.ts";
 import { deepFreeze } from "../freeze.ts";
+import { allowedTier } from "../gateway/plan.ts";
 import { resolvePolicy, type Policy } from "./policy.ts";
 import {
   ModelsSchema,
   ProductSchema,
   RoutingSchema,
+  isModelStep,
   isPlaceholder,
   toIssues,
   vendorOf,
@@ -114,6 +116,20 @@ export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<Lo
     throw new ManifestError(productLabel, [
       { path: "release.threshold", message: `${policy.autonomy} products set their own pass@1 target; add release.threshold (D-43)` },
     ]);
+  }
+
+  // The `models` block (D-140): every model step's tier must be allowed, and its primary must be from an allowed vendor.
+  if (product.models) {
+    const issues: ManifestIssue[] = [];
+    for (const [name, step] of Object.entries(routing.steps)) {
+      if (!isModelStep(step)) continue;
+      try {
+        allowedTier(models, step.tier, product.models);
+      } catch (err) {
+        issues.push({ path: `routing.steps.${name}.tier`, message: err instanceof Error ? err.message : String(err) });
+      }
+    }
+    if (issues.length > 0) throw new ManifestError(`${path.basename(dir)}/product.yaml`, issues);
   }
 
   return deepFreeze({ dir, product, routing, models, policy });

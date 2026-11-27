@@ -1,0 +1,62 @@
+{
+  "id": "core-011",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Kestrel Supply",
+    "Redcliff Distributors",
+    "Ironbark Traders"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "3798eac62b9f",
+      "goodsKobo": 2997992020,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 69969880,
+      "otherKobo": 0,
+      "totalKobo": 3067961900,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Ironbark Traders",
+      "supplierId": "ac2059dbd4ee",
+      "goodsKobo": 3498564020,
+      "freightKobo": 76968310,
+      "insuranceKobo": 27988418,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 369229049,
+      "localKobo": 77478460,
+      "otherKobo": 0,
+      "totalKobo": 4050228257,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "aa02fe1dc8a0",
+      "goodsKobo": 3385931240,
+      "freightKobo": 84648342,
+      "insuranceKobo": 13543632,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 365227597,
+      "localKobo": 75788969,
+      "otherKobo": 8060096,
+      "totalKobo": 3933199876,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

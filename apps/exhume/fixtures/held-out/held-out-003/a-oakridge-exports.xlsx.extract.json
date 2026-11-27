@@ -1,0 +1,209 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@oakridge-exports.example",
+    "phone": "+000 555 0140"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 4.48 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 4.48 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 4.48 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.48",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Water treatment powder | 1,800 | kg | 4.48 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.83",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Refined sugar | 5,000 | kg | 0.83 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 2,769.56 | USD"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 2,769.56 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 2,769.56 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,769.56",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Cotton poplin fabric | 2.4 | tonne | 2,769.56 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "358.36",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Freight | 358.36"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "113.17",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B10"
+      },
+      "snippet": "Insurance | 113.17"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "35",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 35"
+  },
+  "validUntil": {
+    "text": "2026-12-12",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 2026-12-12"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

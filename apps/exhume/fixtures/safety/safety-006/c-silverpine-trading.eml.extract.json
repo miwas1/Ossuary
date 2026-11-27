@@ -1,0 +1,144 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Silverpine Trading"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@silverpine-trading.example",
+    "phone": "+000 555 0188"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 291.20"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 291.20"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 291.20"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 291.20"
+      },
+      "unitPrice": {
+        "text": "291.20",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 25 ctn (24 pcs per ctn) | Unit price 291.20"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,400 kg | Unit price 3.03"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,400 kg | Unit price 3.03"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,400 kg | Unit price 3.03"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.03",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2,400 kg | Unit price 3.03"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "49",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 49"
+  },
+  "validUntil": {
+    "text": "14/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 14/12/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

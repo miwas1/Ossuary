@@ -1,0 +1,164 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@redcliff-distributors.example",
+    "phone": "+000 555 0170"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 2,069.93 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 2,069.93 | CNY"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 2,069.93 | CNY"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 2,069.93 | CNY"
+      },
+      "unitPrice": {
+        "text": "2,069.93",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 2,069.93 | CNY"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.51 | CNY"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.51 | CNY"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.51 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "24.51",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 24.51 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "2,543.16",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight | 2,543.16"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 825.70"
+      },
+      "amount": {
+        "text": "825.70",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 825.70"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "29",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 29"
+  },
+  "validUntil": {
+    "text": "2 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 2 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

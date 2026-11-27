@@ -1,0 +1,66 @@
+{
+  "id": "held-out-010",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Sandstone Industrial",
+    "Lantern Goods",
+    "Amberline Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "125842ac3cff",
+      "goodsKobo": 1106625600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 41599384,
+      "otherKobo": 0,
+      "totalKobo": 1148224984,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "55480fe1d0f3",
+      "goodsKobo": 994921700,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 99492170,
+      "localKobo": 39923826,
+      "otherKobo": 22785000,
+      "totalKobo": 1157122696,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "1db5a76f894d",
+      "goodsKobo": 1179724000,
+      "freightKobo": 40111400,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 121983540,
+      "localKobo": 42695860,
+      "otherKobo": 0,
+      "totalKobo": 1384514800,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Amberline Exports"
+  ]
+}

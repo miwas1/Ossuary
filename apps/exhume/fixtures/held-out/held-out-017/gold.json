@@ -1,0 +1,83 @@
+{
+  "id": "held-out-017",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Meridian Wholesale",
+    "Amberline Exports",
+    "Sandstone Industrial",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "dfdee7c67253",
+      "goodsKobo": 2655042750,
+      "freightKobo": 39825641,
+      "insuranceKobo": 7965128,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 199144545,
+      "localKobo": 64825641,
+      "otherKobo": 0,
+      "totalKobo": 2966803705,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "05a89f90ba2b",
+      "goodsKobo": 2408616168,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 171292808,
+      "localKobo": 61129243,
+      "otherKobo": 13794480,
+      "totalKobo": 2654832699,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "50e65b4c9822",
+      "goodsKobo": 2534250000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 187023000,
+      "localKobo": 63013750,
+      "otherKobo": 0,
+      "totalKobo": 2784286750,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "f645d669b853",
+      "goodsKobo": 2507280000,
+      "freightKobo": 75218400,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 190143150,
+      "localKobo": 62609200,
+      "otherKobo": 0,
+      "totalKobo": 2835250750,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Oakridge Exports"
+  ]
+}

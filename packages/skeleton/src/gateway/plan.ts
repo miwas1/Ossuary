@@ -1,7 +1,8 @@
 // Attempt planning (Requirements 12 and 14, D-70). Two pure functions: planAttempts decides which
 // candidate models may take a call, and nextMove decides what to do after a failed attempt.
 import type { FailureClass, SkipReason } from "../errors.ts";
-import { isPlaceholder, vendorOf, type Models } from "../manifest/schemas.ts";
+import { ModelNotAllowedError } from "../errors.ts";
+import { isPlaceholder, PLACEHOLDER, vendorOf, type Models, type Product, type Tier } from "../manifest/schemas.ts";
 import { documentCount, imageCount, promptTokenEstimate } from "./estimate.ts";
 import type { Segment } from "./types.ts";
 
@@ -40,6 +41,36 @@ export function planAttempts(input: PlanInput): Candidate[] {
     else if (slot === "primary" && input.killedVendors.has(vendorOf(id))) skip = "killed";
     return skip ? { id, slot, estimate, limit, skip } : { id, slot, estimate, limit };
   });
+}
+
+/** The app's `models` block in product.yaml (D-140). */
+export type ModelAllowance = NonNullable<Product["models"]>;
+const FAKE_VENDOR_NAMES: readonly string[] = ["fake", "fake-b"];
+/**
+ * A vendor passes when the allowlist names it. The fake vendors of tests and provider=fake runs also pass,
+ * unless the allowlist itself names a fake vendor (which is how the allowlist is tested). D-50.
+ */
+export function vendorAllowed(vendor: string, allow: ModelAllowance): boolean {
+  if (allow.vendors.includes(vendor)) return true;
+  return FAKE_VENDOR_NAMES.includes(vendor) && !allow.vendors.some((v) => FAKE_VENDOR_NAMES.includes(v));
+}
+/**
+ * The tier's primary and fallback after the app's allowlist. A tier outside `allow.tiers`, or a primary
+ * from an outside vendor, is refused. With `other-allowed-tier` the fallback is the primary of another
+ * allowed tier; a fallback from an outside vendor becomes a placeholder, which planAttempts skips.
+ */
+export function allowedTier(models: Models, name: Tier, allow?: ModelAllowance): { primary: string; fallback: string } {
+  const tier = models.tiers[name];
+  if (!allow) return tier;
+  if (!allow.tiers.includes(name)) throw new ModelNotAllowedError(`tier "${name}" is outside this app's allowed tiers (${allow.tiers.join(", ")})`);
+  if (!vendorAllowed(vendorOf(tier.primary), allow)) throw new ModelNotAllowedError(`the "${name}" tier's primary is from vendor "${vendorOf(tier.primary)}", outside this app's allowed vendors (${allow.vendors.join(", ")})`);
+  let fallback = tier.fallback;
+  if (allow.fallback === "other-allowed-tier") {
+    const other = allow.tiers.find((t) => t !== name);
+    fallback = other ? models.tiers[other].primary : `${vendorOf(tier.primary)}:${PLACEHOLDER}`;
+  }
+  if (isPlaceholder(fallback) || !vendorAllowed(vendorOf(fallback), allow) || fallback === tier.primary) fallback = `${vendorOf(tier.primary)}:${PLACEHOLDER}`;
+  return { primary: tier.primary, fallback };
 }
 
 export type Move = "retry-same" | "switch" | "stop";

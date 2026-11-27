@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@bluewater-imports.example",
+    "phone": "+000 555 0162"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 843,13 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 843,13 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 843,13 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "843,13",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 843,13 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 573,24 | USD"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 573,24 | USD"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 573,24 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "573,24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Stackable office chair | 10 | dozen | 573,24 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,94 | USD"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,94 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,94 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,94",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,94 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "45",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 45"
+  },
+  "validUntil": {
+    "text": "14 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 14 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

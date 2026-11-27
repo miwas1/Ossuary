@@ -1,0 +1,27 @@
+id: core-026
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-kestrel-supply.pdf", mime: "application/pdf", fixture: "core/core-026/a-kestrel-supply.pdf" }
+    - { name: "b-meridian-wholesale.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-026/b-meridian-wholesale.xlsx" }
+    - { name: "c-amberline-exports.pdf", mime: "application/pdf", fixture: "core/core-026/c-amberline-exports.pdf" }
+    - { name: "d-bluewater-imports.eml", mime: "message/rfc822", fixture: "core/core-026/d-bluewater-imports.eml" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Meridian Wholesale" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 711875246, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Amberline Exports" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 735317440, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 775225504, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Bluewater Imports" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 942868282, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

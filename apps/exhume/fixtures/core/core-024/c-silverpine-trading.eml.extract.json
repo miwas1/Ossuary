@@ -1,0 +1,179 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Silverpine Trading"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@silverpine-trading.example",
+    "phone": "+000 555 0112"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97"
+      },
+      "unitPrice": {
+        "text": "699.97",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5.03",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "663.24",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 663.24"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "69.81",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 69.81"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 10
+        },
+        "snippet": "Documentation fee: 58.00"
+      },
+      "amount": {
+        "text": "58.00",
+        "ref": {
+          "kind": "line",
+          "line": 10
+        },
+        "snippet": "Documentation fee: 58.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "53",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days): 53"
+  },
+  "validUntil": {
+    "text": "December 18, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until: December 18, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

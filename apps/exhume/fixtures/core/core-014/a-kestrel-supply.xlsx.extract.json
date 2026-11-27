@@ -1,0 +1,120 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@kestrel-supply.example",
+    "phone": "+000 555 0121"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 134.62 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 134.62 | GBP"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 134.62 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "134.62",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 134.62 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "26.92",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B7"
+      },
+      "snippet": "Insurance | 26.92"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Lead time (days) | 31"
+  },
+  "validUntil": {
+    "text": "2026-12-14",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B8"
+    },
+    "snippet": "Valid until | 2026-12-14"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,144 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Northfield Supply"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@northfield-supply.example",
+    "phone": "+000 555 0160"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 310,42 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 310,42 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 310,42 | EUR"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 310,42 | EUR"
+      },
+      "unitPrice": {
+        "text": "310,42",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 310,42 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,59 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,59 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,59 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,59",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2.400 | kg | 2,59 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "26",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 26"
+  },
+  "validUntil": {
+    "text": "18/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 18/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

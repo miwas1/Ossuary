@@ -1,0 +1,108 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@tidewater-commerce.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - GBP"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x GBP 214,81"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x GBP 214,81"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x GBP 214,81"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x GBP 214,81"
+      },
+      "unitPrice": {
+        "text": "214,81",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x GBP 214,81"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "53",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) - 53"
+  },
+  "validUntil": {
+    "text": "November 25, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until - November 25, 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

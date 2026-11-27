@@ -1,0 +1,19 @@
+From: Emeka <emeka@oakridge-exports.example>
+To: procurement@buyer.example
+Subject: Quotation from Oakridge Exports
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Oakridge Exports
+Contact: Emeka, emeka@oakridge-exports.example, +000 555 0142
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+1. Industrial cleaning concentrate | Qty 1,800 kg | Unit price 4.74
+2. Solar charge controller 30 A | Qty 600 pcs | Unit price 12.74
+Freight: 485.28
+Valid until: 2026-11-23
+Lead time (days): 38
+Payment terms: Net 30 days

@@ -1,0 +1,20 @@
+From: Ngozi <ngozi@oakridge-exports.example>
+To: procurement@buyer.example
+Subject: Quotation from Oakridge Exports
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Oakridge Exports
+Contact: Ngozi, ngozi@oakridge-exports.example, +000 555 0159
+Date: 26 Nov 2026
+Currency: EUR
+Incoterm: DDP Apapa
+1. Solar charge controller 30 A | Qty 50 dozen | Unit price 135,12
+2. Water treatment powder | Qty 1,8 tonne | Unit price 4.648,88
+3. Submersible water pump 1 HP | Qty 12 ctn (4 pcs per ctn) | Unit price 760,55
+Documentation fee: 58,13
+Valid until: 10 Dec 2026
+Lead time (days): 18
+Payment terms: Net 30 days

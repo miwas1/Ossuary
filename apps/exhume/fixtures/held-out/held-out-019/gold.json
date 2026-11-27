@@ -1,0 +1,79 @@
+{
+  "id": "held-out-019",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Tidewater Commerce",
+    "Oakridge Exports",
+    "Greystone Procurement",
+    "Kestrel Supply"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "94395f8b2f38",
+      "goodsKobo": 3271681049,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 452372640,
+      "localKobo": 74075216,
+      "otherKobo": 17669980,
+      "totalKobo": 3815798885,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "80c6c75979ef",
+      "goodsKobo": 2979409650,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 69691145,
+      "otherKobo": 0,
+      "totalKobo": 3049100795,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Greystone Procurement",
+      "supplierId": "6f7a436da6ef",
+      "goodsKobo": 2857460633,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 391881587,
+      "localKobo": 67861909,
+      "otherKobo": 18445000,
+      "totalKobo": 3335649129,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "a81ba1aedd8a",
+      "goodsKobo": 3191178714,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 72867681,
+      "otherKobo": 0,
+      "totalKobo": 3264046395,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

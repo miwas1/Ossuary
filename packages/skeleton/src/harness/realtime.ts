@@ -106,6 +106,7 @@ async function runStep<I, O>(app: AppDefinition<Pattern>, o: SessionOptions, s: 
     appId: app.id,
     workspaceId: s.workspaceId,
     workspaceCapUsd: limits.max_workspace_spend_usd_per_day,
+    ...(app.product.models ? { allow: app.product.models } : {}),
     routing: app.routing,
     stepName: step.name,
     budget,

@@ -1,0 +1,160 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@sandstone-industrial.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,764.55",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1,800 kg, price per kg 7,764.55"
+      }
+    },
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50"
+      },
+      "unitPrice": {
+        "text": "502,969.50",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Wi-Fi router, dual band, 25 ctn (pack size 24), price per ctn 502,969.50"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "398,256.41",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 398,256.41"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "79,651.28",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 79,651.28"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "37",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 37"
+  },
+  "validUntil": {
+    "text": "30 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 30 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

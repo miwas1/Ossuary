@@ -1,0 +1,225 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@redcliff-distributors.example",
+    "phone": "+000 555 0195"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 698,14 | EUR"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 698,14 | EUR"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 698,14 | EUR"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 698,14 | EUR"
+      },
+      "unitPrice": {
+        "text": "698,14",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 698,14 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 200,02 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 200,02 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 200,02 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D7"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 200,02 | EUR"
+      },
+      "unitPrice": {
+        "text": "200,02",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 200,02 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,87 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,87 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,87 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,87",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E8"
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,87 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "805,77",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Freight | 805,77"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "120,86",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B10"
+      },
+      "snippet": "Insurance | 120,86"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Lead time (days) | 30"
+  },
+  "validUntil": {
+    "text": "2026-11-30",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Valid until | 2026-11-30"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B13"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

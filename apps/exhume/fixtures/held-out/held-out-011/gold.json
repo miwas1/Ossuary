@@ -1,0 +1,84 @@
+{
+  "id": "held-out-011",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Cobalt & Sons",
+    "Silverpine Trading",
+    "Oakridge Exports",
+    "Zephyr Wholesale"
+  ],
+  "suppliers": [
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "dc7aee327e41",
+      "goodsKobo": 4074098112,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 86111472,
+      "otherKobo": 9765840,
+      "totalKobo": 4169975424,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "f8ed4531f24f",
+      "goodsKobo": 3639865824,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 79597987,
+      "otherKobo": 0,
+      "totalKobo": 3719463811,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "194f034c43f9",
+      "goodsKobo": 3654685440,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 79820282,
+      "otherKobo": 0,
+      "totalKobo": 3734505722,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Zephyr Wholesale",
+      "supplierId": "ef2f73fdce7d",
+      "goodsKobo": 3680294318,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "not_quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 249165411,
+      "localKobo": 80204415,
+      "otherKobo": 17050022,
+      "totalKobo": 4026714166,
+      "complete": false,
+      "missing": [
+        "freight",
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Zephyr Wholesale"
+  ]
+}

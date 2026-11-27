@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@tidewater-commerce.example",
+    "phone": "+000 555 0176"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.42 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.42 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.42 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "8.42",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.42 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 2.18 | GBP"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 2.18 | GBP"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 2.18 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.18",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,400 | kg | 2.18 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "37",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 37"
+  },
+  "validUntil": {
+    "text": "December 25, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | December 25, 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

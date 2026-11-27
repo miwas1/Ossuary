@@ -27,7 +27,7 @@ THE SYSTEM SHALL send every Exhume model call to Claude Haiku 5.5 or Claude Sonn
 THE SYSTEM SHALL start every model step on tier `small` and move a step to `mid` only when its evals miss the bar on `small`, recording the move in `docs/decisions.md`. The routing table SHALL name tier, effort, thinking, timeout and output cap for each model step. _[MODEL-02, MODEL-04, HAR-01]_
 
 ### 4. Judge separation
-THE SYSTEM SHALL run the `verify` judge step on a model other than the one that produced the extraction. IF the only other allowed model is unavailable, THEN THE SYSTEM SHALL fail the judge step with a typed `JudgeUnavailableError`, leave the affected fields unverified, and put the comparison's affected quotes in review. THE SYSTEM SHALL run the eval model grader on Sonnet. _[HAR-02, EVAL-03]_
+THE SYSTEM SHALL run the `verify` judge step on a model other than the one that produced the extraction. IF the only other allowed model is unavailable, THEN THE SYSTEM SHALL fail the judge step with a typed `JudgeConflictError`, leave the affected fields unverified, and put the comparison's affected quotes in review. THE SYSTEM SHALL run the eval model grader on Sonnet. _[HAR-02, EVAL-03]_
 
 ## Data and evals
 

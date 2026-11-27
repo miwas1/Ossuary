@@ -1,0 +1,62 @@
+{
+  "id": "core-013",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Bluewater Imports",
+    "Redcliff Distributors",
+    "Cobalt & Sons"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "7c450e674d12",
+      "goodsKobo": 1056384000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 211276800,
+      "localKobo": 40845760,
+      "otherKobo": 0,
+      "totalKobo": 1308506560,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "caa7b366cacf",
+      "goodsKobo": 1232652840,
+      "freightKobo": 30816428,
+      "insuranceKobo": 9861120,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 254666078,
+      "localKobo": 43489793,
+      "otherKobo": 0,
+      "totalKobo": 1571486259,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "3ad5617ff1ce",
+      "goodsKobo": 1207305982,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 241461196,
+      "localKobo": 43109590,
+      "otherKobo": 0,
+      "totalKobo": 1491876768,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

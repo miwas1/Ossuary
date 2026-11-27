@@ -1,0 +1,127 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@harbourlight-trading.example",
+    "phone": "+000 555 0147"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 270,604.68 | NGN"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 270,604.68 | NGN"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 270,604.68 | NGN"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 270,604.68 | NGN"
+      },
+      "unitPrice": {
+        "text": "270,604.68",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton | 24 | pack | 500 | 270,604.68 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 111,600.00"
+      },
+      "amount": {
+        "text": "111,600.00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 111,600.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "60",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 60"
+  },
+  "validUntil": {
+    "text": "2026-12-17",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 2026-12-17"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

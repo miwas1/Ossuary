@@ -1,0 +1,153 @@
+{
+  "supplier": {
+    "text": "Silverpine Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Silverpine Trading"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@silverpine-trading.example",
+    "phone": "+000 555 0164"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - EUR"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,97"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,97"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,97"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,97",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2.400 kg x EUR 2,97"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,8 tonne x EUR 4.410,06"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,8 tonne x EUR 4.410,06"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,8 tonne x EUR 4.410,06"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.410,06",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,8 tonne x EUR 4.410,06"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "421,85",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight - 421,85"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "105,46",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance - 105,46"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 31"
+  },
+  "validUntil": {
+    "text": "December 25, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - December 25, 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

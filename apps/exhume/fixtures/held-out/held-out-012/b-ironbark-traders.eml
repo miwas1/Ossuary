@@ -1,0 +1,28 @@
+From: Ife <ife@ironbark-traders.example>
+To: procurement@buyer.example
+Subject: Quotation from Ironbark Traders
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Ironbark Traders
+Contact: Ife, ife@ironbark-traders.example, +000 555 0153
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47
+Freight: 149.88
+Insurance: 29.14
+Documentation fee: 64.00
+Valid until: 7 Dec 2026
+Lead time (days): 35
+Payment terms: 50% advance, 50% before shipment
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Ironbark Traders</p><p>Contact: Ife, ife@ironbark-traders.example, +000 555 0153</p><p>Date: 26 Nov 2026</p><p>Currency: USD</p><p>Incoterm: EXW Apapa</p><p>Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 173.47</p><p>Freight: 149.88</p><p>Insurance: 29.14</p><p>Documentation fee: 64.00</p><p>Valid until: 7 Dec 2026</p><p>Lead time (days): 35</p><p>Payment terms: 50% advance, 50% before shipment</p></body></html>
+--=_exhume_boundary_1--

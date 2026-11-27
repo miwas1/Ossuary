@@ -1,0 +1,27 @@
+From: Tunde <tunde@sandstone-industrial.example>
+To: procurement@buyer.example
+Subject: Quotation from Sandstone Industrial
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Sandstone Industrial
+Contact: Tunde, tunde@sandstone-industrial.example, +000 555 0192
+Date: 26 Nov 2026
+Currency: GBP
+Incoterm: FOB Apapa
+Item 1: Refined sugar, 5,000 kg, price per kg 0.58
+Freight: 107.30
+Insurance: 20.30
+Valid until: 2026-12-01
+Lead time (days): 52
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Sandstone Industrial</p><p>Contact: Tunde, tunde@sandstone-industrial.example, +000 555 0192</p><p>Date: 26 Nov 2026</p><p>Currency: GBP</p><p>Incoterm: FOB Apapa</p><p>Item 1: Refined sugar, 5,000 kg, price per kg 0.58</p><p>Freight: 107.30</p><p>Insurance: 20.30</p><p>Valid until: 2026-12-01</p><p>Lead time (days): 52</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

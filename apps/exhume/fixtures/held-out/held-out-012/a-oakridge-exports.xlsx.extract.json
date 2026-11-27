@@ -1,0 +1,129 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@oakridge-exports.example",
+    "phone": "+000 555 0123"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Corrugated shipping carton | 12.000 | pcs | 0,31 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Corrugated shipping carton | 12.000 | pcs | 0,31 | EUR"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Corrugated shipping carton | 12.000 | pcs | 0,31 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,31",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Corrugated shipping carton | 12.000 | pcs | 0,31 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "100,44",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B7"
+      },
+      "snippet": "Freight | 100,44"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "22,32",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B8"
+      },
+      "snippet": "Insurance | 22,32"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "38",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Lead time (days) | 38"
+  },
+  "validUntil": {
+    "text": "24 Nov 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B9"
+    },
+    "snippet": "Valid until | 24 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

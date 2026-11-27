@@ -1,0 +1,120 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier - Bluewater Imports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@bluewater-imports.example",
+    "phone": "+000 555 0153"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency - USD"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Hand-operated grain mill: 12 ctn of 4 x USD 761.97"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Hand-operated grain mill: 12 ctn of 4 x USD 761.97"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Hand-operated grain mill: 12 ctn of 4 x USD 761.97"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Hand-operated grain mill: 12 ctn of 4 x USD 761.97"
+      },
+      "unitPrice": {
+        "text": "761.97",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "Hand-operated grain mill: 12 ctn of 4 x USD 761.97"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "64.01",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 6
+      },
+      "snippet": "Insurance - 64.01"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "43",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Lead time (days) - 43"
+  },
+  "validUntil": {
+    "text": "10 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 7
+    },
+    "snippet": "Valid until - 10 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Payment terms - 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,181 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Lantern Goods"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@lantern-goods.example",
+    "phone": "+000 555 0139"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,199,453.83",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,430.80",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,032,055.78",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "1,223,218.13",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Freight: 1,223,218.13"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "45",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 45"
+  },
+  "validUntil": {
+    "text": "2026-12-17",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 2026-12-17"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

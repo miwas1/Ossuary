@@ -1,0 +1,177 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@harbourlight-trading.example",
+    "phone": "+000 555 0152"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.72 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.72 | USD"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.72 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.72",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Industrial cleaning concentrate | 1,800 | kg | 4.72 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 839.24 | USD"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 839.24 | USD"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 839.24 | USD"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "D7"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 839.24 | USD"
+      },
+      "unitPrice": {
+        "text": "839.24",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "Hand-operated grain mill | 12 | ctn | 4 | 839.24 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "482.74",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B8"
+      },
+      "snippet": "Freight | 482.74"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "92.83",
+      "ref": {
+        "kind": "cell",
+        "sheet": "Quote",
+        "cell": "B9"
+      },
+      "snippet": "Insurance | 92.83"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "59",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 59"
+  },
+  "validUntil": {
+    "text": "27 Dec 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | 27 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

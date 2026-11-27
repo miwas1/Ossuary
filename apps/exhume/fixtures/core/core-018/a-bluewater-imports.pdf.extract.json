@@ -1,0 +1,191 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Bluewater Imports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@bluewater-imports.example",
+    "phone": "+000 555 0135"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 239,553.22"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 239,553.22"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 239,553.22"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "239,553.22",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Solar charge controller 30 A | Qty 50 dozen | Unit price 239,553.22"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.4 tonne | Unit price 5,301,693.22"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.4 tonne | Unit price 5,301,693.22"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.4 tonne | Unit price 5,301,693.22"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,301,693.22",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Polyester uniform cloth | Qty 2.4 tonne | Unit price 5,301,693.22"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 7,634.34"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 7,634.34"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 7,634.34"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "7,634.34",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Water treatment powder | Qty 1,800 kg | Unit price 7,634.34"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "30",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 30"
+  },
+  "validUntil": {
+    "text": "22 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: 22 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

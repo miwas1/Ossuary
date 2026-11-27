@@ -1,0 +1,27 @@
+id: core-024
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-kestrel-supply.eml", mime: "message/rfc822", fixture: "core/core-024/a-kestrel-supply.eml" }
+    - { name: "b-tidewater-commerce.eml", mime: "message/rfc822", fixture: "core/core-024/b-tidewater-commerce.eml" }
+    - { name: "c-silverpine-trading.eml", mime: "message/rfc822", fixture: "core/core-024/c-silverpine-trading.eml" }
+    - { name: "d-zephyr-wholesale.pdf", mime: "application/pdf", fixture: "core/core-024/d-zephyr-wholesale.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Tidewater Commerce" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 2749214779, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Zephyr Wholesale" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 2767642246, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 2845723330, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Silverpine Trading" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 3034453510, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

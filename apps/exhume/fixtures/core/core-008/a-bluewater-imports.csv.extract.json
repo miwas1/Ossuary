@@ -1,0 +1,196 @@
+{
+  "supplier": {
+    "text": "Bluewater Imports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Bluewater Imports"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@bluewater-imports.example",
+    "phone": "+000 555 0143"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 142,02 | EUR"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 142,02 | EUR"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 142,02 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "142,02",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 142,02 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,4 | tonne | 2.967,16 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,4 | tonne | 2.967,16 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,4 | tonne | 2.967,16 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.967,16",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Cotton poplin fabric | 2,4 | tonne | 2.967,16 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 164,33 | EUR"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 164,33 | EUR"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 164,33 | EUR"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 164,33 | EUR"
+      },
+      "unitPrice": {
+        "text": "164,33",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 164,33 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "435,99",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Freight | 435,99"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "127,16",
+      "ref": {
+        "kind": "line",
+        "line": 10
+      },
+      "snippet": "Insurance | 127,16"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "27",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days) | 27"
+  },
+  "validUntil": {
+    "text": "2026-12-18",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until | 2026-12-18"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

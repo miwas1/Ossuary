@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Lantern Goods"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@lantern-goods.example",
+    "phone": "+000 555 0136"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12,000 pcs x GBP 0.27"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12,000 pcs x GBP 0.27"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12,000 pcs x GBP 0.27"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.27",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Corrugated shipping carton: 12,000 pcs x GBP 0.27"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "47",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Lead time (days) - 47"
+  },
+  "validUntil": {
+    "text": "2026-11-28",
+    "ref": {
+      "kind": "line",
+      "line": 7
+    },
+    "snippet": "Valid until - 2026-11-28"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Payment terms - Net 30 days"
+  },
+  "injection_signals": []
+}

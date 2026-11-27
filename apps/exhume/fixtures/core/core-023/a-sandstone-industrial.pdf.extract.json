@@ -1,0 +1,177 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@sandstone-industrial.example",
+    "phone": "+000 555 0137"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.218,33"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.218,33"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.218,33"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.218,33"
+      },
+      "unitPrice": {
+        "text": "2.218,33",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.218,33"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5.000 kg | Unit price 6,01"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5.000 kg | Unit price 6,01"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5.000 kg | Unit price 6,01"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,01",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5.000 kg | Unit price 6,01"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "1.710,17",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Freight: 1.710,17"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "684,07",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Insurance: 684,07"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "39",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Lead time (days): 39"
+  },
+  "validUntil": {
+    "text": "December 27, 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Valid until: December 27, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

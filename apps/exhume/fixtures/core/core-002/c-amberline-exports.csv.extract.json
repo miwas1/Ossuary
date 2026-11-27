@@ -1,0 +1,156 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@amberline-exports.example",
+    "phone": "+000 555 0132"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5.000 | kg | 0,87 | EUR"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5.000 | kg | 0,87 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5.000 | kg | 0,87 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,87",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5.000 | kg | 0,87 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,62 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,62 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,62 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,62",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Industrial cleaning concentrate | 1.800 | kg | 3,62 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 130,09"
+      },
+      "amount": {
+        "text": "130,09",
+        "ref": {
+          "kind": "line",
+          "line": 9
+        },
+        "snippet": "Documentation fee | 130,09"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "42",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 42"
+  },
+  "validUntil": {
+    "text": "28 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 28 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

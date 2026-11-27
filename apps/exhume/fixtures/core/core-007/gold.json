@@ -1,0 +1,66 @@
+{
+  "id": "core-007",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Greystone Procurement",
+    "Meridian Wholesale",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "2f3a8bde2af5",
+      "goodsKobo": 2670434096,
+      "freightKobo": null,
+      "insuranceKobo": 8011304,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 289377855,
+      "localKobo": 65056511,
+      "otherKobo": 0,
+      "totalKobo": 3032879766,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "6480d55603ed",
+      "goodsKobo": 2968723865,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 303048643,
+      "localKobo": 69530858,
+      "otherKobo": 0,
+      "totalKobo": 3341303366,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Greystone Procurement",
+      "supplierId": "5b3d82d046b7",
+      "goodsKobo": 2720038183,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 280006843,
+      "localKobo": 65800573,
+      "otherKobo": 0,
+      "totalKobo": 3065845599,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Bluewater Imports"
+  ]
+}

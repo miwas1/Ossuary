@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Greystone Procurement",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Greystone Procurement"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@greystone-procurement.example",
+    "phone": "+000 555 0145"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - CNY"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,8 tonne x CNY 34.712,91"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,8 tonne x CNY 34.712,91"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,8 tonne x CNY 34.712,91"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "34.712,91",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Industrial cleaning concentrate: 1,8 tonne x CNY 34.712,91"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x CNY 2,47"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12.000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x CNY 2,47"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x CNY 2,47"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,47",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Corrugated shipping carton: 12.000 pcs x CNY 2,47"
+      }
+    },
+    {
+      "description": {
+        "text": "Stackable office chair",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Stackable office chair: 5 ctn of 24 x CNY 6.996,27"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Stackable office chair: 5 ctn of 24 x CNY 6.996,27"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Stackable office chair: 5 ctn of 24 x CNY 6.996,27"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Stackable office chair: 5 ctn of 24 x CNY 6.996,27"
+      },
+      "unitPrice": {
+        "text": "6.996,27",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Stackable office chair: 5 ctn of 24 x CNY 6.996,27"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "19",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) - 19"
+  },
+  "validUntil": {
+    "text": "2026-12-22",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until - 2026-12-22"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

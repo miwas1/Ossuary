@@ -1,0 +1,144 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@kestrel-supply.example",
+    "phone": "+000 555 0124"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 387.31 | GBP"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 387.31 | GBP"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 387.31 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "387.31",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 387.31 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "Woven polypropylene sack",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 152.86 | GBP"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 152.86 | GBP"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 152.86 | GBP"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 152.86 | GBP"
+      },
+      "unitPrice": {
+        "text": "152.86",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Woven polypropylene sack | 24 | pack | 500 | 152.86 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 31"
+  },
+  "validUntil": {
+    "text": "December 6, 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | December 6, 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

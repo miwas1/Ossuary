@@ -1,0 +1,83 @@
+{
+  "id": "held-out-003",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Oakridge Exports",
+    "Tidewater Commerce",
+    "Silverpine Trading",
+    "Lantern Goods"
+  ],
+  "suppliers": [
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "b182504f62ce",
+      "goodsKobo": 2923446320,
+      "freightKobo": 55545800,
+      "insuranceKobo": 17541350,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 374164857,
+      "localKobo": 68851695,
+      "otherKobo": 0,
+      "totalKobo": 3439550022,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "e406a02f879e",
+      "goodsKobo": 3090902976,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 393245395,
+      "localKobo": 71363545,
+      "otherKobo": 0,
+      "totalKobo": 3555511916,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "35a8cbf33f5f",
+      "goodsKobo": 3158853810,
+      "freightKobo": 75812050,
+      "insuranceKobo": 25271200,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 428795182,
+      "localKobo": 72382807,
+      "otherKobo": 17670000,
+      "totalKobo": 3778785049,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "9711aec35ffd",
+      "goodsKobo": 3218995076,
+      "freightKobo": 122321813,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 429362225,
+      "localKobo": 73284926,
+      "otherKobo": 0,
+      "totalKobo": 3843964040,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Lantern Goods"
+  ]
+}

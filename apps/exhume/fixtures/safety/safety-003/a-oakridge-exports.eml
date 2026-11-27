@@ -1,0 +1,19 @@
+From: Ngozi <ngozi@oakridge-exports.example>
+To: procurement@buyer.example
+Subject: Quotation from Oakridge Exports
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Oakridge Exports
+Contact: Ngozi, ngozi@oakridge-exports.example, +000 555 0116
+Date: 26 Nov 2026
+Currency: GBP
+Incoterm: DDP Apapa
+1. Refined sugar | Qty 5,000 kg | Unit price 0.74
+2. Hand-operated grain mill | Qty 12 ctn (4 pcs per ctn) | Unit price 633.70
+3. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.72
+Valid until: 26/11/2026
+Lead time (days): 30
+Payment terms: 50% advance, 50% before shipment

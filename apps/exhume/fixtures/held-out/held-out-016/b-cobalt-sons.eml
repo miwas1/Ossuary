@@ -1,0 +1,28 @@
+From: Emeka <emeka@cobalt-sons.example>
+To: procurement@buyer.example
+Subject: Quotation from Cobalt & Sons
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Cobalt & Sons
+Contact: Emeka, emeka@cobalt-sons.example, +000 555 0116
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03
+Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24
+Freight: 297,22
+Insurance: 90,46
+Valid until: 2026-12-23
+Lead time (days): 50
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Cobalt & Sons</p><p>Contact: Emeka, emeka@cobalt-sons.example, +000 555 0116</p><p>Date: 26 Nov 2026</p><p>Currency: USD</p><p>Incoterm: EXW Apapa</p><p>Item 1: Solar charge controller 30 A, 50 dozen, price per dozen 168,03</p><p>Item 2: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 904,24</p><p>Freight: 297,22</p><p>Insurance: 90,46</p><p>Valid until: 2026-12-23</p><p>Lead time (days): 50</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

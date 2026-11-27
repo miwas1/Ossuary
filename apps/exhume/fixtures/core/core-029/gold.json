@@ -1,0 +1,62 @@
+{
+  "id": "core-029",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Tidewater Commerce",
+    "Harbourlight Trading",
+    "Greystone Procurement"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "e04c525fa2d3",
+      "goodsKobo": 1082520000,
+      "freightKobo": 42218900,
+      "insuranceKobo": 3247250,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 225597230,
+      "localKobo": 41237800,
+      "otherKobo": 19840000,
+      "totalKobo": 1414661180,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "c6ffc9e2ff62",
+      "goodsKobo": 1195366200,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 42930493,
+      "otherKobo": 0,
+      "totalKobo": 1238296693,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Greystone Procurement",
+      "supplierId": "2c5a0465f869",
+      "goodsKobo": 1163014272,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 232602854,
+      "localKobo": 42445214,
+      "otherKobo": 0,
+      "totalKobo": 1438062340,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

@@ -1,0 +1,124 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Lantern Goods"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@lantern-goods.example",
+    "phone": "+000 555 0129"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96"
+      },
+      "unitPrice": {
+        "text": "646.96",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 646.96"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "217.38",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight: 217.38"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "62.11",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance: 62.11"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "58",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 58"
+  },
+  "validUntil": {
+    "text": "01/01/2027",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 01/01/2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

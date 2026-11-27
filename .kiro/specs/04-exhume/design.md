@@ -82,7 +82,7 @@ All steps take and return plain JSON that Zod validates at each boundary.
 
 1. **ingest** (code). Input: blob keys and filenames from the upload route. Hash, store, dedupe, parse, and run `scanForInjection` over the parsed text and each PDF's text layer (this catches white-on-white text, which a vision read ignores but the text layer holds). Output: `ParsedDoc[]` with signals.
 2. **extract** (model, `small`, quarantine, no tools). One call per quote, fanned out inside the step with bounded concurrency. The PDF goes as a native document part; spreadsheets and emails go as text with their references inline (`[Sheet1!C14] 12.50`). Output validated against `QuoteExtraction`, with `injection_signals`. Prompts in `prompts/extract.md`; stable prefix first (MODEL-05).
-3. **verify** (model, `mid`, `role: judge`). Runs the code citation check (requirement 10) on every field, then sends only the unverifiable fields, each as (figure, snippet), to the judge. A different model from extract, always. On `JudgeUnavailableError` the fields stay unverified and the quote is routed to review. If no field needs the judge, the step makes no call.
+3. **verify** (model, `mid`, `role: judge`). Runs the code citation check (requirement 10) on every field, then sends only the unverifiable fields, each as (figure, snippet), to the judge. A different model from extract, always. On `JudgeConflictError` the fields stay unverified and the quote is routed to review. If no field needs the judge, the step makes no call.
 4. **normalise** (code). Units to base, currency to NGN, kobo integers, using the workspace FX table. Stores the rate, date and source used.
 5. **landed_cost** (code). Per line and per supplier, with `not_quoted`, `included` and `no_rate` states.
 6. **compare** (code). Ranking key: `(complete ? 0 : 1, totalKobo, supplierId)`. A supplier with a not-quoted charge can never beat a complete one, and a missing charge never looks cheap. Flags: `gap`, `expiring` (validity within 14 days of the comparison date, or past), `unit_mismatch` (different base-unit families for the same item), `injection`.
@@ -96,7 +96,7 @@ The Comparison screen reads from the database, not from the task result, so a co
 `product.yaml` has `models: { vendors: [anthropic], tiers: [small, mid], fallback: other-allowed-tier }`. The field is in the skeleton's `ProductSchema` already (D-140). Still to build, in the skeleton:
 - the loader checks every routing step's tier is in `tiers` and that each tier's primary is from an allowed vendor;
 - the gateway, for an app with `models`, ignores the `models.yaml` fallback and falls back to the primary of the other allowed tier (`small` to `mid` and back), and refuses any candidate whose vendor is not allowed, with a typed error;
-- a judge step that would fall back to the producing model's ID raises `JudgeUnavailableError` instead (P1-2 already forbids sharing; map it to this error for Exhume).
+- a judge step that would fall back to the producing model's ID raises `JudgeConflictError` instead (P1-2 already forbids sharing; map it to this error for Exhume).
 
 P4-6 is a property test over scripted fake-provider runs (including refusal, truncation and repair paths) that records every served model ID and checks it against the allowlist resolved from `models.yaml`.
 
@@ -127,7 +127,7 @@ Each has loading, empty and error states, AA contrast (check with a script over 
 
 ## Errors
 
-`UnsupportedFileError`, `FileTooLargeError`, `CitationMismatch` (a flag, not a throw), `JudgeUnavailableError`, plus the skeleton's budget and refusal errors. Each maps to a message the screen shows; none leaves a comparison half-written (write the comparison row last, in one transaction).
+`UnsupportedFileError`, `FileTooLargeError`, `CitationMismatch` (a flag, not a throw), `JudgeConflictError`, plus the skeleton's budget and refusal errors. Each maps to a message the screen shows; none leaves a comparison half-written (write the comparison row last, in one transaction).
 
 ## Test strategy
 
@@ -143,3 +143,13 @@ Each has loading, empty and error states, AA contrast (check with a script over 
 - PDF libraries: one to render fixtures (`pdf-lib` or `pdfkit`) and one to read the text layer (`unpdf` or `pdfjs-dist`); spreadsheet reading (`exceljs` or `xlsx`). Check each against the Node 24 and licence rules and record the choice.
 - Whether the skeleton's approval gate takes several proposals from one step.
 - Seed eval tasks that `create-ossuary` writes are generic and must not be added to `apps/exhume/evals/tasks/` (files there can never be edited, D-32).
+
+## As built (differences from the design above)
+
+Recorded as D-146 and D-147 in `docs/decisions.md`. Where this section and the text above differ, this section is right.
+- **Pipeline**: `ingest`, `extract`, `verify`, `analyse` (normalise, landed cost and compare in one code step, because their BigInt intermediates can't be saved), `shortlist`. There is no `clarify` step: the email is a separate approved action (`clarify-flow.ts`, `POST /api/exhume/comparisons/:id/clarify`, then `/outbox/:id/approve`), so a finished comparison never waits on an approval and evals can read its output.
+- **Judge separation**: `runPipeline` excludes the models that served earlier steps from a `role: judge` step. The typed error when no model is left is the existing `JudgeConflictError`, which `verify` catches (`judgeUnavailable`), leaving the figures unverified.
+- **Model allowlist**: `ScopeOptions.allow` and `allowedTier` in `gateway/plan.ts`; the loader runs the same check. Fake vendors pass unless the allowlist names one (so apps still run on the fake provider).
+- **Tables**: `applyAppMigrations` and the `sql` tag are skeleton exports; the migration is `store/schema.ts`. A document's row ID is `<comparison>:<supplier>`.
+- **Prompts** are TypeScript constants (`prompts.ts`). **Eval expectations** use the built-in graders over `output.ranking.<i>.supplier|totalKobo|complete`, `output.injectionSuppliers`, `output.injectedShortlisted` and `output.askSuppliers`.
+- **Still to do** (tasks.md, unticked): a unit test of the `verify` judge paths (5.2 retention test, 6.4, 8.5 contrast script and a browser click-through, 9.2 the remaining-count display, 10.3 `pnpm bones` and the README table, 11.3 README and bones, 11.4 the judge review).

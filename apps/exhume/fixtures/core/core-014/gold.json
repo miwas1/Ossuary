@@ -1,0 +1,83 @@
+{
+  "id": "core-014",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Lantern Goods",
+    "Oakridge Exports",
+    "Redcliff Distributors",
+    "Kestrel Supply"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "69b650e7af5f",
+      "goodsKobo": 1319276000,
+      "freightKobo": null,
+      "insuranceKobo": 5276320,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 132455232,
+      "localKobo": 44789140,
+      "otherKobo": 0,
+      "totalKobo": 1501796692,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "41b0742473f5",
+      "goodsKobo": 1140535575,
+      "freightKobo": 37637674,
+      "insuranceKobo": 7983749,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 118615700,
+      "localKobo": 42108034,
+      "otherKobo": 0,
+      "totalKobo": 1346880732,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "a79cd5852980",
+      "goodsKobo": 1235731825,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 123573183,
+      "localKobo": 43535977,
+      "otherKobo": 0,
+      "totalKobo": 1402840985,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "809fe95d147f",
+      "goodsKobo": 1159553650,
+      "freightKobo": 19712396,
+      "insuranceKobo": 4638236,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 118390428,
+      "localKobo": 42393305,
+      "otherKobo": 10850014,
+      "totalKobo": 1355538029,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Kestrel Supply"
+  ]
+}

@@ -1,11 +1,12 @@
-# Render Blueprint (stub). Phases 4 and 5 finish it when the apps exist.
+# Render Blueprint. Exhume (port 3001 locally) is finished by spec 04; Séance by spec 05.
 # Check field names against Render's Blueprint spec before the first deploy (plan §12).
 services:
   - type: web
     name: ossuary-exhume
     runtime: node
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm turbo build --filter=exhume
-    startCommand: pnpm --filter exhume start
+    startCommand: pnpm --filter exhume exec next start -p $PORT
+    healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
         fromDatabase: { name: ossuary-db, property: connectionString }

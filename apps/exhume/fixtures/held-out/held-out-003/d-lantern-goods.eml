@@ -1,0 +1,28 @@
+From: Segun <segun@lantern-goods.example>
+To: procurement@buyer.example
+Subject: Quotation from Lantern Goods
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Lantern Goods
+Contact: Segun, segun@lantern-goods.example, +000 555 0139
+Date: 26 Nov 2026
+Currency: NGN
+Incoterm: EXW Apapa
+Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83
+Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80
+Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78
+Freight: 1,223,218.13
+Valid until: 2026-12-17
+Lead time (days): 45
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Lantern Goods</p><p>Contact: Segun, segun@lantern-goods.example, +000 555 0139</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Incoterm: EXW Apapa</p><p>Item 1: Water treatment powder, 1.8 tonne, price per tonne 7,199,453.83</p><p>Item 2: Refined sugar, 5,000 kg, price per kg 1,430.80</p><p>Item 3: Polyester uniform cloth, 2.4 tonne, price per tonne 5,032,055.78</p><p>Freight: 1,223,218.13</p><p>Valid until: 2026-12-17</p><p>Lead time (days): 45</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

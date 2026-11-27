@@ -1,0 +1,79 @@
+{
+  "id": "core-024",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Tidewater Commerce",
+    "Zephyr Wholesale",
+    "Kestrel Supply",
+    "Silverpine Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "939c3d0d14aa",
+      "goodsKobo": 2648566506,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 132428326,
+      "localKobo": 64728498,
+      "otherKobo": 0,
+      "totalKobo": 2845723330,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "f8438a1f29eb",
+      "goodsKobo": 2539901952,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 126995098,
+      "localKobo": 63098529,
+      "otherKobo": 19219200,
+      "totalKobo": 2749214779,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "41edd955f1c3",
+      "goodsKobo": 2705314200,
+      "freightKobo": 102802200,
+      "insuranceKobo": 10820550,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 140946847,
+      "localKobo": 65579713,
+      "otherKobo": 8990000,
+      "totalKobo": 3034453510,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Zephyr Wholesale",
+      "supplierId": "06d3fc782179",
+      "goodsKobo": 2523013776,
+      "freightKobo": 40368318,
+      "insuranceKobo": 12615086,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 128799859,
+      "localKobo": 62845207,
+      "otherKobo": 0,
+      "totalKobo": 2767642246,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

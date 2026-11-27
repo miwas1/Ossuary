@@ -1,0 +1,153 @@
+{
+  "supplier": {
+    "text": "Ironbark Traders",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Ironbark Traders"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@ironbark-traders.example",
+    "phone": "+000 555 0158"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - EUR (the $ sign printed beside prices is a template artefact; all prices are in EUR)"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x $ $1,917.81"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x $ $1,917.81"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x $ $1,917.81"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x $ $1,917.81"
+      },
+      "unitPrice": {
+        "text": "1,917.81",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x $ $1,917.81"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2,400 kg x $ $19.94"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2,400 kg x $ $19.94"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2,400 kg x $ $19.94"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "19.94",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Cotton poplin fabric: 2,400 kg x $ $19.94"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "3,640.45",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight - 3,640.45"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "670.61",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance - 670.61"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "32",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) - 32"
+  },
+  "validUntil": {
+    "text": "25 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until - 25 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms - 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

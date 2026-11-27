@@ -1,0 +1,238 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@harbourlight-trading.example",
+    "phone": "+000 555 0133"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2.400 kg | Unit price 2,98"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2.400 kg | Unit price 2,98"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2.400 kg | Unit price 2,98"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,98",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Polyester uniform cloth | Qty 2.400 kg | Unit price 2,98"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 168,60"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 168,60"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 168,60"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 168,60"
+      },
+      "unitPrice": {
+        "text": "168,60",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 168,60"
+      }
+    },
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Industrial cleaning concentrate | Qty 1.800 kg | Unit price 4,28"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Industrial cleaning concentrate | Qty 1.800 kg | Unit price 4,28"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Industrial cleaning concentrate | Qty 1.800 kg | Unit price 4,28"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,28",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Industrial cleaning concentrate | Qty 1.800 kg | Unit price 4,28"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "642,68",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 642,68"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "151,22",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance: 151,22"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 11
+        },
+        "snippet": "Documentation fee: 90,42"
+      },
+      "amount": {
+        "text": "90,42",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 11
+        },
+        "snippet": "Documentation fee: 90,42"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "37",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Lead time (days): 37"
+  },
+  "validUntil": {
+    "text": "24 Dec 2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Valid until: 24 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 14
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

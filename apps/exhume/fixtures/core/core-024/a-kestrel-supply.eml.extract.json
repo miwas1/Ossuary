@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Kestrel Supply"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@kestrel-supply.example",
+    "phone": "+000 555 0133"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1,187.56"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1,187.56"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1,187.56"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1,187.56",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1,187.56"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 37,089.95"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 37,089.95"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 37,089.95"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "37,089.95",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Water treatment powder | Qty 1.8 tonne | Unit price 37,089.95"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "43",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days): 43"
+  },
+  "validUntil": {
+    "text": "4 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until: 4 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

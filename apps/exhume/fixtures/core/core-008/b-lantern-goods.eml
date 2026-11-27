@@ -1,0 +1,20 @@
+From: Tunde <tunde@lantern-goods.example>
+To: procurement@buyer.example
+Subject: Quotation from Lantern Goods
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Lantern Goods
+Contact: Tunde, tunde@lantern-goods.example, +000 555 0126
+Date: 26 Nov 2026
+Currency: GBP
+1. Solar charge controller 30 A | Qty 50 dozen | Unit price 126,66
+2. Cotton poplin fabric | Qty 2,4 tonne | Unit price 2.256,20
+3. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 150,24
+Freight: 491,32
+Insurance: 92,12
+Valid until: 31/12/2026
+Lead time (days): 42
+Payment terms: 30% advance, balance against documents

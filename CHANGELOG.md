@@ -59,3 +59,10 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: evals not run. Séance has no eval tasks yet (spec 05, group 10).
 - Cost change: none yet. `max_spend_usd` is 0.30 per session and the workspace cap is 2.00 a day, set as starting values with no live run behind them.
 - Harness components removed: none.
+### 2026-11-27 (04-exhume: groups 2 to 11, the app)
+- What changed:
+  - Harness: `runPipeline` now excludes, for a step whose routing entry has `role: judge`, every model that served an earlier step, so a pipeline's judge never runs on the model it judges (HAR-02). Gateway: `ScopeOptions.allow` applies the product's `models` block (vendors, tiers, `other-allowed-tier` fallback) and refuses a call outside it before any provider call; `loadProduct` checks the routing against it (D-146). New skeleton exports: `applyAppMigrations`, `sql`, `ModelNotAllowedError`, and `AppServer.workspace(req)` (D-147).
+  - Exhume: `routing.yaml` is now `extract` (Haiku, quarantine), `verify` (Sonnet, `role: judge`) and the code steps `ingest` and `analyse`; the prompts moved into `src/domain/prompts.ts` (the scaffold's `prompts/*.md` were removed); the Skill `skills/exhume-style/SKILL.md` was rewritten for quote comparisons.
+- Eval deltas: all on the fake provider and counted toward no release. Exhume core: pass@1 1.000, pass^3 1.000 over 30 tasks (k=3). Safety: 10 of 10 pass, 0 failures. Held-out: pass@1 1.000 over 20 tasks (k=1), run once on the fake provider. Real-model runs: not run (no key).
+- Cost change: fake prices only (about $0.0146 per successful core comparison). Live cost is unmeasured. `max_spend_usd` stays $0.25 per comparison.
+- Harness components removed: none.

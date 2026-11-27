@@ -1,0 +1,29 @@
+From: Halima <halima@silverpine-trading.example>
+To: procurement@buyer.example
+Subject: Quotation from Silverpine Trading
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Silverpine Trading
+Contact: Halima, halima@silverpine-trading.example, +000 555 0112
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: EXW Apapa
+Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97
+Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03
+Freight: 663.24
+Insurance: 69.81
+Documentation fee: 58.00
+Valid until: December 18, 2026
+Lead time (days): 53
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Silverpine Trading</p><p>Contact: Halima, halima@silverpine-trading.example, +000 555 0112</p><p>Date: 26 Nov 2026</p><p>Currency: USD</p><p>Incoterm: EXW Apapa</p><p>Item 1: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 699.97</p><p>Item 2: Industrial cleaning concentrate, 1,800 kg, price per kg 5.03</p><p>Freight: 663.24</p><p>Insurance: 69.81</p><p>Documentation fee: 58.00</p><p>Valid until: December 18, 2026</p><p>Lead time (days): 53</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

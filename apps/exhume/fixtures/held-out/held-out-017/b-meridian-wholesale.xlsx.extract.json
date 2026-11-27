@@ -1,0 +1,172 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B1"
+    },
+    "snippet": "Supplier | Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@meridian-wholesale.example",
+    "phone": "+000 555 0116"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B4"
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B5"
+    },
+    "snippet": "Incoterm | CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,943.81 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,943.81 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,943.81 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,943.81",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E6"
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,943.81 | GBP"
+      }
+    },
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A7"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.65 | GBP"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B7"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.65 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "C7"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.65 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "8.65",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "E7"
+        },
+        "snippet": "LED floodlight 50 W | 600 | pcs | 8.65 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "A9"
+        },
+        "snippet": "Documentation fee | 70.38"
+      },
+      "amount": {
+        "text": "70.38",
+        "ref": {
+          "kind": "cell",
+          "sheet": "Quote",
+          "cell": "B9"
+        },
+        "snippet": "Documentation fee | 70.38"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "36",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B11"
+    },
+    "snippet": "Lead time (days) | 36"
+  },
+  "validUntil": {
+    "text": "December 22, 2026",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B10"
+    },
+    "snippet": "Valid until | December 22, 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "cell",
+      "sheet": "Quote",
+      "cell": "B12"
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

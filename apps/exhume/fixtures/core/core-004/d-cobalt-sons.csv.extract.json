@@ -1,0 +1,117 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@cobalt-sons.example",
+    "phone": "+000 555 0160"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 882,45 | USD"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 882,45 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 882,45 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "882,45",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Long grain parboiled rice | 5 | tonne | 882,45 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "145,60",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Freight | 145,60"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "13,24",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Insurance | 13,24"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "56",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 56"
+  },
+  "validUntil": {
+    "text": "18/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 18/12/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

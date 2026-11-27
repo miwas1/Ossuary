@@ -1,0 +1,27 @@
+id: core-028
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-sandstone-industrial.eml", mime: "message/rfc822", fixture: "core/core-028/a-sandstone-industrial.eml" }
+    - { name: "b-cobalt-sons.pdf", mime: "application/pdf", fixture: "core/core-028/b-cobalt-sons.pdf" }
+    - { name: "c-silverpine-trading.xlsx", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fixture: "core/core-028/c-silverpine-trading.xlsx" }
+    - { name: "d-kestrel-supply.csv", mime: "text/csv", fixture: "core/core-028/d-kestrel-supply.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 715947040, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Silverpine Trading" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 760660225, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: false }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Cobalt & Sons" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 776567684, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 785623125, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Cobalt & Sons","Kestrel Supply","Silverpine Trading"] }

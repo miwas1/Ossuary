@@ -1,0 +1,163 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@meridian-wholesale.example",
+    "phone": "+000 555 0116"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,856,407.51",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 1: Industrial cleaning concentrate, 1.8 tonne, price per tonne 6,856,407.51"
+      }
+    },
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "12",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52"
+      },
+      "packSize": {
+        "text": "4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52"
+      },
+      "unitPrice": {
+        "text": "1,240,477.52",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 2: Hand-operated grain mill, 12 ctn (pack size 4), price per ctn 1,240,477.52"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee: 232,500.00"
+      },
+      "amount": {
+        "text": "232,500.00",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee: 232,500.00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "24",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 24"
+  },
+  "validUntil": {
+    "text": "2026-12-10",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 2026-12-10"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

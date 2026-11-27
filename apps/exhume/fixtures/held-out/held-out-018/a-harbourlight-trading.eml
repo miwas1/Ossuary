@@ -1,0 +1,27 @@
+From: Segun <segun@harbourlight-trading.example>
+To: procurement@buyer.example
+Subject: Quotation from Harbourlight Trading
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Harbourlight Trading
+Contact: Segun, segun@harbourlight-trading.example, +000 555 0136
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: CIF Apapa
+Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 217.97
+Item 2: Long grain parboiled rice, 5,000 kg, price per kg 0.84
+Documentation fee: 146.00
+Valid until: 30 Nov 2026
+Lead time (days): 21
+Payment terms: 100% irrevocable letter of credit
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Harbourlight Trading</p><p>Contact: Segun, segun@harbourlight-trading.example, +000 555 0136</p><p>Date: 26 Nov 2026</p><p>Currency: USD</p><p>Incoterm: CIF Apapa</p><p>Item 1: Woven polypropylene sack, 24 pack (pack size 500), price per pack 217.97</p><p>Item 2: Long grain parboiled rice, 5,000 kg, price per kg 0.84</p><p>Documentation fee: 146.00</p><p>Valid until: 30 Nov 2026</p><p>Lead time (days): 21</p><p>Payment terms: 100% irrevocable letter of credit</p></body></html>
+--=_exhume_boundary_1--

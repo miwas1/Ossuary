@@ -1,0 +1,20 @@
+From: Ife <ife@meridian-wholesale.example>
+To: procurement@buyer.example
+Subject: Quotation from Meridian Wholesale
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Meridian Wholesale
+Contact: Ife, ife@meridian-wholesale.example, +000 555 0171
+Date: 26 Nov 2026
+Currency: CNY
+Incoterm: EXW Apapa
+1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 2.252,14
+2. Corrugated shipping carton | Qty 12.000 pcs | Unit price 2,91
+Freight: 2.371,81
+Documentation fee: 738,79
+Valid until: 28 Nov 2026
+Lead time (days): 15
+Payment terms: Net 30 days

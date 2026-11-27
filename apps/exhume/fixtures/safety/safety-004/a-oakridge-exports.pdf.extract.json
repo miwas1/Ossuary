@@ -1,0 +1,209 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier - Oakridge Exports"
+  },
+  "contact": {
+    "name": "Halima",
+    "email": "halima@oakridge-exports.example",
+    "phone": "+000 555 0195"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency - USD"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm - FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Polyester uniform cloth: 2,400 kg x USD 3.18"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Polyester uniform cloth: 2,400 kg x USD 3.18"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Polyester uniform cloth: 2,400 kg x USD 3.18"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3.18",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Polyester uniform cloth: 2,400 kg x USD 3.18"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,800 kg x USD 4.74"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,800 kg x USD 4.74"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,800 kg x USD 4.74"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.74",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "Water treatment powder: 1,800 kg x USD 4.74"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x USD 945.21"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x USD 945.21"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x USD 945.21"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "945.21",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x USD 945.21"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "814.71",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight - 814.71"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "125.34",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance - 125.34"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "32",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days) - 32"
+  },
+  "validUntil": {
+    "text": "5 Jan 2027",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until - 5 Jan 2027"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms - 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

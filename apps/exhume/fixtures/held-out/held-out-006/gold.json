@@ -1,0 +1,66 @@
+{
+  "id": "held-out-006",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Cobalt & Sons",
+    "Redcliff Distributors",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "f4f2bdd3c283",
+      "goodsKobo": 1155812000,
+      "freightKobo": null,
+      "insuranceKobo": 9247280,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 116505928,
+      "localKobo": 42337180,
+      "otherKobo": 8524040,
+      "totalKobo": 1332426428,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Cobalt & Sons",
+      "supplierId": "91b344aacc5b",
+      "goodsKobo": 1090890000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 109089000,
+      "localKobo": 41363350,
+      "otherKobo": 0,
+      "totalKobo": 1241342350,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "721253a2cad6",
+      "goodsKobo": 1239690000,
+      "freightKobo": 24793800,
+      "insuranceKobo": 9916900,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 127440070,
+      "localKobo": 43595350,
+      "otherKobo": 0,
+      "totalKobo": 1445436120,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Harbourlight Trading"
+  ]
+}

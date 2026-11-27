@@ -30,7 +30,7 @@ import { span, type ActiveSpan } from "../trace/trace.ts";
 import { assemble, withRepairTurn } from "./assemble.ts";
 import { documentCount, imageCount, promptTokenEstimate } from "./estimate.ts";
 import { prepareSegments } from "./media.ts";
-import { nextMove, planAttempts, type Candidate } from "./plan.ts";
+import { allowedTier, nextMove, planAttempts, type Candidate, type ModelAllowance } from "./plan.ts";
 import { dbSpendStore, memorySpendStore, utcDay, type SpendStore } from "./spend.ts";
 import { parseStructured } from "./structured.ts";
 import { MAX_OUTPUT_TOKENS, thinkingFor } from "./thinking.ts";
@@ -78,6 +78,8 @@ export interface ScopeOptions {
   budget: ChargeBudget;
   /** Model IDs this step may not be served by (the judge exclusion, Requirement 19.7). */
   exclude?: ReadonlySet<string>;
+  /** The product's `models` block: the vendors and tiers this app may call (D-140). Omitted, anything in models.yaml is allowed. */
+  allow?: ModelAllowance;
   /** The task's taint and its privileged tool names: a tainted call may not offer those tools (SEC-02, D-84). */
   guard?: { tainted(): boolean; privileged: ReadonlySet<string> };
   /** Receives every streamed delta, for the task's event channel (D-103). */
@@ -420,7 +422,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
 
     async function run(ctx: Omit<AttemptCtx, "flags">) {
       const { step, entry, segments } = ctx;
-      const tier = models.tiers[entry.tier];
+      const tier = allowedTier(models, entry.tier, s.allow);
       const candidates = planAttempts({ tier, excluded: exclude, killedVendors: killed, segments, prices: models.prices });
       const log: AttemptRecord[] = candidates.filter((c) => c.skip).map((c) => ({ model: c.id, outcome: c.skip as SkipReason }));
       const eligible = candidates.filter((c) => !c.skip);

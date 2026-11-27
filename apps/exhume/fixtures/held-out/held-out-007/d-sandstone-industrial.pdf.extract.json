@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "text": "Sandstone Industrial",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Sandstone Industrial"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@sandstone-industrial.example",
+    "phone": "+000 555 0141"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 413,088.73"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 413,088.73"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 413,088.73"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 413,088.73"
+      },
+      "unitPrice": {
+        "text": "413,088.73",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "Item 1: Solar charge controller 30 A, 25 ctn (pack size 24), price per ctn 413,088.73"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "371,779.86",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Freight: 371,779.86"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "61,963.31",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 8
+      },
+      "snippet": "Insurance: 61,963.31"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "15",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Lead time (days): 15"
+  },
+  "validUntil": {
+    "text": "02/01/2027",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Valid until: 02/01/2027"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

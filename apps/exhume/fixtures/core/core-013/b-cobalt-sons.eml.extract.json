@@ -1,0 +1,110 @@
+{
+  "supplier": {
+    "text": "Cobalt & Sons",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Cobalt & Sons"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@cobalt-sons.example",
+    "phone": "+000 555 0174"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 24,000.25"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.4",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 24,000.25"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 24,000.25"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "24,000.25",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Cotton poplin fabric | Qty 2.4 tonne | Unit price 24,000.25"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "1,440.02",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight: 1,440.02"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "460.80",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance: 460.80"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "19",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days): 19"
+  },
+  "validUntil": {
+    "text": "2026-12-17",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until: 2026-12-17"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

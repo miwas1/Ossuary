@@ -44,7 +44,11 @@ async function readJson(req: Request): Promise<unknown> {
   return text ? (JSON.parse(text) as unknown) : {};
 }
 
-export function createWebRuntime(o: WebRuntimeOptions): (req: Request) => Promise<Response> {
+export type WebRuntime = ((req: Request) => Promise<Response>) & {
+  /** The visitor's workspace for this request, and the Set-Cookie to send when it is new; undefined when no secret is set. For an app's own routes (D-147). */
+  workspace(req: Request): { id: string; setCookie?: string } | undefined;
+};
+export function createWebRuntime(o: WebRuntimeOptions): WebRuntime {
   const env = o.env ?? process.env;
   const { app } = o;
   const cap = app.product.limits.max_tasks_per_workspace_per_day ?? DEFAULT_TASKS_PER_DAY;
@@ -228,7 +232,7 @@ export function createWebRuntime(o: WebRuntimeOptions): (req: Request) => Promis
     return notFound();
   }
 
-  return async function handle(req: Request): Promise<Response> {
+  async function handle(req: Request): Promise<Response> {
     if (!secret) return json({ error: "WORKSPACE_SECRET is not set, so tasks can't be tied to a visitor" }, 503);
     const ws = workspaceOf(req, secret);
     let res: Response;
@@ -240,5 +244,6 @@ export function createWebRuntime(o: WebRuntimeOptions): (req: Request) => Promis
     }
     if (ws.setCookie) res.headers.append("set-cookie", ws.setCookie);
     return res;
-  };
+  }
+  return Object.assign(handle, { workspace: (req: Request) => (secret ? workspaceOf(req, secret) : undefined) });
 }

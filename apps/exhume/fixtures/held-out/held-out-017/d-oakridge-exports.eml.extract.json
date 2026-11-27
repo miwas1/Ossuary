@@ -1,0 +1,145 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Oakridge Exports"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@oakridge-exports.example",
+    "phone": "+000 555 0142"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Industrial cleaning concentrate",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Industrial cleaning concentrate | Qty 1,800 kg | Unit price 4.74"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Industrial cleaning concentrate | Qty 1,800 kg | Unit price 4.74"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Industrial cleaning concentrate | Qty 1,800 kg | Unit price 4.74"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.74",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Industrial cleaning concentrate | Qty 1,800 kg | Unit price 4.74"
+      }
+    },
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Solar charge controller 30 A | Qty 600 pcs | Unit price 12.74"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Solar charge controller 30 A | Qty 600 pcs | Unit price 12.74"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Solar charge controller 30 A | Qty 600 pcs | Unit price 12.74"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "12.74",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Solar charge controller 30 A | Qty 600 pcs | Unit price 12.74"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "485.28",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 485.28"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "38",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 38"
+  },
+  "validUntil": {
+    "text": "2026-11-23",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 2026-11-23"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

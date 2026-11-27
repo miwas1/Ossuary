@@ -1,0 +1,229 @@
+{
+  "supplier": {
+    "text": "Greystone Procurement",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Greystone Procurement"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@greystone-procurement.example",
+    "phone": "+000 555 0112"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "FOB",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: FOB Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Hand-operated grain mill",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 173,67"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 173,67"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 173,67"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "173,67",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Hand-operated grain mill | Qty 48 pcs | Unit price 173,67"
+      }
+    },
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 179,36"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "24",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 179,36"
+      },
+      "unit": {
+        "text": "pack",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 179,36"
+      },
+      "packSize": {
+        "text": "500",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 179,36"
+      },
+      "unitPrice": {
+        "text": "179,36",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 179,36"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,82"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,82"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,82"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,82",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,82"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "334,82",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 334,82"
+    }
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 46,13"
+      },
+      "amount": {
+        "text": "46,13",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 10
+        },
+        "snippet": "Documentation fee: 46,13"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "41",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 41"
+  },
+  "validUntil": {
+    "text": "12/12/2026",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: 12/12/2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

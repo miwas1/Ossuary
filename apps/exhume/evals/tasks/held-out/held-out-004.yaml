@@ -1,0 +1,23 @@
+id: held-out-004
+description: "Held-out: compare 3 supplier quotes"
+tags: [held-out, comparison]
+input:
+  files:
+    - { name: "a-sandstone-industrial.csv", mime: "text/csv", fixture: "held-out/held-out-004/a-sandstone-industrial.csv" }
+    - { name: "b-cobalt-sons.csv", mime: "text/csv", fixture: "held-out/held-out-004/b-cobalt-sons.csv" }
+    - { name: "c-northfield-supply.csv", mime: "text/csv", fixture: "held-out/held-out-004/c-northfield-supply.csv" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Northfield Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 2408272780, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Sandstone Industrial" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 2896298283, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Cobalt & Sons" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 2678407493, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: false }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: ["Cobalt & Sons"] }

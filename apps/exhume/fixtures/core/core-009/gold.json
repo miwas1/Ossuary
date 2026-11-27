@@ -1,0 +1,69 @@
+{
+  "id": "core-009",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Silverpine Trading",
+    "Lantern Goods",
+    "Sandstone Industrial"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "49d204ea4777",
+      "goodsKobo": 3327637824,
+      "freightKobo": null,
+      "insuranceKobo": 26620720,
+      "freightState": "not_quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 356557291,
+      "localKobo": 74914567,
+      "otherKobo": 0,
+      "totalKobo": 3785730402,
+      "complete": false,
+      "missing": [
+        "freight"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "3c212ab0c13e",
+      "goodsKobo": 3149612200,
+      "freightKobo": 47243840,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 344835596,
+      "localKobo": 72244183,
+      "otherKobo": 0,
+      "totalKobo": 3613935819,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Silverpine Trading",
+      "supplierId": "15d517c06802",
+      "goodsKobo": 3496862000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 77452930,
+      "otherKobo": 0,
+      "totalKobo": 3574314930,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Lantern Goods",
+    "Sandstone Industrial"
+  ]
+}

@@ -1,0 +1,10 @@
+Supplier,Harbourlight Trading
+Contact,"Chidi, chidi@harbourlight-trading.example, +000 555 0186"
+Date,26 Nov 2026
+Currency,GBP
+Corrugated shipping carton,"12,000",pcs,,0.30,GBP
+Freight,86.40
+Insurance,10.80
+Valid until,2026-12-29
+Lead time (days),21
+Payment terms,"50% advance, 50% before shipment"

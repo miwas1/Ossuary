@@ -1,0 +1,66 @@
+{
+  "id": "held-out-014",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Tidewater Commerce",
+    "Kestrel Supply",
+    "Redcliff Distributors"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "de8973beba09",
+      "goodsKobo": 2262518938,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 338163588,
+      "localKobo": 58937784,
+      "otherKobo": 21700028,
+      "totalKobo": 2681320338,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "1543b852a3dc",
+      "goodsKobo": 2015664000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 304113600,
+      "localKobo": 55234960,
+      "otherKobo": 0,
+      "totalKobo": 2375012560,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "85cc617b8256",
+      "goodsKobo": 2366246150,
+      "freightKobo": 54423624,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 370845653,
+      "localKobo": 60493692,
+      "otherKobo": 17669980,
+      "totalKobo": 2869679099,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Redcliff Distributors"
+  ]
+}

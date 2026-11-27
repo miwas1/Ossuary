@@ -1,31 +1,14 @@
-// Exhume's App definition (EXT-A2-R2): extract fields inside quarantine, then validate them in code.
+// Exhume's App definition (EXT-A2-R2): a fixed pipeline. The only model steps are extract (Haiku, in quarantine)
+// and verify (Sonnet, the judge); everything that decides a number, a rank or an action is code.
+//   ingest (code) -> extract (model) -> verify (judge) -> analyse (code) -> shortlist (action, undoable)
+// The clarification email is not a step: waiting for an approval would hide the finished comparison, so it is a
+// separate approved action (D-147, src/domain/clarify-flow.ts).
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineApp, pipeline, quarantine, type Step } from "@ossuary/skeleton";
-import { z } from "zod";
+import { defineApp, pipeline } from "@ossuary/skeleton";
+import { analyseStep, extract, ingest, shortlistStep, verify } from "./steps.ts";
 
-export const InputSchema = z.object({ text: z.string().min(1).max(20_000) });
-export type Input = z.infer<typeof InputSchema>;
-export const Fields = z.object({ title: z.string(), summary: z.string() });
-
-const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-
-const extract: Step<Input, { data: z.infer<typeof Fields>; injection_signals: string[] }> = {
-  name: "extract",
-  kind: "model",
-  // The document is untrusted: no tools, schema-valid fields only, and the task is tainted (SEC-02).
-  run: (input, ctx) => quarantine(ctx, { input: input.text, schema: Fields }),
-};
-
-const validate: Step<{ data: z.infer<typeof Fields>; injection_signals: string[] }, { data: z.infer<typeof Fields>; issues: string[] }> = {
-  name: "validate",
-  kind: "code",
-  async run({ data, injection_signals }) {
-    const issues = [...injection_signals.map((s) => `injection signal: ${s}`), ...(data.title.trim() ? [] : ["title is empty"]), ...(data.summary.trim() ? [] : ["summary is empty"])];
-    return { data, issues };
-  },
-};
-
+export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export function createApp(opts: { models?: unknown } = {}) {
-  return defineApp({ dir: APP_DIR, pattern: pipeline([extract, validate]), ...(opts.models === undefined ? {} : { models: opts.models }) });
+  return defineApp({ dir: APP_DIR, pattern: pipeline([ingest, extract, verify, analyseStep, shortlistStep]), ...(opts.models === undefined ? {} : { models: opts.models }) });
 }

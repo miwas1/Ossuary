@@ -1,0 +1,79 @@
+{
+  "id": "core-026",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Meridian Wholesale",
+    "Amberline Exports",
+    "Kestrel Supply",
+    "Bluewater Imports"
+  ],
+  "suppliers": [
+    {
+      "name": "Kestrel Supply",
+      "supplierId": "77e46ed10bbc",
+      "goodsKobo": 661449600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 66144960,
+      "localKobo": 34921744,
+      "otherKobo": 12709200,
+      "totalKobo": 775225504,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "30358154441d",
+      "goodsKobo": 667256400,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 35008846,
+      "otherKobo": 9610000,
+      "totalKobo": 711875246,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "e83c4a665b5d",
+      "goodsKobo": 637056000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 63705600,
+      "localKobo": 34555840,
+      "otherKobo": 0,
+      "totalKobo": 735317440,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "83eb5bfe5ece",
+      "goodsKobo": 802612992,
+      "freightKobo": 17657568,
+      "insuranceKobo": 3210428,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 82348099,
+      "localKobo": 37039195,
+      "otherKobo": 0,
+      "totalKobo": 942868282,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

@@ -1,0 +1,180 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Kestrel Supply"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@kestrel-supply.example",
+    "phone": "+000 555 0139"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Steel storage cabinet",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 576.16 | USD"
+      },
+      "category": "furniture",
+      "quantity": {
+        "text": "10",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 576.16 | USD"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 576.16 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "576.16",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Steel storage cabinet | 10 | dozen | 576.16 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,993.63 | USD"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,993.63 | USD"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,993.63 | USD"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "3,993.63",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 3,993.63 | USD"
+      }
+    },
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 255.67 | USD"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 255.67 | USD"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 255.67 | USD"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 255.67 | USD"
+      },
+      "unitPrice": {
+        "text": "255.67",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "LED floodlight 50 W | 25 | ctn | 24 | 255.67 | USD"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "51",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 51"
+  },
+  "validUntil": {
+    "text": "25 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 25 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

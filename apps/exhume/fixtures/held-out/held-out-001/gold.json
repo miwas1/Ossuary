@@ -1,0 +1,83 @@
+{
+  "id": "held-out-001",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Ironbark Traders",
+    "Bluewater Imports",
+    "Amberline Exports",
+    "Zephyr Wholesale"
+  ],
+  "suppliers": [
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "8d7d0b6f9af4",
+      "goodsKobo": 2724619536,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 286887703,
+      "localKobo": 65869293,
+      "otherKobo": 0,
+      "totalKobo": 3077376532,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Ironbark Traders",
+      "supplierId": "52ca9214c96a",
+      "goodsKobo": 2644275200,
+      "freightKobo": 66106880,
+      "insuranceKobo": 7932120,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 291809354,
+      "localKobo": 64664128,
+      "otherKobo": 0,
+      "totalKobo": 3074787682,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "591450fe06cf",
+      "goodsKobo": 2743890600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 273095430,
+      "localKobo": 66158359,
+      "otherKobo": 22940000,
+      "totalKobo": 3106084389,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Zephyr Wholesale",
+      "supplierId": "9928c8ccbcfb",
+      "goodsKobo": 3075754900,
+      "freightKobo": 110727350,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 312657627,
+      "localKobo": 71136324,
+      "otherKobo": 0,
+      "totalKobo": 3570276201,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Zephyr Wholesale"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Northfield Supply"
+  },
+  "contact": {
+    "name": "Zainab",
+    "email": "zainab@northfield-supply.example",
+    "phone": "+000 555 0113"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: GBP"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 582,49"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 582,49"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 582,49"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "582,49",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Item 1: Refined sugar, 5 tonne, price per tonne 582,49"
+      }
+    },
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "144,02",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Item 2: Submersible water pump 1 HP, 48 pcs, price per pcs 144,02"
+      }
+    },
+    {
+      "description": {
+        "text": "Cotton poplin fabric",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2.400",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2,50",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Item 3: Cotton poplin fabric, 2.400 kg, price per kg 2,50"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "458,94",
+      "ref": {
+        "kind": "line",
+        "line": 8
+      },
+      "snippet": "Freight: 458,94"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "126,60",
+      "ref": {
+        "kind": "line",
+        "line": 9
+      },
+      "snippet": "Insurance: 126,60"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 10
+        },
+        "snippet": "Documentation fee: 65,64"
+      },
+      "amount": {
+        "text": "65,64",
+        "ref": {
+          "kind": "line",
+          "line": 10
+        },
+        "snippet": "Documentation fee: 65,64"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "31",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days): 31"
+  },
+  "validUntil": {
+    "text": "25/12/2026",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until: 25/12/2026"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

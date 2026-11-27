@@ -1,0 +1,79 @@
+{
+  "id": "held-out-009",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Bluewater Imports",
+    "Lantern Goods",
+    "Amberline Exports",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "c25f6dcaf1cb",
+      "goodsKobo": 705600000,
+      "freightKobo": 16934400,
+      "insuranceKobo": 2116800,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 72465120,
+      "localKobo": 35584000,
+      "otherKobo": 0,
+      "totalKobo": 832700320,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Lantern Goods",
+      "supplierId": "4a8b78c734f7",
+      "goodsKobo": 635040000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 63504000,
+      "localKobo": 34525600,
+      "otherKobo": 0,
+      "totalKobo": 733069600,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "efead10d01cf",
+      "goodsKobo": 741247200,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 36118708,
+      "otherKobo": 0,
+      "totalKobo": 777365908,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Bluewater Imports",
+      "supplierId": "d2ce69d04150",
+      "goodsKobo": 614208000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 34213120,
+      "otherKobo": 0,
+      "totalKobo": 648421120,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

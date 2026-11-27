@@ -1,0 +1,62 @@
+{
+  "id": "held-out-002",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Amberline Exports",
+    "Meridian Wholesale",
+    "Oakridge Exports"
+  ],
+  "suppliers": [
+    {
+      "name": "Oakridge Exports",
+      "supplierId": "cfe3bbba9340",
+      "goodsKobo": 3850271950,
+      "freightKobo": 65454682,
+      "insuranceKobo": 19251440,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 451328579,
+      "localKobo": 82754079,
+      "otherKobo": 0,
+      "totalKobo": 4469060730,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "d96788616a36",
+      "goodsKobo": 3642828000,
+      "freightKobo": 120214080,
+      "insuranceKobo": 14570640,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 422709001,
+      "localKobo": 79642420,
+      "otherKobo": 10540320,
+      "totalKobo": 4290504461,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "c26dd929e646",
+      "goodsKobo": 3481886128,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 77228292,
+      "otherKobo": 0,
+      "totalKobo": 3559114420,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

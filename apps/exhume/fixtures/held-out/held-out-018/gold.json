@@ -1,0 +1,62 @@
+{
+  "id": "held-out-018",
+  "set": "held-out",
+  "today": "2026-11-26",
+  "ranking": [
+    "Tidewater Commerce",
+    "Amberline Exports",
+    "Harbourlight Trading"
+  ],
+  "suppliers": [
+    {
+      "name": "Harbourlight Trading",
+      "supplierId": "5e24a0216f59",
+      "goodsKobo": 1461848400,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 178734840,
+      "localKobo": 46927726,
+      "otherKobo": 22630000,
+      "totalKobo": 1710140966,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Tidewater Commerce",
+      "supplierId": "9752d4d6260d",
+      "goodsKobo": 1277238750,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 44158581,
+      "otherKobo": 0,
+      "totalKobo": 1321397331,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Amberline Exports",
+      "supplierId": "5daba7c35105",
+      "goodsKobo": 1466300000,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 0,
+      "localKobo": 46994500,
+      "otherKobo": 0,
+      "totalKobo": 1513294500,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": []
+}

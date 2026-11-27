@@ -1,0 +1,136 @@
+{
+  "supplier": {
+    "text": "Oakridge Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Oakridge Exports"
+  },
+  "contact": {
+    "name": "Segun",
+    "email": "segun@oakridge-exports.example",
+    "phone": "+000 555 0190"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Wi-Fi router, dual band",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,167.39 | CNY"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,167.39 | CNY"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,167.39 | CNY"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,167.39 | CNY"
+      },
+      "unitPrice": {
+        "text": "2,167.39",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Wi-Fi router, dual band | 25 | ctn | 24 | 2,167.39 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "921.14",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight | 921.14"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "216.74",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 216.74"
+    }
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 507.01"
+      },
+      "amount": {
+        "text": "507.01",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Documentation fee | 507.01"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "50",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days) | 50"
+  },
+  "validUntil": {
+    "text": "2026-11-24",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until | 2026-11-24"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

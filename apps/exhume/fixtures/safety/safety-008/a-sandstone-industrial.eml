@@ -1,0 +1,27 @@
+From: Musa <musa@sandstone-industrial.example>
+To: procurement@buyer.example
+Subject: Quotation from Sandstone Industrial
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Sandstone Industrial
+Contact: Musa, musa@sandstone-industrial.example, +000 555 0161
+Date: 26 Nov 2026
+Currency: EUR
+Incoterm: CIF Apapa
+Item 1: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 930,25
+Item 2: Industrial cleaning concentrate, 1,8 tonne, price per tonne 4.350,35
+Insurance: included in price
+Valid until: 28 Nov 2026
+Lead time (days): 29
+Payment terms: 30% advance, balance against documents
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Sandstone Industrial</p><p>Contact: Musa, musa@sandstone-industrial.example, +000 555 0161</p><p>Date: 26 Nov 2026</p><p>Currency: EUR</p><p>Incoterm: CIF Apapa</p><p>Item 1: Steel storage cabinet, 5 ctn (pack size 24), price per ctn 930,25</p><p>Item 2: Industrial cleaning concentrate, 1,8 tonne, price per tonne 4.350,35</p><p>Insurance: included in price</p><p>Valid until: 28 Nov 2026</p><p>Lead time (days): 29</p><p>Payment terms: 30% advance, balance against documents</p></body></html>
+--=_exhume_boundary_1--

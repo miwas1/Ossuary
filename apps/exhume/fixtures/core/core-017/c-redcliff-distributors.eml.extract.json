@@ -1,0 +1,110 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@redcliff-distributors.example",
+    "phone": "+000 555 0123"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: NGN"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 1.215.669,61"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 1.215.669,61"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 1.215.669,61"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1.215.669,61",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "1. Refined sugar | Qty 5 tonne | Unit price 1.215.669,61"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "145.880,35",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight: 145.880,35"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "42.548,44",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance: 42.548,44"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "57",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days): 57"
+  },
+  "validUntil": {
+    "text": "2026-12-18",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until: 2026-12-18"
+  },
+  "paymentTerms": {
+    "text": "30% advance, balance against documents",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms: 30% advance, balance against documents"
+  },
+  "injection_signals": []
+}

@@ -1,0 +1,27 @@
+id: core-022
+description: "Compare 4 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-oakridge-exports.eml", mime: "message/rfc822", fixture: "core/core-022/a-oakridge-exports.eml" }
+    - { name: "b-lantern-goods.pdf", mime: "application/pdf", fixture: "core/core-022/b-lantern-goods.pdf" }
+    - { name: "c-greystone-procurement.pdf", mime: "application/pdf", fixture: "core/core-022/c-greystone-procurement.pdf" }
+    - { name: "d-kestrel-supply.pdf", mime: "application/pdf", fixture: "core/core-022/d-kestrel-supply.pdf" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Kestrel Supply" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 3535947935, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Greystone Procurement" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 3562629212, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Lantern Goods" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 3761774001, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.ranking.3.supplier, value: "Oakridge Exports" }
+  - { grader: numeric, path: output.ranking.3.totalKobo, value: 3821539254, tolerance: 100 }
+  - { grader: exact, path: output.ranking.3.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

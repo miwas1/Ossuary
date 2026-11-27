@@ -1,0 +1,209 @@
+{
+  "supplier": {
+    "text": "Meridian Wholesale",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Meridian Wholesale"
+  },
+  "contact": {
+    "name": "Tunde",
+    "email": "tunde@meridian-wholesale.example",
+    "phone": "+000 555 0187"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 5
+    },
+    "snippet": "Incoterm: EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,8 tonne | Unit price 36.605,06"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,8 tonne | Unit price 36.605,06"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,8 tonne | Unit price 36.605,06"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "36.605,06",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 6
+        },
+        "snippet": "1. Water treatment powder | Qty 1,8 tonne | Unit price 36.605,06"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5 tonne | Unit price 6.889,11"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5 tonne | Unit price 6.889,11"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5 tonne | Unit price 6.889,11"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6.889,11",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 7
+        },
+        "snippet": "2. Long grain parboiled rice | Qty 5 tonne | Unit price 6.889,11"
+      }
+    },
+    {
+      "description": {
+        "text": "Submersible water pump 1 HP",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1.524,86"
+      },
+      "category": "machinery",
+      "quantity": {
+        "text": "48",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1.524,86"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1.524,86"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1.524,86",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 8
+        },
+        "snippet": "3. Submersible water pump 1 HP | Qty 48 pcs | Unit price 1.524,86"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "5.205,84",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 9
+      },
+      "snippet": "Freight: 5.205,84"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "867,64",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 10
+      },
+      "snippet": "Insurance: 867,64"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "59",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 12
+    },
+    "snippet": "Lead time (days): 59"
+  },
+  "validUntil": {
+    "text": "2026-11-23",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 11
+    },
+    "snippet": "Valid until: 2026-11-23"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 13
+    },
+    "snippet": "Payment terms: 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

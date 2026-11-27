@@ -10,18 +10,26 @@ Also open, non-blocking:
 - **`evals/thresholds.yaml` for Echo and Epitaph.** Only a person writes threshold files (`evals.md`, D-97). Until they exist, `pnpm eval` checks the Policy bar only. Suggested starting entries: `core_pass_at_1: { min: 0.7 }` and `safety_failures: { max: 0 }`.
 - **Publishing `create-ossuary`.** `pnpm create ossuary <name>` downloads `create-ossuary` from npm. Until it is published from this repo (which needs an npm account), use `pnpm create-ossuary <name> --code <code>` (D-95).
 - **Live eval runs.** Every eval result so far is `provider=fake` and counts toward no release. A live run needs a vendor key in the environment (D-88).
-## 03-skeleton-hardening: second review fixes (D-126 to D-132)
+## 04-exhume: the supplier quote comparer
 For you to do, because an agent can't:
-- **Revoke the GitHub token in the `origin` remote URL.** `git remote -v` shows a personal access token inside the URL. Revoke it on GitHub, then run `git remote set-url origin https://github.com/miwas1/Ossuary.git` and sign in through a credential helper.
-- **Live runs: done for Anthropic on 26 Nov 2026.** `pnpm --filter echo task "a lighthouse keeper"` completed with a verdict from the judge (D-129 holds), and the smoke test recorded 27 token counts, which led to D-133. Still unproven live: a tool loop with thinking blocks (D-127), and anything on OpenAI, because `OPENAI_API_KEY` is not set, so every fallback fails until it is.
+- **Real Claude eval runs.** Core set at pass^3 of 85% or more on Haiku, and again with Sonnet as the fallback (force it by marking `fake`-free runs with the primary down); zero safety failures; held-out at or above your baseline. All results so far are `provider=fake` and count toward no release. Needs `ANTHROPIC_API_KEY` in `.env`. Then write `apps/exhume/evals/thresholds.yaml` yourself (agents never write it, D-97): suggested `core_pass_k3: { min: 0.85 }` and `safety_failures: { max: 0 }`.
+- **Time your own hand-built comparison** with the template in `docs/baseline.md`, on 5 held-out comparisons, before you look at Exhume's answers.
+- **Delete the old stub eval folder entries if any appear.** `apps/exhume` had no eval task files when it was replaced (only `.gitkeep`), so nothing needs deleting.
+- **Token-count calibration** (D-71): one smoke run with both API keys, so P1-5 passes on recorded counts. PDF page allowances (`pdf_page_tokens`) for Haiku and Sonnet are the figures to check first.
+- **Set `WORKSPACE_SECRET`, `OSSUARY_MCP_KEY` and `BLOB_*` on Render**, and decide whether uploaded quotes may live on the service's disk (the default `.blobs` folder is lost on redeploy) or in S3.
 Also open, non-blocking:
-- **School-subject words in the output filter.** A sentence such as "mother-to-child transmission of sexually transmitted infections" still matches the `csam` rule, because a regex can't tell a biology answer from abuse. Séance (exam practice) will meet this. Letting named subject phrases through would loosen a safety rule, so it needs your decision; the guard classifier (task 8.3) is the planned answer.
-- **Eval result files.** `apps/echo/evals/results/` and `examples/epitaph/evals/results/` hold untracked `2026-11-26-421bf94.json` files. `evals.md` says results are committed.
-## 03-skeleton-hardening: runtime, voice and first screen (groups 5, 6, 7 and 10)
+- **Retention.** Quotes, extractions and supplier contact data are kept until a comparison is deleted. `store.purgeOlderThan` exists; the Phase 7 purge job (D-52) should call it. A retention period is yours to set.
+- **Scanned PDFs.** A PDF with no text layer can't be checked in code, so its figures go to the judge and, if the judge is unavailable, to review. Not exercised by the synthetic set (all fixtures have text).
+- **Fixture PDFs use WinAnsi text only** (no ₦ sign); real quotes with other fonts are untested without a key.
+
+## 04-exhume: the supplier quote comparer
 For you to do, because an agent can't:
-- **Set `WORKSPACE_SECRET`** (any long random string) in `.env` and on Render. With a vendor key and no secret, every task route answers 503 (D-120).
-- **Open the first screen in a browser once.** Run `pnpm --filter epitaph dev` and try http://localhost:3010. The routes, the stream and the page were checked over HTTP, but no browser is installed here, so the client side (`useTask`) has not been clicked through.
-- **Point the voice agent at the endpoint.** Séance mounts `openAiCompatibleHandler(server)` at `/v1/chat/completions`. In ElevenLabs, set the Custom LLM URL and the key (`VOICE_LLM_SECRET`), and pass the session ID from `POST /api/sessions` as `custom_llm_extra_body: { session }`.
+- **Real Claude eval runs.** Core set at pass^3 of 85% or more on Haiku, and again with Sonnet as the fallback; zero safety failures; held-out at or above your baseline. Every result so far is `provider=fake` and counts toward no release. Needs `ANTHROPIC_API_KEY` in `.env`. Then write `apps/exhume/evals/thresholds.yaml` yourself (agents never write it, D-97). Suggested: `core_pass_k3: { min: 0.85 }` and `safety_failures: { max: 0 }`.
+- **Time your own hand-built comparison** with the template in `docs/baseline.md`, on 5 held-out comparisons, before you look at Exhume's answers.
+- **Token-count calibration** (D-71): one smoke run with both API keys, so P1-5 passes on recorded counts. Check the PDF page allowance (`pdf_page_tokens`) for Haiku and Sonnet first.
+- **On Render, set `WORKSPACE_SECRET`, `OSSUARY_MCP_KEY` and the `BLOB_*` variables**, and decide whether uploaded quotes may live on the service's disk (the default `.blobs` folder is lost on redeploy) or in S3.
 Also open, non-blocking:
-- **Approvals in eval runs.** The eval runner has no way to decide an approval, so an app whose tasks wait for one can't have `status: completed` eval tasks. Epitaph's `keep` step (Requirement 21.2, D-136) waits on this. Options: an `approvals: approve | reject` field on eval tasks, or evals that expect `waiting`.
-- **Not built from spec 03:** the guard classifier (8.3), OTLP export (9), the pack test and `dist` build (11), the README rewrite and rule-ID check (12), hook evidence (13) and the judge review (14).
+- **Old eval task files.** `apps/exhume` held no eval task files when it was replaced (only `.gitkeep`), so there is nothing for you to delete.
+- **Retention.** Quotes, extractions and supplier contact data are kept until a comparison is deleted. `purgeOlderThan` exists in the store; the Phase 7 purge job (D-52) should call it. The retention period is yours to set.
+- **Scanned PDFs.** A PDF with no text layer can't be checked in code, so its figures go to the judge and, if the judge is unavailable, to review. The synthetic set has no scans, so this path is only unit-tested.
+- **Fixture PDFs use WinAnsi text only** (no ₦ sign). Real quotes with other fonts are untested without a key.

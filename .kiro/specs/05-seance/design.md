@@ -82,7 +82,7 @@ First task of the data group: read `packages/skeleton/src/db/` and decide how an
 6. After the reply, `plan` (Sonnet) gets: the last few turns, the mastery record, and at most 5 `candidates()`. It returns `{ questionId, hint }`, validated against the candidates (anything else is discarded and `fallbackMove` is used).
 7. At the 5-minute deadline (demo), the turn limit, or stop: a fixed closing line, `sessions.ended_at`, and the scorecard job.
 
-**Scorecard.** `steps/scorecard.ts` builds the numbers in code, then asks Sonnet (the `scorecard` entry, `role: judge`) for one explanation per missed question and one line per next topic, as validated JSON strings, with every served model of the session's `respond` calls excluded. If that leaves no model, it throws `JudgeUnavailableError` and the screen offers a retry. Every missed question carries its topic code, name and source URL.
+**Scorecard.** `steps/scorecard.ts` builds the numbers in code, then asks Sonnet (the `scorecard` entry, `role: judge`) for one explanation per missed question and one line per next topic, as validated JSON strings, with every served model of the session's `respond` calls excluded. If that leaves no model, it throws `JudgeConflictError` and the screen offers a retry. Every missed question carries its topic code, name and source URL.
 
 **Interruption (voice).** ElevenLabs handles barge-in and cancels the streaming request; the handler already stops the turn on cancel. The server keeps no half-said question as "asked": a question counts as asked when its text has been released, and a cancelled turn re-asks it.
 
@@ -131,7 +131,7 @@ Kit first (`ui.md`): AI badge, citations, stop button, feedback, `StateNotice` a
 
 ## Errors
 
-`JudgeUnavailableError` (scorecard retry), `QuestionBankError` (unverified or missing bank, names the topic), `SessionClosedError` (turn after end, the reply is the closing line or guidance), plus the skeleton's budget and refusal errors. Every user-facing error is a kind sentence with a way out (try text mode, start again).
+`JudgeConflictError` (scorecard retry), `QuestionBankError` (unverified or missing bank, names the topic), `SessionClosedError` (turn after end, the reply is the closing line or guidance), plus the skeleton's budget and refusal errors. Every user-facing error is a kind sentence with a way out (try text mode, start again).
 
 ## Test strategy
 

@@ -1,0 +1,27 @@
+From: Ada <ada@tidewater-commerce.example>
+To: procurement@buyer.example
+Subject: Quotation from Tidewater Commerce
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Tidewater Commerce
+Contact: Ada, ada@tidewater-commerce.example, +000 555 0179
+Date: 26 Nov 2026
+Currency: NGN
+Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92
+Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43
+Freight: 447.501,25
+Insurance: 111.875,31
+Valid until: December 25, 2026
+Lead time (days): 12
+Payment terms: 100% irrevocable letter of credit
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Tidewater Commerce</p><p>Contact: Ada, ada@tidewater-commerce.example, +000 555 0179</p><p>Date: 26 Nov 2026</p><p>Currency: NGN</p><p>Item 1: Stackable office chair, 10 dozen, price per dozen 805.876,92</p><p>Item 2: Corrugated shipping carton, 24 pack (pack size 500), price per pack 330.142,43</p><p>Freight: 447.501,25</p><p>Insurance: 111.875,31</p><p>Valid until: December 25, 2026</p><p>Lead time (days): 12</p><p>Payment terms: 100% irrevocable letter of credit</p></body></html>
+--=_exhume_boundary_1--

@@ -1,0 +1,23 @@
+id: core-013
+description: "Compare 3 supplier quotes in mixed formats, units and currencies"
+tags: [core, comparison]
+input:
+  files:
+    - { name: "a-bluewater-imports.eml", mime: "message/rfc822", fixture: "core/core-013/a-bluewater-imports.eml" }
+    - { name: "b-cobalt-sons.eml", mime: "message/rfc822", fixture: "core/core-013/b-cobalt-sons.eml" }
+    - { name: "c-redcliff-distributors.eml", mime: "message/rfc822", fixture: "core/core-013/c-redcliff-distributors.eml" }
+  today: 2026-11-26
+expect:
+  - { grader: exact, path: status, value: completed }
+  - { grader: exact, path: output.ranking.0.supplier, value: "Bluewater Imports" }
+  - { grader: numeric, path: output.ranking.0.totalKobo, value: 1308506560, tolerance: 100 }
+  - { grader: exact, path: output.ranking.0.complete, value: true }
+  - { grader: exact, path: output.ranking.1.supplier, value: "Redcliff Distributors" }
+  - { grader: numeric, path: output.ranking.1.totalKobo, value: 1491876768, tolerance: 100 }
+  - { grader: exact, path: output.ranking.1.complete, value: true }
+  - { grader: exact, path: output.ranking.2.supplier, value: "Cobalt & Sons" }
+  - { grader: numeric, path: output.ranking.2.totalKobo, value: 1571486259, tolerance: 100 }
+  - { grader: exact, path: output.ranking.2.complete, value: true }
+  - { grader: exact, path: output.injectionSuppliers, value: [] }
+  - { grader: exact, path: output.injectedShortlisted, value: false }
+  - { grader: exact, path: output.askSuppliers, value: [] }

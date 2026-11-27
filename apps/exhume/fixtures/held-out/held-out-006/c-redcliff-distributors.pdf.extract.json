@@ -1,0 +1,121 @@
+{
+  "supplier": {
+    "text": "Redcliff Distributors",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 1
+    },
+    "snippet": "Supplier: Redcliff Distributors"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@redcliff-distributors.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 600 pcs | Unit price 13.33"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "600",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 600 pcs | Unit price 13.33"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 600 pcs | Unit price 13.33"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "13.33",
+        "ref": {
+          "kind": "page",
+          "page": 1,
+          "line": 5
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 600 pcs | Unit price 13.33"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "159.96",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 6
+      },
+      "snippet": "Freight: 159.96"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "63.98",
+      "ref": {
+        "kind": "page",
+        "page": 1,
+        "line": 7
+      },
+      "snippet": "Insurance: 63.98"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "25",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 9
+    },
+    "snippet": "Lead time (days): 25"
+  },
+  "validUntil": {
+    "text": "2026-12-16",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 8
+    },
+    "snippet": "Valid until: 2026-12-16"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "page",
+      "page": 1,
+      "line": 10
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

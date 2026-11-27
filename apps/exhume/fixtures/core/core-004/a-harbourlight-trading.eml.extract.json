@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@harbourlight-trading.example",
+    "phone": "+000 555 0158"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: EUR"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,79"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,79"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,79"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,79",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. Long grain parboiled rice | Qty 5.000 kg | Unit price 0,79"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "27",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Lead time (days): 27"
+  },
+  "validUntil": {
+    "text": "3 Dec 2026",
+    "ref": {
+      "kind": "line",
+      "line": 7
+    },
+    "snippet": "Valid until: 3 Dec 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Payment terms: 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

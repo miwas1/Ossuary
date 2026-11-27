@@ -1,0 +1,110 @@
+{
+  "supplier": {
+    "text": "Harbourlight Trading",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Harbourlight Trading"
+  },
+  "contact": {
+    "name": "Chidi",
+    "email": "chidi@harbourlight-trading.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": null,
+  "lines": [
+    {
+      "description": {
+        "text": "Corrugated shipping carton",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.30 | GBP"
+      },
+      "category": "packaging",
+      "quantity": {
+        "text": "12,000",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.30 | GBP"
+      },
+      "unit": {
+        "text": "pcs",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.30 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.30",
+        "ref": {
+          "kind": "line",
+          "line": 5
+        },
+        "snippet": "Corrugated shipping carton | 12,000 | pcs | 0.30 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "quoted",
+    "amount": {
+      "text": "86.40",
+      "ref": {
+        "kind": "line",
+        "line": 6
+      },
+      "snippet": "Freight | 86.40"
+    }
+  },
+  "insurance": {
+    "state": "quoted",
+    "amount": {
+      "text": "10.80",
+      "ref": {
+        "kind": "line",
+        "line": 7
+      },
+      "snippet": "Insurance | 10.80"
+    }
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "21",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 21"
+  },
+  "validUntil": {
+    "text": "2026-12-29",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 2026-12-29"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

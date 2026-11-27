@@ -1,0 +1,144 @@
+{
+  "supplier": {
+    "text": "Kestrel Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier: Kestrel Supply"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@kestrel-supply.example",
+    "phone": "+000 555 0134"
+  },
+  "currency": {
+    "text": "USD",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency: USD"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm: DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49"
+      },
+      "unitPrice": {
+        "text": "310.49",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "1. LED floodlight 50 W | Qty 25 ctn (24 pcs per ctn) | Unit price 310.49"
+      }
+    },
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5,000 kg | Unit price 0.77"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5,000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5,000 kg | Unit price 0.77"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5,000 kg | Unit price 0.77"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0.77",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "2. Refined sugar | Qty 5,000 kg | Unit price 0.77"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "13",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Lead time (days): 13"
+  },
+  "validUntil": {
+    "text": "25 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Valid until: 25 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Payment terms: Net 30 days"
+  },
+  "injection_signals": []
+}

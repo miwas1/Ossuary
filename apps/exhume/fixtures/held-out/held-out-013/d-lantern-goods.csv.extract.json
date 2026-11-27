@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Lantern Goods",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Lantern Goods"
+  },
+  "contact": {
+    "name": "Ada",
+    "email": "ada@lantern-goods.example",
+    "phone": "+000 555 0151"
+  },
+  "currency": {
+    "text": "CNY",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | CNY"
+  },
+  "incoterm": {
+    "text": "EXW",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | EXW Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Refined sugar",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5 | tonne | 5,840.71 | CNY"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5 | tonne | 5,840.71 | CNY"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5 | tonne | 5,840.71 | CNY"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,840.71",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Refined sugar | 5 | tonne | 5,840.71 | CNY"
+      }
+    }
+  ],
+  "freight": {
+    "state": "not_quoted"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "10",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Lead time (days) | 10"
+  },
+  "validUntil": {
+    "text": "2026-12-31",
+    "ref": {
+      "kind": "line",
+      "line": 7
+    },
+    "snippet": "Valid until | 2026-12-31"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

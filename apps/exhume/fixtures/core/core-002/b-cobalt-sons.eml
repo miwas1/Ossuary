@@ -1,0 +1,20 @@
+From: Ife <ife@cobalt-sons.example>
+To: procurement@buyer.example
+Subject: Quotation from Cobalt & Sons
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Cobalt & Sons
+Contact: Ife, ife@cobalt-sons.example, +000 555 0163
+Date: 26 Nov 2026
+Currency: EUR
+Incoterm: DDP Apapa
+1. Refined sugar | Qty 5 tonne | Unit price 769,08
+2. Water treatment powder | Qty 1.800 kg | Unit price 4,31
+Insurance: included in price
+Documentation fee: 137,47
+Valid until: 29 Dec 2026
+Lead time (days): 11
+Payment terms: 30% advance, balance against documents

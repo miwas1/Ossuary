@@ -1,0 +1,21 @@
+From: Musa <musa@oakridge-exports.example>
+To: procurement@buyer.example
+Subject: Quotation from Oakridge Exports
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Supplier: Oakridge Exports
+Contact: Musa, musa@oakridge-exports.example, +000 555 0178
+Date: 26 Nov 2026
+Currency: USD
+Incoterm: CIF Apapa
+1. Cotton poplin fabric | Qty 2,400 kg | Unit price 2.81
+2. Corrugated shipping carton | Qty 24 pack (500 pcs per pack) | Unit price 195.99
+3. Water treatment powder | Qty 1,800 kg | Unit price 4.63
+Freight: included in price
+Insurance: included in price
+Valid until: 2027-01-04
+Lead time (days): 31
+Payment terms: Net 30 days

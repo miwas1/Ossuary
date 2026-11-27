@@ -1,0 +1,66 @@
+{
+  "id": "core-005",
+  "set": "core",
+  "today": "2026-11-26",
+  "ranking": [
+    "Sandstone Industrial",
+    "Redcliff Distributors",
+    "Meridian Wholesale"
+  ],
+  "suppliers": [
+    {
+      "name": "Sandstone Industrial",
+      "supplierId": "c2fda45b1296",
+      "goodsKobo": 1786746600,
+      "freightKobo": null,
+      "insuranceKobo": null,
+      "freightState": "included",
+      "insuranceState": "included",
+      "dutyKobo": 178674660,
+      "localKobo": 51801199,
+      "otherKobo": 23095000,
+      "totalKobo": 2040317459,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    },
+    {
+      "name": "Meridian Wholesale",
+      "supplierId": "0370489d3a33",
+      "goodsKobo": 1952182900,
+      "freightKobo": 50756734,
+      "insuranceKobo": null,
+      "freightState": "quoted",
+      "insuranceState": "not_quoted",
+      "dutyKobo": 200293963,
+      "localKobo": 54282744,
+      "otherKobo": 15810106,
+      "totalKobo": 2273326447,
+      "complete": false,
+      "missing": [
+        "insurance"
+      ],
+      "askable": true
+    },
+    {
+      "name": "Redcliff Distributors",
+      "supplierId": "b9b0f17a33ce",
+      "goodsKobo": 2003744400,
+      "freightKobo": 48090000,
+      "insuranceKobo": 16030560,
+      "freightState": "quoted",
+      "insuranceState": "quoted",
+      "dutyKobo": 206786496,
+      "localKobo": 55056166,
+      "otherKobo": 0,
+      "totalKobo": 2329707622,
+      "complete": true,
+      "missing": [],
+      "askable": false
+    }
+  ],
+  "injection": [],
+  "askSuppliers": [
+    "Meridian Wholesale"
+  ]
+}

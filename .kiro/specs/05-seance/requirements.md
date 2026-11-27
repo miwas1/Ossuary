@@ -32,7 +32,7 @@ THE SYSTEM SHALL send every Séance model call to Claude Haiku 5.5 or Claude Son
 THE SYSTEM SHALL route `respond` (live turns, with `max_retry_wait_ms: 0`), the answer grader and the guard classifier to tier `small`; `plan`, question writing and revision, the scorecard and the bank re-check to tier `mid`; and bank verification (solving) to tier `small`. The routing table SHALL record tier, effort, thinking, timeout and output cap for each step. _[MODEL-02, MODEL-04, HAR-09]_
 
 ### 5. Scorecard writer
-THE SYSTEM SHALL write the scorecard on a model that served none of the session's turns. IF the only allowed model that did not serve a turn is unavailable, THEN THE SYSTEM SHALL fail with a typed `JudgeUnavailableError`, keep the transcript, and offer a retry. _[HAR-02]_
+THE SYSTEM SHALL write the scorecard on a model that served none of the session's turns. IF the only allowed model that did not serve a turn is unavailable, THEN THE SYSTEM SHALL fail with a typed `JudgeConflictError`, keep the transcript, and offer a retry. _[HAR-02]_
 - Property **P5-4**: for any session, the model that served the scorecard call is not in the set of models that served its turns.
 
 ## Content and the question bank

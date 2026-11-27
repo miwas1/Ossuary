@@ -26,7 +26,6 @@ models:
   vendors: [anthropic]
   tiers: [small, mid]
   fallback: other-allowed-tier
-# The app tools (compare_quotes, get_comparison, draft_clarification) are added here with their
-# implementations in spec 04, group 7 (the loader rejects a declared tool with no implementation).
-interfaces: { mcp: { path: /api/mcp, tools: [] }, skills: [exhume-style] }
+# The app tools beside the four standard ones; draft_clarification returns a preview and an approval link and never sends.
+interfaces: { mcp: { path: /api/mcp, tools: [compare_quotes, get_comparison, draft_clarification] }, skills: [exhume-style] }
 costume: crypt

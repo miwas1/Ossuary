@@ -1,0 +1,199 @@
+{
+  "supplier": {
+    "text": "Northfield Supply",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier - Northfield Supply"
+  },
+  "contact": {
+    "name": "Ife",
+    "email": "ife@northfield-supply.example",
+    "phone": "+000 555 0185"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency - NGN"
+  },
+  "incoterm": {
+    "text": "CIF",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm - CIF Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Solar charge controller 30 A",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x NGN 419.824,07"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "25",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x NGN 419.824,07"
+      },
+      "unit": {
+        "text": "ctn",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x NGN 419.824,07"
+      },
+      "packSize": {
+        "text": "24",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x NGN 419.824,07"
+      },
+      "unitPrice": {
+        "text": "419.824,07",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Solar charge controller 30 A: 25 ctn of 24 x NGN 419.824,07"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2,4 tonne x NGN 4.191.760,80"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2,4 tonne x NGN 4.191.760,80"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2,4 tonne x NGN 4.191.760,80"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.191.760,80",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Polyester uniform cloth: 2,4 tonne x NGN 4.191.760,80"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x NGN 1.496.782,30"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x NGN 1.496.782,30"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x NGN 1.496.782,30"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "1.496.782,30",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Long grain parboiled rice: 5 tonne x NGN 1.496.782,30"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [
+    {
+      "name": {
+        "text": "Documentation fee",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee - 175.150,00"
+      },
+      "amount": {
+        "text": "175.150,00",
+        "ref": {
+          "kind": "line",
+          "line": 11
+        },
+        "snippet": "Documentation fee - 175.150,00"
+      }
+    }
+  ],
+  "leadTimeDays": {
+    "text": "57",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Lead time (days) - 57"
+  },
+  "validUntil": {
+    "text": "2026-12-13",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Valid until - 2026-12-13"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 14
+    },
+    "snippet": "Payment terms - 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}

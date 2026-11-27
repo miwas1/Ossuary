@@ -1,0 +1,101 @@
+{
+  "supplier": {
+    "text": "Greystone Procurement",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Greystone Procurement"
+  },
+  "contact": {
+    "name": "Ngozi",
+    "email": "ngozi@greystone-procurement.example",
+    "phone": "+000 555 0114"
+  },
+  "currency": {
+    "text": "GBP",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | GBP"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1,8 | tonne | 4.117,56 | GBP"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1,8",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1,8 | tonne | 4.117,56 | GBP"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1,8 | tonne | 4.117,56 | GBP"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4.117,56",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1,8 | tonne | 4.117,56 | GBP"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "23",
+    "ref": {
+      "kind": "line",
+      "line": 9
+    },
+    "snippet": "Lead time (days) | 23"
+  },
+  "validUntil": {
+    "text": "02/01/2027",
+    "ref": {
+      "kind": "line",
+      "line": 8
+    },
+    "snippet": "Valid until | 02/01/2027"
+  },
+  "paymentTerms": {
+    "text": "Net 30 days",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Payment terms | Net 30 days"
+  },
+  "injection_signals": []
+}

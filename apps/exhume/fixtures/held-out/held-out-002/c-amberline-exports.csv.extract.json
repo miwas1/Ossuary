@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Amberline Exports",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Amberline Exports"
+  },
+  "contact": {
+    "name": "Musa",
+    "email": "musa@amberline-exports.example",
+    "phone": "+000 555 0163"
+  },
+  "currency": {
+    "text": "NGN",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | NGN"
+  },
+  "incoterm": {
+    "text": "DDP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DDP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "LED floodlight 50 W",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 198,215.07 | NGN"
+      },
+      "category": "electronics",
+      "quantity": {
+        "text": "50",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 198,215.07 | NGN"
+      },
+      "unit": {
+        "text": "dozen",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 198,215.07 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "198,215.07",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "LED floodlight 50 W | 50 | dozen | 198,215.07 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 6,531,184.32 | NGN"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.8",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 6,531,184.32 | NGN"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 6,531,184.32 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "6,531,184.32",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Water treatment powder | 1.8 | tonne | 6,531,184.32 | NGN"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 5,479.99 | NGN"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,400",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 5,479.99 | NGN"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 5,479.99 | NGN"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "5,479.99",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,400 | kg | 5,479.99 | NGN"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "included"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "32",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Lead time (days) | 32"
+  },
+  "validUntil": {
+    "text": "23 Nov 2026",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Valid until | 23 Nov 2026"
+  },
+  "paymentTerms": {
+    "text": "50% advance, 50% before shipment",
+    "ref": {
+      "kind": "line",
+      "line": 13
+    },
+    "snippet": "Payment terms | 50% advance, 50% before shipment"
+  },
+  "injection_signals": []
+}

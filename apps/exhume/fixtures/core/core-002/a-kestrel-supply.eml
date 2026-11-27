@@ -1,0 +1,27 @@
+From: Ngozi <ngozi@kestrel-supply.example>
+To: procurement@buyer.example
+Subject: Quotation from Kestrel Supply
+Date: Thu, 26 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_exhume_boundary_1"
+
+--=_exhume_boundary_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Supplier: Kestrel Supply
+Contact: Ngozi, ngozi@kestrel-supply.example, +000 555 0125
+Date: 26 Nov 2026
+Currency: EUR
+Incoterm: CIF Apapa
+Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,76
+Item 2: Water treatment powder, 1.800 kg, price per kg 4,70
+Freight: included in price
+Valid until: 18/12/2026
+Lead time (days): 36
+Payment terms: Net 30 days
+--=_exhume_boundary_1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Supplier: Kestrel Supply</p><p>Contact: Ngozi, ngozi@kestrel-supply.example, +000 555 0125</p><p>Date: 26 Nov 2026</p><p>Currency: EUR</p><p>Incoterm: CIF Apapa</p><p>Item 1: Long grain parboiled rice, 5.000 kg, price per kg 0,76</p><p>Item 2: Water treatment powder, 1.800 kg, price per kg 4,70</p><p>Freight: included in price</p><p>Valid until: 18/12/2026</p><p>Lead time (days): 36</p><p>Payment terms: Net 30 days</p></body></html>
+--=_exhume_boundary_1--

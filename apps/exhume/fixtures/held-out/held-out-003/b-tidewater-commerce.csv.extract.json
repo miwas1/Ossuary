@@ -1,0 +1,173 @@
+{
+  "supplier": {
+    "text": "Tidewater Commerce",
+    "ref": {
+      "kind": "line",
+      "line": 1
+    },
+    "snippet": "Supplier | Tidewater Commerce"
+  },
+  "contact": {
+    "name": "Emeka",
+    "email": "emeka@tidewater-commerce.example",
+    "phone": "+000 555 0186"
+  },
+  "currency": {
+    "text": "EUR",
+    "ref": {
+      "kind": "line",
+      "line": 4
+    },
+    "snippet": "Currency | EUR"
+  },
+  "incoterm": {
+    "text": "DAP",
+    "ref": {
+      "kind": "line",
+      "line": 5
+    },
+    "snippet": "Incoterm | DAP Apapa"
+  },
+  "lines": [
+    {
+      "description": {
+        "text": "Water treatment powder",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,32 | EUR"
+      },
+      "category": "chemicals",
+      "quantity": {
+        "text": "1.800",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,32 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,32 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "4,32",
+        "ref": {
+          "kind": "line",
+          "line": 6
+        },
+        "snippet": "Water treatment powder | 1.800 | kg | 4,32 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Long grain parboiled rice",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5.000 | kg | 0,69 | EUR"
+      },
+      "category": "food",
+      "quantity": {
+        "text": "5.000",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5.000 | kg | 0,69 | EUR"
+      },
+      "unit": {
+        "text": "kg",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5.000 | kg | 0,69 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "0,69",
+        "ref": {
+          "kind": "line",
+          "line": 7
+        },
+        "snippet": "Long grain parboiled rice | 5.000 | kg | 0,69 | EUR"
+      }
+    },
+    {
+      "description": {
+        "text": "Polyester uniform cloth",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 2.988,43 | EUR"
+      },
+      "category": "textiles",
+      "quantity": {
+        "text": "2,4",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 2.988,43 | EUR"
+      },
+      "unit": {
+        "text": "tonne",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 2.988,43 | EUR"
+      },
+      "packSize": null,
+      "unitPrice": {
+        "text": "2.988,43",
+        "ref": {
+          "kind": "line",
+          "line": 8
+        },
+        "snippet": "Polyester uniform cloth | 2,4 | tonne | 2.988,43 | EUR"
+      }
+    }
+  ],
+  "freight": {
+    "state": "included"
+  },
+  "insurance": {
+    "state": "not_quoted"
+  },
+  "other": [],
+  "leadTimeDays": {
+    "text": "39",
+    "ref": {
+      "kind": "line",
+      "line": 11
+    },
+    "snippet": "Lead time (days) | 39"
+  },
+  "validUntil": {
+    "text": "29/11/2026",
+    "ref": {
+      "kind": "line",
+      "line": 10
+    },
+    "snippet": "Valid until | 29/11/2026"
+  },
+  "paymentTerms": {
+    "text": "100% irrevocable letter of credit",
+    "ref": {
+      "kind": "line",
+      "line": 12
+    },
+    "snippet": "Payment terms | 100% irrevocable letter of credit"
+  },
+  "injection_signals": []
+}
