@@ -2,6 +2,9 @@
 import { sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { createAppServer } from "../app-server.ts";
+import { createFakeProvider, fakeModelRegister } from "../gateway/fake.ts";
+import { createApp as realtimeApp, fake as realtimeScript } from "../../test-apps/realtime-split/app.ts";
+import { safeTaskError } from "./web.ts";
 import { signWorkspace, verifyWorkspace, WORKSPACE_COOKIE } from "./workspace.ts";
 import { browser, echoProvider, InputSchema, kept, webApp } from "./__tests__/app.ts";
 
@@ -120,6 +123,89 @@ describe("web runtime (03 Requirements 13 and 14)", { timeout: 60_000 }, () => {
     // Another visitor has their own cap.
     expect((await browser(server.handle).json("POST", "/api/tasks", { input: { topic: "1" } })).status).toBe(202);
   });
+
+  it("holds the daily cap under 10 concurrent requests from one workspace (Requirement 17.2)", async () => {
+    const { server } = serve({ limits: { max_tasks_per_workspace_per_day: 2 } });
+    const me = browser(server.handle);
+    await me.json("GET", "/api/approvals"); // takes the workspace cookie first, so all ten share it
+    const statuses = (await Promise.all(Array.from({ length: 10 }, (_, i) => me.json("POST", "/api/tasks", { input: { topic: `t${i}` } })))).map((r) => r.status);
+    expect(statuses.filter((s) => s === 202)).toHaveLength(2);
+    expect(statuses.filter((s) => s === 429)).toHaveLength(8);
+    const db = await server.db();
+    expect(Number((await db.execute(sql`select count(*)::int as n from bones.tasks where app_id = ${server.app.id}`))[0]!.n)).toBe(2);
+  });
+
+  it("refuses a body over 1 MB while reading it, declared or not", async () => {
+    const { server } = shared();
+    const big = JSON.stringify({ input: { topic: "x".repeat(1_100_000) } });
+    const declared = await server.handle(new Request("http://localhost/api/tasks", { method: "POST", headers: { "content-type": "application/json" }, body: big }));
+    expect(declared.status).toBe(413);
+    // A streamed body has no Content-Length: the read stops once it passes the limit.
+    let pulled = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(c) {
+        pulled++;
+        if (pulled > 100) return c.close();
+        c.enqueue(new Uint8Array(64 * 1024).fill(32));
+      },
+    });
+    const streamed = await server.handle(new Request("http://localhost/api/tasks", { method: "POST", body: stream, duplex: "half" } as RequestInit));
+    expect(streamed.status).toBe(413);
+    expect(pulled).toBeLessThan(40);
+  });
+
+  it("shows a failed task's class and a fixed sentence, never the exception's text (SEC-03)", async () => {
+    const { server } = shared();
+    const me = browser(server.handle);
+    const { id } = (await me.json<{ id: string }>("POST", "/api/tasks", { input: { topic: "fails" } })).body;
+    const db = await server.db();
+    const raw = { class: "DrizzleQueryError", message: "Failed query: insert into bones.tasks (id) values ($1) params: ada@example.com" };
+    await db.execute(sql`update bones.tasks set status = 'failed', result = ${JSON.stringify({ error: raw })}::jsonb where id = ${id}`);
+    const view = (await me.json<{ error: { class: string; message: string } }>("GET", `/api/tasks/${id}`)).body;
+    expect(view.error).toEqual({ class: "DrizzleQueryError", message: "Something went wrong while running this task." });
+    expect(safeTaskError({ class: "GatewayError", message: "fake:small: server" })).toEqual({ class: "GatewayError", message: "The model service didn't answer. Try again in a minute." });
+    expect(safeTaskError({ class: "<script>", message: "x" })?.class).toBe("Error");
+    expect(safeTaskError(null)).toBeNull();
+    expect(safeTaskError({ class: "UnsupportedFileError", message: "a .exe file can't be read" }, ["UnsupportedFileError"])).toEqual({ class: "UnsupportedFileError", message: "a .exe file can't be read" });
+  });
+
+  it("decides an approval once when two requests race, and queues one run (D-85)", async () => {
+    const { server, drain } = shared();
+    const me = browser(server.handle);
+    const { id } = (await me.json<{ id: string }>("POST", "/api/tasks", { input: { topic: "race" } })).body;
+    await drain();
+    const approval = (await me.json<{ approval: { id: string } }>("GET", `/api/tasks/${id}`)).body.approval.id;
+    const path = `/api/approvals/${encodeURIComponent(approval)}/approve`;
+    const statuses = (await Promise.all([me.json("POST", path), me.json("POST", path), me.json("POST", path)])).map((r) => r.status).sort();
+    expect(statuses).toEqual([200, 409, 409]);
+    const db = await server.db();
+    expect(Number((await db.execute(sql`select count(*)::int as n from bones.jobs where task_id = ${id} and status = 'queued'`))[0]!.n)).toBe(1);
+    expect((await db.execute(sql`select status from bones.tasks where id = ${id}`))[0]!.status).toBe("queued");
+    await drain();
+  });
+
+  it("doesn't list the approval of a task that was stopped", async () => {
+    const { server, drain } = shared();
+    const me = browser(server.handle);
+    const { id } = (await me.json<{ id: string }>("POST", "/api/tasks", { input: { topic: "dropped" } })).body;
+    await drain();
+    expect((await me.json<{ approvals: { taskId: string }[] }>("GET", "/api/approvals")).body.approvals.map((a) => a.taskId)).toEqual([id]);
+    await me.json("POST", `/api/tasks/${id}/stop`);
+    await drain();
+    expect((await me.json<{ approvals: unknown[] }>("GET", "/api/approvals")).body.approvals).toEqual([]);
+  });
+
+  it("stops a voice session by flagging it, without queuing a run (Requirement 13.4)", async () => {
+    const server = createAppServer({ app: () => realtimeApp(fakeModelRegister()), fakeProvider: () => createFakeProvider(realtimeScript), env: { WORKSPACE_SECRET: "a-long-test-secret" }, autoStart: false });
+    const me = browser(server.handle);
+    const made = await me.json<{ id: string }>("POST", "/api/sessions");
+    expect(made.status).toBe(201);
+    expect((await me.json("POST", `/api/tasks/${made.body.id}/stop`)).status).toBe(202);
+    const db = await server.db();
+    expect((await db.execute(sql`select status, stop_requested from bones.tasks where id = ${made.body.id}`))[0]).toEqual({ status: "open", stop_requested: true });
+    expect((await db.execute(sql`select id from bones.jobs where task_id = ${made.body.id}`)).length).toBe(0);
+    expect((await browser(server.handle).json("POST", `/api/tasks/${made.body.id}/stop`)).status).toBe(404);
+  });
 });
 
 describe("anonymous workspaces (03 Requirement 16)", { timeout: 60_000 }, () => {
@@ -155,9 +241,23 @@ describe("anonymous workspaces (03 Requirement 16)", { timeout: 60_000 }, () => 
 
   it("answers 503 on every route in live mode without WORKSPACE_SECRET", async () => {
     const app = webApp();
-    const server = createAppServer({ app: () => app, fakeProvider: echoProvider, env: { OSSUARY_PROVIDER: "live" }, autoStart: false });
+    const server = createAppServer({ app: () => app, fakeProvider: echoProvider, env: { OSSUARY_PROVIDER: "live", DAILY_SPEND_CAP_USD: "5" }, autoStart: false });
     const res = await server.handle(new Request("http://localhost/api/tasks", { method: "POST", body: "{}" }));
     expect(res.status).toBe(503);
     expect(res.headers.get("set-cookie")).toBeNull();
+    expect(server.workspace(new Request("http://localhost/"))).toBeUndefined();
+  });
+
+  it("answers 503 in live mode without DAILY_SPEND_CAP_USD, and serves once it is set (D-121)", async () => {
+    const app = webApp();
+    const without = createAppServer({ app: () => app, fakeProvider: echoProvider, env: { OSSUARY_PROVIDER: "live", WORKSPACE_SECRET: "a-long-test-secret" }, autoStart: false });
+    const res = await without.handle(new Request("http://localhost/api/approvals"));
+    expect(res.status).toBe(503);
+    expect(((await res.json()) as { error: string }).error).toMatch(/DAILY_SPEND_CAP_USD is not set/);
+    expect(without.workspace(new Request("http://localhost/"))).toBeUndefined();
+    // No vendor key is set here, so nothing is served live; the missing-setting refusal is gone, though.
+    const withCap = createAppServer({ app: () => app, fakeProvider: echoProvider, env: { OSSUARY_PROVIDER: "live", WORKSPACE_SECRET: "a-long-test-secret", DAILY_SPEND_CAP_USD: "5" }, autoStart: false });
+    expect(withCap.unavailable()).toBeUndefined();
+    expect(withCap.workspace(new Request("http://localhost/"))?.id).toMatch(/^[\w-]{16,}$/);
   });
 });

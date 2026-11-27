@@ -6,6 +6,7 @@ import type { Routing } from "../manifest/schemas.ts";
 import { OSSUARY } from "../trace/attributes.ts";
 import { memorySpanSink, withTrace } from "../trace/trace.ts";
 import { createFakeProvider, fakeModelRegister, type FakeScript } from "./fake.ts";
+import { promptTokenEstimate } from "./estimate.ts";
 import { createGateway, type StreamItem } from "./gateway.ts";
 import { createAnthropicProvider, readAnthropicStream } from "./providers/anthropic.ts";
 import { createOpenAiProvider, readOpenAiStream } from "./providers/openai.ts";
@@ -175,6 +176,89 @@ describe("gateway.stream (03 Requirement 4)", () => {
     expect(broken.chat?.attributes).toMatchObject({ [OSSUARY.costEstimated]: true });
     const failed = await run([{ kind: "server" }, { kind: "server" }]);
     expect(failed.used).toMatchObject({ spendMicros: 0, tokens: 0 });
+  });
+
+  // A gateway whose every timeout fires at once, and a budget whose use can be read back.
+  const quick = (script: FakeScript, stepName = "gen", exclude?: Set<string>) => {
+    const fake = createFakeProvider(script, { chunk: 3 });
+    const gateway = createGateway({
+      models: fakeModelRegister(),
+      providers: [fake],
+      vendorAdapters: false,
+      env: {},
+      sleep: async () => {},
+      timer: (_ms, fire) => {
+        const t = setTimeout(fire, 0);
+        return () => clearTimeout(t);
+      },
+    });
+    const budget = new Budget({ steps: 10, tokens: 1_000_000, activeMs: 60_000, spendMicros: 1_000_000_000 });
+    const judged: Routing = { steps: { ...routing.steps, judge: { tier: "mid", effort: "low", role: "judge", max_output_tokens: 100 } } };
+    const scoped = gateway.scope({ appId: "t", workspaceId: `w-${Math.random()}`, workspaceCapUsd: 100, routing: judged, stepName, budget, ...(exclude ? { exclude } : {}) });
+    const sink = memorySpanSink();
+    const estimate = () => promptTokenEstimate(fake.requests[0]!.segments);
+    return { fake, scoped, budget, sink, estimate };
+  };
+
+  it("never falls back when an SDK ends a cut-off stream quietly, and charges it by estimate (D-103, D-130)", async () => {
+    const q = quick((req) => (req.modelId === "fake:small" ? { kind: "partial", text: "half an answer", then: "quiet" } : { kind: "ok", text: "FALLBACK" }));
+    const seen: StreamItem[] = [];
+    const err = await withTrace({ sink: q.sink, appId: "t" }, async () => {
+      for await (const i of q.scoped.stream(ask)) seen.push(i);
+    }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(GatewayError);
+    expect((err as GatewayError).attempts).toEqual([{ model: "fake:small", outcome: "timeout" }]);
+    expect(text(seen)).toBe("half an answer");
+    expect(seen.some((i) => i.type === "done")).toBe(false);
+    expect(q.fake.requests.map((r) => r.modelId)).toEqual(["fake:small"]);
+    // The prompt estimate plus the streamed bytes, not the one output token the opening event reported.
+    expect(q.budget.view().used().tokens).toBe(q.estimate() + "half an answer".length);
+    expect(q.sink.spans.find((s) => s.name.startsWith("chat"))?.attributes).toMatchObject({ [OSSUARY.costEstimated]: true });
+    expect(q.scoped.served).toEqual(["fake:small"]);
+  });
+
+  it("charges a stream the consumer cancelled after text was sent by estimate (D-130)", async () => {
+    const q = quick([{ kind: "partial", text: "a long answer", then: "quiet" }]);
+    await withTrace({ sink: q.sink, appId: "t" }, async () => {
+      for await (const i of q.scoped.stream(ask)) {
+        if (i.type === "delta") break;
+      }
+    });
+    expect(q.fake.requests).toHaveLength(1);
+    expect(q.budget.view().used().tokens).toBe(q.estimate() + "a long answer".length);
+    expect(q.sink.spans.find((s) => s.name.startsWith("chat"))?.attributes).toMatchObject({ [OSSUARY.costEstimated]: true });
+  });
+
+  it("settles an attempt that timed out before any text at the prompt estimate, not at nothing (D-130)", async () => {
+    const q = quick([{ kind: "timeout" }, { kind: "timeout" }]);
+    await expect(withTrace({ sink: q.sink, appId: "t" }, () => q.scoped.call(ask))).rejects.toBeInstanceOf(GatewayError);
+    expect(q.fake.requests.map((r) => r.modelId)).toEqual(["fake:small", "fake-b:small"]);
+    expect(q.budget.view().used().tokens).toBe(2 * q.estimate());
+    expect(q.budget.view().used().spendMicros).toBeGreaterThan(0);
+    expect(q.sink.spans.filter((s) => s.name.startsWith("chat")).map((s) => s.attributes[OSSUARY.costEstimated])).toEqual([true, true]);
+  });
+
+  it("never switches a judge stream to the fallback after text was shown, even when the served model is excluded", async () => {
+    const fake = createFakeProvider([{ kind: "ok", text: "PRIMARY says pass" }, { kind: "ok", text: "FALLBACK says fail" }], { chunk: 8 });
+    // The primary (fake:mid) reports that fake:small, the excluded model, answered.
+    const provider = {
+      vendors: fake.vendors,
+      send: fake.send,
+      async *stream(req: ProviderRequest): AsyncIterable<StreamEvent> {
+        for await (const e of fake.stream(req)) yield e.type === "done" && req.modelId === "fake:mid" ? { type: "done", response: { ...e.response, model: "small" } } : e;
+      },
+    };
+    const gateway = createGateway({ models: fakeModelRegister(), providers: [provider], vendorAdapters: false, env: {}, sleep: async () => {} });
+    const judged: Routing = { steps: { judge: { tier: "mid", effort: "low", role: "judge", max_output_tokens: 100 } } };
+    const scoped = gateway.scope({ appId: "t", workspaceId: "w", workspaceCapUsd: 100, routing: judged, stepName: "judge", budget: new Budget({ steps: 10, tokens: 1e6, activeMs: 60_000, spendMicros: 1e9 }), exclude: new Set(["fake:small"]) });
+    const seen: StreamItem[] = [];
+    const err = await (async () => {
+      for await (const i of scoped.stream(ask)) seen.push(i);
+    })().catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(GatewayError);
+    expect((err as GatewayError).attempts).toEqual([{ model: "fake:mid", outcome: "judge_excluded" }]);
+    expect(text(seen)).toBe("PRIMARY says pass");
+    expect(fake.requests.map((r) => r.modelId)).toEqual(["fake:mid"]);
   });
 
   it("cancels the attempt when the consumer stops early", async () => {

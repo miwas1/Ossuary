@@ -6,7 +6,6 @@ import { sql } from "drizzle-orm";
 import type { ZodType } from "zod";
 import { createDb, type DbHandle } from "./db/client.ts";
 import { GatewayError } from "./errors.ts";
-import { providerMode } from "./evals/cli.ts";
 import { estimateCalibration, type Calibration } from "./gateway/calibration.ts";
 import { fakeModelRegister } from "./gateway/fake.ts";
 import { createGateway, type Gateway } from "./gateway/gateway.ts";
@@ -32,6 +31,8 @@ export interface AppServerOptions {
   jobs?: Record<string, JobHandler>;
   /** False leaves the worker to the caller (tests drive `worker().tick()` themselves). */
   autoStart?: boolean;
+  /** Error classes whose own message a visitor may see on a failed task (the app's errors with text for people). */
+  visibleErrors?: readonly string[];
 }
 
 export interface AppServer {
@@ -42,8 +43,10 @@ export interface AppServer {
   mcp(req: Request): Promise<Response>;
   /** The web runtime: task, event, approval, undo and feedback routes, scoped to the visitor's workspace. */
   handle(req: Request): Promise<Response>;
-  /** The visitor's workspace for a request (and the cookie to set when it is new), for an app's own routes. */
+  /** The visitor's workspace for a request (and the cookie to set when it is new), for an app's own routes; undefined when the server can't serve. */
   workspace(req: Request): { id: string; setCookie?: string } | undefined;
+  /** Why the server can't serve (a setting the deployment needs is missing), for an app's own 503; undefined when it can. */
+  unavailable(): string | undefined;
   /** The worker that runs this app's jobs; started by the first `handle` call. */
   worker(): Worker;
   /** Stop the worker and wait for the job in hand. */
@@ -58,11 +61,33 @@ const CACHE = Symbol.for("ossuary.appServer.db");
 const WORKERS = Symbol.for("ossuary.appServer.workers");
 type Cache = Map<string, Promise<DbHandle>>;
 
+/** The key that makes each vendor's adapter live. */
+const VENDOR_KEYS: Readonly<Record<string, string>> = { anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
+
+/**
+ * live when a key is set for a vendor the app's `models.vendors` allowlist permits (any vendor when it has
+ * none), fake otherwise; OSSUARY_PROVIDER=fake or live wins (D-88, D-140). A key the app may not use, such
+ * as an OpenAI key in an env group shared with an Anthropic-only app, leaves it on the fake provider.
+ */
+export function appProviderMode(env: NodeJS.ProcessEnv, vendors?: readonly string[]): "fake" | "live" {
+  if (env.OSSUARY_PROVIDER === "fake" || env.OSSUARY_PROVIDER === "live") return env.OSSUARY_PROVIDER;
+  return Object.entries(VENDOR_KEYS).some(([vendor, name]) => env[name] && (!vendors || vendors.includes(vendor))) ? "live" : "fake";
+}
+
 export function createAppServer(o: AppServerOptions): AppServer {
   const env = o.env ?? process.env;
-  const mode = providerMode(env);
-  if (mode === "fake" && !o.fakeProvider) throw new GatewayError("provider=fake needs a fakeProvider in createAppServer (set a vendor key, or OSSUARY_PROVIDER=live)");
-  const app = o.app(mode === "fake" ? { models: fakeModelRegister() } : {});
+  const fakeModels = () => ({ models: fakeModelRegister() });
+  let mode = appProviderMode(env);
+  let probe: AppDefinition<Pattern> | undefined;
+  if (mode === "live" && env.OSSUARY_PROVIDER !== "live") {
+    // A vendor key is set: whether it counts depends on the app's allowlist, which product.yaml holds.
+    probe = o.app(fakeModels());
+    mode = appProviderMode(env, probe.product.models?.vendors);
+  }
+  if (mode === "fake" && !o.fakeProvider) {
+    throw new GatewayError("provider=fake needs a fakeProvider in createAppServer (set a key for a vendor the app's models.vendors allows, or OSSUARY_PROVIDER=live)");
+  }
+  const app = mode === "fake" ? (probe ?? o.app(fakeModels())) : o.app({});
   // Calibration is about the real register, whichever mode serves requests; an app outside the repo
   // (a test fixture) has none to read, so it reports on the register it runs on.
   const realModels = () => {
@@ -96,7 +121,7 @@ export function createAppServer(o: AppServerOptions): AppServer {
     if (!gateway) throw new GatewayError("the gateway is created with the database; call db() first");
     return gateway;
   };
-  const mcp = createMcpHandler(app, { db, gateway: getGateway, env, ...(o.tools ? { tools: o.tools } : {}), ...(o.input ? { input: o.input } : {}) });
+  const mcpHandler = createMcpHandler(app, { db, gateway: getGateway, env, ...(o.tools ? { tools: o.tools } : {}), ...(o.input ? { input: o.input } : {}) });
 
   const worker = createWorker({
     db,
@@ -123,7 +148,12 @@ export function createAppServer(o: AppServerOptions): AppServer {
       workers.set(key, worker);
       worker.start();
     })());
-  const web = createWebRuntime({ app, db, gateway: getGateway, mode, env, ...(o.input ? { input: o.input } : {}) });
+  const web = createWebRuntime({ app, db, gateway: getGateway, mode, env, ...(o.input ? { input: o.input } : {}), ...(o.visibleErrors ? { visibleErrors: o.visibleErrors } : {}) });
+  // MCP refuses for the same missing settings as the web routes: a run would spend or store the same way.
+  const mcp = async (req: Request) => {
+    const problem = web.unavailable();
+    return problem ? Response.json({ jsonrpc: "2.0", error: { code: -32001, message: problem }, id: null }, { status: 503 }) : mcpHandler(req);
+  };
 
   return {
     mode,
@@ -136,6 +166,7 @@ export function createAppServer(o: AppServerOptions): AppServer {
       return web(req);
     },
     workspace: (req) => web.workspace(req),
+    unavailable: () => web.unavailable(),
     worker: () => worker,
     async close() {
       await started;
@@ -143,6 +174,9 @@ export function createAppServer(o: AppServerOptions): AppServer {
     },
     async health() {
       const body = { app: app.id, code: app.policy.code, provider: mode };
+      // Up but unable to serve is not healthy: the host's probe should see it (D-120, D-121).
+      const problem = web.unavailable();
+      if (problem) return Response.json({ status: "error", ...body, problem }, { status: 503 });
       try {
         const h = await db();
         await h.execute(sql`select 1`);

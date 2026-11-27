@@ -3,7 +3,7 @@
 // the fallback), each reserved against the task budget, the workspace's daily cap and the global daily
 // cap before it is sent. Every response's stop reason is read: a truncated answer gets one retry with a
 // larger allowance, and a refusal is final (D-100, D-101). stream() follows the same rules, and falls
-// back only before its first delta (D-103).
+// back only before its first delta: any failure after it ends the call (D-103).
 import { z } from "zod";
 import type { DbHandle } from "../db/client.ts";
 import {
@@ -30,18 +30,16 @@ import { span, type ActiveSpan } from "../trace/trace.ts";
 import { assemble, withRepairTurn } from "./assemble.ts";
 import { documentCount, imageCount, promptTokenEstimate } from "./estimate.ts";
 import { prepareSegments } from "./media.ts";
-import { allowedTier, nextMove, planAttempts, type Candidate, type ModelAllowance } from "./plan.ts";
+import { allowedModelIds, allowedTier, BUILTIN_GUARD_ENTRY, GUARD_STEP, nextMove, planAttempts, type Candidate, type ModelAllowance } from "./plan.ts";
 import { dbSpendStore, memorySpendStore, utcDay, type SpendStore } from "./spend.ts";
 import { parseStructured } from "./structured.ts";
 import { MAX_OUTPUT_TOKENS, thinkingFor } from "./thinking.ts";
-import type { CallRequest, Part, Provider, ProviderRequest, ProviderResponse, Segment, StopReason, StreamEvent, ToolCall } from "./types.ts";
+import { modelFamily, type CallRequest, type Part, type Provider, type ProviderRequest, type ProviderResponse, type Segment, type StopReason, type StreamEvent, type ToolCall } from "./types.ts";
 
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const DEFAULT_MAX_OUTPUT_TOKENS = 1_024;
 export const DEFAULT_RETRY_WAIT_MS = 2_000;
-/** The skeleton's own routing entry for guard-classifier calls, callable from any step (D-115). */
-export const GUARD_STEP = "guard";
-export const BUILTIN_GUARD_ENTRY: ModelStep = { tier: "small", effort: "low", thinking: "off", max_output_tokens: 300, thinking_tokens: 1_024 };
+export { BUILTIN_GUARD_ENTRY, GUARD_STEP };
 
 /** The part of the task Budget the gateway charges (implemented by harness Budget). */
 export interface ChargeBudget {
@@ -135,15 +133,19 @@ function otelMessages(segments: readonly Segment[]) {
   return { system, input };
 }
 
+const usageOf = (r: ProviderResponse): Usage => ({ inputTokens: r.inputTokens, cacheReadTokens: r.cacheReadTokens, cacheWriteTokens: r.cacheWriteTokens, outputTokens: r.outputTokens });
+
 /** Internal: an attempt failed after it had streamed text, so no other attempt may follow (D-103). */
 class StreamBroken extends Error {
-  constructor(readonly failure: FailureClass) {
+  override name = "StreamBroken";
+  constructor(readonly failure: FailureClass | SkipReason) {
     super(`stream failed after its first delta (${failure})`);
   }
 }
 
 /** Internal: the stream's consumer stopped early, so the attempt was cancelled; never retried or switched. */
 class StreamCancelled extends Error {
+  override name = "StreamCancelled";
   constructor() {
     super("the stream's consumer stopped reading");
   }
@@ -177,11 +179,11 @@ function queue<T>() {
   };
 }
 
-type Attempted = ProviderResponse & { costMicros: number; servedId: string; sent: number };
+/** One answered attempt: `requestedId` is the model asked, `servedId` the model the vendor says answered. */
+type Attempted = ProviderResponse & { costMicros: number; requestedId: string; servedId: string; sent: number };
 
 export function createGateway(opts: GatewayOptions): Gateway {
   const models = opts.models;
-  const modelFamily = (id: string) => id.replace(/-(?:\d{4}-\d{2}-\d{2}|\d{8})$/, "");
   const priceFor = (id: string) => models.prices[id] ?? models.prices[modelFamily(id)];
   const env = opts.env ?? process.env;
   const now = opts.now ?? Date.now;
@@ -218,6 +220,12 @@ export function createGateway(opts: GatewayOptions): Gateway {
     const exclude = new Set(s.exclude);
     for (const id of exclude) if (!models.prices[id]) exclude.add(modelFamily(id));
     const capUsdMicros = capMicros(s.workspaceCapUsd);
+    const allowedIds = s.allow ? allowedModelIds(models, s.allow) : undefined;
+    /**
+     * Where a truncation retry or a repair goes: the model that answered (D-79), unless the allowlist leaves
+     * it out, and then the model that was asked (D-146).
+     */
+    const followUpId = (r: Attempted) => (!allowedIds || allowedIds.has(r.servedId) || allowedIds.has(modelFamily(r.servedId)) ? r.servedId : r.requestedId);
 
     interface AttemptCtx {
       step: string;
@@ -273,6 +281,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
     }
 
     async function attempt(cand: Pick<Candidate, "id" | "slot">, ctx: AttemptCtx): Promise<Attempted> {
+      if (ctx.signal?.aborted) throw new StreamCancelled();
       const price = ctx.flags[OSSUARY.repair] || ctx.flags[OSSUARY.truncatedRetry] ? priceFor(cand.id) : models.prices[cand.id];
       if (!price) throw new PriceMissingError(cand.id);
       const pico = toPicoPrice(price);
@@ -335,6 +344,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
             jsonSchema: ctx.jsonSchema,
             ...(ctx.step === GUARD_STEP ? { purpose: "guard" as const } : {}),
             signal: ac.signal,
+            timeoutMs,
           };
           let resp: ProviderResponse | undefined;
           let sent = 0;
@@ -361,18 +371,27 @@ export function createGateway(opts: GatewayOptions): Gateway {
             } else {
               resp = await provider.send(preq);
             }
+            // An answer that arrives after the abort is never used: an SDK can end a cut-off stream
+            // quietly, so it may hold only part of the text and part of the usage.
+            if (ac.signal.aborted) throw new ProviderError("timeout", `${cand.id}: aborted`);
           } catch (err) {
-            if (sent > 0) {
-              // The vendor bills what it streamed, so a broken or cancelled stream is charged by estimate (D-130).
-              const usage: Usage = { inputTokens: estimate, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: Math.min(maxOut, sentBytes) };
-              const cost = costMicros(usage, pico);
-              await hold.settle(usage.inputTokens + usage.outputTokens, cost);
-              sp.set({ [OSSUARY.costMicros]: cost, [OSSUARY.costEstimated]: true });
-            } else await hold.release();
-            if (ctx.signal?.aborted) throw new StreamCancelled();
             const pe = err instanceof ProviderError ? err : new ProviderError("server", err instanceof Error ? err.name : "provider failure");
             // A timeout we caused by aborting is a timeout, whatever the provider reported.
             const failure: FailureClass = ac.signal.aborted ? "timeout" : pe.failureClass;
+            if (sent > 0 || failure === "timeout") {
+              // The vendor bills what it read and what it sent, so a stream that broke or was cancelled after
+              // text was sent, and an attempt that timed out or was aborted, is charged by estimate: the prompt
+              // estimate plus the streamed bytes, or the usage the vendor reported when that is higher (D-130).
+              const byEstimate: Usage = { inputTokens: estimate, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: Math.min(maxOut, sentBytes) };
+              const reported = resp ? usageOf(resp) : undefined;
+              const charged = reported && costMicros(reported, pico) > costMicros(byEstimate, pico) ? reported : byEstimate;
+              const cost = costMicros(charged, pico);
+              await hold.settle(charged.inputTokens + charged.outputTokens, cost);
+              sp.set({ [OSSUARY.costMicros]: cost, [OSSUARY.costEstimated]: true });
+            } else await hold.release();
+            // Text from this model reached the caller, so it counts as served for judge separation (HAR-02).
+            if (sent > 0) served.push(resp ? `${vendor}:${resp.model}` : cand.id);
+            if (ctx.signal?.aborted) throw new StreamCancelled();
             sp.set({ "ossuary.failure_class": failure, ...(sent ? { [OSSUARY.streamDeltas]: sent } : {}) });
             if (ac.signal.aborted && capBound) throw s.budget.timeExceeded();
             if (sent > 0) throw new StreamBroken(failure);
@@ -384,7 +403,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
           const servedId = `${vendor}:${resp.model}`;
           served.push(servedId);
           const servedPrice = priceFor(servedId);
-          const usage: Usage = { inputTokens: resp.inputTokens, cacheReadTokens: resp.cacheReadTokens, cacheWriteTokens: resp.cacheWriteTokens, outputTokens: resp.outputTokens };
+          const usage = usageOf(resp);
           const cost = costMicros(usage, servedPrice ? toPicoPrice(servedPrice) : pico);
           const overrun = await hold.settle(resp.inputTokens + resp.outputTokens, cost);
           const limit = servedPrice?.max_prompt_tokens;
@@ -403,19 +422,19 @@ export function createGateway(opts: GatewayOptions): Gateway {
             ...(limit !== undefined && resp.inputTokens > limit ? { [OSSUARY.promptLimitExceeded]: true } : {}),
             ...(!servedPrice ? { "ossuary.response_price_unlisted": true } : {}),
           });
-          if (ctx.signal?.aborted) throw new StreamCancelled();
-          if (ac.signal.aborted) {
-            if (capBound) throw s.budget.timeExceeded();
-            throw new ProviderError("timeout", `${cand.id}: timeout`);
-          }
           if (!servedPrice) throw new PriceMissingError(servedId);
-          if (exclude.has(servedId)) throw new JudgeConflictError([...exclude], [{ model: servedId, outcome: "judge_excluded" }]);
+          // The judge exclusion covers a dated snapshot of an excluded model too (D-79).
+          if (exclude.has(servedId) || exclude.has(modelFamily(servedId))) {
+            // Its text was already shown, so no other model may answer after it (D-103).
+            if (sent > 0) throw new StreamBroken("judge_excluded");
+            throw new JudgeConflictError([...exclude], [{ model: servedId, outcome: "judge_excluded" }]);
+          }
           // A refusal is final: no retry, no other vendor (D-101).
           if (resp.stop === "refusal") {
             sp.set({ [OSSUARY.refused]: true, ...(resp.refusalCategory ? { [OSSUARY.refusalCategory]: resp.refusalCategory } : {}) });
             throw new Refused(ctx.step, servedId, resp.refusalCategory);
           }
-          return { ...resp, costMicros: cost, servedId, sent };
+          return { ...resp, costMicros: cost, requestedId: cand.id, servedId, sent };
         },
       );
     }
@@ -452,13 +471,16 @@ export function createGateway(opts: GatewayOptions): Gateway {
             log.push({ model: current.id, outcome: err.failure });
             throw new GatewayError(`stream for step "${step}" failed after its first delta, so it can't fall back`, log);
           }
-          if (err instanceof JudgeConflictError && current.slot === "primary" && fallback) {
-            reason = "judge_excluded";
-            log.push({ model: current.id, outcome: "judge_excluded" });
-            log.push(...err.attempts);
-            current = fallback;
-            retry = false;
-            continue;
+          if (err instanceof JudgeConflictError) {
+            log.push({ model: current.id, outcome: "judge_excluded" }, ...err.attempts);
+            // The served model is one the judge may not use: the fallback answers instead, if there is one.
+            if (current.slot === "primary" && fallback) {
+              reason = "judge_excluded";
+              current = fallback;
+              retry = false;
+              continue;
+            }
+            throw new JudgeConflictError([...exclude], log);
           }
           if (!(err instanceof ProviderError)) throw err;
           log.push({ model: current.id, outcome: err.failureClass });
@@ -484,31 +506,32 @@ export function createGateway(opts: GatewayOptions): Gateway {
             retry = false;
             continue;
           }
-          if (entry.role === "judge" && exclude.size > 0 && candidates.every((candidate) => candidate.skip === "judge_excluded" || log.some((record) => record.model === candidate.id && !candidate.skip))) {
-            throw new JudgeConflictError([...exclude], log);
-          }
+          // A judge whose remaining model failed reports that failure, not a conflict: JudgeConflictError
+          // means only that the exclusion left no model to ask (D-146).
           throw new GatewayError(`call for step "${step}" failed`, log);
         }
       }
     }
 
     /**
-     * A response that stopped at its output limit gets one more attempt on the served model with twice
-     * the allowance, if the budget can hold it; otherwise the call fails with Truncated (D-100).
+     * A response that stopped at its output limit gets one more attempt on the served model (or the asked
+     * one, see followUpId) with twice the allowance, if the budget can hold it; otherwise the call fails
+     * with Truncated (D-100).
      */
     async function complete(first: Attempted, slot: Candidate["slot"], ctx: Omit<AttemptCtx, "flags">, flags: Record<string, unknown>): Promise<Attempted> {
       if (first.stop !== "max_tokens") return first;
       if (first.sent > 0) throw new Truncated(ctx.step, first.servedId, ctx.answerTokens, "streamed text was already shown, so it can't be retried");
       const larger = Math.min(MAX_OUTPUT_TOKENS, ctx.answerTokens * 2);
       if (larger <= ctx.answerTokens) throw new Truncated(ctx.step, first.servedId, ctx.answerTokens, "the allowance is already at its maximum");
+      const target = followUpId(first);
       let second: Attempted;
       try {
-        second = await attempt({ id: first.servedId, slot }, { ...ctx, answerTokens: larger, flags: { ...flags, [OSSUARY.truncatedRetry]: true } });
+        second = await attempt({ id: target, slot }, { ...ctx, answerTokens: larger, flags: { ...flags, [OSSUARY.truncatedRetry]: true } });
       } catch (err) {
         if (err instanceof BudgetExceeded && !(err instanceof StopRequested) && (err.kind === "tokens" || err.kind === "spend")) {
           throw new Truncated(ctx.step, first.servedId, ctx.answerTokens, `no budget for a retry with ${larger} tokens`);
         }
-        if (err instanceof ProviderError) throw new GatewayError(`truncation retry for step "${ctx.step}" failed`, [{ model: first.servedId, outcome: err.failureClass }]);
+        if (err instanceof ProviderError) throw new GatewayError(`truncation retry for step "${ctx.step}" failed`, [{ model: target, outcome: err.failureClass }]);
         throw err;
       }
       if (second.stop === "max_tokens") throw new Truncated(ctx.step, second.servedId, larger, "the retry with a larger allowance was cut off too");
@@ -530,7 +553,6 @@ export function createGateway(opts: GatewayOptions): Gateway {
       return { step, entry, jsonSchema, answerTokens: entry.max_output_tokens ?? DEFAULT_MAX_OUTPUT_TOKENS };
     }
 
-    const usageOf = (r: ProviderResponse): Usage => ({ inputTokens: r.inputTokens, cacheReadTokens: r.cacheReadTokens, cacheWriteTokens: r.cacheWriteTokens, outputTokens: r.outputTokens });
     const resultOf = <T>(r: Attempted, value: T): CallResult<T> => ({
       value,
       text: r.text,
@@ -540,7 +562,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
       stop: r.stop === "tool_use" ? "tool_use" : "end",
       toolCalls: r.toolCalls,
       assistant: [
-        ...(r.replay ? [{ type: "replay" as const, vendor: r.replay.vendor, blocks: r.replay.blocks, tokens: r.outputTokens }] : []),
+        ...(r.replay ? [{ type: "replay" as const, vendor: r.replay.vendor, model: r.servedId, blocks: r.replay.blocks, tokens: r.outputTokens }] : []),
         ...(r.text ? [{ type: "text" as const, text: r.text }] : []),
         ...r.toolCalls.map((c) => ({ type: "tool_call" as const, id: c.id, name: c.name, input: c.input })),
       ],
@@ -559,9 +581,11 @@ export function createGateway(opts: GatewayOptions): Gateway {
         const parsed = parseStructured(done.text, req.schema);
         if (parsed.ok) return resultOf(done, parsed.value);
 
-        // One repair call on the same served model (Requirement 11.2), if that model can take the longer prompt.
+        // One repair call on the same served model (Requirement 11.2, or the asked one, see followUpId), if
+        // that model can take the longer prompt.
         const repairSegments = withRepairTurn(segments, done.text, parsed.issues);
-        const price = priceFor(done.servedId);
+        const target = followUpId(done);
+        const price = priceFor(target);
         const estimate = promptTokenEstimate(repairSegments, price?.image_input_tokens ?? 0, price?.pdf_page_tokens ?? 0);
         const limit = price?.max_prompt_tokens ?? null;
         if (
@@ -574,10 +598,10 @@ export function createGateway(opts: GatewayOptions): Gateway {
         const flags = { [OSSUARY.repair]: true, ...baseFlags };
         let repaired: Attempted;
         try {
-          repaired = await attempt({ id: done.servedId, slot: first.model.slot }, { ...ctx, segments: repairSegments, flags });
+          repaired = await attempt({ id: target, slot: first.model.slot }, { ...ctx, segments: repairSegments, flags });
           repaired = await complete(repaired, first.model.slot, { ...ctx, segments: repairSegments }, flags);
         } catch (err) {
-          if (err instanceof ProviderError) throw new GatewayError(`repair call for step "${p.step}" failed`, [{ model: done.servedId, outcome: err.failureClass }]);
+          if (err instanceof ProviderError) throw new GatewayError(`repair call for step "${p.step}" failed`, [{ model: target, outcome: err.failureClass }]);
           throw err;
         }
         const second = parseStructured(repaired.text, req.schema);

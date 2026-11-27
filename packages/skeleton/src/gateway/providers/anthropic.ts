@@ -2,13 +2,14 @@
 // then the system prompt, Skills and reference documents as system blocks, then the turn (D-65). One
 // 5-minute breakpoint ends the stable prefix. Images, PDFs, tool calls and tool results are sent as
 // native blocks; thinking is set explicitly on every request (D-102). An assistant turn that came back
-// with thinking blocks is replayed exactly as received (D-127), and structured-output schemas are
-// trimmed to the keywords the API accepts (D-129).
+// with thinking blocks is replayed exactly as received, to the same model only (D-127), and
+// structured-output schemas are trimmed to the keywords the API accepts (D-129). A stream counts as
+// finished only at `message_stop`, because the SDK ends a cut-off stream without an error.
 import Anthropic from "@anthropic-ai/sdk";
 import { ProviderError } from "../../errors.ts";
 import type { Part, Provider, ProviderRequest, ProviderResponse, StopReason, StreamEvent, ToolCall } from "../types.ts";
-import { textOf } from "../types.ts";
-import { parseToolInput, toProviderError } from "./classify.ts";
+import { modelFamily, textOf } from "../types.ts";
+import { parseToolInput, sdkRefused, toProviderError } from "./classify.ts";
 
 const CACHE = { type: "ephemeral", ttl: "5m" } as const;
 
@@ -46,9 +47,14 @@ function block(p: Exclude<Part, { type: "replay" }>): Block {
   }
 }
 
-/** One turn's content: the vendor's own blocks when this vendor returned them, otherwise the neutral parts. */
-function content(parts: readonly Part[]): Block[] {
-  const replay = parts.find((p) => p.type === "replay" && p.vendor === "anthropic");
+/**
+ * One turn's content: the vendor's own blocks when the model being asked wrote them, otherwise the neutral
+ * parts. Thinking blocks are signed by the model that wrote them, so another model, even from this vendor
+ * (a fallback to another allowed tier), gets the text and tool calls instead (D-127).
+ */
+function content(parts: readonly Part[], modelId: string): Block[] {
+  const sameModel = (id: string | undefined) => id === undefined || modelFamily(id) === modelFamily(modelId);
+  const replay = parts.find((p) => p.type === "replay" && p.vendor === "anthropic" && sameModel(p.model));
   if (replay?.type === "replay") return replay.blocks as Block[];
   return parts.filter((p) => p.type !== "replay").map(block);
 }
@@ -79,7 +85,7 @@ export function buildAnthropicRequest(req: Omit<ProviderRequest, "signal">): Ant
   const system = req.segments.filter((s) => s.kind === "system" || s.kind === "skill" || s.kind === "reference").map((s) => ({ type: "text" as const, text: textOf(s.parts) }));
   const messages = req.segments
     .filter((s) => s.kind === "turn")
-    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: content(s.parts) }));
+    .map((s) => ({ role: s.role === "assistant" ? ("assistant" as const) : ("user" as const), content: content(s.parts, req.modelId) }));
   const lastSystem = system.at(-1);
   if (lastSystem) Object.assign(lastSystem, { cache_control: CACHE });
   else if (tools.length > 0) Object.assign(tools.at(-1)!, { cache_control: CACHE });
@@ -142,9 +148,14 @@ interface AnthropicEvent {
   usage?: Partial<AnthropicMessage["usage"]>;
 }
 
-/** Pure: Messages API stream events → deltas and one final response, with every block rebuilt as it was sent. */
+/**
+ * Pure: Messages API stream events → deltas and one final response, with every block rebuilt as it was
+ * sent. A stream that ends before `message_stop` and its stop reason was cut off (the SDK returns quietly
+ * when its request is aborted), so it throws rather than passing part of an answer off as the whole.
+ */
 export async function* readAnthropicStream(events: AsyncIterable<AnthropicEvent>): AsyncIterable<StreamEvent> {
   let msg: AnthropicMessage | undefined;
+  let stopped = false;
   const blocks: ({ type: string } & Record<string, unknown>)[] = [];
   const json: string[] = [];
   for await (const e of events) {
@@ -166,11 +177,20 @@ export async function* readAnthropicStream(events: AsyncIterable<AnthropicEvent>
       if (e.delta?.stop_reason !== undefined) msg.stop_reason = e.delta.stop_reason;
       if (e.delta?.stop_details !== undefined) msg.stop_details = e.delta.stop_details;
       Object.assign(msg.usage, Object.fromEntries(Object.entries(e.usage ?? {}).filter(([, v]) => v !== null && v !== undefined)));
-    }
+    } else if (e.type === "message_stop") stopped = true;
   }
   if (!msg) throw new ProviderError("server", "anthropic stream ended without a message");
+  if (!stopped || msg.stop_reason === null) throw new ProviderError("server", "anthropic stream ended before message_stop");
   msg.content = blocks.flatMap((b, i) => (b ? [b.type === "tool_use" ? { ...b, input: parseToolInput(json[i]) } : b] : []));
   yield { type: "done", response: readAnthropicResponse(msg) };
+}
+
+/** The SDK's own default limit, used when a request names none. */
+const SDK_TIMEOUT_MS = 600_000;
+
+/** An SDK failure as a ProviderError. An error that isn't an API error was raised by the SDK itself before anything was sent: a client error, never an outage. */
+export function anthropicFailure(err: unknown): ProviderError {
+  return err instanceof Anthropic.AnthropicError && !(err instanceof Anthropic.APIError) ? sdkRefused("anthropic") : toProviderError("anthropic", err);
 }
 
 export function createAnthropicProvider(opts: { env?: NodeJS.ProcessEnv; fetch?: typeof fetch } = {}): Provider {
@@ -184,17 +204,24 @@ export function createAnthropicProvider(opts: { env?: NodeJS.ProcessEnv; fetch?:
     async send(req) {
       const c = client();
       try {
-        const msg = await c.messages.create(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming, { signal: req.signal });
+        // An explicit timeout skips the SDK's own guard, which refuses a non-streamed request whose
+        // max_tokens is above about 21,333 before sending it. The gateway's signal is the real limit.
+        const msg = await c.messages.create(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming, { signal: req.signal, timeout: req.timeoutMs ?? SDK_TIMEOUT_MS });
         return readAnthropicResponse(msg as unknown as AnthropicMessage);
       } catch (err) {
-        throw toProviderError("anthropic", err);
+        throw anthropicFailure(err);
       }
     },
     async *stream(req) {
       const c = client();
+      let events: unknown;
       try {
-        const events = await c.messages.create({ ...(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming), stream: true }, { signal: req.signal });
-        yield* readAnthropicStream(events as unknown as AsyncIterable<AnthropicEvent>);
+        events = await c.messages.create({ ...(buildAnthropicRequest(req) as unknown as Anthropic.MessageCreateParamsNonStreaming), stream: true }, { signal: req.signal });
+      } catch (err) {
+        throw anthropicFailure(err);
+      }
+      try {
+        yield* readAnthropicStream(events as AsyncIterable<AnthropicEvent>);
       } catch (err) {
         throw toProviderError("anthropic", err);
       }

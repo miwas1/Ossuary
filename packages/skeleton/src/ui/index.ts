@@ -8,6 +8,8 @@ export { diffLines, type DiffLine } from "./diff.ts";
 export { Citations, type Citation } from "./citations.tsx";
 export { ProgressTracker, type ProgressStep } from "./progress-tracker.tsx";
 export { FeedbackControl } from "./feedback-control.tsx";
+export { Orb, clampLevel, type OrbState } from "./orb.tsx";
+export { Captions, type CaptionLine } from "./captions.tsx";
 export { StopButton } from "./stop-button.tsx";
 export { StateNotice, type ViewState } from "./state-notice.tsx";
 export { BonesDashboard, CalibrationPanel } from "./bones-dashboard.tsx";

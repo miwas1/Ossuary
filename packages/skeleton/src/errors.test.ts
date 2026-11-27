@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   BudgetExceeded,
@@ -48,5 +49,29 @@ describe("typed errors (Requirement 1.1)", () => {
     ]);
     expect(err.message).toContain("steps.a.tier: Invalid option");
     expect(err.message).toContain("steps.b: Unrecognized key");
+  });
+
+  it("keeps every class's name when a minifier renames the class", async () => {
+    const all = await import("./errors.ts");
+    const classes = Object.entries(all).filter(([, v]) => typeof v === "function") as [string, new (...args: never[]) => Error][];
+    expect(classes.length).toBeGreaterThan(20);
+    const source = fs.readFileSync(new URL("./errors.ts", import.meta.url), "utf8");
+    for (const [name] of classes) {
+      if (name === "OssuaryError") continue;
+      expect(source, name).toContain(`export class ${name} extends`);
+      expect(source, name).toMatch(new RegExp(`export class ${name} extends \\w+ \\{\\n  override name = "${name}";`));
+    }
+    // What a minifier does: the class's own name changes. The error's name doesn't.
+    const original = Object.getOwnPropertyDescriptor(PolicyError, "name")!;
+    Object.defineProperty(PolicyError, "name", { value: "r" });
+    try {
+      expect(new PolicyError("invalid", "risk", "x").name).toBe("PolicyError");
+    } finally {
+      Object.defineProperty(PolicyError, "name", original);
+    }
+    // An app's own subclass with no name field keeps its class name.
+    class SupplierError extends all.OssuaryError {}
+    expect(new SupplierError("supplier", "x").name).toBe("SupplierError");
+    expect(new all.OssuaryError("x", "y").name).toBe("OssuaryError");
   });
 });

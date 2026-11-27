@@ -12,7 +12,12 @@ export type FakeOutcome =
   | { kind: "client" }
   | { kind: "rate_limited"; retryAfterMs?: number }
   | { kind: "timeout" }
-  | { kind: "partial"; text: string; then: "server" | "timeout" }
+  /**
+   * Some text, then a failure. `quiet` stalls until the attempt is aborted and then ends as if it had
+   * finished, with only the partial text: what an SDK that returns quietly on abort looks like to an
+   * adapter that doesn't check for the end of the message.
+   */
+  | { kind: "partial"; text: string; then: "server" | "timeout" | "quiet" }
   /** Stopped at the output limit (03 Requirement 1.1). */
   | { kind: "truncated"; text: string; usage?: Partial<Usage> }
   /** The model declined; `text` is any explanation it gave. */
@@ -62,7 +67,7 @@ export function createFakeProvider(script: FakeScript, opts: FakeProviderOptions
   const counts = new Map((opts.tokenCounts ?? []).map((c) => [c.text, c.inputTokens]));
 
   /** One outcome to either a response or a thrown ProviderError, after any wait it needs. */
-  async function resolve(req: ProviderRequest): Promise<{ response: ProviderResponse } | { partial: string; error: ProviderError }> {
+  async function resolve(req: ProviderRequest): Promise<{ response: ProviderResponse } | { partial: string; error: ProviderError } | { quiet: string; response: ProviderResponse }> {
     if (!(FAKE_VENDORS as readonly string[]).includes(req.modelId.slice(0, req.modelId.indexOf(":")))) {
       throw new ProviderError("client", `the fake provider serves only fake vendors, not ${req.modelId}`, { status: 400 });
     }
@@ -119,6 +124,8 @@ export function createFakeProvider(script: FakeScript, opts: FakeProviderOptions
         await waitForAbort(req.signal);
         throw new ProviderError("timeout", "fake timeout");
       case "partial": {
+        // Only the first output token is counted, as a stream's opening event reports it.
+        if (outcome.then === "quiet") return { quiet: outcome.text, response: { ...base, text: outcome.text, finishReason: "unknown", stop: "end", ...usage(outcome.text, { outputTokens: 1 }) } };
         if (outcome.then === "timeout") await waitForAbort(req.signal);
         const error = new ProviderError(outcome.then, "fake failure after a partial response", { partialText: outcome.text });
         return { partial: outcome.text, error };
@@ -141,6 +148,7 @@ export function createFakeProvider(script: FakeScript, opts: FakeProviderOptions
     async send(req) {
       const r = await resolve(req);
       if ("error" in r) throw r.error;
+      if ("quiet" in r) await waitForAbort(req.signal);
       return r.response;
     },
     async *stream(req) {
@@ -148,6 +156,12 @@ export function createFakeProvider(script: FakeScript, opts: FakeProviderOptions
       if ("error" in r) {
         for (const text of chunks(r.partial)) yield { type: "delta", text };
         throw r.error;
+      }
+      if ("quiet" in r) {
+        for (const text of chunks(r.quiet)) yield { type: "delta", text };
+        await waitForAbort(req.signal);
+        yield { type: "done", response: r.response };
+        return;
       }
       for (const text of chunks(r.response.text)) yield { type: "delta", text };
       yield { type: "done", response: r.response };

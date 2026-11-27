@@ -1,10 +1,12 @@
+import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 import { describe, expect, it } from "vitest";
 import { ProviderError } from "../../errors.ts";
 import { assemble } from "../assemble.ts";
-import type { ProviderRequest, Segment } from "../types.ts";
-import { anthropicSchema, buildAnthropicRequest, createAnthropicProvider, readAnthropicResponse } from "./anthropic.ts";
+import type { ProviderRequest, Segment, StreamEvent } from "../types.ts";
+import { anthropicFailure, anthropicSchema, buildAnthropicRequest, createAnthropicProvider, readAnthropicResponse, readAnthropicStream } from "./anthropic.ts";
 import { classifyStatus, parseRetryAfter, toProviderError } from "./classify.ts";
-import { buildOpenAiRequest, createOpenAiProvider, isMessage, readOpenAiResponse } from "./openai.ts";
+import { buildOpenAiRequest, createOpenAiProvider, isMessage, openAiFailure, readOpenAiResponse } from "./openai.ts";
 
 const segments = assemble({
   system: "SYS",
@@ -126,6 +128,94 @@ describe("Anthropic adapter (Requirement 9, D-65)", () => {
     const foreign = turn.map((m) => (typeof m.content === "string" ? m : { ...m, content: m.content.map((p) => (p.type === "replay" ? { ...p, vendor: "openai" } : p)) }));
     expect(buildAnthropicRequest(req({ segments: assemble({ system: "S", turn: foreign }) })).messages[1]!.content.map((b) => b.type)).toEqual(["text", "tool_use"]);
     expect(JSON.stringify(buildOpenAiRequest(req({ segments: assemble({ system: "S", turn }) })))).not.toContain("sig");
+  });
+
+  it("replays thinking blocks only to the model that wrote them (D-127)", () => {
+    const content = [
+      { type: "thinking", thinking: "", signature: "sig" },
+      { type: "text", text: "Looking it up." },
+      { type: "tool_use", id: "t1", name: "lookup", input: { q: "x" } },
+    ];
+    const turn = (model: string) => [
+      { role: "user" as const, content: "Q" },
+      { role: "assistant" as const, content: [{ type: "replay" as const, vendor: "anthropic", model, blocks: content, tokens: 9 }, { type: "text" as const, text: "Looking it up." }, { type: "tool_call" as const, id: "t1", name: "lookup", input: { q: "x" } }] },
+      { role: "user" as const, content: [{ type: "tool_result" as const, id: "t1", content: "found" }] },
+    ];
+    const sent = (writer: string, modelId: string) => buildAnthropicRequest(req({ modelId, segments: assemble({ system: "S", turn: turn(writer) }) })).messages[1]!.content.map((b) => b.type);
+    expect(sent("anthropic:big", "anthropic:big")).toEqual(["thinking", "text", "tool_use"]);
+    // A dated snapshot of the model being asked wrote them, so they go back.
+    expect(sent("anthropic:big-20261101", "anthropic:big")).toEqual(["thinking", "text", "tool_use"]);
+    // Another model from the same vendor (a fallback to another allowed tier) gets the text and tool calls.
+    expect(sent("anthropic:big", "anthropic:small")).toEqual(["text", "tool_use"]);
+  });
+
+  it("throws on a stream that ends before message_stop, after passing on the text it read (D-103)", async () => {
+    async function* events(...extra: { type: string; delta?: { stop_reason: string } }[]) {
+      yield { type: "message_start", message: { model: "m", stop_reason: null, content: [], usage: { input_tokens: 5, output_tokens: 1 } } };
+      yield { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } };
+      yield { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "half" } };
+      yield* extra;
+    }
+    const read = async (it: AsyncIterable<StreamEvent>) => {
+      const seen: StreamEvent[] = [];
+      const err = await (async () => {
+        for await (const e of it) seen.push(e);
+      })().catch((e: unknown) => e);
+      return { seen, err };
+    };
+    for (const cut of [events(), events({ type: "message_delta", delta: { stop_reason: "end_turn" } }), events({ type: "message_stop" })]) {
+      const { seen, err } = await read(readAnthropicStream(cut));
+      expect(seen).toEqual([{ type: "delta", text: "half" }]);
+      expect(err).toBeInstanceOf(ProviderError);
+      expect(err).toMatchObject({ failureClass: "server" });
+    }
+    const whole = await read(readAnthropicStream(events({ type: "message_delta", delta: { stop_reason: "end_turn" } }, { type: "message_stop" })));
+    expect(whole.err).toBeUndefined();
+    expect(whole.seen.at(-1)).toMatchObject({ type: "done", response: { text: "half", stop: "end" } });
+  });
+
+  it("throws when the SDK ends an aborted stream quietly, instead of passing the cut-off text as an answer", async () => {
+    const enc = new TextEncoder();
+    const ev = (data: { type: string } & Record<string, unknown>) => enc.encode(`event: ${data.type}\ndata: ${JSON.stringify(data)}\n\n`);
+    // Sends the start of an answer, then stalls until the request is aborted.
+    const fetch = (async (_url: unknown, init?: RequestInit) => {
+      const body = new ReadableStream<Uint8Array>({
+        start(c) {
+          c.enqueue(ev({ type: "message_start", message: { id: "m1", type: "message", role: "assistant", model: "m", content: [], stop_reason: null, usage: { input_tokens: 4, output_tokens: 1 } } }));
+          c.enqueue(ev({ type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }));
+          c.enqueue(ev({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "half" } }));
+          init?.signal?.addEventListener("abort", () => c.error(new DOMException("This operation was aborted", "AbortError")), { once: true });
+        },
+      });
+      return new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } });
+    }) as unknown as typeof globalThis.fetch;
+    const ac = new AbortController();
+    const provider = createAnthropicProvider({ env: { ANTHROPIC_API_KEY: "test-key-123" }, fetch });
+    const seen: StreamEvent[] = [];
+    const err = await (async () => {
+      for await (const e of provider.stream!(req({ signal: ac.signal }))) {
+        seen.push(e);
+        if (e.type === "delta") ac.abort();
+      }
+    })().catch((e: unknown) => e);
+    expect(seen).toEqual([{ type: "delta", text: "half" }]);
+    expect(err).toBeInstanceOf(ProviderError);
+  });
+
+  it("sends a non-streamed request above the SDK's streaming threshold, and classes SDK-side errors as client errors", async () => {
+    const reply = { id: "msg", type: "message", role: "assistant", model: "m", content: [{ type: "text", text: "hi" }], stop_reason: "end_turn", usage: { input_tokens: 4, output_tokens: 1 } };
+    for (const over of [{ maxOutputTokens: 64_000 }, { maxOutputTokens: 34_048, timeoutMs: 30_000 }]) {
+      const stub = stubFetch(200, reply);
+      await expect(createAnthropicProvider({ env: { ANTHROPIC_API_KEY: "test-key-123" }, fetch: stub.fetch }).send(req(over))).resolves.toMatchObject({ text: "hi" });
+      expect(stub.calls[0]?.body).toMatchObject({ max_tokens: over.maxOutputTokens });
+    }
+    // An error the SDK raises itself is a client error, so it never falls back as if the vendor were down.
+    expect(anthropicFailure(new Anthropic.AnthropicError("Streaming is required for operations that may take longer than 10 minutes.")).failureClass).toBe("client");
+    expect(openAiFailure(new OpenAI.OpenAIError("a local check failed")).failureClass).toBe("client");
+    // Network failures and aborts are still an outage and a timeout.
+    expect(anthropicFailure(new Anthropic.APIConnectionError({ message: "down" })).failureClass).toBe("server");
+    expect(anthropicFailure(new Anthropic.APIUserAbortError()).failureClass).toBe("timeout");
+    expect(openAiFailure(new OpenAI.APIConnectionError({ message: "down" })).failureClass).toBe("server");
   });
 
   it("sums the three input counts", () => {

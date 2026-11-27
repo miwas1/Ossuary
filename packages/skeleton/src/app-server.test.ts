@@ -1,11 +1,16 @@
 // The app server and the dashboard query (02-skeleton-complete Requirements 20 and 21).
 import { sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { createAppServer } from "./app-server.ts";
-import { createFakeProvider } from "./gateway/fake.ts";
+import { appProviderMode, createAppServer } from "./app-server.ts";
+import { createFakeProvider, fakeModelRegister } from "./gateway/fake.ts";
 import { decideApproval } from "./guard/approval.ts";
+import { defineApp } from "./harness/define-app.ts";
+import { generateEvaluate } from "./harness/generate-evaluate.ts";
+import { tempApp } from "./harness/__tests__/helpers.ts";
+import type { Step, Verdict } from "./harness/types.ts";
 import { mcpTestApp, shout } from "./mcp/__tests__/app.ts";
-import { callTool } from "./mcp/__tests__/rpc.ts";
+import { callTool, rpc } from "./mcp/__tests__/rpc.ts";
+import { servingProblem } from "./runtime/readiness.ts";
 
 const echo = () => createFakeProvider((req) => ({ kind: "ok", text: `echo ${(req.segments.at(-1)!.parts[0] as { text: string }).text}` }));
 
@@ -53,5 +58,71 @@ describe("createAppServer (Requirement 21)", () => {
 
   it("refuses fake mode without a fake provider", () => {
     expect(() => createAppServer({ app: () => mcpTestApp(), env: {} })).toThrow(/needs a fakeProvider/);
+  });
+});
+
+describe("serving checks (D-120, D-121)", () => {
+  it("names the first missing setting, and nothing when the server can serve", () => {
+    const live = { WORKSPACE_SECRET: "s", DAILY_SPEND_CAP_USD: "5" };
+    expect(servingProblem({}, "fake")).toBeUndefined();
+    expect(servingProblem(live, "live")).toBeUndefined();
+    expect(servingProblem({ DAILY_SPEND_CAP_USD: "5" }, "live")).toMatch(/WORKSPACE_SECRET/);
+    expect(servingProblem({ WORKSPACE_SECRET: "s" }, "live")).toMatch(/DAILY_SPEND_CAP_USD is not set/);
+    expect(servingProblem({ ...live, DAILY_SPEND_CAP_USD: "-1" }, "live")).toMatch(/positive number/);
+    // In production a missing DATABASE_URL would mean in-memory PGlite, unless that is asked for; the build is not serving.
+    expect(servingProblem({ NODE_ENV: "production" }, "fake")).toMatch(/DATABASE_URL is not set.*OSSUARY_ALLOW_MEMORY_DB=true/);
+    expect(servingProblem({ NODE_ENV: "production", OSSUARY_ALLOW_MEMORY_DB: "true" }, "fake")).toBeUndefined();
+    expect(servingProblem({ NODE_ENV: "production", NEXT_PHASE: "phase-production-build" }, "fake")).toBeUndefined();
+    expect(servingProblem({ NODE_ENV: "production", DATABASE_URL: "postgres://x" }, "fake")).toBeUndefined();
+  });
+
+  it("fails health, the routes and MCP when a production server has no DATABASE_URL", { timeout: 60_000 }, async () => {
+    const server = createAppServer({ app: () => mcpTestApp(), fakeProvider: echo, tools: { shout }, env: { NODE_ENV: "production", OSSUARY_MCP_KEY: "test-key-123456" }, autoStart: false });
+    const health = await server.health();
+    expect(health.status).toBe(503);
+    expect(await health.json()).toMatchObject({ status: "error", problem: expect.stringMatching(/DATABASE_URL is not set/) });
+    expect((await server.handle(new Request("http://localhost/api/approvals"))).status).toBe(503);
+    expect((await rpc(server.mcp, "tools/list", {})).status).toBe(503);
+    expect(server.unavailable()).toMatch(/DATABASE_URL/);
+    const allowed = createAppServer({ app: () => mcpTestApp(), fakeProvider: echo, tools: { shout }, env: { NODE_ENV: "production", OSSUARY_ALLOW_MEMORY_DB: "1" }, autoStart: false });
+    expect((await allowed.health()).status).toBe(200);
+  });
+
+  it("fails health in live mode without WORKSPACE_SECRET or DAILY_SPEND_CAP_USD", async () => {
+    for (const env of [{ OSSUARY_PROVIDER: "live", DAILY_SPEND_CAP_USD: "5" }, { OSSUARY_PROVIDER: "live", WORKSPACE_SECRET: "a-long-test-secret" }]) {
+      const res = await createAppServer({ app: () => mcpTestApp(), fakeProvider: echo, tools: { shout }, env, autoStart: false }).health();
+      expect(res.status).toBe(503);
+      expect(await res.json()).toMatchObject({ status: "error", provider: "live" });
+    }
+  });
+});
+
+describe("provider mode (D-88, D-140)", () => {
+  it("goes live only on a key for a vendor the app's allowlist permits", () => {
+    expect(appProviderMode({})).toBe("fake");
+    expect(appProviderMode({ OPENAI_API_KEY: "k" })).toBe("live");
+    expect(appProviderMode({ OPENAI_API_KEY: "k" }, ["anthropic"])).toBe("fake");
+    expect(appProviderMode({ ANTHROPIC_API_KEY: "k" }, ["anthropic"])).toBe("live");
+    expect(appProviderMode({ OPENAI_API_KEY: "k", OSSUARY_PROVIDER: "live" }, ["anthropic"])).toBe("live");
+    expect(appProviderMode({ ANTHROPIC_API_KEY: "k", OSSUARY_PROVIDER: "fake" })).toBe("fake");
+  });
+
+  it("keeps an Anthropic-only app on the fake provider when only an OpenAI key is in its environment", { timeout: 60_000 }, () => {
+    const generate: Step<{ input: { topic: string } }, string> = { name: "generate", kind: "model", run: async () => "x" };
+    const evaluate: Step<unknown, Verdict> = { name: "evaluate", kind: "model", run: async () => ({ pass: true, score: 1, feedback: "" }) };
+    const dir = tempApp({ code: "GEN-A1-R1", routing: { generate: { tier: "small", effort: "low" }, evaluate: { tier: "mid", effort: "low", role: "judge" } }, extra: { models: { vendors: ["anthropic"], tiers: ["small", "mid"] } } });
+    const made: unknown[] = [];
+    const server = createAppServer({
+      app: (o) => {
+        made.push(o.models);
+        return defineApp({ dir, pattern: generateEvaluate({ generate, evaluate: evaluate as never, maxRounds: 1 }), models: o.models ?? fakeModelRegister() });
+      },
+      fakeProvider: echo,
+      // A placeholder key, never used: the app stays on the fake provider, which is the point.
+      env: { OPENAI_API_KEY: "placeholder-not-a-key" },
+      autoStart: false,
+    });
+    expect(server.mode).toBe("fake");
+    expect(made).toHaveLength(1);
   });
 });

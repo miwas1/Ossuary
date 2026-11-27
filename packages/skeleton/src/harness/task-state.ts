@@ -6,7 +6,8 @@ import { TaskStateError } from "../errors.ts";
 export const TaskStateSchema = z.strictObject({
   version: z.literal(1),
   pattern: z.enum(["pipeline", "generate-evaluate", "planner-executor", "retrieval-answer", "realtime-split"]),
-  completed: z.array(z.strictObject({ step: z.string(), output: z.json(), served: z.array(z.string()) })),
+  // `noAction`: an action step whose input called for no action, so nothing was approved or done (monitor, D-111).
+  completed: z.array(z.strictObject({ step: z.string(), output: z.json(), served: z.array(z.string()), noAction: z.boolean().optional() })),
   round: z.int().min(0),
   budget: z.strictObject({
     steps: z.int().min(0),

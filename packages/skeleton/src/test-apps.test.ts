@@ -20,7 +20,7 @@ const PATTERNS = ["generate-evaluate", "pipeline", "planner-executor", "retrieva
 let db: DbHandle;
 beforeAll(async () => {
   db = await memDb();
-});
+}, 60_000);
 
 async function runApp(name: string, over: { input?: unknown } = {}) {
   const mod = (await import(`../test-apps/${name}/app.ts`)) as TestApp;

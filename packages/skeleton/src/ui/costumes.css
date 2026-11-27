@@ -140,12 +140,30 @@
 .bone-dl dt { color: var(--bone-muted); }
 .bone-dl dd { margin: 0; }
 
+/* The voice orb and the captions (Séance). The orb grows with the audio level; reduced motion holds it still. */
+.bone-orb { display: grid; place-items: center; width: 9rem; height: 9rem; margin: 0 auto 1rem; }
+.bone-orb-core {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: var(--bone-accent);
+  border: 2px solid var(--bone-border);
+  transform: scale(calc(0.85 + var(--bone-orb-level, 0) * 0.5));
+  transition: transform 80ms linear;
+}
+.bone-orb[data-state="thinking"] .bone-orb-core { animation: bone-pulse 1400ms ease-in-out infinite; }
+@keyframes bone-pulse { 50% { opacity: 0.55; } }
+.bone-captions { font-size: 1.4rem; line-height: 1.5; max-height: 18rem; overflow-y: auto; }
+.bone-captions p { margin: 0 0 0.6rem; }
+.bone-captions [data-speaker="student"] { color: var(--bone-muted); }
+
 /* Reduced motion (WCAG 2.2 2.3.3, ui.md): no spinning, sliding or lifting at all. */
 @media (prefers-reduced-motion: reduce) {
   .bone-root *,
   .bone-root *::before,
   .bone-root *::after,
   .bone-spinner,
+  .bone-orb-core,
   .bone-button {
     animation: none !important;
     transition: none !important;

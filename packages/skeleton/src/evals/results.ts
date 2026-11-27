@@ -46,7 +46,8 @@ export function writeResultsFile(dir: string, meta: RunMeta, runs: readonly SetR
   const entry = {
     startedAt: meta.startedAt.toISOString(),
     provider: meta.provider,
-    countsTowardRelease: meta.provider === "live",
+    countsTowardRelease: release.counted,
+    releasePass: release.pass,
     harnessVersion: meta.harnessVersion,
     k: meta.k,
     sets: runs.map((r) => ({

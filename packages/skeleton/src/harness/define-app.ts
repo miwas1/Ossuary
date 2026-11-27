@@ -30,7 +30,7 @@ export function stepsOf(p: Pattern): Step<never, unknown>[] {
     case "retrieval-answer":
       return [p.answer as Step<never, unknown>];
     case "realtime-split":
-      return [p.respond, p.plan] as Step<never, unknown>[];
+      return [p.respond, p.plan, ...(p.evaluate ? [p.evaluate] : []), ...(p.task ? [p.task] : [])] as Step<never, unknown>[];
   }
 }
 
@@ -112,6 +112,8 @@ export function defineApp<P extends Pattern>(opts: {
         throw new ManifestError(label, [{ path: `routing.steps.${name}`, message: `realtime-split needs step "${name}" on the ${tier} tier (HAR-09)` }]);
       }
     }
+    // An evaluate step is the pattern's judge: the one role: judge entry, on a different primary from the turn model.
+    if (p.evaluate) checkJudge(label, loaded, routing, p.evaluate.name, [p.respond.name]);
   }
   const tools = [...(opts.tools ?? [])] as ToolDef<never, unknown>[];
   checkTools(tools, label);

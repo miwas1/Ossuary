@@ -3,6 +3,7 @@
 // Policy's pattern stays `pipeline` (plan §5).
 import { ManifestError } from "../errors.ts";
 import { pipeline } from "./pipeline.ts";
+import { NO_ACTION } from "./runtime.ts";
 import type { PipelinePattern, Step } from "./types.ts";
 
 export interface MonitorEvent<E> {
@@ -57,6 +58,8 @@ export function monitor<E, R>(opts: {
     ...(opts.escalate.undo
       ? { undo: async (out: MonitorOutput<E, R>, ctx) => (out.escalation === null ? undefined : opts.escalate.undo!(out.escalation, ctx)) }
       : {}),
+    // Nothing over the threshold: no approval is asked for and run() escalates nothing.
+    [NO_ACTION]: (events: MonitorEvent<E>[]) => !events.some((e) => e.escalated),
   } as Step<MonitorEvent<E>[], MonitorOutput<E, R>>;
   return pipeline([score, threshold, escalate]);
 }

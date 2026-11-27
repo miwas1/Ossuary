@@ -1,7 +1,7 @@
 // The blob module (plan §6, D-106): one interface over local disk and S3-compatible storage, chosen by
 // BLOB_DRIVER. The S3 adapter signs path-style requests with AWS Signature Version 4 over plain fetch,
 // so R2, MinIO and S3 all work without a vendor SDK. Errors name a missing variable, never its value.
-import { createHash, createHmac } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { BlobError } from "../errors.ts";
@@ -14,6 +14,15 @@ export interface BlobStore {
 
 const KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,511}$/;
 
+export interface BlobStoreOptions {
+  /** The largest blob `put` accepts, in bytes; no limit when omitted. BLOB_MAX_BYTES sets it from the environment. */
+  maxBytes?: number;
+}
+
+function checkSize(bytes: Uint8Array, maxBytes: number | undefined): void {
+  if (maxBytes !== undefined && bytes.byteLength > maxBytes) throw new BlobError(`blob is ${bytes.byteLength} bytes, over the store's limit of ${maxBytes}`);
+}
+
 /** Keys are relative paths without `..`, `.` or empty segments, so they can't escape the store. */
 export function checkKey(key: string): string {
   if (!KEY.test(key) || key.split("/").some((seg) => seg === "" || seg === "." || seg === "..") || key.endsWith(".type")) {
@@ -22,19 +31,34 @@ export function checkKey(key: string): string {
   return key;
 }
 
-export function localBlobStore(dir: string): BlobStore {
+export function localBlobStore(dir: string, opts: BlobStoreOptions = {}): BlobStore {
   const root = path.resolve(dir);
+  // Partly written files live here until they are renamed into place. No key can start with ".".
+  const tmp = path.join(root, ".tmp");
   const file = (key: string) => {
     const f = path.resolve(root, checkKey(key));
     if (!f.startsWith(root + path.sep)) throw new BlobError(`blob key "${key}" escapes the store`);
     return f;
   };
+  /** Write to a temporary file, then rename it over the target: a reader sees the old file or the new one, never half of one. */
+  const writeAtomic = async (target: string, data: Uint8Array | string) => {
+    const t = path.join(tmp, randomBytes(12).toString("hex"));
+    try {
+      await fs.writeFile(t, data);
+      await fs.rename(t, target);
+    } catch (err) {
+      await fs.rm(t, { force: true }).catch(() => undefined);
+      throw err;
+    }
+  };
   return {
     async put(key, bytes, contentType) {
       const f = file(key);
-      await fs.mkdir(path.dirname(f), { recursive: true });
-      await fs.writeFile(f, bytes);
-      await fs.writeFile(`${f}.type`, contentType);
+      checkSize(bytes, opts.maxBytes);
+      await Promise.all([fs.mkdir(path.dirname(f), { recursive: true }), fs.mkdir(tmp, { recursive: true })]);
+      // The type goes first, so a reader that finds the bytes finds their type too.
+      await writeAtomic(`${f}.type`, contentType);
+      await writeAtomic(f, bytes);
     },
     async get(key) {
       const f = file(key);
@@ -106,7 +130,7 @@ export interface S3Config {
   secretAccessKey: string;
 }
 
-export function s3BlobStore(cfg: S3Config, opts: { fetch?: typeof fetch; now?: () => Date } = {}): BlobStore {
+export function s3BlobStore(cfg: S3Config, opts: BlobStoreOptions & { fetch?: typeof fetch; now?: () => Date } = {}): BlobStore {
   const f = opts.fetch ?? fetch;
   const now = opts.now ?? (() => new Date());
   const base = cfg.endpoint.replace(/\/+$/, "");
@@ -124,12 +148,21 @@ export function s3BlobStore(cfg: S3Config, opts: { fetch?: typeof fetch; now?: (
   }
   return {
     async put(key, bytes, contentType) {
+      checkSize(bytes, opts.maxBytes);
       const r = await send("PUT", key, bytes, contentType);
       if (!r.ok) throw new BlobError(`S3 PUT answered ${r.status}`);
     },
     async get(key) {
       const r = await send("GET", key);
       if (r.status === 404) return null;
+      // S3 answers a missing key with 403 AccessDenied, not 404, when the credentials lack s3:ListBucket.
+      // That 403 can't be told apart from a real permission failure, so only an explicit NoSuchKey reads
+      // as missing; grant ListBucket on the bucket for 404s.
+      if (r.status === 403) {
+        const text = (await r.text().catch(() => "")).slice(0, 2_000);
+        if (/<Code>\s*NoSuchKey\s*<\/Code>/.test(text)) return null;
+        throw new BlobError("S3 GET answered 403 (a missing key also answers 403 when the credentials lack s3:ListBucket)");
+      }
       if (!r.ok) throw new BlobError(`S3 GET answered ${r.status}`);
       return { bytes: new Uint8Array(await r.arrayBuffer()), contentType: r.headers.get("content-type") ?? "application/octet-stream" };
     },
@@ -141,15 +174,19 @@ export function s3BlobStore(cfg: S3Config, opts: { fetch?: typeof fetch; now?: (
 }
 
 /** The store the environment asks for: BLOB_DRIVER=local (default, BLOB_DIR or .blobs/) or s3. */
-export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: { fetch?: typeof fetch } = {}): BlobStore {
+export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: BlobStoreOptions & { fetch?: typeof fetch } = {}): BlobStore {
   const driver = env.BLOB_DRIVER || "local";
-  if (driver === "local") return localBlobStore(env.BLOB_DIR || ".blobs");
+  const fromEnv = env.BLOB_MAX_BYTES ? Number(env.BLOB_MAX_BYTES) : undefined;
+  if (fromEnv !== undefined && !(Number.isInteger(fromEnv) && fromEnv > 0)) throw new BlobError("BLOB_MAX_BYTES must be a whole number of bytes above 0");
+  const maxBytes = opts.maxBytes ?? fromEnv;
+  const limit = maxBytes === undefined ? {} : { maxBytes };
+  if (driver === "local") return localBlobStore(env.BLOB_DIR || ".blobs", limit);
   if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local or s3, not "${driver.slice(0, 20)}"`);
   const names = ["S3_BUCKET", "S3_ENDPOINT", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"] as const;
   const missing = names.filter((n) => !env[n]);
   if (missing.length) throw new BlobError(`BLOB_DRIVER=s3 needs ${missing.join(", ")}`);
   return s3BlobStore(
     { bucket: env.S3_BUCKET!, endpoint: env.S3_ENDPOINT!, region: env.S3_REGION!, accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! },
-    opts,
+    { ...opts, ...limit },
   );
 }

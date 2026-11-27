@@ -1,0 +1,15 @@
+{
+  // The packed skeleton (03 Requirement 22.1, D-124): JavaScript and declarations in dist/. Workspace apps
+  // keep importing the TypeScript source through package.json `exports`; only `publishConfig.exports`
+  // points at dist/. The build script copies the non-TypeScript assets next to the output.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**", "src/**/*.smoke.ts"]
+}

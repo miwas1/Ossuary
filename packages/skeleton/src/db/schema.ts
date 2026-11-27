@@ -26,6 +26,9 @@ export const tasks = bones.table(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     /** Set by POST /api/tasks/:id/stop; read before each step and attempt (03 Requirement 13.4). */
     stopRequested: boolean("stop_requested").notNull().default(false),
+    // 0004: the runner that holds the task, and until when; renewed while it runs, so a second runner stands back.
+    claimedBy: text("claimed_by"),
+    claimUntil: timestamp("claim_until", { withTimezone: true }),
   },
   (t) => [index("tasks_app_workspace_created_idx").on(t.appId, t.workspaceId, t.createdAt)],
 );
@@ -45,7 +48,7 @@ export const spans = bones.table(
     attributes: jsonb("attributes").notNull().default({}),
     events: jsonb("events").notNull().default([]),
   },
-  (t) => [index("spans_trace_idx").on(t.traceId)],
+  (t) => [index("spans_trace_idx").on(t.traceId), index("spans_task_idx").on(t.taskId)],
 );
 
 export const spend = bones.table(
@@ -59,24 +62,28 @@ export const spend = bones.table(
   (t) => [primaryKey({ columns: [t.appId, t.workspaceId, t.day] })],
 );
 
-export const approvals = bones.table("approvals", {
-  id: text("id").primaryKey(),
-  taskId: text("task_id").notNull(),
-  action: text("action").notNull(),
-  status: text("status").notNull(),
-  decidedBy: text("decided_by"),
-  createdAt: createdAt(),
-  decidedAt: timestamp("decided_at", { withTimezone: true }),
-  // 0002 (02-skeleton-complete, Requirement 8.2)
-  workspaceId: text("workspace_id"),
-  step: text("step"),
-  reversible: boolean("reversible"),
-  external: boolean("external"),
-  rule: text("rule"),
-  summary: text("summary"),
-  preview: jsonb("preview"),
-  reason: text("reason"),
-});
+export const approvals = bones.table(
+  "approvals",
+  {
+    id: text("id").primaryKey(),
+    taskId: text("task_id").notNull(),
+    action: text("action").notNull(),
+    status: text("status").notNull(),
+    decidedBy: text("decided_by"),
+    createdAt: createdAt(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    // 0002 (02-skeleton-complete, Requirement 8.2)
+    workspaceId: text("workspace_id"),
+    step: text("step"),
+    reversible: boolean("reversible"),
+    external: boolean("external"),
+    rule: text("rule"),
+    summary: text("summary"),
+    preview: jsonb("preview"),
+    reason: text("reason"),
+  },
+  (t) => [index("approvals_task_idx").on(t.taskId)],
+);
 
 export const auditEvents = bones.table("audit_events", {
   id: text("id").primaryKey(),

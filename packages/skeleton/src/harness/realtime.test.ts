@@ -2,7 +2,7 @@
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DbHandle } from "../db/client.ts";
-import { GatewayError } from "../errors.ts";
+import { GatewayError, StopRequested } from "../errors.ts";
 import { createFakeProvider, fakeModelRegister, type FakeScript } from "../gateway/fake.ts";
 import { createGateway } from "../gateway/gateway.ts";
 import { claimJob, createWorker } from "../runtime/jobs.ts";
@@ -10,7 +10,7 @@ import { createApp, fake as script } from "../../test-apps/realtime-split/app.ts
 import { defineApp } from "./define-app.ts";
 import { pipeline } from "./pipeline.ts";
 import { createSession, realtimeSplit, runPlan, runTurn, SESSION_STATUS } from "./realtime.ts";
-import { openAiCompatibleHandler, VOICE_MODEL_LABEL } from "./voice/openai-compatible.ts";
+import { openAiCompatibleHandler, VOICE_MODEL_LABEL, VOICE_WORKSPACE } from "./voice/openai-compatible.ts";
 import { getSignedUrl, SIGNED_URL_ENDPOINT } from "./voice/signed-url.ts";
 import { memDb, tempApp } from "./__tests__/helpers.ts";
 import type { Step, TurnInput } from "./types.ts";
@@ -81,6 +81,63 @@ describe("realtime-split (03 Requirement 11)", () => {
     expect((await db.execute(sql`select event from bones.audit_events where task_id = ${turn.taskId}`)).map((r) => r.event)).toContain("guard.filtered");
   });
 
+  it("records a turn the listener stopped early: its spend, what was said, the turn and the plan job", async () => {
+    const { fake, gateway } = setup();
+    const { taskId } = await createSession(app, { db, gateway, workspaceId: "ws-gone" });
+    const gen = runTurn(app, { db, gateway, taskId, transcript: [{ role: "user", content: "Hi, I'm ready." }] });
+    const first = await gen.next();
+    await gen.return(undefined as never);
+    expect(fake.requests).toHaveLength(1);
+    const saved = await session(taskId);
+    expect(saved.state.turn).toBe(1);
+    expect(saved.state.budget.spendMicros).toBeGreaterThan(0);
+    expect(saved.state.transcript).toEqual([{ role: "user", content: "Hi, I'm ready." }, { role: "assistant", content: first.value }]);
+    expect((await db.execute(sql`select kind from bones.jobs where task_id = ${taskId}`)).map((r) => r.kind)).toEqual(["plan"]);
+  });
+
+  it("charges two turns at once to one session budget, never a stale copy of it", async () => {
+    let release = () => {};
+    const held = new Promise<void>((r) => (release = r));
+    const seen: number[] = [];
+    const respond: Step<TurnInput, string> = {
+      name: "respond",
+      kind: "model",
+      async run({ turn, transcript }, ctx) {
+        seen.push(ctx.budget.used().spendMicros);
+        let text = "";
+        for await (const item of ctx.gateway.stream({ system: "talk", turn: transcript })) if (item.type === "done") text = item.text;
+        if (transcript.at(-1)?.content === "first") await held;
+        return `${text} ${turn}`;
+      },
+    };
+    const plan: Step<TurnInput & { reply: string }, unknown> = { name: "plan", kind: "model", run: async () => ({}) };
+    const dir = tempApp({ id: "rt-shared", code: "CNV-A0-R2", threats: true, release: 0.8, routing: { respond: { tier: "small", effort: "low" }, plan: { tier: "mid", effort: "low" } } });
+    const shared = defineApp({ dir, models: fakeModelRegister(), pattern: realtimeSplit({ respond, plan }) });
+    const { gateway } = setup(() => ({ kind: "ok", text: "Fine." }));
+    const { taskId } = await createSession(shared, { db, gateway, workspaceId: "ws-shared" });
+    const a = speak(runTurn(shared, { db, gateway, taskId, transcript: [{ role: "user", content: "first" }] }));
+    await expect.poll(() => seen.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 20)); // turn A's call has settled; its spend is not yet on the row
+    expect((await session(taskId)).state.budget.spendMicros).toBe(0);
+    const b = await speak(runTurn(shared, { db, gateway, taskId, transcript: [{ role: "user", content: "again" }] })); // as long as "first", so it costs the same
+    expect(seen[1]).toBeGreaterThan(0); // turn B saw what turn A spent
+    release();
+    await a;
+    const total = (await session(taskId)).state.budget.spendMicros;
+    expect(total).toBe(seen[1]! * 2); // both turns' spend, each counted once
+    expect(b.turn).toBe(1);
+  });
+
+  it("ends a session that was asked to stop, and runs no turn or plan on it (03 Requirement 13.4)", async () => {
+    const { fake, gateway } = setup();
+    const { taskId } = await createSession(app, { db, gateway, workspaceId: "ws-stop" });
+    await db.execute(sql`update bones.tasks set stop_requested = true where id = ${taskId}`);
+    await expect(speak(runTurn(app, { db, gateway, taskId, transcript: [{ role: "user", content: "Hello." }] }))).rejects.toBeInstanceOf(StopRequested);
+    expect((await session(taskId)).status).toBe("stopped");
+    expect(await runPlan(app, { db, gateway, taskId })).toEqual({ planned: false });
+    expect(fake.requests).toHaveLength(0);
+  });
+
   it("makes a session in a workspace ahead of its first turn", async () => {
     const { gateway } = setup();
     const { taskId } = await createSession(app, { db, gateway, workspaceId: "visitor-7" });
@@ -125,6 +182,39 @@ describe("openAiCompatibleHandler (03 Requirement 11.4 and 11.5)", () => {
 
     const whole = await handler(post({ messages, stream: false }));
     expect(await whole.json()).toMatchObject({ object: "chat.completion", choices: [{ message: { role: "assistant", content: "Hello, I'm an AI interviewer. Shall we begin?" }, finish_reason: "stop" }] });
+  });
+
+  it("refuses a body over 1 MB while it streams in", async () => {
+    const { fake, gateway } = setup();
+    const handler = openAiCompatibleHandler({ app, db: async () => db, gateway: () => gateway }, { env });
+    let pulled = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        if (pulled > 50) return controller.close();
+        controller.enqueue(new Uint8Array(100_000).fill(32));
+      },
+    });
+    const req = new Request("http://localhost/v1/chat/completions", { method: "POST", headers: { authorization: "Bearer voice-secret-123" }, body, duplex: "half" } as RequestInit);
+    expect((await handler(req)).status).toBe(413);
+    expect(pulled).toBeLessThan(20); // stopped reading at the limit
+    expect(fake.requests).toHaveLength(0);
+  });
+
+  it("puts sessions it starts itself in the shared voice workspace, under its daily cap", async () => {
+    const { gateway } = setup();
+    const dir = tempApp({ id: "rt-voice-cap", code: "CNV-A0-R2", threats: true, release: 0.8, routing: { respond: { tier: "small", effort: "low" }, plan: { tier: "mid", effort: "low" } }, limits: { max_tasks_per_workspace_per_day: 1 } as never });
+    const respond: Step<TurnInput, string> = { name: "respond", kind: "model", run: async () => "Hello." };
+    const capped = defineApp({ dir, models: fakeModelRegister(), pattern: realtimeSplit({ respond, plan: { name: "plan", kind: "model", run: async () => ({}) } }) });
+    const handler = openAiCompatibleHandler({ app: capped, db: async () => db, gateway: () => gateway }, { env });
+    expect((await handler(post({ messages, elevenlabs_extra_body: { session: "made-up-session-1" } }))).status).toBe(200);
+    expect((await session("made-up-session-1")).workspace_id).toBe(VOICE_WORKSPACE);
+    // A second made-up session the same day is over the cap; the first one goes on, and so does a visitor's own.
+    expect((await handler(post({ messages, elevenlabs_extra_body: { session: "made-up-session-2" } }))).status).toBe(429);
+    expect((await handler(post({ messages, elevenlabs_extra_body: { session: "made-up-session-1" } }))).status).toBe(200);
+    const { taskId } = await createSession(capped, { db, gateway, workspaceId: "visitor-9" });
+    expect((await handler(post({ messages, user: taskId }))).status).toBe(200);
+    expect((await session(taskId)).workspace_id).toBe("visitor-9");
   });
 
   it("says a fallback line when the turn fails before any text", async () => {

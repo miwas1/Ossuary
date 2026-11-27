@@ -31,22 +31,22 @@ function harness(script: FakeScript, opts: HarnessOpts = {}) {
   const budget = new Budget({ steps: opts.steps ?? 10, tokens: 1e6, activeMs: 60_000, spendMicros: 1e9 });
   budget.startStep();
   let tainted = false;
-  const tools = createToolRegistry([echo, web, pay] as ToolDef<never, unknown>[], () => tainted, () => ({ taskId: "t1" }) as RunContext);
-  const scoped = gateway.scope({ appId: "a", workspaceId: "w", workspaceCapUsd: 100, routing: { steps: { act: { tier: "small", effort: "low" } } }, stepName: "act", budget, guard: { tainted: () => tainted, privileged: new Set(["pay"]) } });
   const proposed: ProposedAction[] = [];
   const actions: LoopAction[] = [];
+  // The gate lives on the registry's context, as in a task: the loop asks it through tools.call.
+  const approve = async (action: ProposedAction): Promise<ApprovalOutcome> => {
+    proposed.push(action);
+    return { status: typeof opts.approve === "function" ? opts.approve(action) : (opts.approve ?? "approved"), approvalId: `ap:${action.instance}`, rule: "approve" };
+  };
+  const tools = createToolRegistry([echo, web, pay] as ToolDef<never, unknown>[], () => tainted, () => ({ taskId: "t1", approve }) as unknown as RunContext, { onAction: async (a) => void actions.push(a) });
+  const scoped = gateway.scope({ appId: "a", workspaceId: "w", workspaceCapUsd: 100, routing: { steps: { act: { tier: "small", effort: "low" } } }, stepName: "act", budget, guard: { tainted: () => tainted, privileged: new Set(["pay"]) } });
   const store = opts.store;
   const ctx: LoopContext = {
     gateway: scoped,
     tools,
-    approve: async (action) => {
-      proposed.push(action);
-      return { status: typeof opts.approve === "function" ? opts.approve(action) : (opts.approve ?? "approved"), approvalId: `ap:${action.instance}`, rule: "approve" };
-    },
     taint: () => void (tainted = true),
     startTurn: () => budget.startStep(),
     stepsLeft: () => budget.view().remaining().steps,
-    onAction: async (a) => void actions.push(a),
     // Saved as JSON, the way the task state keeps it.
     ...(store ? { checkpoint: { load: () => store.save, save: async (st: LoopSave) => void (store.save = JSON.parse(JSON.stringify(st)) as LoopSave) } } : {}),
   };

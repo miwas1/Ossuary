@@ -99,6 +99,12 @@ describe("scoped calls", () => {
     expect(t.fake.requests[0]?.effort).toBe("low");
   });
 
+  it("marks a replayed turn with the model that wrote it, so only that model gets its blocks back (D-127)", async () => {
+    const t = setup([{ kind: "tool_calls", calls: [{ id: "t1", name: "lookup", input: {} }], blocks: [{ type: "thinking", signature: "sig" }] }]);
+    const res = await t.call(ask);
+    expect(res.assistant[0]).toMatchObject({ type: "replay", vendor: "fake", model: "fake:small" });
+  });
+
   it("redacts quoted and escaped secrets inside JSON trace messages", async () => {
     const secret = 'sample-"secret\\value';
     const t = setup([ok(secret)]);
@@ -222,15 +228,34 @@ describe("scoped calls", () => {
     expect(attr(t.chats()[0], OSSUARY.fallbackReason)).toBe("judge_excluded");
     const both = setup([ok("x")], {}, { stepName: "judge", exclude: new Set(["fake:mid", "fake-b:mid"]) });
     await expect(both.call(ask)).rejects.toBeInstanceOf(JudgeConflictError);
-    const failed = setup([{ kind: "server" }], {}, { stepName: "judge", exclude: new Set(["fake:mid"]) });
-    await expect(failed.call(ask)).rejects.toMatchObject({ name: "JudgeConflictError", excluded: ["fake:mid"] });
-    expect(failed.fake.requests.map((req) => req.modelId)).toEqual(["fake-b:mid"]);
   });
 
-  it("reports a judge conflict when the reported model is excluded and the fallback fails", async () => {
+  it("reports the remaining judge model's own failure, not a conflict (D-146)", async () => {
+    for (const [outcome, failure] of [[{ kind: "server" }, "server"], [{ kind: "client" }, "client"], [{ kind: "rate_limited" }, "rate_limited"]] as const) {
+      const t = setup([outcome], {}, { stepName: "judge", exclude: new Set(["fake:mid"]) });
+      const err = await t.call(ask).catch((e: unknown) => e);
+      expect(err).toBeInstanceOf(GatewayError);
+      expect(err).not.toBeInstanceOf(JudgeConflictError);
+      expect((err as GatewayError).attempts).toEqual([{ model: "fake:mid", outcome: "judge_excluded" }, { model: "fake-b:mid", outcome: failure }]);
+      expect(t.fake.requests.map((req) => req.modelId)).toEqual(["fake-b:mid"]);
+    }
+  });
+
+  it("switches when the reported model is excluded, and reports the fallback's failure as itself", async () => {
     const fake = createFakeProvider([ok("same model"), { kind: "server" }]);
     const t = setup([], { providers: [{ ...fake, send: async (req) => ({ ...await fake.send(req), model: "small" }) }] }, { stepName: "judge", exclude: new Set(["fake:small"]) });
-    await expect(t.call(ask)).rejects.toMatchObject({ name: "JudgeConflictError", excluded: ["fake:small"] });
+    const err = await t.call(ask).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(GatewayError);
+    expect(err).not.toBeInstanceOf(JudgeConflictError);
+    expect((err as GatewayError).attempts.map((a) => a.outcome)).toEqual(["judge_excluded", "judge_excluded", "server"]);
+    expect(fake.requests.map((req) => req.modelId)).toEqual(["fake:mid", "fake-b:mid"]);
+  });
+
+  it("reports a judge conflict when every model that answers is excluded, a dated snapshot included (D-79)", async () => {
+    const fake = createFakeProvider([ok("a"), ok("b")]);
+    // Both vendors say a dated snapshot of an excluded model answered.
+    const t = setup([], { providers: [{ ...fake, send: async (req) => ({ ...await fake.send(req), model: "small-20261101" }) }] }, { stepName: "judge", exclude: new Set(["fake:small", "fake-b:small"]) });
+    await expect(t.call(ask)).rejects.toMatchObject({ name: "JudgeConflictError" });
     expect(fake.requests.map((req) => req.modelId)).toEqual(["fake:mid", "fake-b:mid"]);
   });
 });

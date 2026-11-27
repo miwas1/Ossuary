@@ -7,8 +7,8 @@ import { createHash } from "node:crypto";
 import { ActionRefused, ApprovalPending, BudgetExceeded, OssuaryError } from "../errors.ts";
 import { stableStringify } from "../gateway/assemble.ts";
 import type { CallRequest, Message, Part, ToolCall } from "../gateway/types.ts";
-import type { ApprovalOutcome, ProposedAction } from "../guard/approval.ts";
-import type { ToolDef, ToolRegistry } from "../guard/tools.ts";
+import { OutputFiltered } from "../guard/filter.ts";
+import type { ToolAction, ToolDef, ToolRegistry } from "../guard/tools.ts";
 import { GEN_AI_TOOL, OPERATION, OSSUARY } from "../trace/attributes.ts";
 import { currentSpan, span } from "../trace/trace.ts";
 import type { CallResult, ScopedGateway } from "../gateway/gateway.ts";
@@ -32,13 +32,8 @@ export interface CallAnswer {
   isError: boolean;
 }
 
-/** An action tool the loop ran, for the audit trail and undo (D-132). */
-export interface LoopAction {
-  tool: string;
-  callId: string;
-  input: unknown;
-  reversible: boolean;
-}
+/** An action tool the loop ran, for the audit trail and undo (D-132); the registry reports it. */
+export type LoopAction = ToolAction;
 
 /** Where a loop stands. Plain JSON, kept in the task state while its step runs (D-128). */
 export interface LoopSave {
@@ -56,8 +51,8 @@ export interface LoopSave {
 
 export interface LoopContext {
   gateway: Pick<ScopedGateway, "call">;
+  /** The step's tools. An action tool passes the approval gate inside `tools.call` (HAR-08). */
   tools: ToolRegistry;
-  approve(action: ProposedAction): Promise<ApprovalOutcome>;
   taint(source: string): void;
   /** Charge one step for a follow-up turn; throws BudgetExceeded at the limit. */
   startTurn(): void;
@@ -65,8 +60,11 @@ export interface LoopContext {
   stepsLeft(): number;
   /** Saved loop state. Without it, an interrupted loop starts again from its first turn. */
   checkpoint?: { load(): LoopSave | undefined; save(state: LoopSave): Promise<void> };
-  /** Called after an action tool ran. */
-  onAction?(action: LoopAction): Promise<void>;
+  /**
+   * Tools whose answered calls run again when a saved loop resumes, to rebuild what they keep in memory
+   * (retrieval's search hits). Only read-only tools belong here; their new results are not used.
+   */
+  rerun?(name: string): boolean;
 }
 
 const MAX_RESULT_CHARS = 20_000;
@@ -90,30 +88,26 @@ async function answer(ctx: LoopContext, call: ToolCall, turn: number): Promise<C
       if (def?.action) {
         // A hidden tool or an invalid input never reaches a person: only a call that could run is proposed.
         if (!ctx.tools.list().some((t) => t.name === def.name)) return { id: call.id, content: `Tool "${def.name}" is not available now and did not run.`, isError: true };
-        const parsed = def.input.safeParse(call.input);
-        if (!parsed.success) return { id: call.id, content: `Tool "${def.name}" input is invalid and it did not run.`, isError: true };
-        const action: ProposedAction = {
-          name: def.name,
-          summary: def.action.summary ? def.action.summary(parsed.data as never) : `run ${def.name}`,
-          reversible: def.action.reversible,
-          external: def.action.external === true,
-          preview: call.input ?? null,
-          instance: callInstance(turn, call),
-        };
-        const outcome = await ctx.approve(action);
-        sp.set({ [OSSUARY.approvalStatus]: outcome.status });
-        if (outcome.status === "pending") throw new ApprovalPending(outcome.approvalId, def.name);
-        if (outcome.status === "rejected" || outcome.status === "forbidden") {
-          return { id: call.id, content: `The action "${def.name}" was ${outcome.status} by the approval gate and did not run.`, isError: true };
-        }
+        if (!def.input.safeParse(call.input).success) return { id: call.id, content: `Tool "${def.name}" input is invalid and it did not run.`, isError: true };
       }
-      const out = await ctx.tools.call(call.name, call.input);
+      let out: unknown;
+      try {
+        // An action tool's approval covers exactly this call (D-126); the registry asks the gate.
+        out = await ctx.tools.call(call.name, call.input, def?.action ? { instance: callInstance(turn, call), callId: call.id } : {});
+        if (def?.action) sp.set({ [OSSUARY.approvalStatus]: "approved" });
+      } catch (err) {
+        if (err instanceof ApprovalPending && def?.action) sp.set({ [OSSUARY.approvalStatus]: "pending" });
+        if (err instanceof ActionRefused && def?.action && err.action === def.name) {
+          sp.set({ [OSSUARY.approvalStatus]: err.outcome });
+          return { id: call.id, content: `The action "${def.name}" was ${err.outcome} by the approval gate and did not run.`, isError: true };
+        }
+        throw err;
+      }
       // Untrusted output taints the task before it enters any model context (D-108).
       if (def?.taints) ctx.taint(`tool:${def.name}`);
-      if (def?.action) await ctx.onAction?.({ tool: def.name, callId: call.id, input: call.input ?? null, reversible: def.action.reversible });
       return { id: call.id, content: render(out), isError: false };
     } catch (err) {
-      if (err instanceof ApprovalPending || err instanceof BudgetExceeded || err instanceof ActionRefused) throw err;
+      if (err instanceof ApprovalPending || err instanceof BudgetExceeded || err instanceof ActionRefused || err instanceof OutputFiltered) throw err;
       const message = err instanceof OssuaryError || err instanceof Error ? err.message : String(err);
       sp.set({ "ossuary.tool.error": true });
       return { id: call.id, content: `Tool "${call.name}" failed: ${message.slice(0, 500)}`, isError: true };
@@ -128,8 +122,18 @@ function recordUnanswered(ids: string[]) {
 /** The same turn without a vendor's own blocks, for when they can no longer be replayed. */
 const neutral = (m: Message): Message => (typeof m.content === "string" ? m : { ...m, content: m.content.filter((p) => p.type !== "replay") });
 
+/** On resume, run the answered calls of `rerun` tools again, so what they keep in memory is back (retrieval's hits). */
+async function rerunAnswered(ctx: LoopContext, saved: LoopSave): Promise<void> {
+  if (!ctx.rerun) return;
+  const calls = saved.messages.flatMap((m) => (m.role === "assistant" && typeof m.content !== "string" ? m.content : []));
+  const answered: { name: string; input: unknown }[] = calls.flatMap((p) => (p.type === "tool_call" ? [{ name: p.name, input: p.input }] : []));
+  if (saved.pending) answered.push(...saved.pending.toolCalls.slice(0, saved.pending.answers.length));
+  for (const c of answered) if (ctx.rerun(c.name)) await ctx.tools.call(c.name, c.input).catch(() => undefined);
+}
+
 export async function runToolLoop(ctx: LoopContext, req: LoopRequest): Promise<LoopResult> {
   const saved = ctx.checkpoint?.load();
+  if (saved) await rerunAnswered(ctx, saved);
   if (saved?.done) return saved.done;
   const st: LoopSave = saved ?? { messages: [], turns: 0, calls: [], costMicros: 0, tools: [] };
   const persist = async () => ctx.checkpoint?.save(st);

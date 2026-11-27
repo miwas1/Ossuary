@@ -10,7 +10,7 @@ import { defineApp } from "../harness/define-app.ts";
 import { generateEvaluate } from "../harness/generate-evaluate.ts";
 import type { Step, Verdict } from "../harness/types.ts";
 import { fakeGateway, memDb, tempApp } from "../harness/__tests__/helpers.ts";
-import { changedApps, parseEvalArgs, providerMode } from "./cli.ts";
+import { changedApps, evalProviderMode, parseEvalArgs, providerMode } from "./cli.ts";
 import { checkRelease } from "./release.ts";
 import { resultsFileName, storeRun, writeResultsFile } from "./results.ts";
 import { runEvals } from "./run.ts";
@@ -114,9 +114,19 @@ describe("eval CLI helpers (Requirement 14)", () => {
     expect(parseEvalArgs(["--sets", "regression,safety", "--sample", "10", "--changed"])).toMatchObject({ sets: ["regression", "safety"], sample: 10, changed: true });
     expect(() => parseEvalArgs(["--k", "0"])).toThrow(/positive integer/);
     expect(() => parseEvalArgs(["--wat"])).toThrow(/unknown flag/);
+    expect(parseEvalArgs(["--db", "pglite://memory"])).toMatchObject({ db: "pglite://memory" });
+    expect(() => parseEvalArgs(["--db"])).toThrow(/database URL/);
   });
 
-  it("chooses the provider mode (D-88)", () => {
+  it("runs evals on the fake provider unless live is asked for; a key alone never spends money", () => {
+    expect(evalProviderMode({})).toBe("fake");
+    expect(evalProviderMode({ ANTHROPIC_API_KEY: "k", OPENAI_API_KEY: "k" })).toBe("fake");
+    expect(evalProviderMode({ OSSUARY_PROVIDER: "live" })).toBe("live");
+    expect(evalProviderMode({ OSSUARY_PROVIDER: "live" }, "fake")).toBe("fake");
+    expect(evalProviderMode({}, "live")).toBe("live");
+  });
+
+  it("chooses an app's provider mode (D-88)", () => {
     expect(providerMode({})).toBe("fake");
     expect(providerMode({ OPENAI_API_KEY: "k" })).toBe("live");
     expect(providerMode({ OPENAI_API_KEY: "k", OSSUARY_PROVIDER: "fake" })).toBe("fake");

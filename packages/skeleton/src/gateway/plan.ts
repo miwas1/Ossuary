@@ -2,9 +2,13 @@
 // candidate models may take a call, and nextMove decides what to do after a failed attempt.
 import type { FailureClass, SkipReason } from "../errors.ts";
 import { ModelNotAllowedError } from "../errors.ts";
-import { isPlaceholder, PLACEHOLDER, vendorOf, type Models, type Product, type Tier } from "../manifest/schemas.ts";
+import { isPlaceholder, PLACEHOLDER, vendorOf, type Models, type ModelStep, type Product, type Tier } from "../manifest/schemas.ts";
 import { documentCount, imageCount, promptTokenEstimate } from "./estimate.ts";
 import type { Segment } from "./types.ts";
+
+/** The skeleton's own routing entry for guard-classifier calls, callable from any step (D-115). */
+export const GUARD_STEP = "guard";
+export const BUILTIN_GUARD_ENTRY: ModelStep = { tier: "small", effort: "low", thinking: "off", max_output_tokens: 300, thinking_tokens: 1_024 };
 
 export interface Candidate {
   id: string;
@@ -71,6 +75,21 @@ export function allowedTier(models: Models, name: Tier, allow?: ModelAllowance):
   }
   if (isPlaceholder(fallback) || !vendorAllowed(vendorOf(fallback), allow) || fallback === tier.primary) fallback = `${vendorOf(tier.primary)}:${PLACEHOLDER}`;
   return { primary: tier.primary, fallback };
+}
+
+/** Every model a call may reach under the allowlist: each allowed tier's primary and its allowed fallback (D-140). */
+export function allowedModelIds(models: Models, allow: ModelAllowance): Set<string> {
+  const ids = new Set<string>();
+  for (const name of allow.tiers) {
+    try {
+      const tier = allowedTier(models, name, allow);
+      ids.add(tier.primary);
+      if (!isPlaceholder(tier.fallback)) ids.add(tier.fallback);
+    } catch (err) {
+      if (!(err instanceof ModelNotAllowedError)) throw err; // a tier whose primary is from an outside vendor adds nothing
+    }
+  }
+  return ids;
 }
 
 export type Move = "retry-same" | "switch" | "stop";

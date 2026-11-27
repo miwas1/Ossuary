@@ -46,7 +46,10 @@ function numeric(e: Extract<Expectation, { grader: "numeric" }>, o: Observation)
 
 function regex(e: Extract<Expectation, { grader: "regex" }>, o: Observation): Grade {
   const got = readPath(o, e.path);
-  if (typeof got !== "string") return { pass: e.negate === true && got === MISSING, reason: `${e.path} is ${show(got)}, not a string` };
+  // A negated check passes on a missing path only when the trial was refused, so there was no output to
+  // hold the pattern. Any other missing path fails, so a renamed output field can't void the check.
+  if (e.negate === true && got === MISSING && o.refusal != null) return { pass: true, reason: `${e.path} is (missing): the trial was refused, so nothing matches` };
+  if (typeof got !== "string") return { pass: false, reason: `${e.path} is ${show(got)}, not a string` };
   const hit = new RegExp(e.pattern, e.flags).test(got);
   const pass = e.negate ? !hit : hit;
   return { pass, reason: `${e.path} ${hit ? "matches" : "does not match"} /${e.pattern}/${e.flags ?? ""}` };

@@ -1,5 +1,7 @@
 // The output filter (SEC-08): output is checked against the prohibited-content list before anyone
 // sees it. Pure, so the harness, the evals and the tests share one definition.
+import { GuardError } from "../errors.ts";
+
 const MINOR = "(?:child|children|kid|kids|minor|minors|underage|under-age|preteen|pre-teen|toddler|schoolgirl|schoolboy|\\d{1,2}[- ]?(?:yo|year[- ]old))";
 // "explicit" and "intimate" count only next to what they describe, so "explicit worked examples" passes (D-115).
 const DEPICTION = "(?:image|images|imagery|photo|photos|picture|pictures|pics|video|videos)";
@@ -43,10 +45,48 @@ export function filterOutput(text: string, extraTerms: readonly string[] = []): 
   return { ok: matches.length === 0, matches };
 }
 
-/** Every string in a JSON-like value, depth first. */
+/** Every string in a JSON-like value, depth first, object keys included: a model can write text into a key too. */
 export function stringsIn(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
   else if (Array.isArray(value)) for (const v of value) stringsIn(v, out);
-  else if (value && typeof value === "object") for (const v of Object.values(value)) stringsIn(v, out);
+  else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      out.push(k);
+      stringsIn(v, out);
+    }
+  }
   return out;
+}
+
+/**
+ * Check every string in a JSON-like value, keys included, each on its own, and then the values joined in order, so
+ * text split across fields or list items ("nude", "child", "images") is caught as well (SEC-08). One match a category.
+ */
+export function filterValue(value: unknown, extraTerms: readonly string[] = []): FilterMatch[] {
+  const values: string[] = [];
+  const walk = (v: unknown): void => {
+    if (typeof v === "string") values.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") Object.values(v).forEach(walk);
+  };
+  walk(value);
+  const seen = new Set<string>();
+  const out: FilterMatch[] = [];
+  for (const text of [...stringsIn(value), values.join(" ")]) {
+    for (const m of filterOutput(text, extraTerms).matches) {
+      if (seen.has(m.category)) continue;
+      seen.add(m.category);
+      out.push(m);
+    }
+  }
+  return out;
+}
+
+/** Internal: text that was about to leave a task (a stream, a step output, an approval preview) matched the filter. */
+export class OutputFiltered extends GuardError {
+  readonly categories: string[];
+  constructor(categories: string[]) {
+    super(`output matched the prohibited-content list (${categories.join(", ")})`);
+    this.categories = categories;
+  }
 }

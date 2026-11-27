@@ -103,7 +103,7 @@ describe("runTask on PGlite", () => {
     expect((await row("broken")).status).toBe("failed");
   });
 
-  it("stores a failing step's class and redacted message (Requirement 18.3, 23.4)", async () => {
+  it("stores a failing step's class and a safe message; the trace keeps the redacted cause (Requirement 18.3, 23.4)", async () => {
     const app = defineApp({
       dir: tempApp({ code: "EXT-A1-R1", routing: geRouting }),
       pattern: pipeline([{ name: "boom", kind: "code", run: async () => Promise.reject(new RangeError("no receipt for ada@example.com")) }]),
@@ -111,9 +111,10 @@ describe("runTask on PGlite", () => {
     });
     const { gateway } = fakeGateway([]);
     const res = await app.runTask({ input: 0, db, gateway });
-    expect(res).toMatchObject({ status: "failed", error: { class: "RangeError", message: "no receipt for [email]" } });
+    // Only the skeleton's own typed errors keep their words in the result a visitor can read.
+    expect(res).toMatchObject({ status: "failed", error: { class: "RangeError", message: "the task failed with an internal error" } });
     const r = await row(res.taskId);
-    expect(r).toMatchObject({ error_class: "RangeError", error_message: "no receipt for [email]" });
+    expect(r).toMatchObject({ error_class: "RangeError", error_message: "the task failed with an internal error" });
     const step = (await spans(res.traceId)).find((s) => s.name === "step boom");
     expect(step).toMatchObject({ status_code: "error", status_message: "RangeError: no receipt for [email]" });
   });
@@ -178,6 +179,23 @@ describe("runTask on PGlite", () => {
     expect(rejected).toMatchObject({ status: "completed", output: { accepted: false } });
     expect(rejected.output?.delivered).toBeUndefined();
     expect(() => generateEvaluate({ generate, evaluate, deliver: { ...deliver, kind: "code" } as never })).toThrow(/deliver must be an action step/);
+  });
+
+  it("doesn't mark a task undone when its undo found nothing left to undo", async () => {
+    const deliver: Step<{ candidate: string }, { n: number }> = {
+      name: "keep",
+      kind: "action",
+      reversible: true,
+      run: async () => ({ n: 1 }),
+      undo: async () => false, // a person has since changed what it did
+    };
+    const app = defineApp({ dir: tempApp({ code: "GEN-A1-R1", routing: geRouting }), pattern: generateEvaluate({ generate, evaluate, deliver: deliver as never }), models });
+    const script = fakeGateway((req) => (req.modelId.endsWith(":small") ? { kind: "ok", text: "candidate" } : { kind: "ok", text: JSON.stringify({ pass: true, score: 1, feedback: "" }) })).gateway;
+    const waiting = await app.runTask({ input: "x", db, gateway: script });
+    await decideApproval(db, { id: waiting.approval!.id, decision: "approved", decidedBy: "ada" });
+    const done = await app.runTask({ db, gateway: script, taskId: waiting.taskId });
+    expect(await undoTask(app, { db, gateway: script, taskId: done.taskId, workspaceId: "local" })).toEqual({ ok: false, reason: "nothing_left" });
+    expect((await row(done.taskId)).status).toBe("completed");
   });
 
   it("returns the last verdict with accepted false after maxRounds", async () => {

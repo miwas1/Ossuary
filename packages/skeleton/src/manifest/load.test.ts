@@ -118,6 +118,47 @@ describe("loadProduct (Requirement 2)", () => {
   });
 });
 
+describe("finding models.yaml (03 Requirement 22.2, D-124)", () => {
+  it("takes the nearest models.yaml at or above the app folder, with no pnpm-workspace.yaml", () => {
+    const root = app({ "models.yaml": models });
+    const dir = app({ "product.yaml": product, "routing.yaml": routing }, path.join(root, "apps"));
+    expect(fs.existsSync(path.join(root, "pnpm-workspace.yaml"))).toBe(false);
+    expect(findModelsFile(dir, {})).toBe(path.join(root, "models.yaml"));
+    expect(findModelsFile(root, {})).toBe(path.join(root, "models.yaml"));
+  });
+
+  it("prefers OSSUARY_MODELS, and loadProduct prefers a given modelsFile or register", () => {
+    const root = app({ "models.yaml": models, "other.yaml": { ...models, tiers: { ...models.tiers, small: { primary: "fake:mid", fallback: "fake2:mid" } } } });
+    const dir = app({ "product.yaml": product, "routing.yaml": routing }, path.join(root, "apps"));
+    expect(findModelsFile(dir, { OSSUARY_MODELS: path.join(root, "other.yaml") })).toBe(path.join(root, "other.yaml"));
+    expect(loadProduct(dir, { modelsFile: path.join(root, "other.yaml") }).models.tiers.small.primary).toBe("fake:mid");
+    expect(loadProduct(dir, { models, modelsFile: path.join(root, "missing.yaml") }).models.tiers.small.primary).toBe("fake:small");
+    expect(manifestError(() => loadProduct(dir, { modelsFile: path.join(root, "missing.yaml") })).message).toMatch(/file not found/);
+  });
+});
+
+describe("the built-in guard entry under a models block (D-115, D-146)", () => {
+  const onlyMid = { ...product, models: { vendors: ["fake"], tiers: ["mid"], fallback: "models-yaml" } };
+  const midRouting = { steps: { generate: { tier: "mid", effort: "low" } } };
+
+  it("refuses an allowlist that leaves out the guard's tier when routing.yaml gives guard no entry", () => {
+    const err = manifestError(() => loadProduct(app({ "product.yaml": onlyMid, "routing.yaml": midRouting }), { models }));
+    expect(err.issues).toEqual([{ path: "routing.steps.guard", message: expect.stringMatching(/built-in guard entry runs on the small tier.*Add a `guard` entry/) }]);
+  });
+
+  it("loads when routing.yaml gives guard an allowed tier, or the allowlist has the guard's tier", () => {
+    const withGuard = { steps: { ...midRouting.steps, guard: { tier: "mid", effort: "low" } } };
+    expect(loadProduct(app({ "product.yaml": onlyMid, "routing.yaml": withGuard }), { models }).routing.steps.guard).toMatchObject({ tier: "mid" });
+    const both = { ...onlyMid, models: { ...onlyMid.models, tiers: ["small", "mid"] } };
+    expect(() => loadProduct(app({ "product.yaml": both, "routing.yaml": midRouting }), { models })).not.toThrow();
+  });
+
+  it("checks an app's own guard entry like any other step", () => {
+    const smallGuard = { steps: { ...midRouting.steps, guard: { tier: "small", effort: "low" } } };
+    expect(manifestError(() => loadProduct(app({ "product.yaml": onlyMid, "routing.yaml": smallGuard }), { models })).issues.map((i) => i.path)).toEqual(["routing.steps.guard.tier"]);
+  });
+});
+
 describe("parseModels cross-field rules (Requirement 4)", () => {
   it("rejects a placeholder primary, a same-vendor fallback and a missing price", () => {
     const paths = (m: unknown) => manifestError(() => parseModels(m)).issues.map((i) => i.path);

@@ -6,6 +6,7 @@ import { randomBytes } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { DbHandle } from "../db/client.ts";
 import { GEN_AI, OPERATION, OSSUARY } from "./attributes.ts";
+import { otlpSinkFromEnv, teeSink } from "./otlp.ts";
 import { createRedactor, type Redactor } from "./redact.ts";
 
 export type Attributes = Record<string, unknown>;
@@ -80,6 +81,8 @@ export interface TraceOptions {
   now?: () => number;
   redactor?: Redactor;
   attributes?: Attributes;
+  /** Where OTEL_EXPORTER_OTLP_ENDPOINT and its headers are read; process.env by default (Requirement 19). */
+  env?: NodeJS.ProcessEnv;
 }
 
 interface TraceState {
@@ -173,12 +176,13 @@ async function run<T>(s: ActiveSpan, fn: (s: ActiveSpan) => Promise<T>): Promise
   }
 }
 
-/** Open a task's trace and its root span (Requirement 22.1). */
+/** Open a task's trace and its root span (Requirement 22.1). Spans also go to OTLP when the environment names an endpoint (03 Requirement 19). */
 export function withTrace<T>(opts: TraceOptions, fn: (root: ActiveSpan) => Promise<T>): Promise<T> {
+  const exporter = otlpSinkFromEnv(opts.env ?? process.env, opts.appId);
   const state: TraceState = {
     traceId: opts.traceId ?? newTraceId(),
     taskId: opts.taskId ?? null,
-    sink: opts.sink,
+    sink: exporter ? teeSink(opts.sink, exporter) : opts.sink,
     now: opts.now ?? Date.now,
     redact: opts.redactor ?? createRedactor(process.env),
   };

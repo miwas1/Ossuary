@@ -2,6 +2,7 @@
 // so a misspelt key fails at load time (D-58).
 import { z } from "zod";
 import type { ManifestIssue } from "../errors.ts";
+import { isGuardedEvalsDir } from "../evals/dir.ts";
 import { atMostSixDecimals } from "../money.ts";
 
 export const MODEL_ID = /^[a-z][a-z0-9-]*:[^\s:]+$/;
@@ -23,7 +24,11 @@ export const ProductSchema = z.strictObject({
     currency: z.string().regex(/^[A-Z]{3}$/, "must be an ISO 4217 code"),
   }),
   routing: z.string().min(1),
-  evals: z.strictObject({ dir: z.string().min(1), core_set: z.string().min(1) }),
+  /** Only ./evals: the threshold and task guards protect that folder by path (D-05, D-32). */
+  evals: z.strictObject({
+    dir: z.string().refine(isGuardedEvalsDir, "must be ./evals, the only folder the threshold and task guards protect"),
+    core_set: z.string().min(1),
+  }),
   limits: z.strictObject({
     max_steps: z.int().positive(),
     max_tokens: z.int().positive(),

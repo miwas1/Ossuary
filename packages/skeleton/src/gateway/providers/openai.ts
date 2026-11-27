@@ -7,7 +7,7 @@ import OpenAI from "openai";
 import { ProviderError } from "../../errors.ts";
 import type { Part, Provider, ProviderRequest, ProviderResponse, StopReason, StreamEvent, ToolCall } from "../types.ts";
 import { textOf } from "../types.ts";
-import { parseToolInput, toProviderError } from "./classify.ts";
+import { parseToolInput, sdkRefused, toProviderError } from "./classify.ts";
 
 type Content =
   | { type: "input_text" | "output_text"; text: string; prompt_cache_breakpoint?: { mode: "explicit" } }
@@ -125,6 +125,11 @@ export async function* readOpenAiStream(events: AsyncIterable<OpenAiEvent>): Asy
   throw new ProviderError("server", "openai stream ended without a final response");
 }
 
+/** An SDK failure as a ProviderError. An error that isn't an API error was raised by the SDK itself before anything was sent: a client error, never an outage. */
+export function openAiFailure(err: unknown): ProviderError {
+  return err instanceof OpenAI.OpenAIError && !(err instanceof OpenAI.APIError) ? sdkRefused("openai") : toProviderError("openai", err);
+}
+
 export function createOpenAiProvider(opts: { env?: NodeJS.ProcessEnv; fetch?: typeof fetch } = {}): Provider {
   const client = () => {
     const apiKey = (opts.env ?? process.env).OPENAI_API_KEY;
@@ -139,14 +144,19 @@ export function createOpenAiProvider(opts: { env?: NodeJS.ProcessEnv; fetch?: ty
         const resp = await c.responses.create(buildOpenAiRequest(req) as unknown as OpenAI.Responses.ResponseCreateParamsNonStreaming, { signal: req.signal });
         return readOpenAiResponse(resp as unknown as OpenAiResponse);
       } catch (err) {
-        throw toProviderError("openai", err);
+        throw openAiFailure(err);
       }
     },
     async *stream(req) {
       const c = client();
+      let events: unknown;
       try {
-        const events = await c.responses.create({ ...(buildOpenAiRequest(req) as unknown as OpenAI.Responses.ResponseCreateParamsNonStreaming), stream: true }, { signal: req.signal });
-        yield* readOpenAiStream(events as unknown as AsyncIterable<OpenAiEvent>);
+        events = await c.responses.create({ ...(buildOpenAiRequest(req) as unknown as OpenAI.Responses.ResponseCreateParamsNonStreaming), stream: true }, { signal: req.signal });
+      } catch (err) {
+        throw openAiFailure(err);
+      }
+      try {
+        yield* readOpenAiStream(events as AsyncIterable<OpenAiEvent>);
       } catch (err) {
         throw toProviderError("openai", err);
       }

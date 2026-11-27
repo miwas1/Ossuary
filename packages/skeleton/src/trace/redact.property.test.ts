@@ -25,7 +25,22 @@ const json: fc.Arbitrary<unknown> = fc.letrec((tie) => ({
   ),
 })).value;
 
+// Text around an ID: words, and phone-like numbers set apart by spaces.
+const around = fc.constantFrom("", "task ", "id=", "(", "call 0803 123 4567 about ", "ref ");
+
 describe("redaction properties", () => {
+  // Feature: 03-skeleton-hardening, Property P3-10: Redaction never changes a UUID or a hex ID
+  it("Property P3-10: a UUID or hex ID passes through unchanged, alone or in text", () => {
+    fc.assert(
+      fc.property(fc.oneof(fc.uuid(), fc.stringMatching(/^[0-9a-f]{16,64}$/)), around, (id, before) => {
+        expect(redact(id)).toBe(id);
+        expect(redact(`${before}${id} done`)).toContain(id);
+        expect(redact({ [id]: id })).toEqual({ [id]: id });
+      }),
+      { numRuns: 2_000 },
+    );
+  });
+
   // Feature: 01-skeleton-core, Property P1-4: Redaction leaves clean text alone and is idempotent
   it("Property P1-4: clean text is unchanged", () => {
     fc.assert(

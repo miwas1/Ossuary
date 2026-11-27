@@ -63,16 +63,16 @@ describe("createDb", () => {
     expect((err as Error).message).not.toMatch(/hunter2/);
   });
 
-  it("keeps migrations 0000 to 0002 unchanged and adds 0003 (Requirement 21.2; 02 Requirement 8.1; 03 Requirement 15.1)", () => {
+  it("keeps migrations 0000 to 0002 unchanged and adds 0003 and 0004 (Requirement 21.2; 02 Requirement 8.1; 03 Requirement 15.1)", () => {
     const files = fs.readdirSync(new URL("./migrations", import.meta.url)).filter((f) => f.endsWith(".sql")).sort();
-    expect(files).toEqual(["0000_init.sql", "0001_bones.sql", "0002_guard_evals_mcp.sql", "0003_jobs_documents.sql"]);
+    expect(files).toEqual(["0000_init.sql", "0001_bones.sql", "0002_guard_evals_mcp.sql", "0003_jobs_documents.sql", "0004_task_claims.sql"]);
     const sha2 = createHash("sha256").update(fs.readFileSync(new URL("./migrations/0002_guard_evals_mcp.sql", import.meta.url))).digest("hex");
     expect(sha2).toBe(BONES_0002_SHA256);
     expect(fs.readFileSync(new URL("./migrations/0000_init.sql", import.meta.url), "utf8").trim()).toBe("-- Custom SQL migration file, put your code below! --");
     // 0001 as committed at the close of Phase 1 (a5dd050): its SHA-256 never changes.
     const sha = createHash("sha256").update(fs.readFileSync(new URL("./migrations/0001_bones.sql", import.meta.url))).digest("hex");
     expect(sha).toBe(BONES_0001_SHA256);
-    expect(journal.entries).toHaveLength(4);
+    expect(journal.entries).toHaveLength(5);
   });
 });
 
@@ -93,9 +93,12 @@ describe.each(targets)("migration 0002 on %s", (_name, url) => {
         // 03-skeleton-hardening (Requirement 15.1)
         jobs: ["id", "app_id", "workspace_id", "task_id", "kind", "payload", "status", "attempts", "max_attempts", "run_after", "lease_until", "heartbeat_at", "error"],
         documents: ["id", "app_id", "workspace_id", "title", "body", "tsv"],
-        tasks: ["stop_requested"],
+        tasks: ["stop_requested", "claimed_by", "claim_until"],
       };
       for (const [table, cols] of Object.entries(want)) for (const c of cols) expect(have.has(`${table}.${c}`), `${table}.${c}`).toBe(true);
+      // 0004: a task's spans and approvals are found by task, not by a scan.
+      const indexes = (await h.execute(sql`select indexname from pg_indexes where schemaname = 'bones'`)).map((r) => String(r.indexname));
+      expect(indexes).toEqual(expect.arrayContaining(["spans_task_idx", "approvals_task_idx"]));
     } finally {
       await h.close();
     }

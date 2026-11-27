@@ -23,8 +23,9 @@ const Entry = z.strictObject({
 export type TokenCountEntry = z.infer<typeof Entry>;
 
 export function readTokenCounts(file: string = TOKEN_COUNTS_FILE): TokenCountEntry[] {
-  if (!fs.existsSync(file)) return [];
-  return z.array(Entry).parse(JSON.parse(fs.readFileSync(file, "utf8")));
+  // `file` can be any path, so the ignore comments stop Next.js tracing the whole project for these reads.
+  if (!fs.existsSync(/* turbopackIgnore: true */ file)) return [];
+  return z.array(Entry).parse(JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ file, "utf8")));
 }
 
 /** Replace one vendor's entries and keep the rest, sorted (Requirement 25.4). */

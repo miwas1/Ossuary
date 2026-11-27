@@ -15,12 +15,13 @@ export type { CallRequest, Message, Part, Provider, ProviderRequest, ProviderRes
 // harness
 export { defineApp, type AppDefinition } from "./harness/define-app.ts";
 export { runTask, createTask, undoTask, type RunTaskOptions, type TaskResult, type TaskStatus, type UndoResult } from "./harness/run-task.ts";
+export { deleteTask } from "./harness/run-task.ts";
 export { pipeline } from "./harness/pipeline.ts";
 export { generateEvaluate, VerdictSchema } from "./harness/generate-evaluate.ts";
 export { plannerExecutor } from "./harness/planner-executor.ts";
 export { retrievalAnswer, retrievalIndex, AnswerSchema, I_DONT_KNOW, type Answer, type Passage } from "./harness/retrieval.ts";
 export { monitor, type MonitorEvent, type MonitorOutput } from "./harness/monitor.ts";
-export { realtimeSplit, runTurn, runPlan, createSession, type SessionOptions } from "./harness/realtime.ts";
+export { realtimeSplit, runTurn, runPlan, runEvaluate, createSession, type SessionOptions } from "./harness/realtime.ts";
 export { openAiCompatibleHandler, VOICE_MODEL_LABEL, type VoiceHandlerOptions, type VoiceServer } from "./harness/voice/openai-compatible.ts";
 export { getSignedUrl } from "./harness/voice/signed-url.ts";
 export type { LoopRequest, LoopResult } from "./harness/tool-loop.ts";
@@ -29,6 +30,7 @@ export type { RunContext, Step, Verdict, GenerateEvaluateOutput, PlannerExecutor
 
 // trace
 export { withTrace, span, countSpans, readTrace, type SpanRecord } from "./trace/trace.ts";
+export { otlpSink, toOtlp } from "./trace/otlp.ts";
 export { redact, createRedactor } from "./trace/redact.ts";
 
 // db and blob
@@ -37,6 +39,7 @@ export { applyAppMigrations, type AppMigration } from "./db/app-schema.ts";
 // The drizzle `sql` tag, so an app can write queries for its own tables without importing drizzle (D-147).
 export { sql } from "drizzle-orm";
 export { createBlobStore, localBlobStore, s3BlobStore, type BlobStore } from "./blob/index.ts";
+export type { BlobStoreOptions } from "./blob/index.ts";
 // guard
 export { quarantine, type QuarantineResult, type UntrustedInput } from "./guard/quarantine.ts";
 export { scanForInjection } from "./guard/injection.ts";
@@ -58,11 +61,15 @@ export { loadSkills, type Skill } from "./mcp/skills.ts";
 // runtime: jobs, workspaces, events and the web routes
 export { enqueue, claimJob, finishJob, heartbeat, sweep, createWorker, nextStatus, type Job, type JobHandler, type Worker } from "./runtime/jobs.ts";
 export { createWebRuntime, type WebRuntimeOptions } from "./runtime/web.ts";
+export { readJsonBody, readBodyBytes, safeTaskError } from "./runtime/web.ts";
+export { claimDailyTaskSlot, dailyTasksLeft, type DailyTaskCap } from "./runtime/task-cap.ts";
+export { servingProblem, ALLOW_MEMORY_DB } from "./runtime/readiness.ts";
 export { signWorkspace, verifyWorkspace, workspaceOf, WORKSPACE_COOKIE } from "./runtime/workspace.ts";
 export { publish, subscribe, type TaskEvent } from "./runtime/events.ts";
 // dashboard and app server
 export { dashboardData, type DashboardData, type QualityRow } from "./trace/dashboard.ts";
 export { createAppServer, type AppServer, type AppServerOptions } from "./app-server.ts";
+export { appProviderMode } from "./app-server.ts";
 // ui (browser code imports the same kit from @ossuary/skeleton/ui, D-82)
 export * from "./ui/index.ts";
 
@@ -89,3 +96,4 @@ export {
   StopRequested,
   BlobError,
 } from "./errors.ts";
+export { McpToolError, BodyTooLargeError } from "./errors.ts";

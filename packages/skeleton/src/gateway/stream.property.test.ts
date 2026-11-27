@@ -17,7 +17,8 @@ const outcome: fc.Arbitrary<FakeOutcome> = fc.oneof(
   fc.constant<FakeOutcome>({ kind: "rate_limited", retryAfterMs: 5 }),
   fc.constant<FakeOutcome>({ kind: "rate_limited" }),
   fc.constant<FakeOutcome>({ kind: "timeout" }),
-  fc.constantFrom<"server" | "timeout">("server", "timeout").map<FakeOutcome>((then) => ({ kind: "partial", text: "PARTIAL TEXT", then })),
+  // `quiet` is an SDK that ends a cut-off stream without an error, as Anthropic's does on abort.
+  fc.constantFrom<"server" | "timeout" | "quiet">("server", "timeout", "quiet").map<FakeOutcome>((then) => ({ kind: "partial", text: "PARTIAL TEXT", then })),
   fc.constant<FakeOutcome>({ kind: "truncated", text: "CUT" }),
   fc.constant<FakeOutcome>({ kind: "refused" }),
 );

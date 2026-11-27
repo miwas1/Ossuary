@@ -32,8 +32,19 @@ export interface RunContext {
   approve(action: ProposedAction): Promise<ApprovalOutcome>;
   /** Write an audit event as this task's agent, on behalf of the task's person or workspace (SEC-03). */
   audit(event: string, detail?: unknown): Promise<void>;
+  /** Realtime-split `respond` only: speak fixed text (an opening, a bank question, a refusal) through the same sentence release and output filter as model text (D-148). */
+  say?(text: string): void;
+  /** Realtime-split `respond` only: true once the output filter or the pattern's `screen` refused a sentence of model text. */
+  withheld?(): boolean;
+  /** Realtime-split `respond` only: everything released to the listener so far this turn, model text and `say` text alike (D-167). */
+  released?(): string;
   /** The bounded tool loop: offer ctx.tools, run every call, feed results back, stop at the step limit (D-107). */
   loop(req: LoopRequest): Promise<LoopResult>;
+  /**
+   * Aborted when this run must end now: the task's time cap ran out and a grace period passed, another runner took
+   * the task, or the job running it stopped. A long code step or tool should pass it on (to fetch) or check it.
+   */
+  signal?: AbortSignal;
 }
 
 export interface Step<I = unknown, O = unknown> {
@@ -47,8 +58,8 @@ export interface Step<I = unknown, O = unknown> {
   /** Actions only: what the gate and the person see. Defaults to the step's name. */
   propose?(input: I, ctx: RunContext): ProposedAction | Promise<ProposedAction>;
   run(input: I, ctx: RunContext): Promise<O>;
-  /** Reversible actions: undo the effect `run` returned (UX-05). */
-  undo?(output: O, ctx: RunContext): Promise<void>;
+  /** Reversible actions: undo the effect `run` returned (UX-05). Resolve `false` when nothing was left to undo (a person has since changed it). */
+  undo?(output: O, ctx: RunContext): Promise<void | boolean>;
 }
 
 export interface Verdict {
@@ -112,6 +123,19 @@ export interface RealtimeSplitPattern {
   respond: Step<TurnInput, string>;
   /** Runs in the background on the mid tier; returns the next move. */
   plan: Step<TurnInput & { reply: string }, unknown>;
+  /**
+   * Optional: a step that judges the finished session (a scorecard), run on demand by `runEvaluate`, never in a
+   * turn. Its routing entry must be the one `role: judge` entry, and the caller names the models to exclude (D-148).
+   */
+  evaluate?: Step<never, unknown>;
+  /**
+   * Optional: a one-step task over a finished session's record (grading a transcript, for MCP `run` and evals). With
+   * it, `runTask` runs this step as a task of its own; without it, `runTask` refuses the app (D-112, D-167). It is a
+   * model or code step, never an action.
+   */
+  task?: Step<never, unknown>;
+  /** Optional: a sentence of model text is released only if this returns true, after the output filter (D-148). */
+  screen?: (sentence: string) => boolean;
 }
 
 export type Pattern = PipelinePattern | GenerateEvaluatePattern<never, unknown> | PlannerExecutorPattern<never, unknown, unknown> | RetrievalAnswerPattern<never> | RealtimeSplitPattern;

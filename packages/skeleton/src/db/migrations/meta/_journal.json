@@ -29,6 +29,13 @@
       "when": 1795708774244,
       "tag": "0003_jobs_documents",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795786434764,
+      "tag": "0004_task_claims",
+      "breakpoints": true
     }
   ]
 }

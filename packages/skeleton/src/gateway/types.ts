@@ -15,9 +15,10 @@ export type Part =
   | { type: "tool_result"; id: string; content: string; isError?: boolean }
   /**
    * An assistant turn exactly as its vendor returned it, thinking blocks included. That vendor's adapter
-   * sends `blocks` unchanged in place of the turn's text and tool calls; other vendors ignore it (D-127).
+   * sends `blocks` unchanged in place of the turn's text and tool calls, but only to the model that wrote
+   * them (`model`, the served Model ID); other models and vendors get the text and tool calls (D-127).
    */
-  | { type: "replay"; vendor: string; blocks: unknown[]; tokens: number };
+  | { type: "replay"; vendor: string; model?: string; blocks: unknown[]; tokens: number };
 
 export interface ToolSpec {
   name: string;
@@ -67,6 +68,8 @@ export interface ProviderRequest {
   /** "guard" marks a guard-classifier call (D-115). */
   purpose?: "guard";
   signal: AbortSignal;
+  /** The attempt's time limit. The gateway aborts `signal` when it passes; an SDK that needs an explicit limit is given this one. */
+  timeoutMs?: number;
 }
 
 /** The gateway's reading of why the model stopped (D-100). */
@@ -104,6 +107,11 @@ export interface Provider {
   send(req: ProviderRequest): Promise<ProviderResponse>;
   /** Stream the answer. Providers without it are streamed as one delta from send() (D-103). */
   stream?(req: ProviderRequest): AsyncIterable<StreamEvent>;
+}
+
+/** A dated snapshot's model family: the Model ID without its date suffix (D-79). */
+export function modelFamily(id: string): string {
+  return id.replace(/-(?:\d{4}-\d{2}-\d{2}|\d{8})$/, "");
 }
 
 export function textOf(parts: readonly Part[]): string {

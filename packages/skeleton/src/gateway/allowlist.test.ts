@@ -3,12 +3,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { BudgetExceeded, ManifestError, ModelNotAllowedError } from "../errors.ts";
 import { loadProduct } from "../manifest/load.ts";
 import type { Routing } from "../manifest/schemas.ts";
 import { createFakeProvider, fakeModelRegister, type FakeOutcome, type FakeScript } from "./fake.ts";
 import { createGateway, type ChargeBudget } from "./gateway.ts";
-import { allowedTier, vendorAllowed, type ModelAllowance } from "./plan.ts";
+import { allowedModelIds, allowedTier, vendorAllowed, type ModelAllowance } from "./plan.ts";
 import type { ProviderRequest } from "./types.ts";
 
 const allow: ModelAllowance = { vendors: ["fake"], tiers: ["small", "mid"], fallback: "other-allowed-tier" };
@@ -65,6 +66,27 @@ describe("the gateway under an allowlist", () => {
     await expect(t.gw.call(ask)).rejects.toThrow();
     expect(t.fake.requests.map((r) => r.modelId)).toEqual(["fake:small"]);
   });
+  it("sends a truncation retry and a repair to the asked model when the vendor reports one outside the allowlist (D-79, D-146)", async () => {
+    const run = async (tiers: ModelAllowance["tiers"]) => {
+      const fake = createFakeProvider([{ kind: "truncated", text: '{"a":' }, { kind: "ok", text: "not json" }, { kind: "ok", text: '{"a":1}' }]);
+      // Every answer says fake:mid served it.
+      const provider = { ...fake, send: async (req: ProviderRequest) => ({ ...(await fake.send(req)), model: "mid" }) };
+      const gateway = createGateway({ models: fakeModelRegister(), providers: [provider], vendorAdapters: false, env: {} });
+      const gw = gateway.scope({ appId: "app", workspaceId: "w", workspaceCapUsd: 10, routing, stepName: "gen", budget, allow: { vendors: ["fake"], tiers, fallback: "other-allowed-tier" } });
+      await expect(gw.call({ ...ask, schema: z.object({ a: z.number() }) })).resolves.toMatchObject({ value: { a: 1 } });
+      return fake.requests.map((r) => r.modelId);
+    };
+    expect(await run(["small"])).toEqual(["fake:small", "fake:small", "fake:small"]);
+    // When the reported model is allowed, follow-ups still go to it.
+    expect(await run(["small", "mid"])).toEqual(["fake:small", "fake:mid", "fake:mid"]);
+  });
+
+  it("lists the models an allowlist lets a call reach", () => {
+    expect([...allowedModelIds(fakeModelRegister(), allow)].sort()).toEqual(["fake:mid", "fake:small"]);
+    expect([...allowedModelIds(fakeModelRegister(), { vendors: ["fake", "fake-b"], tiers: ["small"], fallback: "models-yaml" })].sort()).toEqual(["fake-b:small", "fake:small"]);
+    expect(allowedModelIds(fakeModelRegister(), { vendors: ["fake-b"], tiers: ["small"], fallback: "models-yaml" }).size).toBe(0);
+  });
+
   it("refuses a tier outside the allowlist before any provider call", async () => {
     const fake = createFakeProvider([]);
     const frontier = createGateway({ models: fakeModelRegister(), providers: [fake], vendorAdapters: false, env: { DEMO_MODE: "true" } }).scope({ appId: "app", workspaceId: "w", workspaceCapUsd: 10, routing, stepName: "big", budget, allow });

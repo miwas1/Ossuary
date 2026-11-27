@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BlobError } from "../errors.ts";
-import { checkKey, createBlobStore, s3BlobStore, signingKey, sigv4 } from "./index.ts";
+import { checkKey, createBlobStore, localBlobStore, s3BlobStore, signingKey, sigv4 } from "./index.ts";
 
 describe("SigV4 (03 Requirement 6.4, D-106)", () => {
   it("reproduces AWS's published signing-key example", () => {
@@ -45,6 +45,26 @@ describe("blob keys and the local store (03 Requirement 6.1, 6.2)", () => {
     expect(await store.get("w1/receipt.png")).toEqual({ bytes: new Uint8Array([1, 2, 3]), contentType: "image/png" });
     await store.delete("w1/receipt.png");
     expect(await store.get("w1/receipt.png")).toBeNull();
+  });
+
+  it("writes through a temporary file it renames into place, and leaves none behind", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ossuary-blob-"));
+    const store = localBlobStore(dir);
+    await Promise.all(Array.from({ length: 8 }, (_, i) => store.put("w1/same.bin", new Uint8Array(4_096).fill(i), "application/octet-stream")));
+    const got = await store.get("w1/same.bin");
+    // Whichever write landed last, the file is one whole write, never a mix.
+    expect(new Set(got!.bytes).size).toBe(1);
+    expect(got!.bytes).toHaveLength(4_096);
+    expect(fs.readdirSync(path.join(dir, ".tmp"))).toEqual([]);
+  });
+
+  it("refuses a blob over the store's size limit, set in code or by BLOB_MAX_BYTES", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ossuary-blob-"));
+    await expect(localBlobStore(dir, { maxBytes: 3 }).put("a", new Uint8Array(4), "x/y")).rejects.toThrow(/over the store's limit of 3/);
+    await expect(createBlobStore({ BLOB_DIR: dir, BLOB_MAX_BYTES: "3" }).put("a", new Uint8Array(4), "x/y")).rejects.toThrow(BlobError);
+    await createBlobStore({ BLOB_DIR: dir, BLOB_MAX_BYTES: "3" }).put("a", new Uint8Array(3), "x/y");
+    expect(() => createBlobStore({ BLOB_MAX_BYTES: "lots" })).toThrow(/BLOB_MAX_BYTES/);
+    expect(fs.existsSync(path.join(dir, "a"))).toBe(true);
   });
 
   it("names missing S3 variables without echoing any value", () => {
@@ -91,5 +111,17 @@ describe("the S3 store (03 Requirement 6.3)", () => {
     } finally {
       server.close();
     }
+  });
+
+  it("reads a 403 as missing only when it says NoSuchKey; any other 403 is an error", async () => {
+    const answers: Record<string, string> = {
+      "/bones/gone": "<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message></Error>",
+      "/bones/denied": "<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+    };
+    const fetchStub = (async (url: URL) => new Response(answers[url.pathname] ?? "", { status: 403 })) as unknown as typeof fetch;
+    const store = s3BlobStore({ bucket: "bones", endpoint: "http://s3.invalid", region: "auto", accessKeyId: "AKID", secretAccessKey: "secret" }, { fetch: fetchStub, maxBytes: 2 });
+    expect(await store.get("gone")).toBeNull();
+    await expect(store.get("denied")).rejects.toThrow(/403 \(a missing key also answers 403 when the credentials lack s3:ListBucket\)/);
+    await expect(store.put("big", new Uint8Array(3), "x/y")).rejects.toThrow(BlobError);
   });
 });

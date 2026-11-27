@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ActionPreview, AIBadge, ApprovalCard, BonesDashboard, Citations, diffLines, DiffView, endedMessage, FeedbackControl, nextSteps, ProgressTracker, StateNotice, StopButton, TaskScreen } from "./index.ts";
+import { ActionPreview, Captions, clampLevel, Orb, AIBadge, ApprovalCard, BonesDashboard, Citations, diffLines, DiffView, endedMessage, FeedbackControl, nextSteps, ProgressTracker, StateNotice, StopButton, TaskScreen } from "./index.ts";
 
 const html = (el: ReactElement) => renderToStaticMarkup(el);
 const calibration = { calibrated: false, entries: 0, recorded: [], missing: [] };
@@ -131,5 +131,29 @@ describe("the UI entry (Requirement 1.3, D-82)", () => {
         expect(spec === "react" || spec === "react/jsx-runtime" || /^\.\/[a-z-]+\.tsx?$/.test(spec), `${f} imports ${spec}`).toBe(true);
       }
     }
+  });
+});
+
+describe("Orb and Captions (05-seance task 2.6)", () => {
+  it("labels the orb in words and clamps its level", () => {
+    const out = html(<Orb level={3} state="speaking" />);
+    expect(out).toContain('data-bone="orb"');
+    expect(out).toContain('aria-label="The examiner is speaking"');
+    expect(out).toContain('data-level="1.00"');
+    expect([clampLevel(-2), clampLevel(0.4), clampLevel(Number.NaN)]).toEqual([0, 0.4, 0]);
+  });
+
+  it("holds the orb still under reduced motion", () => {
+    const css = fs.readFileSync(new URL("./costumes.css", import.meta.url), "utf8");
+    const block = /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
+    expect(block).toMatch(/\.bone-orb-core/);
+  });
+
+  it("shows captions as a polite live log with speaker names, and an empty state", () => {
+    const out = html(<Captions lines={[{ id: 1, speaker: "examiner", text: "What is 2 + 2?" }, { id: 2, speaker: "student", text: "Four" }]} />);
+    expect(out).toContain('role="log"');
+    expect(out).toContain('aria-live="polite"');
+    expect(out).toMatch(/Examiner: <\/strong>What is 2 \+ 2\?/);
+    expect(html(<Captions lines={[]} />)).toContain("Captions appear here.");
   });
 });

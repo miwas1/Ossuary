@@ -1,6 +1,8 @@
-// ossuary eval --app --set/--sets --k --sample --changed --provider (Requirement 14). Runs on
-// DATABASE_URL when set and in-memory PGlite otherwise (D-35); exits 1 when a regression or safety
-// trial fails (D-91).
+// ossuary eval --app --set/--sets --k --sample --changed --provider --db (Requirement 14). Runs on the
+// fake provider unless --provider live or OSSUARY_PROVIDER=live asks for real models, and stores runs in
+// in-memory PGlite unless --db names a database: an exported API key or DATABASE_URL never turns a run
+// live or into the dev database by itself. Exits 1 when a regression or safety trial fails (D-91), or
+// when a counted release check fails (D-90).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +10,7 @@ import { createDb } from "../db/client.ts";
 import { fakeModelRegister } from "../gateway/fake.ts";
 import { createGateway } from "../gateway/gateway.ts";
 import type { EvalSummary } from "./metrics.ts";
-import { checkRelease } from "./release.ts";
+import { checkRelease, releaseVerdict } from "./release.ts";
 import { storeRun, writeResultsFile, type RunMeta } from "./results.ts";
 import { loadEvalConfig, runEvals, type SetRun } from "./run.ts";
 import { loadEvalTasks } from "./task.ts";
@@ -21,6 +23,8 @@ export interface EvalArgs {
   sample?: number;
   changed: boolean;
   provider?: "fake" | "live";
+  /** Where to store runs; in-memory PGlite when omitted. */
+  db?: string;
 }
 
 export function parseEvalArgs(argv: readonly string[]): EvalArgs {
@@ -43,16 +47,25 @@ export function parseEvalArgs(argv: readonly string[]): EvalArgs {
       const p = value();
       if (p !== "fake" && p !== "live") throw new Error(`--provider is fake or live, got "${p ?? ""}"`);
       a.provider = p;
+    } else if (name === "--db") {
+      const url = value();
+      if (!url) throw new Error("--db needs a database URL (pglite://memory, pglite://<folder> or postgres://)");
+      a.db = url;
     } else throw new Error(`unknown flag ${flag}`);
   }
   return a;
 }
 
-/** live when a vendor key is set, fake otherwise; --provider and OSSUARY_PROVIDER win (D-88). */
+/** An app's provider: live when a vendor key is set, fake otherwise; --provider and OSSUARY_PROVIDER win (D-88). */
 export function providerMode(env: NodeJS.ProcessEnv, flag?: "fake" | "live"): "fake" | "live" {
   if (flag) return flag;
   if (env.OSSUARY_PROVIDER === "fake" || env.OSSUARY_PROVIDER === "live") return env.OSSUARY_PROVIDER;
   return env.ANTHROPIC_API_KEY || env.OPENAI_API_KEY ? "live" : "fake";
+}
+
+/** The eval CLI's provider: fake unless --provider live or OSSUARY_PROVIDER=live says otherwise. A key alone never spends money. */
+export function evalProviderMode(env: NodeJS.ProcessEnv, flag?: "fake" | "live"): "fake" | "live" {
+  return flag ?? (env.OSSUARY_PROVIDER === "live" ? "live" : "fake");
 }
 
 /** Folders under apps/ and examples/ that have an eval config, as repo-relative paths. */
@@ -105,7 +118,10 @@ export async function evalMain(argv: readonly string[], opts: { root: string; en
   const env = opts.env ?? process.env;
   const log = opts.log ?? ((l: string) => console.log(l));
   const args = parseEvalArgs(argv);
-  const provider = providerMode(env, args.provider);
+  const provider = evalProviderMode(env, args.provider);
+  log(
+    `eval: provider=${provider}${provider === "fake" ? " (pass --provider live to call real models)" : ""}; runs stored in ${args.db ? "the --db database" : "in-memory PGlite (pass --db <url> to keep them)"}`,
+  );
   let apps = discoverApps(opts.root);
   if (args.apps.length) apps = apps.filter((a) => args.apps.includes(path.basename(a)));
   if (args.apps.length && apps.length === 0) {
@@ -120,7 +136,7 @@ export async function evalMain(argv: readonly string[], opts: { root: string; en
       return 0;
     }
   }
-  const db = await createDb(env.DATABASE_URL || "pglite://memory");
+  const db = await createDb(args.db ?? "pglite://memory");
   let exit = 0;
   try {
     await db.migrate();
@@ -162,8 +178,10 @@ export async function evalMain(argv: readonly string[], opts: { root: string; en
         }
         thresholds = parsed.doc;
       }
-      const release = checkRelease(Object.fromEntries(runs.map((r) => [r.set, r.summary])), thresholds, app.policy, provider, app.product.evals.core_set);
+      const release = checkRelease(Object.fromEntries(runs.map((r) => [r.set, r.summary])), thresholds, app.policy, provider, app.product.evals.core_set, { sampled: args.sample !== undefined });
       release.lines.forEach((l) => log(`  release: ${l.text}`));
+      log(`  ${releaseVerdict(release)}`);
+      if (release.counted && !release.pass) exit = 1;
       if (!args.sample) log(`  results: ${path.relative(opts.root, writeResultsFile(path.join(appDir, app.product.evals.dir, "results"), meta, runs, release))}`);
     }
   } finally {

@@ -52,6 +52,14 @@ describe("product.yaml schema (Requirement 2)", () => {
     expect(issues).toMatch(/^limits\.max_tokens: /m);
     expect(issues).toMatch(/^release\.threshold: /m);
   });
+
+  // The guard hook and both CI checks protect evals/ by path, so another folder would hold unguarded bars and tasks.
+  it("accepts only ./evals as the evals folder", () => {
+    for (const dir of ["./evals", "evals"]) expect(ProductSchema.safeParse({ ...validProduct, evals: { dir, core_set: "core" } }).success, dir).toBe(true);
+    for (const dir of ["./x", "./evals2", "evals/../x", "../evals", "./evals/sub", "/abs/evals", "", "EVALS"]) {
+      expect(issuesOf(ProductSchema.safeParse({ ...validProduct, evals: { dir, core_set: "core" } })).join("\n"), dir).toMatch(/^evals\.dir: must be \.\/evals/m);
+    }
+  });
 });
 
 describe("routing.yaml schema (Requirement 3)", () => {

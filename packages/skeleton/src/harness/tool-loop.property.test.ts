@@ -42,7 +42,7 @@ describe("tool loop properties", () => {
         const budget = new Budget({ steps, tokens: 1e7, activeMs: 60_000, spendMicros: 1e10 });
         budget.startStep();
         let tainted = false;
-        const registry = createToolRegistry(tools, () => tainted, () => ({ taskId: "t" }) as RunContext);
+        const registry = createToolRegistry(tools, () => tainted, () => ({ taskId: "t", approve: async () => ({ status: "auto", approvalId: "x", rule: "auto" }) }) as unknown as RunContext);
         const scoped = gateway.scope({ appId: "a", workspaceId: "w", workspaceCapUsd: 1e4, routing: { steps: { act: { tier: "small", effort: "low" } } }, stepName: "act", budget, guard: { tainted: () => tainted, privileged: new Set(["secret"]) } });
         const sink = memorySpanSink();
         let error: unknown;
@@ -50,7 +50,7 @@ describe("tool loop properties", () => {
           await withTrace({ sink, appId: "a" }, () =>
             span("step act", {}, () =>
               runToolLoop(
-                { gateway: scoped, tools: registry, approve: async () => ({ status: "auto", approvalId: "x", rule: "auto" }), taint: () => void (tainted = true), startTurn: () => budget.startStep(), stepsLeft: () => budget.view().remaining().steps },
+                { gateway: scoped, tools: registry, taint: () => void (tainted = true), startTurn: () => budget.startStep(), stepsLeft: () => budget.view().remaining().steps },
                 { system: "s", turn: [{ role: "user", content: "go" }] },
               ),
             ),

@@ -12,7 +12,7 @@ function repoRoot(from: string): string {
 
 const [command, ...rest] = process.argv.slice(2);
 if (command !== "eval") {
-  console.error("usage: ossuary eval [--app <id>] [--set <name> | --sets <a,b>] [--k <n>] [--sample <n>] [--changed] [--provider fake|live]");
+  console.error("usage: ossuary eval [--app <id>] [--set <name> | --sets <a,b>] [--k <n>] [--sample <n>] [--changed] [--provider fake|live] [--db <url>]");
   process.exit(2);
 }
 try {

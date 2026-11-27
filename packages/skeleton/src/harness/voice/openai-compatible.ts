@@ -3,9 +3,12 @@
 // the shared secret, runs one realtime-split turn through the gateway, and streams the reply back in
 // the Chat Completions chunk format. No vendor SDK is used.
 import { randomUUID, timingSafeEqual } from "node:crypto";
+import { sql } from "drizzle-orm";
 import type { DbHandle } from "../../db/client.ts";
 import type { Gateway } from "../../gateway/gateway.ts";
 import type { Message } from "../../gateway/types.ts";
+import { claimDailyTaskSlot } from "../../runtime/task-cap.ts";
+import { DEFAULT_TASKS_PER_DAY } from "../../runtime/web.ts";
 import type { AppDefinition } from "../define-app.ts";
 import { runTurn } from "../realtime.ts";
 import type { Pattern } from "../types.ts";
@@ -25,8 +28,32 @@ export interface VoiceHandlerOptions {
 
 /** A label in the response's `model` field. Not a vendor model ID: the gateway picks the model. */
 export const VOICE_MODEL_LABEL = "ossuary-voice";
+/**
+ * The workspace of sessions the voice agent starts itself (no session from `POST /api/sessions`). One workspace for
+ * all of them, so its daily task cap and spend cap hold, however many session IDs a caller makes up (D-121).
+ */
+export const VOICE_WORKSPACE = "voice";
 const MAX_BODY_BYTES = 1_000_000;
 const SESSION_ID = /^[A-Za-z0-9_-]{8,64}$/;
+
+/** The body as text, read no further than `max` bytes: a larger body is refused while it streams, not after. */
+async function readCapped(req: Request, max: number): Promise<string | undefined> {
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => undefined);
+      return undefined;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
 
 function authorized(header: string | null, secret: string | undefined): boolean {
   if (!secret) return false;
@@ -56,8 +83,8 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
     if (!authorized(req.headers.get("authorization"), env.VOICE_LLM_SECRET)) return fail(401, "missing or wrong bearer token");
     let body: { messages?: unknown; stream?: unknown; user?: unknown; elevenlabs_extra_body?: { session?: unknown } };
     try {
-      const text = await req.text();
-      if (Buffer.byteLength(text) > MAX_BODY_BYTES) return fail(413, "the body is over 1 MB");
+      const text = await readCapped(req, MAX_BODY_BYTES);
+      if (text === undefined) return fail(413, "the body is over 1 MB");
       body = JSON.parse(text) as typeof body;
     } catch {
       return fail(400, "the body must be JSON");
@@ -72,7 +99,16 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
     const id = `chatcmpl-${randomUUID()}`;
     const created = Math.floor(Date.now() / 1000);
     const session = sessionId(body);
-    const turn = runTurn(server.app, { db: await server.db(), gateway: server.gateway(), ...(session ? { taskId: session } : {}), transcript });
+    const db = await server.db();
+    // A session made by POST /api/sessions keeps its visitor's workspace. Any other is a new session in the shared
+    // voice workspace, under its daily task cap (D-120, D-121).
+    const known = session ? (await db.execute(sql`select 1 from bones.tasks where id = ${session} and app_id = ${server.app.id}`)).length > 0 : false;
+    if (!known) {
+      const cap = server.app.product.limits.max_tasks_per_workspace_per_day ?? DEFAULT_TASKS_PER_DAY;
+      const slot = await claimDailyTaskSlot(db, { appId: server.app.id, workspaceId: VOICE_WORKSPACE, cap });
+      if (!slot.ok) return Response.json({ error: { message: `the voice workspace has reached its cap of ${cap} sessions a day`, type: "rate_limit_error" } }, { status: 429 });
+    }
+    const turn = runTurn(server.app, { db, gateway: server.gateway(), workspaceId: VOICE_WORKSPACE, ...(session ? { taskId: session } : {}), transcript });
     const failed = (err: unknown) => (opts.log ?? console.warn)(`[ossuary] ${server.app.id}: voice turn failed (${err instanceof Error ? err.name : "Error"})`);
 
     if (body.stream !== true) {

@@ -17,11 +17,21 @@ export interface DbHandle {
   migrate(): Promise<void>;
   /** Run a query and return its rows. */
   execute(query: SQL): Promise<Record<string, unknown>[]>;
+  /** Run `fn` in one transaction: every query it makes through `tx` commits together, or none does. */
+  transaction<T>(fn: (tx: Pick<DbHandle, "execute">) => Promise<T>): Promise<T>;
   close(): Promise<void>;
 }
 
+type Rows = { rows: unknown[] };
+const rowsOf = (r: Rows) => r.rows as Record<string, unknown>[];
+
 // A path join, not new URL(<literal>, import.meta.url), which Next.js bundlers would treat as an asset.
 const MIGRATIONS_FOLDER = path.join(path.dirname(fileURLToPath(import.meta.url)), "migrations");
+
+const errorClass = (err: unknown) => {
+  const code = (err as { code?: unknown } | null)?.code;
+  return `${err instanceof Error ? err.name : "Error"}${typeof code === "string" && /^[A-Z0-9_]{1,16}$/i.test(code) ? ` ${code}` : ""}`;
+};
 
 export const ACCEPTED_URLS = "pglite://memory, pglite://<folder> or postgres://";
 
@@ -42,7 +52,8 @@ export async function createDb(url: string): Promise<DbHandle> {
       db,
       driver: "pglite",
       migrate: () => migrate(db, { migrationsFolder: MIGRATIONS_FOLDER }),
-      execute: async (query) => (await db.execute(query)).rows as Record<string, unknown>[],
+      execute: async (query) => rowsOf(await db.execute(query)),
+      transaction: (fn) => db.transaction((tx) => fn({ execute: async (query) => rowsOf(await tx.execute(query)) })),
       close: () => client.close(),
     };
   }
@@ -54,12 +65,17 @@ export async function createDb(url: string): Promise<DbHandle> {
       import("drizzle-orm/node-postgres/migrator"),
     ]);
     const pool = new pg.default.Pool({ connectionString: url, max: 4 });
+    // An idle client that fails (a database restart, a dropped connection) is emitted here; with no
+    // listener it would be an uncaught exception that ends the process. The pool drops that client and
+    // opens a new one on the next query. Only the class is logged: the message can name the host.
+    pool.on("error", (err) => console.warn(`[ossuary] db: an idle connection failed (${errorClass(err)}); the pool will reconnect`));
     const db = drizzle(pool, { schema });
     return {
       db,
       driver: "postgres",
       migrate: () => migrate(db, { migrationsFolder: MIGRATIONS_FOLDER }),
-      execute: async (query) => (await db.execute(query)).rows as Record<string, unknown>[],
+      execute: async (query) => rowsOf(await db.execute(query)),
+      transaction: (fn) => db.transaction((tx) => fn({ execute: async (query) => rowsOf(await tx.execute(query)) })),
       close: () => pool.end(),
     };
   }

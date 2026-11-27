@@ -47,6 +47,15 @@ export function toProviderError(vendor: string, err: unknown, nowMs: number = Da
   return new ProviderError("server", `${vendor} request failed (${name})`);
 }
 
+/**
+ * An error an SDK raised itself before sending anything (a local check, such as Anthropic's guard on
+ * large non-streamed requests). It is a client error: another attempt would fail the same way, and it
+ * isn't an outage, so it never sends the call to the fallback.
+ */
+export function sdkRefused(vendor: string): ProviderError {
+  return new ProviderError("client", `${vendor} SDK refused the request before sending it`);
+}
+
 /** A tool call's JSON arguments; unparseable text is kept for the tool's validation to reject (D-107). */
 export function parseToolInput(json: string | undefined): unknown {
   if (!json) return {};

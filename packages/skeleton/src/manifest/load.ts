@@ -6,7 +6,7 @@ import { parseDocument } from "yaml";
 import type { ZodType } from "zod";
 import { ManifestError, type ManifestIssue } from "../errors.ts";
 import { deepFreeze } from "../freeze.ts";
-import { allowedTier } from "../gateway/plan.ts";
+import { allowedTier, BUILTIN_GUARD_ENTRY, GUARD_STEP } from "../gateway/plan.ts";
 import { resolvePolicy, type Policy } from "./policy.ts";
 import {
   ModelsSchema,
@@ -102,10 +102,12 @@ export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<Lo
   const routingLabel = path.basename(dir) + "/" + path.relative(dir, routingFile);
   const routing = validate(RoutingSchema, readYaml(routingFile, routingLabel), routingLabel);
 
+  // A path the caller gives can be anything, so the ignore comment stops Next.js tracing the whole project for it.
+  const modelsFile = opts.modelsFile ? path.resolve(/* turbopackIgnore: true */ opts.modelsFile) : undefined;
   const models =
     opts.models !== undefined
       ? parseModels(opts.models, "models (given to defineApp)")
-      : parseModels(readYaml(opts.modelsFile ? path.resolve(opts.modelsFile) : findModelsFile(dir), "models.yaml"));
+      : parseModels(readYaml(modelsFile ?? findModelsFile(dir), "models.yaml"));
 
   const policy = resolvePolicy(product.code, product.release);
 
@@ -127,6 +129,16 @@ export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<Lo
         allowedTier(models, step.tier, product.models);
       } catch (err) {
         issues.push({ path: `routing.steps.${name}.tier`, message: err instanceof Error ? err.message : String(err) });
+      }
+    }
+    // Any step may call the built-in guard entry (D-115), so its tier must be allowed too, unless
+    // routing.yaml gives `guard` an entry of its own (checked above).
+    if (!Object.hasOwn(routing.steps, GUARD_STEP)) {
+      try {
+        allowedTier(models, BUILTIN_GUARD_ENTRY.tier, product.models);
+      } catch (err) {
+        const why = err instanceof Error ? err.message : String(err);
+        issues.push({ path: `routing.steps.${GUARD_STEP}`, message: `the built-in guard entry runs on the ${BUILTIN_GUARD_ENTRY.tier} tier: ${why}. Add a \`${GUARD_STEP}\` entry on an allowed tier to routing.yaml` });
       }
     }
     if (issues.length > 0) throw new ManifestError(`${path.basename(dir)}/product.yaml`, issues);
