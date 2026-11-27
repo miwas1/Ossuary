@@ -37,7 +37,7 @@ For a local database, install PostgreSQL in WSL once (see `docs/decisions.md`, "
 
 | App | What it does | Live URL |
 | --- | --- | --- |
-| Exhume | Receipts, invoices and POS slips to ledger entries | Coming in Phase 4 |
+| Exhume | Supplier quotes to one landed-cost comparison in naira, with a citation on every figure | Not deployed yet |
 | Séance | Voice mock interviews with a spectral interviewer | Coming in Phase 5 |
 
 ## How this repo was built

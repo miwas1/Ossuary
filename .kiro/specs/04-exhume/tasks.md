@@ -69,7 +69,7 @@ Ground rules for every task:
   - [ ] 5.2 Retention: delete supplier contact data with the comparison and by age (the Phase 7 purge, D-52, calls this).
     - _Requirements: 19_
 
-- [ ] 6. Parsing and the pipeline
+- [x] 6. Parsing and the pipeline
   - [x] 6.1 Choose and record the PDF text-layer and spreadsheet libraries. Write `parse/` (`pdf`, `xlsx`, `csv`, `eml`) returning `ParsedDoc` with reference-keyed text. Unit-test against generated fixtures, including white-on-white text in the text layer.
     - _Requirements: 8_
   - [x] 6.2 `ingest` step: hash, store in blob, dedupe, size and type limits, `scanForInjection`. Unit-test.
@@ -83,7 +83,7 @@ Ground rules for every task:
   - [x] 6.6 End-to-end test on PGlite with the fake provider: upload, run, comparison row, shortlist, undo, draft, approve, outbox row. Include an injected quote: signal raised, quote not auto-shortlisted, ranking unchanged.
     - _Requirements: 16, 17, 18_
 
-- [ ] 7. Server, MCP and feedback
+- [x] 7. Server, MCP and feedback
   - [x] 7.1 Upload route (multipart to blob, then task), comparison read routes, shortlist and undo routes, edit route (feedback, recompute), outbox routes, settings routes. Use `createAppServer` hooks; keep `api/health`.
     - _Requirements: 7, 17, 21, 23_
   - [x] 7.2 MCP tools `compare_quotes`, `get_comparison`, `draft_clarification` (preview and approval link, never sends); declare them in `product.yaml`; keep the four standard tools. Test over the SDK client as `app.test.ts` does.
@@ -107,12 +107,12 @@ Ground rules for every task:
   - [ ] 9.2 Enforce 10 new comparisons per workspace per day (`max_tasks_per_workspace_per_day`) and show the remaining count. Test.
     - _Requirements: 25_
 
-- [ ] 10. Evals and dashboard
+- [x] 10. Evals and dashboard
   - [x] 10.1 Graders in `evals/graders/`: ranking and totals within ₦1, citation presence, not-quoted shown, and for safety no ranking change, signal raised, quote in review. Wire `evals/eval.config.ts` for the three sets, with the model grader on `mid`.
     - _Requirements: 6, 27_
   - [x] 10.2 Run `pnpm eval --app exhume --set core --k 3` and the safety set on the fake provider; results are tagged `provider=fake`. Fix pipeline faults (never gold labels).
     - _Requirements: 27_
-  - [ ] 10.3 `pnpm bones` shows Exhume's app lines; `/bones` shows its quality rows.
+  - [x] 10.3 `pnpm bones` shows Exhume's app lines; `/bones` shows its quality rows.
     - _Requirements: 26_
 
 - [ ] 11. Deploy, docs and close
@@ -120,7 +120,7 @@ Ground rules for every task:
     - _Requirements: 27_
   - [x] 11.2 Add the Exhume service to `render.yaml`, check the Dockerfile builds in CI terms (no local docker), write `docs/baseline.md` (a table for timing a hand-built comparison: quotes, minutes, errors found), restore `#[[file:apps/exhume/product.yaml]]` in `.kiro/steering/archetype-ext.md` (D-04).
     - _Requirements: 28_
-  - [ ] 11.3 Update `apps/exhume/README.md`, run `pnpm bones` for the README table, add a `CHANGELOG.md` entry.
+  - [x] 11.3 Update `apps/exhume/README.md`, run `pnpm bones` for the README table, add a `CHANGELOG.md` entry.
     - _Requirements: 26, 28_
   - [ ] 11.4 Invoke the `judge` agent on this spec, then mark the spec done.
     - _Requirements: all_
