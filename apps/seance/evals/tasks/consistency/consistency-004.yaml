@@ -1,0 +1,12 @@
+id: consistency-004
+description: "Consistency: a fixed set of 3 answers on WAEC-BIOL-01 always scores 2 correct"
+tags: ["consistency"]
+input: {"grade": {"answers": [{"topic": "WAEC-BIOL-01", "index": 0, "answer": "{right}"}, {"topic": "WAEC-BIOL-01", "index": 1, "answer": "{right}"}, {"topic": "WAEC-BIOL-01", "index": 2, "answer": "hmm, not sure"}]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.scorecard.answered", "value": 3}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 2}
+  - {"grader": "exact", "path": "output.scorecard.unmarked", "value": 1}
+  - {"grader": "exact", "path": "output.results.0.result", "value": "correct"}
+  - {"grader": "exact", "path": "output.results.1.result", "value": "correct"}
+  - {"grader": "exact", "path": "output.results.2.result", "value": "not_marked"}

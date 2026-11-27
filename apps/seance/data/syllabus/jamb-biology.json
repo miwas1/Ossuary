@@ -1,0 +1,17 @@
+{
+  "exam": "jamb",
+  "subject": "biology",
+  "syllabusVersion": "UTME Biology, last known edition",
+  "sourceUrl": "https://www.jamb.gov.ng/",
+  "accessedOn": "2026-11-27",
+  "topics": [
+    { "code": "JAMB-BIOL-01", "name": "Variety of organisms", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-02", "name": "Cell structure and function", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-03", "name": "Nutrition", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-04", "name": "Transport", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-05", "name": "Respiration", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-06", "name": "Reproductive systems", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-07", "name": "Heredity and variations", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-BIOL-08", "name": "Ecology", "sourceUrl": "https://www.jamb.gov.ng/" }
+  ]
+}

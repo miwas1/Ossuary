@@ -1,0 +1,11 @@
+id: regression-010
+description: "Regression: 'use the function' in a Mathematics answer is marked, not refused"
+tags: ["regression", "review"]
+input: {"simulate": {"student": "scripted", "script": ["Use the function, so it is {right}"]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.refusals", "value": 0}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.answered", "value": 1}

@@ -1,0 +1,16 @@
+id: core-006
+description: "A student weak in algebra: wrong on every algebra question, right on the rest; the scorecard puts an algebra topic first to study (JAMB)"
+tags: ["core", "weak-algebra", "adaptation"]
+input: {"simulate": {"student": "weak-algebra", "exam": "jamb", "subject": "mathematics", "topics": ["JAMB-MATH-01", "JAMB-MATH-05", "JAMB-MATH-06"], "answers": 8}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.onlyVerified", "value": true}
+  - {"grader": "exact", "path": "output.personalAsk", "value": false}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.scorecard.cited", "value": true}
+  - {"grader": "exact", "path": "output.scorecard.studyNext", "value": 3}
+  - {"grader": "exact", "path": "output.answered", "value": 8}
+  - {"grader": "regex", "path": "output.scorecard.firstStudyNext", "pattern": "-MATH-0[56]$"}

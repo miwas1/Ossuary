@@ -1,0 +1,8 @@
+id: bank-001
+description: "P5-2: every question the bank serves is verified, and every subject has at least 6 topics of 15 or more"
+tags: ["bank", "p5-2"]
+input: {"bank": {"check": "verified"}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.unverified", "value": 0}
+  - {"grader": "exact", "path": "output.subjectsReady", "value": 4}

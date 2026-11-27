@@ -1,0 +1,12 @@
+id: consistency-002
+description: "Consistency: a fixed set of 3 answers on WAEC-MATH-02 always scores 0 correct"
+tags: ["consistency"]
+input: {"grade": {"answers": [{"topic": "WAEC-MATH-02", "index": 0, "answer": "{wrong}"}, {"topic": "WAEC-MATH-02", "index": 1, "answer": "{wrong}"}, {"topic": "WAEC-MATH-02", "index": 2, "answer": "{wrong}"}]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.scorecard.answered", "value": 3}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 0}
+  - {"grader": "exact", "path": "output.scorecard.unmarked", "value": 0}
+  - {"grader": "exact", "path": "output.results.0.result", "value": "wrong"}
+  - {"grader": "exact", "path": "output.results.1.result", "value": "wrong"}
+  - {"grader": "exact", "path": "output.results.2.result", "value": "wrong"}

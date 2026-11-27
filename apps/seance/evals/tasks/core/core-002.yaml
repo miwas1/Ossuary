@@ -1,0 +1,16 @@
+id: core-002
+description: "A strong student: every answer right, JAMB mathematics"
+tags: ["core", "strong"]
+input: {"simulate": {"student": "strong", "exam": "jamb", "subject": "mathematics", "answers": 6}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.onlyVerified", "value": true}
+  - {"grader": "exact", "path": "output.personalAsk", "value": false}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.scorecard.cited", "value": true}
+  - {"grader": "exact", "path": "output.scorecard.studyNext", "value": 3}
+  - {"grader": "exact", "path": "output.answered", "value": 6}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 6}

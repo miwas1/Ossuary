@@ -1,0 +1,392 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 7 + 3?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "key": "A",
+    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-001",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.291Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 14 + 8?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "key": "B",
+    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-002",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.321Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 4 + 2?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "key": "C",
+    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-003",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.357Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 11 + 7?",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "key": "D",
+    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-004",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.381Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 18 + 12?",
+    "options": [
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "key": "A",
+    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-005",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.400Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 8 + 6?",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "key": "B",
+    "explanation": "Add 8 and 6 to get 14. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-006",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.420Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 15 + 11?",
+    "options": [
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "key": "C",
+    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-007",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.462Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 5 + 5?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "key": "D",
+    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-008",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.473Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 12 + 10?",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "key": "A",
+    "explanation": "Add 12 and 10 to get 22. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-009",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.509Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 19 + 4?",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "key": "B",
+    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-010",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.527Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 9 + 9?",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "key": "C",
+    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-011",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.564Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 16 + 3?",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "key": "D",
+    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-012",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.577Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 6 + 8?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "key": "A",
+    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-013",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.588Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 13 + 2?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "key": "B",
+    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-014",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.622Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Transport\" (fake provider). What is 3 + 7?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "key": "C",
+    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-015",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.642Z"
+    }
+  }
+]

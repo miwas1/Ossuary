@@ -1,0 +1,367 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 7 + 3?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "key": "A",
+    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-001",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.196Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 14 + 8?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "key": "B",
+    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-002",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.215Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 4 × 2?",
+    "key": "8",
+    "calc": "4*2",
+    "explanation": "Multiply 4 by 2 to get 8. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-003",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.225Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 11 + 7?",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "key": "D",
+    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-004",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.230Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 18 + 12?",
+    "options": [
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "key": "A",
+    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-005",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.248Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 8 × 6?",
+    "key": "48",
+    "calc": "8*6",
+    "explanation": "Multiply 8 by 6 to get 48. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-006",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.265Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 15 + 11?",
+    "options": [
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "key": "C",
+    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-007",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.277Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 5 + 5?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "key": "D",
+    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-008",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.300Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 12 × 10?",
+    "key": "120",
+    "calc": "12*10",
+    "explanation": "Multiply 12 by 10 to get 120. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-009",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.313Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 19 + 4?",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "key": "B",
+    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-010",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.323Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 9 + 9?",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "key": "C",
+    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-011",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.331Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 16 × 3?",
+    "key": "48",
+    "calc": "16*3",
+    "explanation": "Multiply 16 by 3 to get 48. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-012",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.346Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 6 + 8?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "key": "A",
+    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-013",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.364Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 13 + 2?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "key": "B",
+    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-014",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.375Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Sets\" (fake provider). What is 3 × 7?",
+    "key": "21",
+    "calc": "3*7",
+    "explanation": "Multiply 3 by 7 to get 21. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-015",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.387Z"
+    }
+  }
+]

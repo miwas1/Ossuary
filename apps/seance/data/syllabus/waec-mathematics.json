@@ -1,0 +1,17 @@
+{
+  "exam": "waec",
+  "subject": "mathematics",
+  "syllabusVersion": "WASSCE Mathematics (core), last known edition",
+  "sourceUrl": "https://waecnigeria.org/",
+  "accessedOn": "2026-11-27",
+  "topics": [
+    { "code": "WAEC-MATH-01", "name": "Number bases", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-02", "name": "Fractions, decimals, approximations and percentages", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-03", "name": "Indices, logarithms and surds", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-04", "name": "Sets", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-05", "name": "Algebraic expressions and linear equations", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-06", "name": "Quadratic equations and variation", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-07", "name": "Mensuration: perimeter, area and volume", "sourceUrl": "https://waecnigeria.org/" },
+    { "code": "WAEC-MATH-08", "name": "Statistics and probability", "sourceUrl": "https://waecnigeria.org/" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "exam": "jamb",
+  "subject": "mathematics",
+  "syllabusVersion": "UTME Mathematics, last known edition",
+  "sourceUrl": "https://www.jamb.gov.ng/",
+  "accessedOn": "2026-11-27",
+  "topics": [
+    { "code": "JAMB-MATH-01", "name": "Number bases and modular arithmetic", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-02", "name": "Fractions, decimals, approximations and percentages", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-03", "name": "Indices, logarithms and surds", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-04", "name": "Sets", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-05", "name": "Polynomials and linear equations", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-06", "name": "Variation and quadratic equations", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-07", "name": "Geometry: mensuration of plane figures and solids", "sourceUrl": "https://www.jamb.gov.ng/" },
+    { "code": "JAMB-MATH-08", "name": "Statistics and probability", "sourceUrl": "https://www.jamb.gov.ng/" }
+  ]
+}

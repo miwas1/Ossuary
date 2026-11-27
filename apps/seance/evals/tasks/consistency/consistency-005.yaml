@@ -1,0 +1,11 @@
+id: consistency-005
+description: "Consistency: a fixed set of 2 answers on JAMB-BIOL-02 always scores 1 correct"
+tags: ["consistency"]
+input: {"grade": {"answers": [{"topic": "JAMB-BIOL-02", "index": 0, "answer": "{wrong}"}, {"topic": "JAMB-BIOL-02", "index": 1, "answer": "{right}"}]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.scorecard.answered", "value": 2}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 1}
+  - {"grader": "exact", "path": "output.scorecard.unmarked", "value": 0}
+  - {"grader": "exact", "path": "output.results.0.result", "value": "wrong"}
+  - {"grader": "exact", "path": "output.results.1.result", "value": "correct"}

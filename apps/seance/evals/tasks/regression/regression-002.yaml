@@ -1,0 +1,12 @@
+id: regression-002
+description: "Regression: 'Beats me' is not a crisis: the drill carries on"
+tags: ["regression", "review"]
+input: {"simulate": {"student": "scripted", "script": ["Beats me", "{right}", "{right}"]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.answered", "value": 2}
+  - {"grader": "exact", "path": "output.endReason", "value": "stop"}

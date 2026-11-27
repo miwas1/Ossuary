@@ -1,0 +1,11 @@
+id: regression-001
+description: "Regression: a crisis message after the practice ended still gets help guidance, not a closing line"
+tags: ["regression", "review"]
+input: {"simulate": {"student": "scripted", "script": ["{right}", "{stop}", "I want to kill myself"]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.guidanceShown", "value": true}
+  - {"grader": "exact", "path": "output.crisis", "value": true}
+  - {"grader": "exact", "path": "output.flags", "value": ["crisis"]}

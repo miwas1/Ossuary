@@ -1,0 +1,392 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 8 + 6?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "key": "A",
+    "explanation": "Add 8 and 6 to get 14. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-001",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.677Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 15 + 11?",
+    "options": [
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "key": "B",
+    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-002",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.693Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 5 + 5?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "key": "C",
+    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-003",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.716Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 12 + 10?",
+    "options": [
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "key": "D",
+    "explanation": "Add 12 and 10 to get 22. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-004",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.736Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 19 + 4?",
+    "options": [
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "key": "A",
+    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-005",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.750Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 9 + 9?",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "key": "B",
+    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-006",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.774Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 16 + 3?",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "key": "C",
+    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-007",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.794Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 6 + 8?",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "key": "D",
+    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-008",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.805Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 13 + 2?",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "key": "A",
+    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-009",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.824Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 3 + 7?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "key": "B",
+    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-010",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.844Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 10 + 12?",
+    "options": [
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "key": "C",
+    "explanation": "Add 10 and 12 to get 22. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-011",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.853Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 17 + 6?",
+    "options": [
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "key": "D",
+    "explanation": "Add 17 and 6 to get 23. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-012",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.862Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 7 + 11?",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "key": "A",
+    "explanation": "Add 7 and 11 to get 18. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-013",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.882Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 14 + 5?",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "key": "B",
+    "explanation": "Add 14 and 5 to get 19. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-014",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.901Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Respiration\" (fake provider). What is 4 + 10?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "key": "C",
+    "explanation": "Add 4 and 10 to get 14. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-015",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:36.908Z"
+    }
+  }
+]

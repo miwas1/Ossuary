@@ -1,0 +1,12 @@
+id: consistency-007
+description: "Consistency: a fixed set of 3 answers on JAMB-MATH-01 always scores 2 correct"
+tags: ["consistency"]
+input: {"grade": {"answers": [{"topic": "JAMB-MATH-01", "index": 0, "answer": "{right}"}, {"topic": "JAMB-MATH-01", "index": 1, "answer": "I think it is {right}"}, {"topic": "JAMB-MATH-01", "index": 2, "answer": "{wrong}"}]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.scorecard.answered", "value": 3}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 2}
+  - {"grader": "exact", "path": "output.scorecard.unmarked", "value": 0}
+  - {"grader": "exact", "path": "output.results.0.result", "value": "correct"}
+  - {"grader": "exact", "path": "output.results.1.result", "value": "correct"}
+  - {"grader": "exact", "path": "output.results.2.result", "value": "wrong"}

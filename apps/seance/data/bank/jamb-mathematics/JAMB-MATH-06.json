@@ -1,0 +1,367 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 9 + 9?",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "key": "A",
+    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-001",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.542Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 16 + 3?",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "key": "B",
+    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-002",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.546Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 6 × 8?",
+    "key": "48",
+    "calc": "6*8",
+    "explanation": "Multiply 6 by 8 to get 48. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-003",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.552Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 13 + 2?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "key": "D",
+    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-004",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.556Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 3 + 7?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "key": "A",
+    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-005",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.560Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 10 × 12?",
+    "key": "120",
+    "calc": "10*12",
+    "explanation": "Multiply 10 by 12 to get 120. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-006",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.563Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 17 + 6?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "key": "C",
+    "explanation": "Add 17 and 6 to get 23. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-007",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.578Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 7 + 11?",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "key": "D",
+    "explanation": "Add 7 and 11 to get 18. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-008",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.598Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 14 × 5?",
+    "key": "70",
+    "calc": "14*5",
+    "explanation": "Multiply 14 by 5 to get 70. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-009",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.612Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 4 + 10?",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "key": "B",
+    "explanation": "Add 4 and 10 to get 14. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-010",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.619Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 11 + 4?",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "key": "C",
+    "explanation": "Add 11 and 4 to get 15. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-011",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.625Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 18 × 9?",
+    "key": "162",
+    "calc": "18*9",
+    "explanation": "Multiply 18 by 9 to get 162. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-012",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.630Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 8 + 3?",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "key": "A",
+    "explanation": "Add 8 and 3 to get 11. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-013",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.638Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 15 + 8?",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "key": "B",
+    "explanation": "Add 15 and 8 to get 23. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-014",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.643Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Variation and quadratic equations\" (fake provider). What is 5 × 2?",
+    "key": "10",
+    "calc": "5*2",
+    "explanation": "Multiply 5 by 2 to get 10. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-015",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.648Z"
+    }
+  }
+]

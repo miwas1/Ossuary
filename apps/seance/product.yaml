@@ -11,8 +11,8 @@ pricing: { model: per_unit, unit: session, currency: USD }
 routing: ./routing.yaml
 evals: { dir: ./evals, core_set: core }
 # Per turn (the step and time limits restart each turn); tokens and spend add up across the session (D-135).
-# Starting values: tune after the first live run. 3 sessions per workspace per day is the demo cap; check in
-# spec 05, group 9 that max_tasks_per_workspace_per_day counts sessions and only sessions.
+# Starting values: tune after the first live run. 3 sessions per workspace per day is the demo cap, claimed
+# atomically when a practice starts, on the same counter as the skeleton's POST /api/sessions (D-156, D-168).
 limits:
   max_steps: 12
   max_tokens: 300000
@@ -24,13 +24,13 @@ limits:
 # (raising is always allowed, D-44) after the first real-model baseline run. Do not lower it.
 release: { threshold: 0.5 }
 # Claude only (docs/seance.md, D-140). Vendors and tiers, never model IDs: those stay in models.yaml (MODEL-07).
-# Tier small is Haiku 5.5 and tier mid is Sonnet 5.5; each falls back to the other. The OpenAI adapter stays in
+# Tier small is Haiku and tier mid is Sonnet; each falls back to the other. The OpenAI adapter stays in
 # the skeleton for other apps and never serves a Séance call.
 models:
   vendors: [anthropic]
   tiers: [small, mid]
   fallback: other-allowed-tier
-# The app tools (list_subjects, get_topics, practice_quiz, get_scorecard) are added here with their
-# implementations in spec 05, group 8 (the loader rejects a declared tool with no implementation).
-interfaces: { mcp: { path: /api/mcp, tools: [] }, skills: [seance-style] }
+# The app tools (spec 05, group 8): the syllabus, verified practice questions with no answers, and the caller's own
+# scorecards. `run` grades a finished set of answers (D-167). None of them sends a scorecard to anyone else (R2).
+interfaces: { mcp: { path: /api/mcp, tools: [list_subjects, get_topics, practice_quiz, get_scorecard] }, skills: [seance-style] }
 costume: seance

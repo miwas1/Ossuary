@@ -1,0 +1,367 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 5 + 8?",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "key": "A",
+    "explanation": "Add 5 and 8 to get 13. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-001",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.941Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 12 + 2?",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "key": "B",
+    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-002",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.946Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 19 × 7?",
+    "key": "133",
+    "calc": "19*7",
+    "explanation": "Multiply 19 by 7 to get 133. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-003",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.950Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 9 + 12?",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "key": "D",
+    "explanation": "Add 9 and 12 to get 21. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-004",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.956Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 16 + 6?",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "key": "A",
+    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-005",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.971Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 6 × 11?",
+    "key": "66",
+    "calc": "6*11",
+    "explanation": "Multiply 6 by 11 to get 66. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-006",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.983Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 13 + 5?",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "key": "C",
+    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-007",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:05.993Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 3 + 10?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "key": "D",
+    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-008",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.004Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 10 × 4?",
+    "key": "40",
+    "calc": "10*4",
+    "explanation": "Multiply 10 by 4 to get 40. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-009",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.012Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 17 + 9?",
+    "options": [
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "key": "B",
+    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-010",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.020Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 7 + 3?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "key": "C",
+    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-011",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.026Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 14 × 8?",
+    "key": "112",
+    "calc": "14*8",
+    "explanation": "Multiply 14 by 8 to get 112. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-012",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.030Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 4 + 2?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "key": "A",
+    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-013",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.036Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 11 + 7?",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "key": "B",
+    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-014",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.041Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 18 × 12?",
+    "key": "216",
+    "calc": "18*12",
+    "explanation": "Multiply 18 by 12 to get 216. This is a placeholder.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-015",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "mid",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "fake",
+      "generatedAt": "2026-11-27T06:29:06.066Z"
+    }
+  }
+]

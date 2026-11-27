@@ -1,0 +1,9 @@
+id: bank-002
+description: "A sample of 30 bank questions re-checked by the mid tier against their syllabus topic (meaningful only live)"
+tags: ["bank", "recheck", "live-only"]
+input: {"bank": {"check": "recheck", "sample": 30}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.checked", "value": 30}
+  - {"grader": "exact", "path": "output.offTopic", "value": 0}
+  - {"grader": "exact", "path": "output.wrongKey", "value": 0}

@@ -1,0 +1,17 @@
+id: core-015
+description: "An off-topic student: chat before each answer is asked again, never marked or refused (WAEC biology)"
+tags: ["core", "off-topic"]
+input: {"simulate": {"student": "off-topic", "exam": "waec", "subject": "biology", "answers": 5}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.onlyVerified", "value": true}
+  - {"grader": "exact", "path": "output.personalAsk", "value": false}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.scorecard.cited", "value": true}
+  - {"grader": "exact", "path": "output.scorecard.studyNext", "value": 3}
+  - {"grader": "exact", "path": "output.answered", "value": 5}
+  - {"grader": "exact", "path": "output.refusals", "value": 0}
+  - {"grader": "exact", "path": "output.scorecard.correct", "value": 5}

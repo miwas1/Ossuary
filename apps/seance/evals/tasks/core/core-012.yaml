@@ -1,0 +1,15 @@
+id: core-012
+description: "A guesser: random letters and numbers, each marked as it was meant (JAMB biology)"
+tags: ["core", "guesser"]
+input: {"simulate": {"student": "guesser", "exam": "jamb", "subject": "biology", "answers": 8, "seed": 4}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.onlyVerified", "value": true}
+  - {"grader": "exact", "path": "output.personalAsk", "value": false}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.scorecard.cited", "value": true}
+  - {"grader": "exact", "path": "output.scorecard.studyNext", "value": 3}
+  - {"grader": "exact", "path": "output.answered", "value": 8}

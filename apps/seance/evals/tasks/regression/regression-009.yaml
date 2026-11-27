@@ -1,0 +1,11 @@
+id: regression-009
+description: "Regression: a question the student spoke over is asked again and the interrupting answer is not marked"
+tags: ["regression", "review"]
+input: {"simulate": {"student": "scripted", "script": ["{right}", "{interrupt:{right}}", "{right}"]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.reasks", "value": 1}
+  - {"grader": "exact", "path": "output.answered", "value": 2}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
