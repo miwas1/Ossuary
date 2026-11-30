@@ -1,8 +1,8 @@
 // The syllabus topic lists (names, codes and source URLs only). I/O: reads data/syllabus/*.json.
-import fs from "node:fs";
 import path from "node:path";
 import { dataDir } from "./paths.ts";
 import { SyllabusSchema, type Exam, type Subject, type Syllabus, type Topic } from "./schemas.ts";
+import { files } from "@ossuary/skeleton";
 
 export class SyllabusError extends Error {
   constructor(message: string) {
@@ -13,13 +13,13 @@ export class SyllabusError extends Error {
 
 export function loadSyllabi(dir: string = dataDir()): Syllabus[] {
   const folder = path.join(dir, "syllabus");
-  if (!fs.existsSync(folder)) throw new SyllabusError(`no syllabus folder at ${folder}`);
-  return fs
+  if (!files.existsSync(folder)) throw new SyllabusError(`no syllabus folder at ${folder}`);
+  return files
     .readdirSync(folder)
     .filter((f) => f.endsWith(".json"))
     .sort()
     .map((f) => {
-      const parsed = SyllabusSchema.safeParse(JSON.parse(fs.readFileSync(path.join(folder, f), "utf8")));
+      const parsed = SyllabusSchema.safeParse(JSON.parse(files.readFileSync(path.join(folder, f), "utf8")));
       if (!parsed.success) throw new SyllabusError(`${f}: ${parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
       const s = parsed.data;
       if (f !== `${s.exam}-${s.subject}.json`) throw new SyllabusError(`${f} should be named ${s.exam}-${s.subject}.json`);

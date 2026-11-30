@@ -12,7 +12,10 @@
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",
     "test": "vitest run",
-    "quotes": "tsx scripts/make-quotes.ts"
+    "quotes": "tsx scripts/make-quotes.ts",
+    "cf:build": "tsx ../../packages/skeleton/src/cli.ts bundle-files --app . && OSSUARY_TARGET=workers opennextjs-cloudflare build",
+    "cf:preview": "pnpm cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "pnpm cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@ossuary/skeleton": "workspace:*",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
+    "@opennextjs/cloudflare": "1.20.17",
     "@types/node": "catalog:",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -33,6 +37,7 @@
     "fast-check": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "wrangler": "4.161.0"
   }
 }

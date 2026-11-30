@@ -1,0 +1,27 @@
+// Séance on Cloudflare Workers (D-173), built by OpenNext: `pnpm --filter seance cf:deploy`.
+// Before the first deploy (docs/deploy-cloudflare.md): create the Hyperdrive config and put its id below, and set
+// the secrets ANTHROPIC_API_KEY, WORKSPACE_SECRET, ELEVENLABS_API_KEY, ELEVENLABS_AGENT_ID and VOICE_LLM_SECRET.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ossuary-seance",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat gives node:crypto, node:async_hooks, process.env from vars and secrets, and pg's sockets.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ossuary-seance" }],
+  // DATABASE_URL comes from this binding. Locally, wrangler dev reads
+  // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }],
+  // Every 2 minutes the scheduled handler drains queued jobs (planner runs a request couldn't finish).
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "limits": { "cpu_ms": 60000 },
+  "observability": { "enabled": true },
+  // The same choices render.yaml makes, except live: the verified bank is generated (D-172), so Séance serves
+  // real questions on Claude, capped at DAILY_SPEND_CAP_USD a day.
+  "vars": {
+    "OSSUARY_PROVIDER": "live",
+    "DAILY_SPEND_CAP_USD": "5",
+    "DEMO_MODE": "true"
+  }
+}

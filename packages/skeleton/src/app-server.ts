@@ -1,7 +1,9 @@
 // createAppServer: everything an app's Next.js routes need, so each route is one line (Requirement 21).
 // One database per process (DATABASE_URL, or in-memory PGlite), migrated once; the gateway in the
 // provider mode (D-88); the MCP, health and dashboard handlers; and the web runtime with its worker
-// (D-116, D-119): `handle` serves the task and approval routes, and the worker runs their jobs.
+// (D-116, D-119): `handle` serves the task and approval routes, and the worker runs their jobs. On a
+// Cloudflare Worker there is no process to keep a worker loop in, so jobs run in drains: one kept alive by
+// the request's waitUntil, and one from the cron trigger through `jobs` (D-173).
 import { sql } from "drizzle-orm";
 import type { ZodType } from "zod";
 import { createDb, type DbHandle } from "./db/client.ts";
@@ -15,7 +17,8 @@ import { runPlan } from "./harness/realtime.ts";
 import type { Pattern } from "./harness/types.ts";
 import { loadProduct } from "./manifest/load.ts";
 import { createMcpHandler, type McpAppTool } from "./mcp/handler.ts";
-import { createWorker, type JobHandler, type Worker } from "./runtime/jobs.ts";
+import { createWorker, onEnqueued, type JobHandler, type Worker } from "./runtime/jobs.ts";
+import { background, onWorkers, platform } from "./runtime/platform.ts";
 import { createWebRuntime } from "./runtime/web.ts";
 import { dashboardData, type DashboardData } from "./trace/dashboard.ts";
 
@@ -49,6 +52,13 @@ export interface AppServer {
   unavailable(): string | undefined;
   /** The worker that runs this app's jobs; started by the first `handle` call. */
   worker(): Worker;
+  /**
+   * Make sure queued jobs run: start the worker loop on a long-lived server; on a Worker, drain fresh jobs
+   * under the request's waitUntil (a retry waits for the cron run, which has longer). Call after enqueueing.
+   */
+  kick(): void;
+  /** The jobs route (POST /api/jobs): drains due jobs for a Worker's cron trigger, and answers 404 to anything else. */
+  jobs(req: Request): Promise<Response>;
   /** Stop the worker and wait for the job in hand. */
   close(): Promise<void>;
   health(): Promise<Response>;
@@ -60,6 +70,13 @@ export interface AppServer {
 const CACHE = Symbol.for("ossuary.appServer.db");
 const WORKERS = Symbol.for("ossuary.appServer.workers");
 type Cache = Map<string, Promise<DbHandle>>;
+
+/** How long a request-time drain claims jobs: inside the roughly 30 seconds a Worker's waitUntil allows. */
+export const REQUEST_DRAIN_MS = 25_000;
+/** How long a request-time drain keeps looking after the queue empties, for a job its request is about to commit. */
+export const REQUEST_DRAIN_IDLE_MS = 3_000;
+/** How long a cron drain claims jobs: inside a scheduled run's 15 minutes, leaving room for the job in hand. */
+export const CRON_DRAIN_MS = 10 * 60_000;
 
 /** The key that makes each vendor's adapter live. */
 const VENDOR_KEYS: Readonly<Record<string, string>> = { anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
@@ -98,12 +115,15 @@ export function createAppServer(o: AppServerOptions): AppServer {
       return app.models;
     }
   };
-  const url = env.DATABASE_URL || "pglite://memory";
+// Read when the database is first opened, not when the module loads: a Worker's entry sets DATABASE_URL
+  // from its Hyperdrive binding before the first request reaches the app (D-173).
+  const dbUrl = () => env.DATABASE_URL || "pglite://memory";
   const g = globalThis as unknown as Record<symbol, Cache | undefined>;
   const cache = (g[CACHE] ??= new Map());
   let gateway: Gateway | undefined;
 
   const db = async () => {
+    const url = dbUrl();
     let p = cache.get(`${app.id}|${url}`);
     if (!p) {
       p = createDb(url).then(async (h) => {
@@ -142,12 +162,32 @@ export function createAppServer(o: AppServerOptions): AppServer {
   const workers = ((globalThis as unknown as Record<symbol, Map<string, Worker> | undefined>)[WORKERS] ??= new Map());
   let started: Promise<void> | undefined;
   const startWorker = () =>
-    (started ??= (async () => {
-      const key = `${app.id}|${url}`;
-      await workers.get(key)?.stop();
-      workers.set(key, worker);
-      worker.start();
-    })());
+    // A Worker has no process to keep a polling loop in; its jobs run in drains (`kick`, `jobs`).
+    onWorkers()
+      ? Promise.resolve()
+      : (started ??= (async () => {
+          const key = `${app.id}|${dbUrl()}`;
+          await workers.get(key)?.stop();
+          workers.set(key, worker);
+          worker.start();
+        })());
+  // One request-time drain at a time per isolate; one older than its window has been cut off by the platform.
+  let drainingSince = 0;
+  const kick = () => {
+    if (!onWorkers()) {
+      void startWorker();
+      return;
+    }
+    const now = Date.now();
+    if (now - drainingSince < REQUEST_DRAIN_MS) return;
+    drainingSince = now;
+    const run = worker.drain({ maxMs: REQUEST_DRAIN_MS, freshOnly: true, idleMs: REQUEST_DRAIN_IDLE_MS }).finally(() => {
+      drainingSince = 0;
+    });
+    if (!background(run)) run.catch(() => undefined);
+  };
+  // On a Worker, a job queued anywhere in a request (a route, a turn's planner) starts a drain from that request.
+  if (onWorkers() && o.autoStart !== false) onEnqueued(app.id, kick);
   const web = createWebRuntime({ app, db, gateway: getGateway, mode, env, ...(o.input ? { input: o.input } : {}), ...(o.visibleErrors ? { visibleErrors: o.visibleErrors } : {}) });
   // MCP refuses for the same missing settings as the web routes: a run would spend or store the same way.
   const mcp = async (req: Request) => {
@@ -163,11 +203,20 @@ export function createAppServer(o: AppServerOptions): AppServer {
     mcp,
     async handle(req) {
       if (o.autoStart !== false) await startWorker();
-      return web(req);
+      const res = await web(req);
+      if (o.autoStart !== false && onWorkers()) kick();
+      return res;
     },
     workspace: (req) => web.workspace(req),
     unavailable: () => web.unavailable(),
     worker: () => worker,
+    kick,
+    async jobs(req) {
+      // Only the Worker's own scheduled handler sets trigger "cron"; a visitor's request can't (platform.ts).
+      if (req.method !== "POST" || platform()?.trigger !== "cron") return new Response("Not Found", { status: 404 });
+      const ran = await worker.drain({ maxMs: CRON_DRAIN_MS });
+      return Response.json({ ran });
+    },
     async close() {
       await started;
       await worker.stop();

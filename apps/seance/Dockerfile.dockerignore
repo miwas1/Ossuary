@@ -1,0 +1,22 @@
+# The build context for apps/seance/Dockerfile (Docker uses this file instead of the root .dockerignore when it
+# sits beside the Dockerfile). Keeps eval tasks and results out of the image while keeping data/ (syllabus,
+# verified bank and helplines) for runtime (D-171).
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+.git
+.worktrees
+pgdata
+.pglite
+.env
+.env.*
+!.env.example
+**/.blobs*
+
+apps/seance/evals/tasks
+apps/seance/evals/results
+apps/exhume/evals/tasks
+apps/exhume/evals/results
+apps/exhume/fixtures

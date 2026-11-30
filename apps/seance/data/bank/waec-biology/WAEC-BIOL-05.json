@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 8 + 6?",
+    "stem": "Which of the following gases is produced during anaerobic respiration in yeast?",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "Oxygen",
+      "Carbon dioxide",
+      "Nitrogen",
+      "Hydrogen sulphide"
     ],
-    "key": "A",
-    "explanation": "Add 8 and 6 to get 14. This is a placeholder.",
+    "key": "B",
+    "explanation": "Yeast respires anaerobically (fermentation), breaking down glucose into ethanol and carbon dioxide. The carbon dioxide is what makes bread dough rise and gives fermenting drinks their fizz. Oxygen is consumed, not produced, in respiration, and nitrogen and hydrogen sulphide are not products of yeast fermentation.",
     "difficulty": 1,
     "id": "q-waec-biol-05-001",
     "topicCode": "WAEC-BIOL-05",
@@ -17,25 +17,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.516Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:02.919Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 15 + 11?",
+    "stem": "During anaerobic respiration in yeast, glucose is broken down into which two products?",
     "options": [
-      "25",
-      "26",
-      "27",
-      "28"
+      "Carbon dioxide and water",
+      "Lactic acid and energy",
+      "Ethanol and carbon dioxide",
+      "Oxygen and glucose"
     ],
-    "key": "B",
-    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "key": "C",
+    "explanation": "In yeast, anaerobic respiration (alcoholic fermentation) converts glucose into ethanol and carbon dioxide, releasing a small amount of energy. Option A describes aerobic respiration, B describes lactic acid fermentation in muscle cells, and D is not a product of respiration.",
     "difficulty": 2,
     "id": "q-waec-biol-05-002",
     "topicCode": "WAEC-BIOL-05",
@@ -43,25 +43,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.524Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:05.823Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 5 + 5?",
+    "stem": "During anaerobic respiration in yeast, glucose is broken down to produce ethanol and carbon dioxide. Which of the following correctly describes the net yield of ATP per molecule of glucose, and the reason it is lower than in aerobic respiration?",
     "options": [
-      "8",
-      "9",
-      "10",
-      "11"
+      "36 ATP; because oxygen is needed to accept electrons at the end of the electron transport chain",
+      "2 ATP; because only glycolysis occurs and the pyruvate is not fully oxidised to carbon dioxide and water",
+      "4 ATP; because the Krebs cycle is fully active but the electron transport chain is blocked",
+      "18 ATP; because fermentation regenerates NAD+ from NADH in the mitochondrial matrix"
     ],
-    "key": "C",
-    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
+    "key": "B",
+    "explanation": "Anaerobic respiration (fermentation) involves only glycolysis, which yields a net of 2 ATP per glucose. Pyruvate is converted to ethanol and CO2 to regenerate NAD+, so the Krebs cycle and electron transport chain do not operate. Aerobic respiration yields about 36 to 38 ATP because pyruvate is fully oxidised and oxygen accepts electrons at the end of the electron transport chain.",
     "difficulty": 3,
     "id": "q-waec-biol-05-003",
     "topicCode": "WAEC-BIOL-05",
@@ -69,25 +69,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.530Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:09.828Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 12 + 10?",
+    "stem": "Which of the following gases is produced in the greatest amount as a waste product of aerobic respiration in humans?",
     "options": [
-      "19",
-      "20",
-      "21",
-      "22"
+      "Oxygen",
+      "Carbon dioxide",
+      "Nitrogen",
+      "Hydrogen"
     ],
-    "key": "D",
-    "explanation": "Add 12 and 10 to get 22. This is a placeholder.",
+    "key": "B",
+    "explanation": "Aerobic respiration breaks down glucose using oxygen to release energy, water and carbon dioxide. Carbon dioxide is the gaseous waste that is carried in the blood to the lungs and breathed out. Oxygen is consumed, not produced, nitrogen is inert and not made by respiration, and hydrogen is not a respiratory product.",
     "difficulty": 1,
     "id": "q-waec-biol-05-004",
     "topicCode": "WAEC-BIOL-05",
@@ -95,25 +95,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.534Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:13.717Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 19 + 4?",
-    "options": [
-      "23",
-      "24",
-      "25",
-      "26"
+    "kind": "short",
+    "stem": "Explain why the rate of breathing increases during vigorous exercise, referring to the role of carbon dioxide in the blood.",
+    "key": "Muscles respire faster during exercise and produce more CO2; chemoreceptors detect the rise in blood CO2 and the medulla increases breathing rate and depth to remove CO2 and supply more oxygen.",
+    "accepted": [
+      "Higher respiration in muscles produces more CO2, which chemoreceptors detect, causing the brain to speed up breathing to expel CO2 and bring in more oxygen.",
+      "Increased blood CO2 is sensed by chemoreceptors that stimulate the medulla to increase breathing rate and depth."
     ],
-    "key": "A",
-    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "explanation": "Muscle cells carry out aerobic respiration faster during exercise, releasing more CO2 into the blood. Chemoreceptors detect the resulting rise in CO2 (and fall in pH). The medulla oblongata responds by increasing the frequency and depth of breathing, which removes excess CO2 and supplies extra oxygen needed for respiration.",
     "difficulty": 2,
     "id": "q-waec-biol-05-005",
     "topicCode": "WAEC-BIOL-05",
@@ -121,25 +119,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.539Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:21.813Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 9 + 9?",
+    "stem": "During anaerobic respiration in yeast, glucose is converted into ethanol and carbon dioxide. Which of the following correctly identifies the gas released and its test with limewater?",
     "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+      "Oxygen; limewater turns milky",
+      "Carbon dioxide; limewater turns milky",
+      "Carbon dioxide; limewater turns colourless",
+      "Hydrogen; limewater turns brown"
     ],
     "key": "B",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "explanation": "Yeast carries out alcoholic fermentation: glucose gives ethanol and carbon dioxide. Carbon dioxide turns limewater (calcium hydroxide solution) milky because it forms insoluble calcium carbonate. Oxygen is not produced in fermentation, and hydrogen is not a product of this process.",
     "difficulty": 3,
     "id": "q-waec-biol-05-006",
     "topicCode": "WAEC-BIOL-05",
@@ -147,25 +145,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.544Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:27.080Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 16 + 3?",
+    "stem": "Which of the following gases is produced by yeast during anaerobic respiration and causes bread dough to rise?",
     "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+      "Oxygen",
+      "Carbon dioxide",
+      "Nitrogen",
+      "Hydrogen"
     ],
-    "key": "C",
-    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "key": "B",
+    "explanation": "Yeast carries out anaerobic respiration (fermentation), breaking down glucose to ethanol and carbon dioxide. The carbon dioxide gas gets trapped in the dough, making it rise. Oxygen is used up in aerobic respiration, not produced; nitrogen and hydrogen are not products of yeast fermentation.",
     "difficulty": 1,
     "id": "q-waec-biol-05-007",
     "topicCode": "WAEC-BIOL-05",
@@ -173,51 +171,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.547Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:30.453Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 6 + 8?",
+    "stem": "During strenuous exercise, a muscle cell that runs short of oxygen produces lactic acid by anaerobic respiration. Which of the following correctly describes the immediate products of this process from one molecule of glucose?",
     "options": [
-      "11",
-      "12",
-      "13",
-      "14"
+      "Two molecules of ethanol and two molecules of carbon dioxide",
+      "Two molecules of lactic acid and a net gain of two molecules of ATP",
+      "Six molecules of carbon dioxide and thirty-six molecules of ATP",
+      "Two molecules of pyruvate and a net loss of two molecules of ATP"
     ],
-    "key": "D",
-    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-05-008",
-    "topicCode": "WAEC-BIOL-05",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.550Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 13 + 2?",
-    "options": [
-      "15",
-      "16",
-      "17",
-      "18"
-    ],
-    "key": "A",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "In anaerobic respiration in muscle, glycolysis splits one glucose into two pyruvate molecules, which are reduced by NADH to two lactic acid molecules. Glycolysis yields 4 ATP but uses 2, giving a net gain of 2 ATP. Option A describes yeast fermentation, C describes aerobic respiration, and D wrongly states a net loss of ATP and omits lactic acid as the product.",
     "difficulty": 3,
     "id": "q-waec-biol-05-009",
     "topicCode": "WAEC-BIOL-05",
@@ -225,25 +198,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.552Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:37.469Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 3 + 7?",
-    "options": [
-      "9",
-      "10",
-      "11",
-      "12"
+    "kind": "short",
+    "stem": "State two differences between aerobic and anaerobic respiration in living organisms.",
+    "key": "Aerobic respiration needs oxygen and releases a large amount of energy, producing carbon dioxide and water; anaerobic respiration occurs without oxygen, releases much less energy, and produces lactic acid or ethanol.",
+    "accepted": [
+      "Aerobic needs oxygen and gives high energy yield with CO2 and water; anaerobic needs no oxygen, gives low energy yield, and forms lactic acid or alcohol.",
+      "Aerobic requires oxygen and yields much more energy; anaerobic does not require oxygen, yields little energy, and forms lactic acid (animals) or ethanol (yeast)."
     ],
-    "key": "B",
-    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "explanation": "Aerobic respiration takes place in the presence of oxygen, completely breaks down glucose to CO2 and water, and releases about 38 ATP per glucose molecule. Anaerobic respiration takes place without oxygen, breaks glucose down incompletely, releases only about 2 ATP per glucose, and produces lactic acid in muscles or ethanol and CO2 in yeast. Two clear contrasts (oxygen requirement, energy yield, or end products) earn full credit.",
     "difficulty": 1,
     "id": "q-waec-biol-05-010",
     "topicCode": "WAEC-BIOL-05",
@@ -251,51 +222,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.580Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:45.256Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 10 + 12?",
+    "stem": "During strenuous exercise, the lactic acid produced in human muscle cells is later converted back to glucose in the liver. Which process describes this conversion, and why is it important after exercise?",
     "options": [
-      "20",
-      "21",
-      "22",
-      "23"
+      "Glycolysis, which releases energy to restore ATP in the liver immediately",
+      "Gluconeogenesis, which removes lactic acid and replenishes glucose stores, and it requires oxygen to be repaid as an oxygen debt",
+      "Fermentation, which converts lactic acid into ethanol and carbon dioxide to be exhaled",
+      "Photosynthesis, which uses carbon dioxide from the blood to rebuild glucose"
     ],
-    "key": "C",
-    "explanation": "Add 10 and 12 to get 22. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-05-011",
-    "topicCode": "WAEC-BIOL-05",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.590Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 17 + 6?",
-    "options": [
-      "20",
-      "21",
-      "22",
-      "23"
-    ],
-    "key": "D",
-    "explanation": "Add 17 and 6 to get 23. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Lactic acid from anaerobic respiration in muscles is transported to the liver, where gluconeogenesis converts it back to glucose. This process needs ATP, supplied by aerobic respiration during recovery, which is why extra oxygen (oxygen debt) is required. Restoring glucose and clearing lactate helps the body recover after exercise.",
     "difficulty": 3,
     "id": "q-waec-biol-05-012",
     "topicCode": "WAEC-BIOL-05",
@@ -303,77 +249,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.597Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:54.222Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 7 + 11?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+    "kind": "short",
+    "stem": "Explain why a large surface area, a thin epithelium and a rich capillary network increase the rate of gaseous exchange in the alveoli of the human lung, and state the process by which oxygen moves from the alveolus into the blood.",
+    "key": "A large surface area gives more space for diffusion, a thin epithelium shortens the diffusion distance, and a rich capillary network keeps the concentration gradient steep by carrying oxygen away; oxygen moves from the alveolus into the blood by simple diffusion down its concentration gradient.",
+    "accepted": [
+      "Large surface area allows more diffusion, thin walls shorten the distance, and dense capillaries maintain a steep gradient; oxygen diffuses from the alveolus into the blood.",
+      "More surface area speeds diffusion, a thin epithelium shortens the path, abundant capillaries keep the oxygen gradient high, and oxygen enters the blood by diffusion."
     ],
-    "key": "A",
-    "explanation": "Add 7 and 11 to get 18. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-05-013",
-    "topicCode": "WAEC-BIOL-05",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.601Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 14 + 5?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "key": "B",
-    "explanation": "Add 14 and 5 to get 19. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-05-014",
-    "topicCode": "WAEC-BIOL-05",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.608Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Respiration and gaseous exchange\" (fake provider). What is 4 + 10?",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "key": "C",
-    "explanation": "Add 4 and 10 to get 14. This is a placeholder.",
+    "explanation": "Diffusion rate increases with surface area, decreases with distance, and is driven by the concentration gradient. The alveoli give a large area, the thin wall shortens the path, and continuous blood flow keeps the gradient steep. Oxygen therefore diffuses passively from the alveolus into the blood without energy input.",
     "difficulty": 3,
     "id": "q-waec-biol-05-015",
     "topicCode": "WAEC-BIOL-05",
@@ -381,12 +273,116 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.612Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:09.755Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "During aerobic respiration in a mammal, which of the following is the final acceptor of electrons in the electron transport chain?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Pyruvate",
+      "Water"
+    ],
+    "key": "B",
+    "explanation": "In aerobic respiration, electrons passed along the electron transport chain in the inner mitochondrial membrane are finally accepted by oxygen, which combines with hydrogen ions to form water. Carbon dioxide is released earlier in the Krebs cycle, pyruvate is an intermediate of glycolysis, and water is the product, not the acceptor.",
+    "difficulty": 2,
+    "id": "q-waec-biol-05-017",
+    "topicCode": "WAEC-BIOL-05",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:19.240Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "During strenuous exercise, human muscle cells respire anaerobically and produce lactic acid. Which of the following correctly describes the main reason the body continues to breathe heavily after the exercise has stopped?",
+    "options": [
+      "To remove carbon dioxide that accumulated in the blood during exercise",
+      "To replenish the oxygen debt by oxidising the lactic acid that was formed",
+      "To cool the body by evaporation of water from the lungs",
+      "To increase the rate of anaerobic respiration in the muscles"
+    ],
+    "key": "B",
+    "explanation": "Anaerobic respiration in muscles produces lactic acid and creates an oxygen debt. After exercise, extra oxygen is needed to oxidise the accumulated lactic acid (converting it to carbon dioxide and water, and regenerating glycogen in the liver), so breathing stays elevated. Option A is partly true for CO2 but is not the main reason for the extended heavy breathing; C and D are incorrect.",
+    "difficulty": 3,
+    "id": "q-waec-biol-05-018",
+    "topicCode": "WAEC-BIOL-05",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:26.193Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In the human lungs, which structure provides the largest surface area for gaseous exchange between the alveolar air and the blood?",
+    "options": [
+      "Bronchioles",
+      "Alveoli",
+      "Trachea",
+      "Bronchi"
+    ],
+    "key": "B",
+    "explanation": "Gaseous exchange occurs across the thin walls of the alveoli, which are millions of tiny air sacs with a very large combined surface area. Their walls are one cell thick and are surrounded by a dense network of capillaries, allowing oxygen to diffuse into the blood and carbon dioxide to diffuse out. The trachea and bronchi only conduct air, and bronchioles lead air toward the alveoli but are not themselves the main site of exchange.",
+    "difficulty": 3,
+    "id": "q-waec-biol-05-021",
+    "topicCode": "WAEC-BIOL-05",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:57.022Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the main product of anaerobic respiration in yeast?",
+    "options": [
+      "Lactic acid",
+      "Ethanol and carbon dioxide",
+      "Water and carbon dioxide",
+      "Oxygen and glucose"
+    ],
+    "key": "B",
+    "explanation": "In yeast, anaerobic respiration (fermentation) breaks glucose down into ethanol and carbon dioxide. Lactic acid is produced in muscle cells in humans under oxygen shortage, while aerobic respiration produces water and carbon dioxide.",
+    "difficulty": 1,
+    "id": "q-waec-biol-05-022",
+    "topicCode": "WAEC-BIOL-05",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:59.832Z"
     }
   }
 ]

@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 5 + 8?",
+    "stem": "Which cell organelle is mainly responsible for the release of energy from food during respiration in a cell?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Vacuole"
     ],
-    "key": "A",
-    "explanation": "Add 5 and 8 to get 13. This is a placeholder.",
+    "key": "B",
+    "explanation": "Respiration releases energy from glucose, and most of this happens in the mitochondria, which are called the powerhouse of the cell. Ribosomes make proteins, the Golgi apparatus packages and distributes substances, and vacuoles store water and other materials.",
     "difficulty": 1,
     "id": "q-waec-biol-02-001",
     "topicCode": "WAEC-BIOL-02",
@@ -17,51 +17,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.143Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:41:35.363Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 12 + 2?",
+    "stem": "Which of the following structures is found in plant cells but absent from animal cells, and is directly responsible for converting light energy into chemical energy?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Mitochondrion",
+      "Chloroplast",
+      "Nucleus",
+      "Ribosome"
     ],
     "key": "B",
-    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-02-002",
-    "topicCode": "WAEC-BIOL-02",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.148Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 19 + 7?",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "27"
-    ],
-    "key": "C",
-    "explanation": "Add 19 and 7 to get 26. This is a placeholder.",
+    "explanation": "Chloroplasts contain chlorophyll, which absorbs light energy and uses it to drive photosynthesis, converting it into chemical energy stored in glucose. Mitochondria release energy from food by respiration, while nuclei and ribosomes are present in both plant and animal cells. Chloroplasts are therefore the correct answer.",
     "difficulty": 3,
     "id": "q-waec-biol-02-003",
     "topicCode": "WAEC-BIOL-02",
@@ -69,25 +43,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.153Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:41:53.370Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 9 + 12?",
+    "stem": "Which cell organelle is responsible for releasing energy from food during respiration in plant and animal cells?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi body",
+      "Vacuole"
     ],
-    "key": "D",
-    "explanation": "Add 9 and 12 to get 21. This is a placeholder.",
+    "key": "B",
+    "explanation": "Mitochondria are the sites of aerobic respiration, where glucose is broken down with oxygen to release energy for the cell's activities. Ribosomes make proteins, the Golgi body packages and transports substances, and vacuoles store water and dissolved materials.",
     "difficulty": 1,
     "id": "q-waec-biol-02-004",
     "topicCode": "WAEC-BIOL-02",
@@ -95,25 +69,24 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.177Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:00.913Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 16 + 6?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+    "kind": "short",
+    "stem": "State two structural differences between a plant cell and an animal cell, and name the organelle responsible for photosynthesis in plant cells.",
+    "key": "A plant cell has a rigid cell wall of cellulose and a large permanent central vacuole, whereas an animal cell has neither; plant cells also contain chloroplasts, which carry out photosynthesis.",
+    "accepted": [
+      "Plant cells have a cell wall and a large central vacuole which animal cells lack; the chloroplast is the organelle for photosynthesis.",
+      "Cell wall and permanent vacuole are present in plant cells but absent in animal cells; chloroplasts perform photosynthesis.",
+      "Plants have cellulose cell walls and large vacuoles and no centrioles-based structure like animals; the chloroplast photosynthesises."
     ],
-    "key": "A",
-    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
+    "explanation": "Plant cells differ from animal cells in having a cellulose cell wall, a large permanent vacuole filled with cell sap, and chloroplasts. The chloroplast contains chlorophyll, which traps light energy to drive photosynthesis. Animal cells lack the cell wall, chloroplasts and a large permanent vacuole.",
     "difficulty": 2,
     "id": "q-waec-biol-02-005",
     "topicCode": "WAEC-BIOL-02",
@@ -121,25 +94,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.186Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:06.818Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 6 + 11?",
+    "stem": "Which cell organelle is primarily responsible for the synthesis of proteins destined for secretion from the cell, and is studded with ribosomes on its outer surface?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Smooth endoplasmic reticulum",
+      "Rough endoplasmic reticulum",
+      "Golgi apparatus",
+      "Lysosome"
     ],
     "key": "B",
-    "explanation": "Add 6 and 11 to get 17. This is a placeholder.",
+    "explanation": "The rough endoplasmic reticulum (RER) is covered with ribosomes, which make proteins that are threaded into the RER for folding and packaging. Smooth ER lacks ribosomes and mainly synthesises lipids and detoxifies substances. The Golgi apparatus modifies, sorts and packages proteins received from the RER but has no ribosomes. Lysosomes contain digestive enzymes and are not protein-synthesising sites.",
     "difficulty": 3,
     "id": "q-waec-biol-02-006",
     "topicCode": "WAEC-BIOL-02",
@@ -147,25 +120,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.195Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:13.003Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 13 + 5?",
+    "stem": "Which cell organelle is known as the powerhouse of the cell because it releases energy through respiration?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Nucleus",
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus"
     ],
     "key": "C",
-    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
+    "accepted": [],
+    "explanation": "Mitochondria are the sites of aerobic respiration, where glucose is broken down in the presence of oxygen to release energy stored as ATP. The nucleus controls cell activities, ribosomes make proteins, and the Golgi apparatus packages and transports substances, so the correct answer is C.",
     "difficulty": 1,
     "id": "q-waec-biol-02-007",
     "topicCode": "WAEC-BIOL-02",
@@ -173,25 +147,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.201Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:16.466Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 3 + 10?",
+    "stem": "Which cell organelle is responsible for the synthesis of proteins in a plant cell?",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+      "Mitochondrion",
+      "Ribosome",
+      "Golgi body",
+      "Chloroplast"
     ],
-    "key": "D",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
+    "key": "B",
+    "explanation": "Ribosomes are the sites of protein synthesis. They read messenger RNA and link amino acids together into polypeptide chains. Mitochondria release energy through respiration, the Golgi body packages and modifies proteins after they are made, and chloroplasts carry out photosynthesis.",
     "difficulty": 2,
     "id": "q-waec-biol-02-008",
     "topicCode": "WAEC-BIOL-02",
@@ -199,25 +173,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.210Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:27.631Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 10 + 4?",
+    "stem": "A student views a plant cell under a light microscope and notices a thick, rigid outer layer that is absent in the animal cells she examined earlier. Which structure is responsible for this layer, and what is its main function?",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "Cell membrane; it controls the entry and exit of substances",
+      "Cell wall made of cellulose; it gives the cell support and protection",
+      "Nuclear envelope; it separates the nucleus from the cytoplasm",
+      "Cytoplasm; it is the site of protein synthesis"
     ],
-    "key": "A",
-    "explanation": "Add 10 and 4 to get 14. This is a placeholder.",
+    "key": "B",
+    "explanation": "Plant cells have a cell wall outside the cell membrane. It is made mainly of cellulose, a tough carbohydrate, and provides structural support and protection and prevents the cell from bursting when it takes in water. The cell membrane (A) is present in animal cells too and is thin and flexible, so it is not the rigid layer described. The nuclear envelope (C) lies inside the cell around the nucleus, and the cytoplasm (D) is the jelly-like content inside the membrane.",
     "difficulty": 3,
     "id": "q-waec-biol-02-009",
     "topicCode": "WAEC-BIOL-02",
@@ -225,25 +199,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.217Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:34.073Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 17 + 9?",
-    "options": [
-      "25",
-      "26",
-      "27",
-      "28"
+    "kind": "short",
+    "stem": "State the function of the cell membrane in a plant cell and name one structure found in plant cells but not in animal cells.",
+    "key": "The cell membrane controls the entry and exit of substances, allowing only certain materials to pass through (selective permeability); a structure found in plant cells but not animal cells is the cell wall.",
+    "accepted": [
+      "The cell membrane regulates what enters and leaves the cell; the cell wall is found in plant cells but not animal cells.",
+      "It is a selectively permeable barrier that controls movement of materials in and out of the cell; cell wall (or chloroplast) is present in plant cells only."
     ],
-    "key": "B",
-    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "explanation": "The cell membrane is a thin, selectively permeable layer that surrounds the cytoplasm and regulates the movement of substances into and out of the cell. Plant cells have a cell wall made of cellulose that gives them rigidity and shape, which animal cells lack. Chloroplasts and a large permanent vacuole are also found in plant cells but not animal cells.",
     "difficulty": 1,
     "id": "q-waec-biol-02-010",
     "topicCode": "WAEC-BIOL-02",
@@ -251,25 +223,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.226Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:38.771Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 7 + 3?",
+    "stem": "Which cell organelle is mainly responsible for the synthesis of proteins that are to be exported from the cell?",
     "options": [
-      "8",
-      "9",
-      "10",
-      "11"
+      "Mitochondria",
+      "Rough endoplasmic reticulum",
+      "Golgi body",
+      "Lysosome"
     ],
-    "key": "C",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "key": "B",
+    "explanation": "Ribosomes attached to the rough endoplasmic reticulum (RER) synthesise proteins destined for secretion or for use outside the cell. The RER folds and packages these proteins before they move to the Golgi body, which modifies, sorts and packages them into vesicles for export. Mitochondria release energy through respiration, and lysosomes digest materials within the cell, so neither is the main site of protein synthesis for export.",
     "difficulty": 2,
     "id": "q-waec-biol-02-011",
     "topicCode": "WAEC-BIOL-02",
@@ -277,25 +249,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.231Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:43.649Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 14 + 8?",
+    "stem": "Which of the following cell organelles is responsible for both the synthesis of proteins destined for secretion and the modification of those proteins before they leave the cell?",
     "options": [
-      "19",
-      "20",
-      "21",
-      "22"
+      "Ribosomes free in the cytoplasm",
+      "Rough endoplasmic reticulum with the Golgi apparatus",
+      "Smooth endoplasmic reticulum alone",
+      "Lysosomes"
     ],
-    "key": "D",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
+    "key": "B",
+    "explanation": "Proteins for secretion are made by ribosomes attached to the rough endoplasmic reticulum (RER). They are then transported in vesicles to the Golgi apparatus, where they are modified, sorted and packaged for export. Free ribosomes make proteins used inside the cytoplasm, smooth ER is mainly for lipid synthesis and detoxification, and lysosomes digest material within the cell.",
     "difficulty": 3,
     "id": "q-waec-biol-02-012",
     "topicCode": "WAEC-BIOL-02",
@@ -303,77 +275,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.235Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:47.288Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 4 + 2?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
+    "kind": "short",
+    "stem": "Explain why the mitochondrion is described as the powerhouse of the cell, and state one structural feature that enables it to carry out this function.",
+    "key": "The mitochondrion releases energy from food, mainly glucose, through aerobic respiration to produce ATP, which the cell uses for its activities. Its inner membrane is folded into cristae, which increase the surface area for the enzymes and electron transport chain involved in ATP production.",
+    "accepted": [
+      "Mitochondria carry out aerobic respiration to make ATP, the energy currency of the cell; the cristae (inner folds of the membrane) provide a large surface area for the respiration enzymes.",
+      "It is the site of aerobic respiration where glucose is oxidised to release energy stored as ATP; the folded inner membrane (cristae) increases the surface for ATP-producing reactions."
     ],
-    "key": "A",
-    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-02-013",
-    "topicCode": "WAEC-BIOL-02",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.241Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 11 + 7?",
-    "options": [
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "key": "B",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-02-014",
-    "topicCode": "WAEC-BIOL-02",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.246Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and organisation\" (fake provider). What is 18 + 12?",
-    "options": [
-      "28",
-      "29",
-      "30",
-      "31"
-    ],
-    "key": "C",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "explanation": "The question asks for two linked points: the function (energy release through aerobic respiration to form ATP) and a structural adaptation that supports it (the cristae, which increase surface area). A strong answer names the function clearly, then links a specific feature to it.",
     "difficulty": 3,
     "id": "q-waec-biol-02-015",
     "topicCode": "WAEC-BIOL-02",
@@ -381,12 +299,88 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.263Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:59.366Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which cell organelle is primarily responsible for aerobic respiration and the release of energy in the form of ATP in a plant or animal cell?",
+    "options": [
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Vacuole"
+    ],
+    "key": "B",
+    "explanation": "Aerobic respiration takes place mainly in the mitochondria, where glucose and oxygen are used to release energy that is stored as ATP. Ribosomes make proteins, the Golgi apparatus packages and modifies proteins, and vacuoles store water and substances.",
+    "difficulty": 2,
+    "id": "q-waec-biol-02-017",
+    "topicCode": "WAEC-BIOL-02",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:15:52.742Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student observes a plant cell and an animal cell under a light microscope. Which structure is found in the plant cell but absent from the animal cell?",
+    "options": [
+      "Cell membrane",
+      "Mitochondrion",
+      "Cell wall",
+      "Nucleus"
+    ],
+    "key": "C",
+    "explanation": "The cell wall is a rigid outer layer made of cellulose that surrounds the cell membrane in plant cells and gives them shape and support. Animal cells have no cell wall. The cell membrane, mitochondrion and nucleus are present in both plant and animal cells.",
+    "difficulty": 3,
+    "id": "q-waec-biol-02-018",
+    "topicCode": "WAEC-BIOL-02",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:15:58.217Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "State the function of the cell membrane and explain why it is described as selectively permeable.",
+    "key": "The cell membrane controls the movement of substances into and out of the cell, allowing some molecules to pass while blocking others, so it is selectively permeable.",
+    "accepted": [
+      "The cell membrane regulates what enters and leaves the cell; it is selectively permeable because it lets certain substances through but not others.",
+      "It acts as a gatekeeper controlling the passage of materials in and out of the cell, passing small or lipid-soluble molecules while restricting large or charged ones."
+    ],
+    "explanation": "The cell membrane is a phospholipid bilayer with embedded proteins. Small non-polar molecules such as oxygen and carbon dioxide pass through easily, while large or charged molecules need carrier or channel proteins. Because it admits some substances and excludes others, it is called selectively permeable.",
+    "difficulty": 2,
+    "id": "q-waec-biol-02-020",
+    "topicCode": "WAEC-BIOL-02",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:09.389Z"
     }
   }
 ]

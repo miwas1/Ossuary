@@ -1,15 +1,16 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 9 + 9?",
+    "stem": "Which of the following is the male reproductive organ that produces sperm cells in humans?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "Ovary",
+      "Testis",
+      "Uterus",
+      "Prostate gland"
     ],
-    "key": "A",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "The testes (testis) are the male gonads. They produce sperm cells through spermatogenesis in the seminiferous tubules and also produce the male hormone testosterone. The ovary is the female organ that produces eggs, the uterus houses the developing foetus, and the prostate gland contributes fluid to semen but does not produce sperm.",
     "difficulty": 1,
     "id": "q-waec-biol-06-001",
     "topicCode": "WAEC-BIOL-06",
@@ -17,25 +18,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.615Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:30.316Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 16 + 3?",
+    "stem": "In flowering plants, the process by which pollen grains land on the stigma of a flower of the same species is called",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "fertilisation",
+      "pollination",
+      "germination",
+      "dispersal"
     ],
     "key": "B",
-    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "explanation": "Pollination is the transfer of pollen grains from the anther to the stigma. Fertilisation is the later fusion of the male and female gametes inside the ovule, germination is the sprouting of a seed, and dispersal is the spreading of seeds or fruits away from the parent plant.",
     "difficulty": 2,
     "id": "q-waec-biol-06-002",
     "topicCode": "WAEC-BIOL-06",
@@ -43,25 +44,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.618Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:35.188Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 6 + 8?",
+    "stem": "In a flowering plant, the structure that develops into the fruit after fertilisation is the",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "ovule",
+      "ovary",
+      "style",
+      "stamen"
     ],
-    "key": "C",
-    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "key": "B",
+    "explanation": "After fertilisation, the ovary wall develops into the fruit wall (pericarp) while the ovules inside develop into seeds. The ovule becomes the seed, the style withers away, and the stamen is part of the male organ that is no longer needed once pollination has occurred.",
     "difficulty": 3,
     "id": "q-waec-biol-06-003",
     "topicCode": "WAEC-BIOL-06",
@@ -69,25 +70,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.648Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:39.057Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 13 + 2?",
+    "stem": "Which of the following structures in the flower is the male reproductive part that produces pollen grains?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "Stigma",
+      "Style",
+      "Ovary",
+      "Anther"
     ],
     "key": "D",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "explanation": "The stamen is the male part of the flower. It consists of a filament that supports the anther. The anther contains pollen sacs where pollen grains, the male gametes or their carriers, are produced. The stigma receives pollen, the style connects the stigma to the ovary, and the ovary contains the ovules that develop into seeds after fertilisation.",
     "difficulty": 1,
     "id": "q-waec-biol-06-004",
     "topicCode": "WAEC-BIOL-06",
@@ -95,25 +96,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.657Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:43.561Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 3 + 7?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+    "kind": "short",
+    "stem": "Explain why the production of many small seeds with dispersal adaptations is advantageous to a flowering plant species that grows in a crowded habitat.",
+    "key": "Many small, dispersible seeds spread the offspring away from the parent plant, reducing competition for light, water and nutrients and lowering the chance of being eaten or infected at one site; this increases the chance that some seeds land in suitable habitats and germinate.",
+    "accepted": [
+      "Dispersal of many seeds reduces overcrowding and competition with the parent, so more seeds can find favourable sites to germinate and survive.",
+      "Wide dispersal of many seeds lowers competition with the parent and siblings and spreads predation or disease risk, so the species can colonise new suitable areas."
     ],
-    "key": "A",
-    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "explanation": "In a crowded habitat, seeds falling directly beneath the parent would compete with it and with each other for light, water and minerals. Producing many small seeds with adaptations such as wings, hooks or fluffy hairs disperses them over a wider area. Since only a few seeds may find suitable conditions, producing many increases the probability that the species survives and colonises new ground.",
     "difficulty": 2,
     "id": "q-waec-biol-06-005",
     "topicCode": "WAEC-BIOL-06",
@@ -121,25 +120,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.663Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:51.851Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 10 + 12?",
+    "stem": "In a flowering plant, a pollen grain lands on a compatible stigma and germinates. Which event occurs directly after germination?",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "The generative nucleus divides to form two male gametes that travel down the pollen tube",
+      "The pollen tube grows down the style toward the ovule, guided by the tube nucleus",
+      "The egg cell is fertilised immediately by the tube nucleus within the stigma",
+      "The ovary wall thickens to form the fruit before any pollen tube is produced"
     ],
     "key": "B",
-    "explanation": "Add 10 and 12 to get 22. This is a placeholder.",
+    "explanation": "After a compatible pollen grain lands on the stigma, it absorbs moisture and germinates, producing a pollen tube. The tube nucleus leads the tube down the style toward the ovule. The generative nucleus divides into two male gametes only while the tube is growing, and fertilisation occurs later at the ovule, so options A and C are out of sequence and D describes fruit development, which comes after fertilisation.",
     "difficulty": 3,
     "id": "q-waec-biol-06-006",
     "topicCode": "WAEC-BIOL-06",
@@ -147,25 +146,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.668Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:58.726Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 17 + 6?",
+    "stem": "Which of the following is the male gamete produced in the reproductive system of a flowering plant?",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "Ovule",
+      "Pollen grain",
+      "Embryo sac",
+      "Ovary"
     ],
-    "key": "C",
-    "explanation": "Add 17 and 6 to get 23. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "In flowering plants, the male gametes are formed inside pollen grains, which develop in the anther of the stamen. The ovule, embryo sac and ovary are part of the female reproductive system, so they do not produce male gametes.",
     "difficulty": 1,
     "id": "q-waec-biol-06-007",
     "topicCode": "WAEC-BIOL-06",
@@ -173,25 +173,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.675Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:02.061Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 7 + 11?",
+    "stem": "In flowering plants, which part of the flower develops into the fruit after fertilisation?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "The ovule",
+      "The ovary",
+      "The stigma",
+      "The anther"
     ],
-    "key": "D",
-    "explanation": "Add 7 and 11 to get 18. This is a placeholder.",
+    "key": "B",
+    "explanation": "After fertilisation, the ovary wall thickens and develops into the fruit, while the ovules inside the ovary develop into seeds. The stigma receives pollen, the anther produces pollen, and the ovule becomes the seed rather than the fruit.",
     "difficulty": 2,
     "id": "q-waec-biol-06-008",
     "topicCode": "WAEC-BIOL-06",
@@ -199,25 +199,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.679Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:06.101Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 14 + 5?",
+    "stem": "In a flowering plant, the male gametophyte develops inside the pollen grain. Which of the following structures in the pollen grain gives rise to the two male gametes during pollen tube growth?",
     "options": [
-      "19",
-      "20",
-      "21",
-      "22"
+      "Tube nucleus",
+      "Generative cell",
+      "Synergid",
+      "Antipodal cell"
     ],
-    "key": "A",
-    "explanation": "Add 14 and 5 to get 19. This is a placeholder.",
+    "key": "B",
+    "explanation": "Pollen grains are the male gametophyte. Inside a mature pollen grain there is a tube nucleus, which guides pollen tube growth, and a generative cell. The generative cell divides mitotically to produce two male gametes (sperm nuclei) that travel down the pollen tube to fertilise the egg and the polar nuclei. Synergids and antipodal cells belong to the female gametophyte (embryo sac), not the pollen grain.",
     "difficulty": 3,
     "id": "q-waec-biol-06-009",
     "topicCode": "WAEC-BIOL-06",
@@ -225,25 +225,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.682Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:10.682Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 4 + 10?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+    "kind": "short",
+    "stem": "State the function of the placenta in a mammal during pregnancy.",
+    "key": "The placenta transfers oxygen and nutrients from the mother's blood to the foetus and removes carbon dioxide and waste products from the foetus, while acting as an endocrine organ that produces hormones that maintain pregnancy.",
+    "accepted": [
+      "The placenta supplies the foetus with oxygen and food from the mother and removes its waste and carbon dioxide.",
+      "It exchanges oxygen, nutrients and wastes between maternal and foetal blood and produces hormones to sustain pregnancy."
     ],
-    "key": "B",
-    "explanation": "Add 4 and 10 to get 14. This is a placeholder.",
+    "explanation": "The placenta is the organ that links the foetus to the mother. Through diffusion across its thin membranes, oxygen and digested food pass from the mother's blood to the foetus, while carbon dioxide and urea pass the other way. It also secretes hormones such as progesterone and human chorionic gonadotropin that keep the uterine lining in place. Note that maternal and foetal blood do not mix directly.",
     "difficulty": 1,
     "id": "q-waec-biol-06-010",
     "topicCode": "WAEC-BIOL-06",
@@ -251,51 +249,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.700Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:16.191Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 11 + 4?",
+    "stem": "In a flowering plant, a student observes that after fertilisation the ovary wall thickens and ripens while the ovules inside become seeds. Which of the following correctly identifies the structure that develops into the fruit and the structure that develops into the seed coat?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Ovary wall becomes the fruit; integuments of the ovule become the seed coat",
+      "Ovule becomes the fruit; ovary wall becomes the seed coat",
+      "Stigma becomes the fruit; style becomes the seed coat",
+      "Anther becomes the fruit; filament becomes the seed coat"
     ],
-    "key": "C",
-    "explanation": "Add 11 and 4 to get 15. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-06-011",
-    "topicCode": "WAEC-BIOL-06",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.710Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 18 + 9?",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "27"
-    ],
-    "key": "D",
-    "explanation": "Add 18 and 9 to get 27. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "After fertilisation, the ovary wall enlarges and ripens to form the fruit, while each ovule develops into a seed. The integuments (outer protective layers) of the ovule harden to form the seed coat, and the zygote develops into the embryo. The stigma, style, anther and filament are not involved in forming the fruit or seed coat, so A is correct.",
     "difficulty": 3,
     "id": "q-waec-biol-06-012",
     "topicCode": "WAEC-BIOL-06",
@@ -303,25 +276,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.716Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:26.778Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 8 + 3?",
+    "stem": "Which of the following is the male gamete produced in flowering plants during pollination and fertilisation?",
     "options": [
-      "11",
-      "12",
-      "13",
-      "14"
+      "Ovule",
+      "Pollen grain",
+      "Embryo sac",
+      "Zygote"
     ],
-    "key": "A",
-    "explanation": "Add 8 and 3 to get 11. This is a placeholder.",
+    "key": "B",
+    "explanation": "In flowering plants, pollen grains are produced in the anther and carry the male gametes (generative nuclei). After pollination, a pollen tube carries these male gametes to the ovule, where one fertilises the egg cell. The ovule and embryo sac contain the female gamete, and the zygote is the fertilised egg formed after fusion.",
     "difficulty": 1,
     "id": "q-waec-biol-06-013",
     "topicCode": "WAEC-BIOL-06",
@@ -329,51 +302,24 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.724Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:32.362Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 15 + 8?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+    "kind": "short",
+    "stem": "Explain why the placenta is described as an important organ in mammalian pregnancy, giving two functions it performs for the developing foetus.",
+    "key": "The placenta is important because it links the mother and foetus, allowing oxygen and nutrients to pass from the mother's blood to the foetus and carbon dioxide and waste products to pass back, and it also produces hormones that sustain pregnancy.",
+    "accepted": [
+      "The placenta supplies oxygen and food from the mother to the foetus and removes carbon dioxide and excretory wastes; it also secretes hormones such as progesterone to maintain pregnancy.",
+      "It transfers oxygen and nutrients to the foetus and carries away carbon dioxide and wastes; it produces hormones that support the pregnancy.",
+      "Functions: exchange of oxygen, food and waste between mother and foetus, and hormone production to sustain pregnancy."
     ],
-    "key": "B",
-    "explanation": "Add 15 and 8 to get 23. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-biol-06-014",
-    "topicCode": "WAEC-BIOL-06",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.729Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Reproduction\" (fake provider). What is 5 + 2?",
-    "options": [
-      "5",
-      "6",
-      "7",
-      "8"
-    ],
-    "key": "C",
-    "explanation": "Add 5 and 2 to get 7. This is a placeholder.",
+    "explanation": "The placenta is a temporary organ formed from tissues of the uterine wall and the embryo. Its large surface area and close contact between maternal and foetal blood allow diffusion of oxygen and nutrients into the foetus and of carbon dioxide and urea out of it. Because maternal and foetal blood do not mix, the placenta also acts as a barrier, and it secretes hormones such as progesterone and human chorionic gonadotropin that keep the uterine lining intact throughout pregnancy. Two functions: (1) exchange of gases, food and wastes; (2) hormone production.",
     "difficulty": 3,
     "id": "q-waec-biol-06-015",
     "topicCode": "WAEC-BIOL-06",
@@ -381,12 +327,64 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.734Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:41.626Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a flowering plant, a pollen grain lands on a compatible stigma. Which structure in the ovule develops into the seed coat, and which cell fuses with the second male nucleus to form the endosperm nucleus?",
+    "options": [
+      "Integument develops into the seed coat; the polar nuclei fuse with the second male nucleus to form the triploid endosperm nucleus",
+      "Ovary wall develops into the seed coat; the egg cell fuses with the second male nucleus",
+      "Integument develops into the seed coat; the synergid fuses with the first male nucleus",
+      "Nucellus develops into the seed coat; the antipodal cells fuse with the second male nucleus"
+    ],
+    "key": "A",
+    "explanation": "After double fertilisation, the integuments of the ovule harden into the testa (seed coat). The first male nucleus fuses with the egg to form the diploid zygote, while the second male nucleus fuses with the two polar nuclei in the central cell to form the triploid (3n) primary endosperm nucleus, which develops into the food store of the seed.",
+    "difficulty": 3,
+    "id": "q-waec-biol-06-018",
+    "topicCode": "WAEC-BIOL-06",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:17:12.294Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the part of the flower that develops into a fruit after fertilisation?",
+    "options": [
+      "Ovule",
+      "Ovary",
+      "Stigma",
+      "Anther"
+    ],
+    "key": "B",
+    "explanation": "After fertilisation, the ovary of the flower grows and develops into the fruit, while the ovules inside the ovary develop into seeds. The stigma receives pollen, and the anther produces pollen, so neither becomes the fruit.",
+    "difficulty": 1,
+    "id": "q-waec-biol-06-022",
+    "topicCode": "WAEC-BIOL-06",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:28:22.240Z"
     }
   }
 ]

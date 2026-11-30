@@ -12,6 +12,8 @@ allowBuilds:
   'esbuild@0.28.2': true
   # sharp ships prebuilt binaries (@img/sharp-*); its install script is only a source-build fallback (D-104).
   sharp: false
+  # The Workers runtime wrangler dev runs locally; its script only places its platform binary, like esbuild's (D-173).
+  'workerd@1.20261110.1': true
 
 # Shared tool versions, pinned once (D-28). Packages reference them as "catalog:".
 catalog:

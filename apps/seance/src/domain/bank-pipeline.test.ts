@@ -1,8 +1,9 @@
 // Task 3.5: the pipeline's revise-then-drop path, with scripted disagreements. Requirement 8.
 import { describe, expect, it } from "vitest";
-import { check, kindFor, makeTopic, produce, type Agents, type WriteRequest } from "./bank-pipeline.ts";
+import { ANGLES, check, cleanOptions, cleanTopic, kindFor, makeTopic, MAX_FAILED_CALLS_IN_A_ROW, nearDuplicate, produce, topicParts, type Agents, type WriteRequest } from "./bank-pipeline.ts";
 import { buildBank } from "./bank.ts";
-import type { QuestionDraft } from "./schemas.ts";
+import { GatewayError } from "@ossuary/skeleton";
+import type { QuestionDraft, StoredQuestion } from "./schemas.ts";
 
 const topic = { code: "WAEC-MATH-01", name: "Number bases", sourceUrl: "https://waecnigeria.org/" };
 const req = (over: Partial<WriteRequest> = {}): WriteRequest => ({ exam: "waec", subject: "mathematics", topic, kind: "mcq", difficulty: 1, slot: 0, ...over });
@@ -32,7 +33,7 @@ describe("produce", () => {
     const out = await produce(agents, req(), { id: "q-waec-math-01-001", provider: "live", now });
     expect(out).toMatchObject({ ok: true, revised: false });
     if (!out.ok) return;
-    expect(out.question).toMatchObject({ verified: true, topicCode: "WAEC-MATH-01", exam: "waec", provenance: { writer: "mid", solver: "small", revised: false, provider: "live", generatedAt: "2026-11-27T10:00:00.000Z" } });
+    expect(out.question).toMatchObject({ verified: true, topicCode: "WAEC-MATH-01", exam: "waec", provenance: { writer: "small", solver: "small", revised: false, provider: "live", generatedAt: "2026-11-27T10:00:00.000Z" } });
     // The solver never sees the key.
     expect(JSON.stringify(calls.solve)).not.toContain('"key"');
     expect(JSON.stringify(calls.solve)).not.toContain("explanation");
@@ -132,5 +133,85 @@ describe("kindFor", () => {
     expect([...kinds("mathematics", false)].sort()).toEqual(["mcq", "numeric"]);
     expect([...kinds("biology", false)]).toEqual(["mcq"]);
     expect(kinds("biology", true).has("short")).toBe(true);
+  });
+});
+
+describe("bank quality (D-172)", () => {
+  const stored = (id: string, over: Partial<QuestionDraft> = {}): StoredQuestion => ({
+    ...mcq(over),
+    id,
+    topicCode: "WAEC-MATH-01",
+    exam: "waec",
+    subject: "mathematics",
+    verified: true,
+    provenance: { writer: "small", solver: "small", numericCheck: false, revised: false, provider: "live", generatedAt: "2026-11-27T10:00:00.000Z" },
+  });
+
+  it("removes letter labels only when every option carries its own letter in order", () => {
+    expect(cleanOptions(["A. 202", "B. 217", "C. 227", "D. 302"])).toEqual(["202", "217", "227", "302"]);
+    expect(cleanOptions(["(A) Glucose", "(B) Oxygen", "(C) Water", "(D) Starch"])).toEqual(["Glucose", "Oxygen", "Water", "Starch"]);
+    expect(cleanOptions(["A cell wall", "B. lymphocytes", "C. 3", "D. 4"])).toEqual(["A cell wall", "B. lymphocytes", "C. 3", "D. 4"]);
+    expect(cleanOptions(["B. 1", "A. 2", "C. 3", "D. 4"])).toEqual(["B. 1", "A. 2", "C. 3", "D. 4"]);
+  });
+
+  it("calls a restated question with the same answer a near-duplicate, and a new question on the same scene not", () => {
+    const kept = [mcq({ stem: "Which of the following is the main product of photosynthesis stored by green plants as starch?", options: ["Oxygen", "Glucose", "Water", "Carbon dioxide"], key: "B" })];
+    const restated = mcq({ stem: "Which of the following is the main product of photosynthesis that is stored as starch in plants?", options: ["Glucose", "Oxygen", "Nitrogen", "Water"], key: "A" });
+    const different = mcq({ stem: "Which of the following gases is released as a by-product of photosynthesis in green plants?", options: ["Oxygen", "Glucose", "Water", "Carbon dioxide"], key: "A" });
+    expect(nearDuplicate(restated, kept)).toBe(true);
+    expect(nearDuplicate(different, kept)).toBe(false);
+  });
+
+  it("cleans a stored topic: labels removed, the later near-duplicate dropped, the first kept", () => {
+    const a = stored("q-1", { stem: "What is 3 + 4 in base ten?", options: ["A. 5", "B. 7", "C. 9", "D. 12"] });
+    const b = stored("q-2", { stem: "What is 3 + 4 in base ten, please?", options: ["7", "5", "9", "12"], key: "A" });
+    const c = stored("q-3", { stem: "What is 6 times 7?", options: ["42", "36", "48", "49"], key: "A" });
+    const out = cleanTopic([a, b, c]);
+    expect(out.kept.map((q) => q.id)).toEqual(["q-1", "q-3"]);
+    expect(out.kept[0]!.options).toEqual(["5", "7", "9", "12"]);
+    expect(out).toMatchObject({ relabelled: 1, duplicates: 1 });
+  });
+
+  it("tops up a topic: keeps what it has, numbers new questions after it, shows the writer what to avoid, and drops a near-duplicate", async () => {
+    const have = [stored("q-waec-math-01-007", { stem: "What is 3 + 4?" })];
+    const { agents, calls } = scripted([mcq()], ["B"]);
+    let i = 0;
+    agents.write = async (r) => {
+      calls.write.push(r);
+      return i++ === 0 ? mcq({ stem: "What is 3 + 4 exactly?" }) : mcq({ stem: "What is 6 times 7?", options: ["42", "36", "48", "49"], key: "A" });
+    };
+    agents.solve = async (v) => ((v as { stem: string }).stem.includes("6 times") ? "A" : "B");
+    const { questions, report } = await makeTopic(agents, { exam: "waec", subject: "mathematics", topic, n: 2, provider: "live", now, existing: have });
+    expect(questions.map((q) => q.id)).toEqual(["q-waec-math-01-007", "q-waec-math-01-009"]);
+    expect(calls.write[0]!.avoid).toEqual(["What is 3 + 4?"]);
+    expect(report.reasons).toEqual({ "near-duplicate of a kept question": 1 });
+  });
+
+  it("loses a slot, not the run, to a failed call, and stops when calls keep failing", async () => {
+    let n = 0;
+    const flaky: Agents = {
+      write: async () => {
+        if (n++ === 0) throw new GatewayError("call for step \"bank_write\" failed");
+        return mcq();
+      },
+      solve: async () => "B",
+      gradeShort: async () => true,
+    };
+    const out = await makeTopic(flaky, { exam: "waec", subject: "mathematics", topic, n: 1, provider: "live", now });
+    expect(out.questions).toHaveLength(1);
+    expect(out.report.reasons).toEqual({ "a call failed": 1 });
+    const down: Agents = { ...flaky, write: async () => Promise.reject(new GatewayError("call failed")) };
+    await expect(makeTopic(down, { exam: "waec", subject: "mathematics", topic, n: 5, provider: "live", now })).rejects.toThrow(GatewayError);
+    expect(MAX_FAILED_CALLS_IN_A_ROW).toBe(3);
+  });
+
+  it("steers each attempt to a part of the topic and a kind of question, so a narrow topic still varies", async () => {
+    expect(topicParts("Indices, logarithms and surds")).toEqual(["Indices", "logarithms", "surds"]);
+    expect(topicParts("Mensuration: perimeter, area and volume")).toEqual(["Mensuration", "perimeter", "area", "volume"]);
+    expect(topicParts("Sets")).toEqual(["Sets"]);
+    const { agents, calls } = scripted([mcq({ stem: "One?" }), mcq({ stem: "Two different?" }), mcq({ stem: "Three unlike the rest?" })], ["B"]);
+    await makeTopic(agents, { exam: "waec", subject: "mathematics", topic: { ...topic, name: "Indices, logarithms and surds" }, n: 3, provider: "live", now });
+    expect(calls.write.map((w) => w.focus)).toEqual(["Indices", "logarithms", "surds"]);
+    expect(new Set(calls.write.map((w) => w.angle))).toEqual(new Set([ANGLES[0]]));
   });
 });

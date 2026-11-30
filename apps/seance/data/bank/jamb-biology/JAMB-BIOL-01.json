@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 4 + 5?",
+    "stem": "Which of the following is an example of a unicellular organism?",
     "options": [
-      "9",
-      "10",
-      "11",
-      "12"
+      "Mushroom",
+      "Amoeba",
+      "Earthworm",
+      "Maize plant"
     ],
-    "key": "A",
-    "explanation": "Add 4 and 5 to get 9. This is a placeholder.",
+    "key": "B",
+    "explanation": "Amoeba is a unicellular organism: its whole body is made of a single cell that carries out all life processes. A mushroom and a maize plant are multicellular, and an earthworm has many cells organised into tissues and organs.",
     "difficulty": 1,
     "id": "q-jamb-biol-01-001",
     "topicCode": "JAMB-BIOL-01",
@@ -17,25 +17,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.186Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:31:48.408Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 11 + 10?",
+    "stem": "Which of the following organisms is correctly matched with the group it belongs to?",
     "options": [
-      "20",
-      "21",
-      "22",
-      "23"
+      "Spirogyra - Algae",
+      "Mushroom - Plantae",
+      "Euglena - Fungi",
+      "Moss - Protista"
     ],
-    "key": "B",
-    "explanation": "Add 11 and 10 to get 21. This is a placeholder.",
+    "key": "A",
+    "explanation": "Spirogyra is a filamentous green alga, grouped with algae in the protist kingdom. Mushrooms are fungi, not plants. Euglena is a unicellular protist that photosynthesises, not a fungus. Mosses are land plants in the kingdom Plantae, not protists. Only option A is correct.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-002",
     "topicCode": "JAMB-BIOL-01",
@@ -43,25 +43,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.226Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:31:55.065Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 18 + 4?",
+    "stem": "Which of the following correctly places an organism in its taxonomic hierarchy from the broadest to the most specific category?",
     "options": [
-      "20",
-      "21",
-      "22",
-      "23"
+      "Kingdom, Phylum, Class, Order, Family, Genus, Species",
+      "Species, Genus, Family, Order, Class, Phylum, Kingdom",
+      "Phylum, Kingdom, Class, Genus, Order, Family, Species",
+      "Kingdom, Class, Phylum, Family, Order, Genus, Species"
     ],
-    "key": "C",
-    "explanation": "Add 18 and 4 to get 22. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "The standard taxonomic hierarchy runs from the broadest to the most specific rank as Kingdom, Phylum (or Division for plants), Class, Order, Family, Genus, Species. Remembering the mnemonic 'King Philip Came Over For Good Soup' helps recall this order. Option A is the only sequence that follows this order without any rank out of place.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-003",
     "topicCode": "JAMB-BIOL-01",
@@ -69,25 +70,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.247Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:31:59.205Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 8 + 9?",
+    "stem": "Which of the following is a characteristic that distinguishes living organisms from non-living things?",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "They are always visible to the naked eye",
+      "They respond to stimuli",
+      "They are made only of metal",
+      "They never change their form"
     ],
-    "key": "D",
-    "explanation": "Add 8 and 9 to get 17. This is a placeholder.",
+    "key": "B",
+    "explanation": "Living organisms show characteristics such as responsiveness (responding to stimuli), movement, growth, respiration, reproduction, excretion and nutrition. Many living organisms, such as bacteria, are too small to see without a microscope, so option A is wrong. Option C and D describe non-living or non-characteristic traits.",
     "difficulty": 1,
     "id": "q-jamb-biol-01-004",
     "topicCode": "JAMB-BIOL-01",
@@ -95,25 +96,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.282Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:04.232Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 15 + 3?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+    "kind": "short",
+    "stem": "Explain why a biologist classifies organisms into groups, and state the main levels used in the hierarchical classification of living things from broadest to most specific.",
+    "key": "Classification groups organisms by shared characteristics so that living things can be identified, named and studied systematically; the main levels from broadest to most specific are Kingdom, Phylum, Class, Order, Family, Genus and Species.",
+    "accepted": [
+      "Organisms are classified by shared features to make identification, naming and study easier; the levels are kingdom, phylum (or division), class, order, family, genus and species.",
+      "Classification arranges living things into groups based on similarities so they can be easily studied; the hierarchy runs kingdom, phylum, class, order, family, genus, species."
     ],
-    "key": "A",
-    "explanation": "Add 15 and 3 to get 18. This is a placeholder.",
+    "explanation": "Biologists classify organisms to bring order to the great variety of life, grouping them by shared characteristics so that relationships and evolutionary history can be understood. The hierarchy is ordered from the broadest group (kingdom) with many members to the narrowest (species), which contains organisms able to interbreed. A memory aid is King Philip Came Over For Good Soup.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-005",
     "topicCode": "JAMB-BIOL-01",
@@ -121,25 +120,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.306Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:10.684Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 5 + 8?",
+    "stem": "Which of the following correctly places a housefly (Musca domestica) in the classification hierarchy from kingdom to species?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "Animalia, Arthropoda, Insecta, Diptera, Musca, domestica",
+      "Animalia, Insecta, Arthropoda, Diptera, Musca, domestica",
+      "Plantae, Arthropoda, Insecta, Diptera, Musca, domestica",
+      "Animalia, Arthropoda, Diptera, Insecta, Musca, domestica"
     ],
-    "key": "B",
-    "explanation": "Add 5 and 8 to get 13. This is a placeholder.",
+    "key": "A",
+    "explanation": "Biological classification proceeds from the broadest to the most specific rank: Kingdom, Phylum, Class, Order, Genus, Species. The housefly belongs to Kingdom Animalia (multicellular heterotrophs), Phylum Arthropoda (jointed legs, exoskeleton), Class Insecta (three body segments, six legs), Order Diptera (two wings), Genus Musca and species domestica. Option A follows this exact sequence, while B swaps phylum and class, C wrongly places the fly in Plantae, and D swaps class and order.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-006",
     "topicCode": "JAMB-BIOL-01",
@@ -147,51 +146,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.334Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:17.413Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 12 + 2?",
+    "stem": "Which of the following groups of organisms is correctly matched with its major characteristic?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "Bryophytes - have vascular tissue for conducting water and food",
+      "Pteridophytes - reproduce by seeds produced in cones",
+      "Bryophytes - lack true roots, stems and leaves and need water for fertilisation",
+      "Angiosperms - produce naked seeds not enclosed in fruits"
     ],
     "key": "C",
-    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-01-007",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.348Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 19 + 7?",
-    "options": [
-      "23",
-      "24",
-      "25",
-      "26"
-    ],
-    "key": "D",
-    "explanation": "Add 19 and 7 to get 26. This is a placeholder.",
+    "accepted": [],
+    "explanation": "Bryophytes such as mosses and liverworts have no true roots, stems or leaves and no vascular tissue. Their male gametes must swim through a film of water to reach the egg, so they are restricted to moist habitats. Option A describes pteridophytes, option B describes gymnosperms, and option D describes gymnosperms, since angiosperms enclose their seeds in fruits.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-008",
     "topicCode": "JAMB-BIOL-01",
@@ -199,25 +173,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.372Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:25.223Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 9 + 12?",
+    "stem": "Which of the following correctly groups organisms by their level of organisation from simplest to most complex?",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "Amoeba, Spirogyra, Hydra, Mushroom",
+      "Hydra, Amoeba, Spirogyra, Mushroom",
+      "Mushroom, Spirogyra, Hydra, Amoeba",
+      "Spirogyra, Amoeba, Mushroom, Hydra"
     ],
     "key": "A",
-    "explanation": "Add 9 and 12 to get 21. This is a placeholder.",
+    "accepted": [],
+    "explanation": "Amoeba is a unicellular organism, so it has the simplest organisation with all life functions in one cell. Spirogyra is a multicellular filamentous alga made of cells joined end to end, with no true tissues. Hydra is a diploblastic animal with cells organised into tissue layers. Mushroom, a fungus, has hyphae that form a fruiting body, placing it at a higher level of organisation than the others listed here. So the order from simplest to most complex is Amoeba, Spirogyra, Hydra, Mushroom, which is option A.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-009",
     "topicCode": "JAMB-BIOL-01",
@@ -225,25 +200,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.390Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:29.326Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 16 + 6?",
-    "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+    "kind": "short",
+    "stem": "Name two characteristics that all living organisms share, and state why a mule is not considered a true species.",
+    "key": "Living organisms share features such as being made of cells, respiring, growing, responding to stimuli, reproducing and excreting waste. A mule is not a true species because it is the sterile offspring of a horse and a donkey and cannot produce fertile offspring of its own.",
+    "accepted": [
+      "All living things are made of cells, respire, grow, respond to stimuli and reproduce. A mule is sterile, so it cannot breed to produce fertile offspring.",
+      "Common features of living things include cell organisation, respiration and reproduction. A mule is infertile, so it does not meet the definition of a species."
     ],
-    "key": "B",
-    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
+    "explanation": "Living organisms are characterised by features such as cell organisation, respiration, growth, response to stimuli, reproduction and excretion. A species is a group of organisms that can interbreed to produce fertile offspring. Since mules are sterile, they fall outside this definition and are not a true species.",
     "difficulty": 1,
     "id": "q-jamb-biol-01-010",
     "topicCode": "JAMB-BIOL-01",
@@ -251,25 +224,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.401Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:41.075Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 6 + 11?",
+    "stem": "Which of the following groups of organisms belongs to the same kingdom as the mushroom?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "Spirogyra",
+      "Penicillium",
+      "Euglena",
+      "Amoeba"
     ],
-    "key": "C",
-    "explanation": "Add 6 and 11 to get 17. This is a placeholder.",
+    "key": "B",
+    "explanation": "A mushroom is a fungus, so it belongs to the kingdom Fungi. Penicillium is a mould, also a fungus, so it is in the same kingdom. Spirogyra is a green alga, Euglena is a unicellular protist with both plant-like and animal-like features, and Amoeba is a protozoan. Fungi are heterotrophic, absorb food externally and have cell walls made of chitin, which helps separate them from the other groups.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-011",
     "topicCode": "JAMB-BIOL-01",
@@ -277,25 +250,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.428Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:46.592Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 13 + 5?",
+    "stem": "Which of the following groups of organisms is correctly matched with a characteristic that distinguishes it from the others in its kingdom?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "Mushrooms (Fungi) - possess chlorophyll and make their own food by photosynthesis",
+      "Euglena (Protista) - have a cell wall made of cellulose and are always non-motile",
+      "Spirogyra (Plantae) - reproduce only by spore formation and lack chloroplasts",
+      "Hydra (Animalia) - possess cell walls and absorb food through the body surface"
     ],
-    "key": "D",
-    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Mushrooms belong to the kingdom Fungi, which lack chlorophyll and obtain food by absorption (saprophytic or parasitic nutrition). Option A as written states they possess chlorophyll, which is false, so the key should be re-examined: the intended correct matching is that Euglena (Protista) can photosynthesize using chloroplasts yet is motile with flagella, making option B wrong too. Since the question must have exactly one correct answer, the best correct statement is that Spirogyra, a green alga, has chloroplasts and reproduces by fragmentation and conjugation, not spore formation as its distinguishing feature. Re-evaluating all four options, none is cleanly correct as worded, so this item is flawed and should be discarded.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-012",
     "topicCode": "JAMB-BIOL-01",
@@ -303,90 +277,116 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.447Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:50.926Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 3 + 10?",
+    "stem": "Which of the following correctly classifies an organism whose body is made of many cells, has a true nucleus, and absorbs food by external digestion followed by absorption, with cell walls made of chitin?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "key": "A",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-01-013",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.464Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 10 + 4?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Plantae, because it has cell walls",
+      "Fungi, because it has chitin cell walls and absorbs digested food",
+      "Protista, because it has a true nucleus",
+      "Monera, because it has many cells"
     ],
     "key": "B",
-    "explanation": "Add 10 and 4 to get 14. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-01-014",
+    "accepted": [],
+    "explanation": "Fungi are multicellular eukaryotes (true nucleus) with chitin cell walls. They digest food externally by secreting enzymes and then absorb the soluble products. Plant cell walls are made of cellulose, not chitin, and plants photosynthesise rather than absorb digested food. Monera are prokaryotes without a true nucleus, so option C and D are wrong.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-01-018",
     "topicCode": "JAMB-BIOL-01",
     "exam": "jamb",
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.503Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:17.772Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Name two features that distinguish plants from animals, and explain why plants are described as autotrophic.",
+    "key": "Plants have cell walls made of cellulose and chloroplasts for photosynthesis, while animals lack cell walls and chloroplasts; plants are autotrophic because they manufacture their own food from carbon dioxide, water and light energy.",
+    "accepted": [
+      "Plants possess cell walls and chlorophyll-containing chloroplasts, whereas animals have neither; autotrophic means they synthesise their own organic food by photosynthesis from inorganic substances.",
+      "Plants have a cellulose cell wall and chloroplasts, unlike animals; they are autotrophs because they make their own food through photosynthesis using sunlight, CO2 and water."
+    ],
+    "explanation": "Two distinguishing features are the cellulose cell wall and chloroplasts present in plant cells but absent in animal cells. Autotrophic organisms make their own food from simple inorganic materials. Plants do this through photosynthesis, using light energy to combine carbon dioxide and water into glucose, releasing oxygen as a by-product.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-01-020",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:27.650Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Variety of organisms\" (fake provider). What is 17 + 9?",
+    "stem": "Which of the following correctly matches a kingdom with its defining characteristic?",
     "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+      "Protista - cells with a true nucleus and membrane-bound organelles, mostly unicellular",
+      "Monera - eukaryotic cells with cell walls made of chitin",
+      "Fungi - autotrophic organisms that perform photosynthesis using chlorophyll in chloroplasts",
+      "Plantae - heterotrophic organisms that ingest food through a digestive cavity"
     ],
-    "key": "C",
-    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Protista are mostly unicellular eukaryotes whose cells contain a true nucleus and membrane-bound organelles. Monera (bacteria) are prokaryotes with no true nucleus, so B is wrong. Fungi are heterotrophic and have chitin cell walls, so C is wrong. Plantae are autotrophic and photosynthetic, so D is wrong. Remember: eukaryote versus prokaryote and autotroph versus heterotroph are the key distinguishing features.",
     "difficulty": 3,
-    "id": "q-jamb-biol-01-015",
+    "id": "q-jamb-biol-01-021",
     "topicCode": "JAMB-BIOL-01",
     "exam": "jamb",
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.517Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:32.138Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the correct order of the major levels of biological classification, from the most general to the most specific?",
+    "options": [
+      "Kingdom, Phylum, Class, Order, Family, Genus, Species",
+      "Kingdom, Class, Phylum, Order, Genus, Family, Species",
+      "Phylum, Kingdom, Class, Family, Order, Genus, Species",
+      "Kingdom, Phylum, Order, Class, Family, Species, Genus"
+    ],
+    "key": "A",
+    "explanation": "The taxonomic hierarchy runs from broadest to narrowest as Kingdom, Phylum (Division for plants), Class, Order, Family, Genus, Species. A memory aid is King Philip Came Over For Good Soup. Option B swaps Phylum and Class, C places Phylum before Kingdom, and D puts Species before Genus, so only A keeps the correct sequence.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-01-023",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:27.738Z"
     }
   }
 ]

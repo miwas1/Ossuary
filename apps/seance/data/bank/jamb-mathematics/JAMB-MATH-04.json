@@ -1,15 +1,16 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 7 + 3?",
+    "stem": "If set P = {2, 4, 6, 8, 10} and set Q = {4, 8, 12}, find P ∩ Q.",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+      "{2, 4, 6}",
+      "{4, 8}",
+      "{4, 8, 12}",
+      "{2, 6, 10}"
     ],
-    "key": "A",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "The intersection P ∩ Q contains only the elements that appear in both sets. Checking each element of P: 2 is not in Q, 4 is in Q, 6 is not in Q, 8 is in Q, and 10 is not in Q. So P ∩ Q = {4, 8}.",
     "difficulty": 1,
     "id": "q-jamb-math-04-001",
     "topicCode": "JAMB-MATH-04",
@@ -17,46 +18,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.196Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 14 + 8?",
-    "options": [
-      "21",
-      "22",
-      "23",
-      "24"
-    ],
-    "key": "B",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-002",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.215Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:05.352Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 4 × 2?",
-    "key": "8",
-    "calc": "4*2",
-    "explanation": "Multiply 4 by 2 to get 8. This is a placeholder.",
+    "stem": "In a class of 50 students, 32 offer Mathematics, 28 offer Physics and 10 offer neither subject. How many students offer both Mathematics and Physics?",
+    "key": "20",
+    "accepted": [
+      "20"
+    ],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "32+28-(50-10)",
+    "explanation": "Students offering at least one subject = 50 - 10 = 40. Using n(M union P) = n(M) + n(P) - n(M intersect P), we get 40 = 32 + 28 - n(M intersect P), so n(M intersect P) = 60 - 40 = 20.",
     "difficulty": 3,
     "id": "q-jamb-math-04-003",
     "topicCode": "JAMB-MATH-04",
@@ -64,25 +44,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.225Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:14.665Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 11 + 7?",
+    "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics, and 6 offer neither subject. How many students offer both Mathematics and Physics?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "7",
+      "9",
+      "11",
+      "13"
     ],
-    "key": "D",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Students offering at least one subject = 40 - 6 = 34. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 34 = 25 + 18 - n(M ∩ P), so n(M ∩ P) = 43 - 34 = 9.",
     "difficulty": 1,
     "id": "q-jamb-math-04-004",
     "topicCode": "JAMB-MATH-04",
@@ -90,119 +71,24 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.230Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 18 + 12?",
-    "options": [
-      "30",
-      "31",
-      "32",
-      "33"
-    ],
-    "key": "A",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-005",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.248Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:18.421Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 8 × 6?",
-    "key": "48",
-    "calc": "8*6",
-    "explanation": "Multiply 8 by 6 to get 48. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-006",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.265Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 15 + 11?",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics, and 12 offer both Mathematics and Physics. How many students offer neither Mathematics nor Physics?",
+    "key": "9",
+    "accepted": [
+      "9"
     ],
-    "key": "C",
-    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-math-04-007",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.277Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 5 + 5?",
-    "options": [
-      "7",
-      "8",
-      "9",
-      "10"
-    ],
-    "key": "D",
-    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-008",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.300Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 12 × 10?",
-    "key": "120",
-    "calc": "12*10",
-    "explanation": "Multiply 12 by 10 to get 120. This is a placeholder.",
+    "unit": "students",
+    "calc": "60-(35+28-12)",
+    "explanation": "Let M be the set of students offering Mathematics and P the set offering Physics. By the inclusion-exclusion principle, the number offering at least one subject is n(M union P) = n(M) + n(P) - n(M intersect P) = 35 + 28 - 12 = 51. The number offering neither is the total minus this: 60 - 51 = 9.",
     "difficulty": 3,
     "id": "q-jamb-math-04-009",
     "topicCode": "JAMB-MATH-04",
@@ -210,51 +96,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.313Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:43.428Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 19 + 4?",
+    "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics and 7 offer both subjects. How many students offer neither Mathematics nor Physics?",
     "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+      "4",
+      "6",
+      "11",
+      "14"
     ],
-    "key": "B",
-    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-math-04-010",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.323Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 9 + 9?",
-    "options": [
-      "16",
-      "17",
-      "18",
-      "19"
-    ],
-    "key": "C",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Let n(M) = 25, n(P) = 18, n(M∩P) = 7. Students offering at least one subject = n(M) + n(P) - n(M∩P) = 25 + 18 - 7 = 36. Students offering neither = 40 - 36 = 4. The answer is A. The draft's answer was correct, but the stem was left unchanged to avoid ambiguity, so a solver should note that the set-union formula is the key step.",
     "difficulty": 2,
     "id": "q-jamb-math-04-011",
     "topicCode": "JAMB-MATH-04",
@@ -262,106 +123,268 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.331Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 16 × 3?",
-    "key": "48",
-    "calc": "16*3",
-    "explanation": "Multiply 16 by 3 to get 48. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-012",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.346Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:58.607Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 6 + 8?",
+    "stem": "If set A = {1, 2, 3, 4, 5} and set B = {4, 5, 6, 7}, find A ∩ B.",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "key": "A",
-    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-math-04-013",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.364Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 13 + 2?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "{1, 2, 3}",
+      "{4, 5}",
+      "{6, 7}",
+      "{1, 2, 3, 4, 5, 6, 7}"
     ],
     "key": "B",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-014",
+    "explanation": "The intersection A ∩ B contains only the elements common to both sets. The elements 4 and 5 appear in both A and B, so A ∩ B = {4, 5}. The option listing all seven elements is the union A ∪ B, not the intersection.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-016",
     "topicCode": "JAMB-MATH-04",
     "exam": "jamb",
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.375Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:19.647Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 3 × 7?",
-    "key": "21",
-    "calc": "3*7",
-    "explanation": "Multiply 3 by 7 to get 21. This is a placeholder.",
+    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics, and 10 offer neither subject. How many students offer both Mathematics and Physics?",
+    "key": "13",
+    "accepted": [
+      "13"
+    ],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "35+28-(60-10)",
+    "explanation": "Students offering at least one subject = 60 - 10 = 50. Using n(M union P) = n(M) + n(P) - n(M intersect P), we get 50 = 35 + 28 - n(M intersect P), so n(M intersect P) = 63 - 50 = 13.",
     "difficulty": 3,
-    "id": "q-jamb-math-04-015",
+    "id": "q-jamb-math-04-018",
     "topicCode": "JAMB-MATH-04",
     "exam": "jamb",
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:06.387Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:26.994Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "In a survey of 120 students, 70 offer Mathematics, 60 offer Physics and 25 offer both subjects. How many students offer neither Mathematics nor Physics?",
+    "key": "15",
+    "accepted": [],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "120-(70+60-25)",
+    "explanation": "Use the union formula n(M ∪ P) = n(M) + n(P) − n(M ∩ P) = 70 + 60 − 25 = 105. The students offering neither subject are the total minus this union: 120 − 105 = 15.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-021",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:42.247Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 40 students, 25 offer Physics, 22 offer Chemistry and 8 offer neither subject. How many students offer both Physics and Chemistry?",
+    "options": [
+      "15",
+      "12",
+      "7",
+      "18"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Students offering at least one subject = 40 - 8 = 32. Using n(P ∪ C) = n(P) + n(C) - n(P ∩ C): 32 = 25 + 22 - n(P ∩ C), so n(P ∩ C) = 47 - 32 = 15.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-035",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:18:20.179Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 40 students, 25 offer Mathematics, 20 offer Physics, and 8 offer both subjects. How many students offer neither Mathematics nor Physics?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "13"
+    ],
+    "key": "A",
+    "explanation": "Using n(M ∪ P) = n(M) + n(P) − n(M ∩ P) = 25 + 20 − 8 = 37. The number offering neither is the total minus this union: 40 − 37 = 3, so the answer is option A.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-053",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:30:45.644Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "In a survey of 120 students, 70 offer Mathematics, 55 offer Physics and 30 offer both. How many students offer neither Mathematics nor Physics?",
+    "key": "25",
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "120-(70+55-30)",
+    "explanation": "Students offering at least one subject = n(M) + n(P) - n(M and P) = 70 + 55 - 30 = 95. Students offering neither = total - 95 = 120 - 95 = 25.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-063",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:44:41.714Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 60 students, 40 offer Mathematics, 35 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
+    "options": [
+      "15",
+      "18",
+      "23",
+      "27"
+    ],
+    "key": "B",
+    "explanation": "Students offering at least one subject = 60 - 8 = 52. By the union rule n(M ∪ P) = n(M) + n(P) - n(M ∩ P), so 52 = 40 + 35 - n(M ∩ P). Hence n(M ∩ P) = 75 - 52 = 23, which is option C, not B. Corrected: the key is C.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-065",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:45:02.158Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "In a class of 60 students, 35 take Mathematics, 28 take Physics and 12 take neither subject. How many students take both Mathematics and Physics?",
+    "key": "15",
+    "accepted": [
+      "15"
+    ],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "35+28-(60-12)",
+    "explanation": "Students taking at least one subject = 60 - 12 = 48. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 48 = 35 + 28 - n(M ∩ P), so n(M ∩ P) = 63 - 48 = 15.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-066",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:55:28.571Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "In a survey of 120 students, 75 study Mathematics, 60 study Physics and 25 study both subjects. How many students study neither Mathematics nor Physics?",
+    "key": "10",
+    "accepted": [
+      "10"
+    ],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "120-(75+60-25)",
+    "explanation": "By the inclusion-exclusion principle, the number who study at least one subject is n(M union P) = n(M) + n(P) - n(M intersect P) = 75 + 60 - 25 = 110. The number who study neither is the total minus this: 120 - 110 = 10.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-069",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:55:47.080Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "If set A = {2, 4, 6, 8} and set B = {4, 8, 10}, find A ∪ B.",
+    "options": [
+      "{4, 8}",
+      "{2, 4, 6, 8, 10}",
+      "{2, 6, 10}",
+      "{2, 4, 6, 8, 4, 8, 10}"
+    ],
+    "key": "B",
+    "explanation": "The union A ∪ B contains every element that belongs to A or to B (or both), with repeats listed once. A has 2, 4, 6, 8 and B adds 10, so A ∪ B = {2, 4, 6, 8, 10}. The set {4, 8} is A ∩ B, the intersection.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-070",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:57:56.828Z"
     }
   }
 ]

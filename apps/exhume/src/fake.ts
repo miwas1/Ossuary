@@ -6,9 +6,8 @@
 // A document that isn't a fixture gets a client error, so a fake run can't invent an extraction;
 // the upload route asks `fakeCanRead` first, so a visitor is told why instead of seeing a failed run.
 import { createHash } from "node:crypto";
-import fs from "node:fs";
 import path from "node:path";
-import { createFakeProvider, type FakeScript, type ProviderRequest } from "@ossuary/skeleton";
+import { createFakeProvider, files, type FakeScript, type ProviderRequest } from "@ossuary/skeleton";
 import { APP_DIR } from "./domain/app.ts";
 
 // Read at run time only: the build must not trace the whole fixtures folder (next.config.ts ships the demo and
@@ -19,10 +18,10 @@ function fixtureIndex(): Map<string, string> {
   if (index) return index;
   index = new Map();
   const walk = (dir: string) => {
-    for (const e of fs.existsSync(/* turbopackIgnore: true */ dir) ? fs.readdirSync(/* turbopackIgnore: true */ dir, { withFileTypes: true }) : []) {
+    for (const e of files.existsSync(/* turbopackIgnore: true */ dir) ? files.readdirSync(/* turbopackIgnore: true */ dir, { withFileTypes: true }) : []) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (!e.name.endsWith(".json") && fs.existsSync(/* turbopackIgnore: true */ `${p}.extract.json`)) index!.set(createHash("sha256").update(fs.readFileSync(/* turbopackIgnore: true */ p)).digest("hex").slice(0, 12), `${p}.extract.json`);
+      else if (!e.name.endsWith(".json") && files.existsSync(/* turbopackIgnore: true */ `${p}.extract.json`)) index!.set(createHash("sha256").update(files.readFileSync(/* turbopackIgnore: true */ p)).digest("hex").slice(0, 12), `${p}.extract.json`);
     }
   };
   walk(FIXTURES);
@@ -52,7 +51,7 @@ export const script: FakeScript = (req) => {
   const id = /Document id: ([0-9a-f]{12})/.exec(turn)?.[1];
   const file = id ? fixtureIndex().get(id) : undefined;
   if (!file) return { kind: "client" };
-  const { injection_signals, ...data } = JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ file, "utf8")) as { injection_signals: string[] };
+  const { injection_signals, ...data } = JSON.parse(files.readFileSync(/* turbopackIgnore: true */ file, "utf8")) as { injection_signals: string[] };
   return { kind: "ok", text: JSON.stringify({ data, injection_signals }) };
 };
 export const fakeProvider = () => createFakeProvider(script);

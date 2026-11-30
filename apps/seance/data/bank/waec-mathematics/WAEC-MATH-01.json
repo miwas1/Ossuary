@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 4 + 5?",
+    "stem": "Convert the binary number 1011 to base 10.",
     "options": [
       "9",
       "10",
       "11",
-      "12"
+      "13"
     ],
-    "key": "A",
-    "explanation": "Add 4 and 5 to get 9. This is a placeholder.",
+    "key": "C",
+    "explanation": "1011 in base 2 means 1x8 + 0x4 + 1x2 + 1x1 = 8 + 0 + 2 + 1 = 11.",
     "difficulty": 1,
     "id": "q-waec-math-01-001",
     "topicCode": "WAEC-MATH-01",
@@ -17,25 +17,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.065Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:31:47.804Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 11 + 10?",
+    "stem": "Convert the binary number 1101₂ to base ten.",
     "options": [
-      "20",
-      "21",
-      "22",
-      "23"
+      "11",
+      "12",
+      "13",
+      "15"
     ],
-    "key": "B",
-    "explanation": "Add 11 and 10 to get 21. This is a placeholder.",
+    "key": "C",
+    "accepted": [],
+    "explanation": "Write the place values from right to left as powers of 2: 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = 13. So 1101₂ = 13₁₀.",
     "difficulty": 2,
     "id": "q-waec-math-01-002",
     "topicCode": "WAEC-MATH-01",
@@ -43,72 +44,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.083Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 18 × 4?",
-    "key": "72",
-    "calc": "18*4",
-    "explanation": "Multiply 18 by 4 to get 72. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-01-003",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.113Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:31:51.211Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 8 + 9?",
+    "stem": "Convert the binary number 11010 to base ten.",
     "options": [
-      "14",
-      "15",
       "16",
-      "17"
+      "26",
+      "22",
+      "30"
     ],
-    "key": "D",
-    "explanation": "Add 8 and 9 to get 17. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-01-004",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.121Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 15 + 3?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "key": "A",
-    "explanation": "Add 15 and 3 to get 18. This is a placeholder.",
+    "key": "B",
+    "explanation": "Write each binary digit with its place value, powers of 2 from the right: 1x16 + 1x8 + 0x4 + 1x2 + 0x1 = 16 + 8 + 0 + 2 + 0 = 26.",
     "difficulty": 2,
     "id": "q-waec-math-01-005",
     "topicCode": "WAEC-MATH-01",
@@ -116,20 +70,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.140Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:08.316Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 5 × 8?",
-    "key": "40",
-    "calc": "5*8",
-    "explanation": "Multiply 5 by 8 to get 40. This is a placeholder.",
+    "stem": "Convert the base-five number 1342 to base ten, then find the value of (1342 in base five) + (234 in base five) written in base ten.",
+    "key": "291",
+    "accepted": [
+      "291"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(1*125+3*25+4*5+2)+(2*25+3*5+4)",
+    "explanation": "1342 in base five = 1x125 + 3x25 + 4x5 + 2x1 = 125 + 75 + 20 + 2 = 222. 234 in base five = 2x25 + 3x5 + 4x1 = 50 + 15 + 4 = 69. Adding in base ten: 222 + 69 = 291.",
     "difficulty": 3,
     "id": "q-waec-math-01-006",
     "topicCode": "WAEC-MATH-01",
@@ -137,51 +96,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.160Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:15.288Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 12 + 2?",
+    "stem": "Convert the binary number 101101 to base ten.",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "41",
+      "45",
+      "49",
+      "53"
     ],
-    "key": "C",
-    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-01-007",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.168Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 19 + 7?",
-    "options": [
-      "23",
-      "24",
-      "25",
-      "26"
-    ],
-    "key": "D",
-    "explanation": "Add 19 and 7 to get 26. This is a placeholder.",
+    "key": "B",
+    "explanation": "Write the place values from the right as powers of 2: 1x2^0 + 0x2^1 + 1x2^2 + 1x2^3 + 0x2^4 + 1x2^5 = 1 + 0 + 4 + 8 + 0 + 32 = 45.",
     "difficulty": 2,
     "id": "q-waec-math-01-008",
     "topicCode": "WAEC-MATH-01",
@@ -189,72 +122,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.176Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 9 × 12?",
-    "key": "108",
-    "calc": "9*12",
-    "explanation": "Multiply 9 by 12 to get 108. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-01-009",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.182Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:21.641Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 16 + 6?",
+    "stem": "Convert 1101 (base 2) to base 10.",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
-    ],
-    "key": "B",
-    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-01-010",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.187Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 6 + 11?",
-    "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "11",
+      "12",
+      "13",
+      "15"
     ],
     "key": "C",
-    "explanation": "Add 6 and 11 to get 17. This is a placeholder.",
+    "explanation": "Write the place values from the right as powers of 2: 1x2^0 + 0x2^1 + 1x2^2 + 1x2^3 = 1 + 0 + 4 + 8 = 13. So 1101 in base 2 equals 13 in base 10.",
     "difficulty": 2,
     "id": "q-waec-math-01-011",
     "topicCode": "WAEC-MATH-01",
@@ -262,20 +148,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.214Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:35.749Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 13 × 5?",
-    "key": "65",
-    "calc": "13*5",
-    "explanation": "Multiply 13 by 5 to get 65. This is a placeholder.",
+    "stem": "Convert the binary number 110101 to base ten, then find the result of 110101 base two plus 1011 base two, giving your final answer in base ten.",
+    "key": "64",
+    "accepted": [
+      "64"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(2^5+2^4+2^2+2^0)+(2^3+2^1+2^0)",
+    "explanation": "110101 in base two = 1x32 + 1x16 + 0x8 + 1x4 + 0x2 + 1x1 = 53. 1011 in base two = 1x8 + 0x4 + 1x2 + 1x1 = 11. Adding the base ten values gives 53 + 11 = 64.",
     "difficulty": 3,
     "id": "q-waec-math-01-012",
     "topicCode": "WAEC-MATH-01",
@@ -283,72 +174,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.224Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 3 + 10?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "key": "A",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-01-013",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.233Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 10 + 4?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "key": "B",
-    "explanation": "Add 10 and 4 to get 14. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-01-014",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.241Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:44.657Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Number bases\" (fake provider). What is 17 × 9?",
-    "key": "153",
-    "calc": "17*9",
-    "explanation": "Multiply 17 by 9 to get 153. This is a placeholder.",
+    "stem": "Convert the base-five numeral 4132 (base 5) to base ten, then add the base-two numeral 1011 (base 2), giving your final answer in base ten.",
+    "key": "553",
+    "accepted": [
+      "553"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(4*125+1*25+3*5+2)+(1*8+0*4+1*2+1*1)",
+    "explanation": "4132 base 5 = 4(125) + 1(25) + 3(5) + 2(1) = 500 + 25 + 15 + 2 = 542. 1011 base 2 = 1(8) + 0(4) + 1(2) + 1(1) = 11. Adding gives 542 + 11 = 553.",
     "difficulty": 3,
     "id": "q-waec-math-01-015",
     "topicCode": "WAEC-MATH-01",
@@ -356,12 +200,191 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.266Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:32:58.046Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Convert the binary number 11011 to base ten.",
+    "options": [
+      "25",
+      "27",
+      "29",
+      "31"
+    ],
+    "key": "B",
+    "explanation": "Write the place values of 11011 in base two: 1x16 + 1x8 + 0x4 + 1x2 + 1x1 = 16 + 8 + 0 + 2 + 1 = 27. So 11011 in base two equals 27 in base ten.",
+    "difficulty": 2,
+    "id": "q-waec-math-01-017",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:05.107Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Convert 1101₂ to base 10, then add 2A₁₆ to the result. Give the final answer in base 10.",
+    "key": "55",
+    "accepted": [],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(1*2^3+1*2^2+0*2^1+1*2^0)+(2*16+10)",
+    "explanation": "1101₂ = 1×8 + 1×4 + 0×2 + 1×1 = 13. The hexadecimal 2A₁₆ = 2×16 + 10 = 42, since A = 10. Adding them gives 13 + 42 = 55.",
+    "difficulty": 3,
+    "id": "q-waec-math-01-018",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:10.374Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Convert the binary number 110101 to base ten, then multiply the result by 6 and state the final answer in base ten.",
+    "key": "318",
+    "accepted": [],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(2^5+2^4+2^2+2^0)*6",
+    "explanation": "Convert 110101 to base ten: 1×2^5 + 1×2^4 + 0×2^3 + 1×2^2 + 0×2^1 + 1×2^0 = 32 + 16 + 0 + 4 + 0 + 1 = 53. Then 53 × 6 = 318.",
+    "difficulty": 3,
+    "id": "q-waec-math-01-024",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:38.951Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Convert 1A3 in base 16 to base 10, then subtract 2D in base 16 from it. Give the result in base 10.",
+    "key": "374",
+    "accepted": [
+      "374"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(1*16^2+10*16+3)-(2*16+13)",
+    "explanation": "1A3 in base 16 = 1*256 + 10*16 + 3 = 419. 2D in base 16 = 2*16 + 13 = 45. Then 419 - 45 = 374.",
+    "difficulty": 3,
+    "id": "q-waec-math-01-030",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:54.293Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Convert the base-five numeral 234 (base 5) to base ten.",
+    "options": [
+      "69",
+      "59",
+      "49",
+      "79"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "In base 5, 234 means 2×5² + 3×5¹ + 4×5⁰ = 2×25 + 3×5 + 4×1 = 50 + 15 + 4 = 69.",
+    "difficulty": 1,
+    "id": "q-waec-math-01-031",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:57.680Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Convert the base-five numeral 2134 to base ten.",
+    "options": [
+      "294",
+      "319",
+      "344",
+      "369"
+    ],
+    "key": "A",
+    "explanation": "Expand each digit by its place value in base five: 2×5³ + 1×5² + 3×5¹ + 4×5⁰ = 2×125 + 1×25 + 3×5 + 4×1 = 250 + 25 + 15 + 4 = 294. The correct option is 294, which is option A.",
+    "difficulty": 2,
+    "id": "q-waec-math-01-032",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:15:02.118Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Convert the base-five number 3142 to base ten, then add the base-five number 1 to it. Give the final answer in base ten.",
+    "key": "423",
+    "accepted": [
+      "423"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "3*5^3+1*5^2+4*5+2+1",
+    "explanation": "3142 in base five is 3x125 + 1x25 + 4x5 + 2x1 = 375 + 25 + 20 + 2 = 422 in base ten. The base-five digit 1 is 1 in base ten, so 422 + 1 = 423.",
+    "difficulty": 3,
+    "id": "q-waec-math-01-033",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:26:11.416Z"
     }
   }
 ]

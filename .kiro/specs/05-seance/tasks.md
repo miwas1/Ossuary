@@ -146,3 +146,16 @@ Ground rules for every task:
   - [x] 12.6 The daily cap claimed atomically; problem reports redacted and capped; delete removes the skeleton's task row; voice URLs gated by session; the orb throttled; "Try again", the timer's end reason, the delete confirm and the sample scorecard's fraction keys.
     - _Requirements: 10, 18, 20, 23, 24_
   - [x] 12.7 `vitest.config.ts` skips `.next/**`, so `pnpm verify` stays green after a local build.
+
+- [x] 13. The real question bank (D-172)
+  - [x] 13.1 Move `bank_write` to tier small (Haiku, the owner's choice); provenance records the tiers routing gives `bank_write` and `bank_solve`. Generate all 8 topics of each of the four syllabi (`--topics all --n 15`).
+    - _Requirements: 3, 7, 8_
+  - [x] 13.2 A failed call loses one slot, not the run (three in a row stop it); each topic's log counts dropped questions by reason; `--skip-done` resumes a run. Unit tests.
+    - _Requirements: 8_
+  - [x] 13.3 Strip an option's own letter label when every option carries one in order; drop a draft that restates a kept question (85% of its words, or 60% and the same answer); show the writer the kept stems, and steer each attempt to one part of the topic and one kind of question; `--clean` applies the first two to a stored topic and `--top-up` fills a topic without rewriting it. Unit tests.
+    - _Requirements: 7, 8, 9_
+  - [x] 13.4 The two engine tests that assumed the placeholder bank's coverage check what they mean instead: the lobby lists exactly the topics with questions, and a topic with none is refused.
+    - _Requirements: 9, 10_
+  - [ ] 13.5 A person spot-checks a sample of each topic, then `pnpm eval --app seance --sets bank --provider live` (with the mid-tier re-check, `bank-002`). (Open: listed in `docs/open-questions.md`.)
+    - _Requirements: 8, 9_
+

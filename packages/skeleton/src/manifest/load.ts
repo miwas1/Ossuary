@@ -1,6 +1,6 @@
 // loadProduct(appDir): read and validate product.yaml, routing.yaml and the root models.yaml, then
 // resolve the code into a Policy (plan §5, Requirements 2 to 8).
-import fs from "node:fs";
+import { files } from "../runtime/files.ts";
 import path from "node:path";
 import { parseDocument } from "yaml";
 import type { ZodType } from "zod";
@@ -38,7 +38,7 @@ export function findModelsFile(start: string, env: NodeJS.ProcessEnv = process.e
   let dir = path.resolve(start);
   for (;;) {
     const candidate = path.join(dir, "models.yaml");
-    if (fs.existsSync(candidate)) return candidate;
+    if (files.existsSync(candidate)) return candidate;
     const parent = path.dirname(dir);
     if (parent === dir) throw new ManifestError(start, [{ path: "", message: "no models.yaml in or above this folder; pass models or modelsFile, or set OSSUARY_MODELS" }]);
     dir = parent;
@@ -46,8 +46,8 @@ export function findModelsFile(start: string, env: NodeJS.ProcessEnv = process.e
 }
 
 function readYaml(file: string, label: string): unknown {
-  if (!fs.existsSync(file)) throw new ManifestError(label, [{ path: "", message: `file not found: ${file}` }]);
-  const doc = parseDocument(fs.readFileSync(file, "utf8"), { schema: "core" });
+  if (!files.existsSync(file)) throw new ManifestError(label, [{ path: "", message: `file not found: ${file}` }]);
+  const doc = parseDocument(files.readFileSync(file, "utf8"), { schema: "core" });
   if (doc.errors.length > 0) {
     throw new ManifestError(
       label,
@@ -111,7 +111,7 @@ export function loadProduct(appDir: string, opts: LoadOptions = {}): Readonly<Lo
 
   const policy = resolvePolicy(product.code, product.release);
 
-  if (policy.safety.requireThreatModel && !fs.existsSync(path.join(dir, "THREATS.md"))) {
+  if (policy.safety.requireThreatModel && !files.existsSync(path.join(dir, "THREATS.md"))) {
     throw new ManifestError(productLabel, [{ path: "code", message: `risk tier ${policy.risk} requires a THREATS.md next to product.yaml (SEC-01)` }]);
   }
   if (policy.release.targetRequired && product.release?.threshold === undefined) {

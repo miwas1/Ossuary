@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 5 + 8?",
+    "stem": "Which cell organelle is primarily responsible for releasing energy from glucose through aerobic respiration in plant and animal cells?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome"
     ],
-    "key": "A",
-    "explanation": "Add 5 and 8 to get 13. This is a placeholder.",
+    "key": "B",
+    "explanation": "Aerobic respiration, which breaks down glucose in the presence of oxygen to release energy as ATP, takes place mainly in the mitochondria, often called the powerhouse of the cell. Ribosomes make proteins, the Golgi apparatus packages and modifies proteins, and lysosomes digest materials inside the cell.",
     "difficulty": 1,
     "id": "q-jamb-biol-02-001",
     "topicCode": "JAMB-BIOL-02",
@@ -17,25 +17,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.548Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:37.358Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 12 + 2?",
+    "stem": "Which organelle is responsible for the synthesis of proteins in a eukaryotic cell?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Lysosome",
+      "Ribosome",
+      "Golgi apparatus",
+      "Mitochondrion"
     ],
     "key": "B",
-    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
+    "explanation": "Ribosomes are the sites of protein synthesis, where mRNA is translated into a polypeptide chain. Lysosomes break down waste materials, the Golgi apparatus modifies, sorts and packages proteins after they are made, and mitochondria produce ATP through respiration.",
     "difficulty": 2,
     "id": "q-jamb-biol-02-002",
     "topicCode": "JAMB-BIOL-02",
@@ -43,25 +43,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.566Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:42.966Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 19 + 7?",
+    "stem": "A student observes a plant cell under a microscope and notes that it is rigid and retains its shape even when placed in pure water. Which organelle is mainly responsible for this, and what is the correct explanation?",
     "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+      "Mitochondrion, because it releases energy that keeps the cell firm",
+      "Cell wall, because it is strong and resists the pressure of water entering the cell by osmosis",
+      "Nucleus, because it controls the water movement into the cell",
+      "Chloroplast, because it stores water in its stroma"
     ],
-    "key": "C",
-    "explanation": "Add 19 and 7 to get 26. This is a placeholder.",
+    "key": "B",
+    "explanation": "Plant cells have a rigid cell wall made mainly of cellulose outside the cell membrane. When a plant cell is placed in pure water, water enters by osmosis and the protoplast swells, pressing against the cell wall. The wall resists this expansion and prevents bursting, giving the cell turgidity and support. Mitochondria release energy but do not provide structure, the nucleus controls cell activities, and chloroplasts carry out photosynthesis rather than storing water for rigidity.",
     "difficulty": 3,
     "id": "q-jamb-biol-02-003",
     "topicCode": "JAMB-BIOL-02",
@@ -69,51 +69,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.593Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:33:47.155Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 9 + 12?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+    "kind": "short",
+    "stem": "Explain why the mitochondrion is often called the 'powerhouse' of the cell, and name the process it carries out that produces most of the cell's usable energy.",
+    "key": "Mitochondria carry out aerobic respiration, releasing energy from glucose as ATP for cell activities, with most ATP made in the inner membrane.",
+    "accepted": [
+      "Mitochondria are the site of aerobic respiration, releasing energy stored in glucose as ATP.",
+      "It is the site of aerobic respiration where most ATP is generated by oxidative phosphorylation."
     ],
-    "key": "D",
-    "explanation": "Add 9 and 12 to get 21. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-02-004",
-    "topicCode": "JAMB-BIOL-02",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.620Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 16 + 6?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "key": "A",
-    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
+    "explanation": "Mitochondria have a folded inner membrane (cristae) that gives a large surface for the electron transport chain. Glucose is oxidised in the Krebs cycle and electron transport chain, with oxygen as the final electron acceptor, producing large amounts of ATP. Since ATP powers most cell processes, the mitochondrion is called the powerhouse of the cell.",
     "difficulty": 2,
     "id": "q-jamb-biol-02-005",
     "topicCode": "JAMB-BIOL-02",
@@ -121,25 +93,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.651Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:01.172Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 6 + 11?",
+    "stem": "Which cell organelle is primarily responsible for the synthesis of proteins destined for secretion from the cell, and is studded with ribosomes on its outer surface?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Smooth endoplasmic reticulum",
+      "Rough endoplasmic reticulum",
+      "Golgi apparatus",
+      "Lysosome"
     ],
     "key": "B",
-    "explanation": "Add 6 and 11 to get 17. This is a placeholder.",
+    "explanation": "The rough endoplasmic reticulum (RER) is covered with ribosomes on its outer surface, which give it its rough appearance. Ribosomes there synthesise proteins that are threaded into the RER lumen, then transported via vesicles to the Golgi apparatus for modification and packaging for secretion. The smooth ER lacks ribosomes and makes lipids and detoxifies substances; the Golgi modifies and sorts proteins; lysosomes digest material.",
     "difficulty": 3,
     "id": "q-jamb-biol-02-006",
     "topicCode": "JAMB-BIOL-02",
@@ -147,77 +119,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.675Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:06.355Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 13 + 5?",
+    "stem": "A student observes a plant cell and an animal cell under a microscope. Which structure is found in plant cells but absent from animal cells, and which function does it perform?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Mitochondria, which release energy by aerobic respiration",
+      "Cell wall, which gives mechanical support and prevents excessive uptake of water",
+      "Ribosomes, which synthesise proteins",
+      "Cell membrane, which controls the movement of substances in and out of the cell"
     ],
-    "key": "C",
-    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-02-007",
-    "topicCode": "JAMB-BIOL-02",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.704Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 3 + 10?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "key": "D",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-02-008",
-    "topicCode": "JAMB-BIOL-02",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.731Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 10 + 4?",
-    "options": [
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "key": "A",
-    "explanation": "Add 10 and 4 to get 14. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Plant cells possess a rigid cell wall made mainly of cellulose, which gives the cell its shape, mechanical support and protection, and prevents the cell from bursting when water enters by osmosis. Mitochondria, ribosomes and the cell membrane are all present in animal cells as well as plant cells, so options A, C and D are incorrect.",
     "difficulty": 3,
     "id": "q-jamb-biol-02-009",
     "topicCode": "JAMB-BIOL-02",
@@ -225,25 +146,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.744Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:17.617Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 17 + 9?",
-    "options": [
-      "25",
-      "26",
-      "27",
-      "28"
+    "kind": "short",
+    "stem": "State the function of the cell membrane and name the model that describes its structure.",
+    "key": "The cell membrane controls the movement of substances into and out of the cell (selectively permeable), protecting the cell and maintaining its internal environment. Its structure is described by the fluid mosaic model, a phospholipid bilayer with embedded proteins.",
+    "accepted": [
+      "It regulates what enters and leaves the cell and protects the cell; the fluid mosaic model describes its structure of a phospholipid bilayer with proteins.",
+      "The membrane is selectively permeable, controlling passage of materials; its structure is the fluid mosaic model (phospholipid bilayer with embedded proteins)."
     ],
-    "key": "B",
-    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "explanation": "The cell membrane is selectively permeable, so it allows some substances to pass while blocking others, keeping the cell's internal conditions stable. Its arrangement of a phospholipid bilayer with scattered proteins that can move within it is called the fluid mosaic model.",
     "difficulty": 1,
     "id": "q-jamb-biol-02-010",
     "topicCode": "JAMB-BIOL-02",
@@ -251,25 +170,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.774Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:25.560Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 7 + 3?",
+    "stem": "Which cell organelle is primarily responsible for the synthesis of proteins that are destined for secretion from the cell?",
     "options": [
-      "8",
-      "9",
-      "10",
-      "11"
+      "Mitochondrion",
+      "Rough endoplasmic reticulum",
+      "Lysosome",
+      "Golgi apparatus"
     ],
-    "key": "C",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Ribosomes attached to the rough endoplasmic reticulum (RER) synthesise proteins for export. Mitochondria produce ATP by respiration, lysosomes digest material, and the Golgi apparatus modifies, packages and sorts proteins after they are made, so the RER is the correct answer.",
     "difficulty": 2,
     "id": "q-jamb-biol-02-011",
     "topicCode": "JAMB-BIOL-02",
@@ -277,51 +197,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.787Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:31.046Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 14 + 8?",
+    "stem": "Which cell organelle is primarily responsible for the release of energy from glucose during cellular respiration?",
     "options": [
-      "19",
-      "20",
-      "21",
-      "22"
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome"
     ],
-    "key": "D",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-02-012",
-    "topicCode": "JAMB-BIOL-02",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.799Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 4 + 2?",
-    "options": [
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "key": "A",
-    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
+    "key": "B",
+    "explanation": "Cellular respiration breaks down glucose to release energy stored as ATP. This takes place mainly in the mitochondrion, which is why it is called the powerhouse of the cell. Ribosomes make proteins, the Golgi apparatus packages and modifies proteins, and lysosomes digest materials inside the cell.",
     "difficulty": 1,
     "id": "q-jamb-biol-02-013",
     "topicCode": "JAMB-BIOL-02",
@@ -329,51 +223,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.840Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:39.083Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 11 + 7?",
-    "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+    "kind": "short",
+    "stem": "Explain why the mitochondrion is described as the 'powerhouse' of the cell, and state the process it carries out that releases energy for cellular activities.",
+    "key": "Mitochondria carry out aerobic respiration, in which glucose and oxygen are broken down to release energy, stored as ATP, which the cell uses for its activities.",
+    "accepted": [
+      "Mitochondria are the site of aerobic respiration, where glucose is oxidised with oxygen to produce ATP energy for the cell.",
+      "The mitochondrion produces most of the cell's ATP through aerobic respiration, supplying energy for cellular work."
     ],
-    "key": "B",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-02-014",
-    "topicCode": "JAMB-BIOL-02",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.870Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Cell structure and function\" (fake provider). What is 18 + 12?",
-    "options": [
-      "28",
-      "29",
-      "30",
-      "31"
-    ],
-    "key": "C",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "explanation": "Mitochondria are the main sites of aerobic respiration. Glucose is broken down in the presence of oxygen, releasing energy that is captured in ATP. ATP is the usable energy currency that powers processes such as active transport, muscle contraction and synthesis of molecules, which is why the mitochondrion is called the powerhouse of the cell.",
     "difficulty": 3,
     "id": "q-jamb-biol-02-015",
     "topicCode": "JAMB-BIOL-02",
@@ -381,12 +247,143 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:29:35.903Z"
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:50.194Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which cell organelle is known as the powerhouse of the cell because it releases energy through cellular respiration?",
+    "options": [
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Mitochondria carry out aerobic respiration, breaking down glucose and oxygen to release energy stored as ATP. Ribosomes make proteins, the Golgi apparatus packages and ships molecules, and lysosomes digest waste, so these are not the main energy-releasing organelle.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-02-016",
+    "topicCode": "JAMB-BIOL-02",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-27T23:34:53.567Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a plant cell placed in a hypertonic solution, the protoplast pulls away from the cell wall. Which organelle is most directly responsible for losing water during this change, and what process causes the water loss?",
+    "options": [
+      "Vacuole, by osmosis",
+      "Chloroplast, by diffusion of gases",
+      "Nucleus, by active transport of ions",
+      "Ribosome, by endocytosis of solutes"
+    ],
+    "key": "A",
+    "explanation": "In a hypertonic solution, water moves out of the cell by osmosis. The large central vacuole loses water and shrinks, so the protoplast including the plasma membrane pulls away from the rigid cell wall. This is plasmolysis. The chloroplast, nucleus and ribosome do not regulate cell water volume in this way.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-02-018",
+    "topicCode": "JAMB-BIOL-02",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:40.262Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which cell organelle is responsible for releasing energy from food through the process of respiration?",
+    "options": [
+      "Ribosome",
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome"
+    ],
+    "key": "B",
+    "explanation": "Mitochondria are the sites of aerobic respiration, where the breakdown of glucose in the presence of oxygen releases energy stored in food as ATP. Ribosomes make proteins, the Golgi apparatus packages and modifies materials for transport, and lysosomes contain digestive enzymes.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-02-019",
+    "topicCode": "JAMB-BIOL-02",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:43.278Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Name the cell organelle that is the site of aerobic respiration and state its main function.",
+    "key": "The mitochondrion; it is the site of aerobic respiration, where glucose is oxidised in the presence of oxygen to release energy as ATP.",
+    "accepted": [
+      "Mitochondria; they release energy (ATP) from glucose through aerobic respiration.",
+      "Mitochondrion, which produces ATP by aerobic respiration.",
+      "The mitochondria, the powerhouse of the cell where ATP is produced by aerobic respiration."
+    ],
+    "explanation": "Aerobic respiration needs oxygen and takes place mainly in the mitochondria. Glucose is broken down through glycolysis, the Krebs cycle and the electron transport chain, which together release energy stored as ATP. This is why mitochondria are called the powerhouse of the cell.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-02-020",
+    "topicCode": "JAMB-BIOL-02",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:48.958Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A plant cell and an animal cell are both viewed under a light microscope. Which structure, present in the plant cell, is responsible for storing water and maintaining turgor pressure in the cell?",
+    "options": [
+      "Mitochondrion",
+      "Central vacuole",
+      "Ribosome",
+      "Golgi apparatus"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "The large central vacuole in mature plant cells is filled with cell sap. It stores water and dissolved substances, and the water pressure it exerts against the cell wall (turgor pressure) keeps the plant cell firm and helps the plant stay upright. Mitochondria release energy through respiration, ribosomes make proteins, and the Golgi apparatus packages and modifies proteins, so none of these is mainly responsible for water storage and turgor.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-02-021",
+    "topicCode": "JAMB-BIOL-02",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:14:52.269Z"
     }
   }
 ]

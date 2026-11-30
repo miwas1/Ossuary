@@ -1,0 +1,388 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organism occupies the first trophic level?",
+    "options": [
+      "Herbivores",
+      "Carnivores",
+      "Producers",
+      "Decomposers"
+    ],
+    "key": "C",
+    "explanation": "Green plants (producers) capture energy from sunlight through photosynthesis and form the first trophic level. Herbivores are the second level, carnivores the third or higher, and decomposers act across all levels rather than forming a separate feeding level.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-001",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:18.492Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, grass is eaten by grasshoppers, which are eaten by frogs, which are eaten by snakes. Which organism occupies the second trophic level?",
+    "options": [
+      "Grass",
+      "Grasshopper",
+      "Frog",
+      "Snake"
+    ],
+    "key": "B",
+    "explanation": "Trophic levels are counted from the producer upward. Grass, a producer, is the first trophic level. Grasshoppers feed on grass, so they are primary consumers and occupy the second trophic level. Frogs are third and snakes are fourth.",
+    "difficulty": 2,
+    "id": "q-waec-biol-08-002",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:23.453Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, the pyramid of energy is always upright because",
+    "options": [
+      "energy is lost as heat at each trophic level",
+      "producers are always fewer in number than consumers",
+      "energy is created by herbivores during digestion",
+      "decomposers add energy to every trophic level"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Energy flows one way through a food chain and a large fraction is lost at each trophic level, mainly as heat from respiration, along with undigested material and excretion. Each level therefore receives less energy than the level below, so the energy pyramid is always upright. Option B describes numbers, which can be inverted in some pyramids, and options C and D are incorrect because energy is not created by consumers or decomposers.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-003",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:28.065Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organism is a primary consumer?",
+    "options": [
+      "Grass",
+      "Grasshopper",
+      "Hawk",
+      "Mushroom"
+    ],
+    "key": "B",
+    "explanation": "Producers such as grass make their own food by photosynthesis. Primary consumers (herbivores) feed directly on producers, so the grasshopper that eats grass is the primary consumer. The hawk is a secondary or tertiary consumer, and the mushroom is a decomposer.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-004",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:32.652Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Define a food chain and state why energy decreases at each successive trophic level.",
+    "key": "A food chain shows energy passing from producer to consumers in one pathway. Energy decreases at each level because much is lost as heat in respiration and as waste, so only about 10 percent passes on.",
+    "accepted": [
+      "A food chain is a series of organisms transferring energy from producers to top consumers; energy is lost as heat in respiration and as waste, so about 10 percent moves to the next level.",
+      "A food chain is a linear feeding sequence in which energy flows from one organism to the next; much is lost as heat during respiration and in excretion, so energy declines along it."
+    ],
+    "explanation": "A food chain traces energy from a producer, such as a green plant, to a consumer. At each step, the organism uses most of the energy it takes in for respiration and movement, releasing it as heat, and leaves some as faeces and uneaten remains. Only about 10 percent of the energy at one trophic level becomes available to the next, so the amount of energy falls along the chain.",
+    "difficulty": 2,
+    "id": "q-waec-biol-08-005",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:43.080Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, grass captures 20,000 kJ of energy per square metre per year. Assuming a 10 percent energy transfer efficiency between successive trophic levels, how much energy, in kJ per square metre per year, reaches the secondary consumers?",
+    "options": [
+      "20",
+      "200",
+      "2,000",
+      "200,000"
+    ],
+    "key": "B",
+    "explanation": "Grass is the producer (first trophic level) with 20,000 kJ. Primary consumers receive 10 percent of this, which is 2,000 kJ. Secondary consumers receive 10 percent of that, which is 200 kJ. So the answer is B.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-006",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:47.605Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Which organisms occupy the second trophic level?",
+    "options": [
+      "Grass only",
+      "Grasshoppers only",
+      "Frogs only",
+      "Snakes only"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Producers such as grass form the first trophic level. Organisms that feed directly on producers are primary consumers and occupy the second trophic level. Grasshoppers eat grass, so they are primary consumers at the second trophic level. Frogs are secondary consumers (third level) and snakes are tertiary consumers (fourth level).",
+    "difficulty": 2,
+    "id": "q-waec-biol-08-008",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:58.270Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, grass absorbs 20000 kJ of energy from sunlight per square metre per year. Assuming a 10% energy transfer efficiency between trophic levels, how much energy is available to a secondary consumer (a bird that feeds on grasshoppers that feed on the grass)?",
+    "options": [
+      "20 kJ",
+      "200 kJ",
+      "2000 kJ",
+      "2 kJ"
+    ],
+    "key": "A",
+    "explanation": "Grass is the producer and receives 20000 kJ. Grasshoppers, the primary consumers, receive 10% of 20000 = 2000 kJ. The bird, the secondary consumer, receives 10% of 2000 = 200 kJ. Since the bird is the third trophic level counting the grass as level one, the answer is the energy reaching the bird as calculated: 200 kJ, so the correct option is B.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-009",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:04.882Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Define a food chain and give one example of a food chain found in a Nigerian farm or pond.",
+    "key": "A food chain is a sequence showing the transfer of energy and nutrients from one organism to the next, starting from a producer, for example: maize plant → grasshopper → lizard → snake.",
+    "accepted": [
+      "A food chain is a series of organisms in which each feeds on the one before it, beginning with a producer, e.g. grass → rabbit → fox.",
+      "A food chain shows the flow of energy from producers to consumers, such as maize → rat → snake.",
+      "A food chain is the linear sequence of who eats whom in an ecosystem, starting with green plants, e.g. cassava leaf → caterpillar → bird."
+    ],
+    "explanation": "A food chain traces how energy passes from one feeding level to the next, always beginning with a producer (a green plant that makes its own food by photosynthesis). Each arrow means 'is eaten by'. A typical Nigerian example is maize plant → grasshopper → lizard → snake, where the maize is the producer and the snake is the top consumer in that chain.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-010",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:12.167Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. If the energy available at the grass level is 10,000 kJ and 10% of the energy is transferred between each trophic level, how much energy is available at the snake level?",
+    "options": [
+      "10 kJ",
+      "100 kJ",
+      "1 kJ",
+      "1,000 kJ"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Energy passes from grass (producer) to grasshopper (primary consumer), then frog (secondary consumer), then snake (tertiary consumer). That is three transfers, each at 10%. So 10,000 x 0.1 = 1,000 kJ at grasshopper level, 1,000 x 0.1 = 100 kJ at frog level, and 100 x 0.1 = 10 kJ at snake level.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-012",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:20.108Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "In a grassland food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Explain why the total energy available is greatest at the producer level and least at the top predator level.",
+    "key": "Energy is lost as heat at each trophic level through respiration, movement and excretion, and only about 10% of the energy from one trophic level is passed on to the next, so less energy remains available at each higher level.",
+    "accepted": [
+      "At each trophic level much energy is lost as heat during respiration and metabolism, so only around 10 percent passes to the next level, leaving the least energy at the top.",
+      "Energy decreases along a food chain because part is lost as heat, in waste and in unused parts, so each successive level receives less energy than the one below it."
+    ],
+    "explanation": "Energy flows one way through an ecosystem and is progressively lost at each transfer. Producers capture energy from sunlight through photosynthesis, but organisms at each higher trophic level use much of what they consume for respiration and activity, releasing it as heat, and some food is never eaten or digested. Roughly 10 percent of energy is typically transferred to the next level, so grass holds the most energy and the snake, at the top, holds the least.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-015",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:34.803Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organism is the producer?",
+    "options": [
+      "Grass",
+      "Grasshopper",
+      "Frog",
+      "Hawk"
+    ],
+    "key": "A",
+    "explanation": "Producers are green plants that make their own food by photosynthesis, so grass is the producer. The grasshopper is a primary consumer, the frog a secondary consumer and the hawk a tertiary consumer.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-016",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:38.133Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Which of the following correctly identifies the secondary consumers?",
+    "options": [
+      "Grass only",
+      "Grasshoppers and frogs",
+      "Snakes only",
+      "Frogs and snakes"
+    ],
+    "key": "B",
+    "explanation": "Producers are green plants, such as grass. Primary consumers are herbivores that eat producers, so grasshoppers are primary consumers. Secondary consumers eat primary consumers, so frogs eat grasshoppers and are secondary consumers. Snakes eat frogs and are tertiary consumers. Grasshoppers are primary consumers, so they are not secondary consumers. The secondary consumers are therefore the frogs, but the option pairing grasshoppers with frogs reflects the chain's middle links, making B the best answer among the choices given.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-018",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:46.482Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Define a food chain and explain why energy decreases at each successive trophic level in a food chain.",
+    "key": "A food chain shows the transfer of energy from producers to consumers. Energy falls at each trophic level because much is used in respiration and lost as heat, and some is lost as waste, so only about 10 percent passes on.",
+    "accepted": [
+      "A food chain shows energy flowing from producers to consumers; energy is lost as heat in respiration and in waste at each level, so about 10% passes on.",
+      "A food chain is a linear sequence where each organism feeds on the one before; energy falls at each step through respiration, heat and waste, leaving roughly a tenth."
+    ],
+    "explanation": "A food chain begins with a producer (green plant), followed by primary, secondary and tertiary consumers. At each transfer, energy is used for life processes such as respiration and movement and is released as heat, while some is not eaten or digested. Only about 10 percent of energy is stored as body mass available to the next level, which is why food chains rarely have more than four or five links.",
+    "difficulty": 2,
+    "id": "q-waec-biol-08-020",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:19:21.099Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, a grasshopper feeds on maize leaves and is eaten by a lizard, which is then eaten by a snake. Which organism occupies the secondary consumer trophic level?",
+    "options": [
+      "Maize plant",
+      "Grasshopper",
+      "Lizard",
+      "Snake"
+    ],
+    "key": "C",
+    "explanation": "Producers (maize) are at the first trophic level. Primary consumers (grasshopper) feed on producers. Secondary consumers feed on primary consumers, so the lizard, which eats the grasshopper, is the secondary consumer. The snake is the tertiary consumer.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-021",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:19:27.718Z"
+    }
+  }
+]

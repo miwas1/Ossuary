@@ -1,0 +1,6 @@
+# Local secrets for `wrangler dev` (copy to .dev.vars, which git ignores). In production set them with
+# `pnpm exec wrangler secret put <NAME>` (docs/deploy-cloudflare.md).
+WORKSPACE_SECRET=change-me-to-a-long-random-string
+OSSUARY_MCP_KEY=
+# Only when OSSUARY_PROVIDER is live.
+ANTHROPIC_API_KEY=

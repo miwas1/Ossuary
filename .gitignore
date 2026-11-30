@@ -27,3 +27,15 @@ next-env.d.ts
 
 # Scratch output from agent runs; never committed.
 .agents/
+
+# Cloudflare Workers builds (D-173): OpenNext's output, the bundled runtime files, wrangler's local state and
+# local secrets.
+.open-next/
+.ossuary/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+
+# next dev writes an AGENTS.md into each Next.js app folder on every run; the root AGENTS.md is the real one.
+apps/*/AGENTS.md
+examples/*/AGENTS.md

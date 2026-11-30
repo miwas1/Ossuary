@@ -1,10 +1,12 @@
-// The blob module (plan §6, D-106): one interface over local disk and S3-compatible storage, chosen by
-// BLOB_DRIVER. The S3 adapter signs path-style requests with AWS Signature Version 4 over plain fetch,
-// so R2, MinIO and S3 all work without a vendor SDK. Errors name a missing variable, never its value.
+// The blob module (plan §6, D-106): one interface over local disk, S3-compatible storage and a Cloudflare
+// Worker's R2 binding (D-173), chosen by BLOB_DRIVER. The S3 adapter signs path-style requests with AWS
+// Signature Version 4 over plain fetch, so R2, MinIO and S3 all work without a vendor SDK. Errors name a
+// missing variable, never its value.
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { BlobError } from "../errors.ts";
+import { binding } from "../runtime/platform.ts";
 
 export interface BlobStore {
   put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
@@ -173,7 +175,40 @@ export function s3BlobStore(cfg: S3Config, opts: BlobStoreOptions & { fetch?: ty
   };
 }
 
-/** The store the environment asks for: BLOB_DRIVER=local (default, BLOB_DIR or .blobs/) or s3. */
+/** The part of a Worker's R2 bucket binding the store uses. */
+export interface R2BucketLike {
+  put(key: string, value: Uint8Array, opts?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
+  get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; httpMetadata?: { contentType?: string } } | null>;
+  delete(key: string): Promise<void>;
+}
+
+/**
+ * A store on a Worker's R2 binding. The bucket is looked up on each call, because a Worker's bindings arrive
+ * with each request or cron run (runtime/platform.ts), not when the module loads.
+ */
+export function r2BlobStore(bucket: () => R2BucketLike | undefined, opts: BlobStoreOptions & { name?: string } = {}): BlobStore {
+  const need = () => {
+    const b = bucket();
+    if (!b) throw new BlobError(`BLOB_DRIVER=r2 needs the R2 binding ${opts.name ?? "BLOBS"}, which only a Worker has`);
+    return b;
+  };
+  return {
+    async put(key, bytes, contentType) {
+      checkSize(bytes, opts.maxBytes);
+      await need().put(checkKey(key), bytes, { httpMetadata: { contentType } });
+    },
+    async get(key) {
+      const obj = await need().get(checkKey(key));
+      if (!obj) return null;
+      return { bytes: new Uint8Array(await obj.arrayBuffer()), contentType: obj.httpMetadata?.contentType ?? "application/octet-stream" };
+    },
+    async delete(key) {
+      await need().delete(checkKey(key));
+    },
+  };
+}
+
+/** The store the environment asks for: BLOB_DRIVER=local (default, BLOB_DIR or .blobs/), s3, or r2 (a Worker's binding, BLOB_R2_BINDING or BLOBS). */
 export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: BlobStoreOptions & { fetch?: typeof fetch } = {}): BlobStore {
   const driver = env.BLOB_DRIVER || "local";
   const fromEnv = env.BLOB_MAX_BYTES ? Number(env.BLOB_MAX_BYTES) : undefined;
@@ -181,7 +216,11 @@ export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: Blob
   const maxBytes = opts.maxBytes ?? fromEnv;
   const limit = maxBytes === undefined ? {} : { maxBytes };
   if (driver === "local") return localBlobStore(env.BLOB_DIR || ".blobs", limit);
-  if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local or s3, not "${driver.slice(0, 20)}"`);
+  if (driver === "r2") {
+    const name = env.BLOB_R2_BINDING || "BLOBS";
+    return r2BlobStore(() => binding<R2BucketLike>(name), { ...limit, name });
+  }
+  if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local, s3 or r2, not "${driver.slice(0, 20)}"`);
   const names = ["S3_BUCKET", "S3_ENDPOINT", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"] as const;
   const missing = names.filter((n) => !env[n]);
   if (missing.length) throw new BlobError(`BLOB_DRIVER=s3 needs ${missing.join(", ")}`);

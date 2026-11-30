@@ -19,7 +19,7 @@ describe("approval links", () => {
     const { token } = links.sign(draft);
     const [payload, mac] = token.split(".") as [string, string];
     const other = Buffer.from(JSON.stringify({ d: "cmp-2:other", w: "mcp:default", e: 9_999_999_999 })).toString("base64url");
-    for (const bad of [`${other}.${mac}`, `${payload}.${mac.slice(0, -1)}A`, `${payload}.`, "", "not-a-token", `${payload}`]) expect(links.verify(bad)).toEqual({ ok: false, reason: "invalid" });
+    for (const bad of [`${other}.${mac}`, `${payload}.${mac.slice(0, -1)}${mac.endsWith("A") ? "Q" : "A"}`, `${payload}.`, "", "not-a-token", `${payload}`]) expect(links.verify(bad)).toEqual({ ok: false, reason: "invalid" });
     expect(draftLinks("a-different-secret-0123456789").verify(token)).toEqual({ ok: false, reason: "invalid" });
     // Every single-character change to a token is refused.
     for (let i = 0; i < token.length; i++) {

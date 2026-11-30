@@ -4,10 +4,9 @@
 // visitor can download and upload again; on the fake provider it is the only thing a visitor can compare.
 // The Docker image ships only these fixture folders (next.config.ts and Dockerfile.dockerignore list them too).
 import { createHash } from "node:crypto";
-import fs from "node:fs";
 import path from "node:path";
 import type { AppServer } from "@ossuary/skeleton";
-import { sql } from "@ossuary/skeleton";
+import { files, sql } from "@ossuary/skeleton";
 import { analyse } from "./analysis.ts";
 import { APP_DIR } from "./app.ts";
 import { categoryCodeCheck, categoryPath } from "./categories.ts";
@@ -34,15 +33,15 @@ export const demoId = (n: number, workspaceId: string) => `demo-${n + 1}-${works
 /** The quote files of a fixture folder (not its labels), sorted. */
 function quoteFiles(rel: string): string[] {
   const dir = path.join(fixturesRoot(), rel);
-  return fs.existsSync(/* turbopackIgnore: true */ dir) ? fs.readdirSync(/* turbopackIgnore: true */ dir).filter((f) => !f.endsWith(".json")).sort() : [];
+  return files.existsSync(/* turbopackIgnore: true */ dir) ? files.readdirSync(/* turbopackIgnore: true */ dir).filter((f) => !f.endsWith(".json")).sort() : [];
 }
 /** The sample quotes a visitor can try or download. */
 export function sampleFiles(): { name: string; bytes: Uint8Array<ArrayBuffer> }[] {
-  return quoteFiles(SAMPLE_SET).map((name) => ({ name, bytes: new Uint8Array(fs.readFileSync(/* turbopackIgnore: true */ path.join(fixturesRoot(), SAMPLE_SET, name))) }));
+  return quoteFiles(SAMPLE_SET).map((name) => ({ name, bytes: new Uint8Array(files.readFileSync(/* turbopackIgnore: true */ path.join(fixturesRoot(), SAMPLE_SET, name))) }));
 }
 /** One sample file by name; only names in the sample folder's listing are served. */
 export function sampleFile(name: string): { name: string; bytes: Uint8Array<ArrayBuffer> } | undefined {
-  return quoteFiles(SAMPLE_SET).includes(name) ? { name, bytes: new Uint8Array(fs.readFileSync(/* turbopackIgnore: true */ path.join(fixturesRoot(), SAMPLE_SET, name))) } : undefined;
+  return quoteFiles(SAMPLE_SET).includes(name) ? { name, bytes: new Uint8Array(files.readFileSync(/* turbopackIgnore: true */ path.join(fixturesRoot(), SAMPLE_SET, name))) } : undefined;
 }
 
 // Concurrent first loads in one process wait for the same seeding, so none of them lists a half-made demo.
@@ -70,17 +69,17 @@ async function seed(server: AppServer, workspaceId: string): Promise<void> {
     const cur = have.get(id);
     if (cur && cur !== "running") continue;
     if (cur) await deleteComparison(db, workspaceId, id);
-    const files = quoteFiles(rel);
-    if (files.length === 0) continue;
+    const names = quoteFiles(rel);
+    if (names.length === 0) continue;
     const dir = path.join(fixturesRoot(), rel);
     const docs: SavedDoc[] = [];
-    for (const file of files) {
-      const bytes = new Uint8Array(fs.readFileSync(/* turbopackIgnore: true */ path.join(dir, file)));
+    for (const file of names) {
+      const bytes = new Uint8Array(files.readFileSync(/* turbopackIgnore: true */ path.join(dir, file)));
       const sha256 = createHash("sha256").update(bytes).digest("hex");
       const parsed = await parseDocument(file, bytes);
       const blobKey = `quotes/${sha256}`;
       await d.blobs.put(blobKey, bytes, "application/octet-stream");
-      const extraction = QuoteExtraction.parse(JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ path.join(dir, `${file}.extract.json`), "utf8")));
+      const extraction = QuoteExtraction.parse(JSON.parse(files.readFileSync(/* turbopackIgnore: true */ path.join(dir, `${file}.extract.json`), "utf8")));
       // The same code checks and code scan a real run makes, so the demo shows what they catch (hidden text included).
       const checks = codeChecks(extraction, parsed.textFor);
       extraction.lines.forEach((l, i) => (checks[categoryPath(i)] = categoryCodeCheck(l.category, l.description.text, checks[`lines.${i}.description`])));

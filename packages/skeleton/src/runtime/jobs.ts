@@ -54,11 +54,35 @@ export function jobSignal(): AbortSignal | undefined {
 
 const ms = (n: number) => sql`(${n}::double precision * interval '1 millisecond')`;
 
+// Who wants to know that a job was queued in this process, by app. On globalThis, so every copy of this module
+// in a Worker reports to the same listeners. The app server listens on Workers only (D-173).
+const ENQUEUED = Symbol.for("ossuary.jobs.enqueued");
+function listeners(): Map<string, Set<() => void>> {
+  const g = globalThis as unknown as Record<symbol, Map<string, Set<() => void>> | undefined>;
+  return (g[ENQUEUED] ??= new Map());
+}
+
+/** Call `fn` each time this process queues a job for `appId`. Returns the function that stops it. */
+export function onEnqueued(appId: string, fn: () => void): () => void {
+  const all = listeners();
+  let set = all.get(appId);
+  if (!set) all.set(appId, (set = new Set()));
+  set.add(fn);
+  return () => set.delete(fn);
+}
+
 export async function enqueue(db: Db, j: { appId: string; workspaceId: string; taskId?: string | null; kind: string; payload?: unknown; delayMs?: number; maxAttempts?: number }): Promise<string> {
   const id = randomUUID();
   await db.execute(sql`
     insert into bones.jobs (id, app_id, workspace_id, task_id, kind, payload, max_attempts, run_after)
     values (${id}, ${j.appId}, ${j.workspaceId}, ${j.taskId ?? null}, ${j.kind}, ${JSON.stringify(j.payload ?? {})}::jsonb, ${j.maxAttempts ?? 3}, now() + ${ms(j.delayMs ?? 0)})`);
+  for (const fn of listeners().get(j.appId) ?? []) {
+    try {
+      fn();
+    } catch {
+      // a listener's failure is not the enqueue's
+    }
+  }
   return id;
 }
 
@@ -73,12 +97,15 @@ const toJob = (r: Record<string, unknown>): Job => ({
   maxAttempts: Number(r.max_attempts),
 });
 
-/** Claim the oldest due job for this app, or none. Two workers never get the same one. */
-export async function claimJob(db: Db, appId: string, leaseMs = DEFAULT_LEASE_MS): Promise<Job | undefined> {
+/**
+ * Claim the oldest due job for this app, or none. Two workers never get the same one. `freshOnly` claims only
+ * jobs never tried: a Worker's request-time drain (about 30 seconds) leaves a retry to its cron run (D-173).
+ */
+export async function claimJob(db: Db, appId: string, leaseMs = DEFAULT_LEASE_MS, opts: { freshOnly?: boolean } = {}): Promise<Job | undefined> {
   const rows = await db.execute(sql`
     update bones.jobs set status = 'running', attempts = attempts + 1, lease_until = now() + ${ms(leaseMs)}, heartbeat_at = now(), updated_at = now()
     where id = (
-      select id from bones.jobs where app_id = ${appId} and status = 'queued' and run_after <= now()
+      select id from bones.jobs where app_id = ${appId} and status = 'queued' and run_after <= now()${opts.freshOnly ? sql` and attempts = 0` : sql``}
       order by run_after, created_at for update skip locked limit 1)
     returning id, app_id, workspace_id, task_id, kind, payload, attempts, max_attempts`);
   return rows[0] ? toJob(rows[0]) : undefined;
@@ -179,9 +206,26 @@ export interface WorkerOptions {
   onError?(kind: string, errorClass: string): void;
 }
 
+export interface DrainOptions {
+  /** Stop claiming jobs after this long; a job in hand runs on (its own time limit still applies). */
+  maxMs: number;
+  /** Claim only jobs never tried (see claimJob). */
+  freshOnly?: boolean;
+  /**
+   * Once nothing is due, keep looking this long (every pollMs) before stopping: a job queued inside a
+   * transaction, or at the end of a streamed reply, shows up a moment after the drain started.
+   */
+  idleMs?: number;
+}
+
 export interface Worker {
   /** Claim, run and finish one job. Returns false when the queue had nothing due. */
-  tick(): Promise<boolean>;
+  tick(opts?: { freshOnly?: boolean }): Promise<boolean>;
+  /**
+   * Sweep, then run due jobs one at a time until none is due or `maxMs` has passed; returns how many ran. For a
+   * platform without a long-lived process (a Worker's waitUntil or cron run) instead of `start`.
+   */
+  drain(opts: DrainOptions): Promise<number>;
   start(): void;
   /** Stop polling and wait for the jobs in hand. */
   stop(): Promise<void>;
@@ -255,12 +299,30 @@ export function createWorker(o: WorkerOptions): Worker {
     await finishJob(db, job, { ok: false, error: errorClass });
   }
 
-  async function tick(): Promise<boolean> {
+  async function tick(opts: { freshOnly?: boolean } = {}): Promise<boolean> {
     const db = await o.db();
-    const job = await claimJob(db, o.appId, leaseMs);
+    const job = await claimJob(db, o.appId, leaseMs, opts);
     if (!job) return false;
     await runJob(db, job);
     return true;
+  }
+
+  async function drain(opts: DrainOptions): Promise<number> {
+    const deadline = Date.now() + opts.maxMs;
+    await sweep(await o.db(), o.appId);
+    let ran = 0;
+    let idleSince: number | undefined;
+    while (Date.now() < deadline) {
+      if (await tick({ freshOnly: opts.freshOnly === true })) {
+        ran++;
+        idleSince = undefined;
+        continue;
+      }
+      idleSince ??= Date.now();
+      if (Date.now() - idleSince >= (opts.idleMs ?? 0)) break;
+      await new Promise<void>((resolve) => setTimeout(resolve, pollMs));
+    }
+    return ran;
   }
 
   const pause = (n: number) =>
@@ -275,6 +337,7 @@ export function createWorker(o: WorkerOptions): Worker {
 
   return {
     tick,
+    drain,
     start() {
       if (running) return;
       running = true;

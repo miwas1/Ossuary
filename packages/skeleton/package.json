@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./ui": "./src/ui/index.ts",
+    "./workers": "./src/workers/index.ts",
     "./costumes.css": "./src/ui/costumes.css"
   },
   "publishConfig": {
@@ -19,6 +20,10 @@
       "./ui": {
         "types": "./dist/ui/index.d.ts",
         "default": "./dist/ui/index.js"
+      },
+      "./workers": {
+        "types": "./dist/workers/index.d.ts",
+        "default": "./dist/workers/index.js"
       },
       "./costumes.css": "./dist/ui/costumes.css"
     }

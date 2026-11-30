@@ -1,9 +1,8 @@
 // The verified question bank (Requirement 9). The loader serves a question only if it carries `verified: true` and a
 // verification record, and refuses fake placeholders in live mode, so nothing unchecked reaches a student.
 // `buildBank` is pure; `loadBank` reads data/bank/**.
-import fs from "node:fs";
 import path from "node:path";
-import { appProviderMode, filterOutput } from "@ossuary/skeleton";
+import { appProviderMode, files, filterOutput } from "@ossuary/skeleton";
 import { dataDir } from "./paths.ts";
 import { asksForPersonalDetails } from "./personal.ts";
 import { QuestionSchema, questionText, StoredQuestionSchema, type Exam, type Question, type Subject } from "./schemas.ts";
@@ -121,15 +120,15 @@ export function buildBank(files: readonly { file: string; data: unknown }[], mod
 
 function readFiles(dir: string): { file: string; data: unknown }[] {
   const root = path.join(dir, "bank");
-  if (!fs.existsSync(root)) return [];
+  if (!files.existsSync(root)) return [];
   const out: { file: string; data: unknown }[] = [];
   const walk = (d: string) => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    for (const e of files.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) walk(p);
       else if (e.name.endsWith(".json")) {
         try {
-          out.push({ file: path.relative(root, p), data: JSON.parse(fs.readFileSync(p, "utf8")) });
+          out.push({ file: path.relative(root, p), data: JSON.parse(files.readFileSync(p, "utf8")) });
         } catch {
           // Listed in `rejected` by buildBank, so a corrupt file shows up rather than quietly emptying a topic.
           out.push({ file: path.relative(root, p), data: null });

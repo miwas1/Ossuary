@@ -1,10 +1,12 @@
-# Optional: Postgres 18 for machines that have Docker. Nothing in the build needs it (D-35);
-# local dev uses PostgreSQL in WSL and tests use PGlite. CI checks that this file parses.
-# Usage: cp .env.example .env, set POSTGRES_PASSWORD, then `docker compose up db`.
-# Phase 7 adds an `apps` profile: `docker compose --profile apps up` runs both apps against db.
+# Optional: Postgres 16 (matching CI and Render, D-35, D-171) plus both apps under the `apps` profile.
+# Nothing in the local dev loop needs Docker; local dev uses PostgreSQL in WSL and tests use PGlite.
+# Usage:
+#   cp .env.example .env && set POSTGRES_PASSWORD
+#   docker compose up db                   # Postgres 16 only
+#   docker compose --profile apps up       # Postgres 16 + Exhume (3001) + Séance (3002)
 services:
   db:
-    image: postgres:18
+    image: postgres:16
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?copy .env.example to .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (there is no default)}
@@ -18,6 +20,47 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
+
+  exhume:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: apps/exhume/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OSSUARY_PROVIDER: ${OSSUARY_PROVIDER:-fake}
+      WORKSPACE_SECRET: ${WORKSPACE_SECRET:-local-compose-workspace-secret}
+      DAILY_SPEND_CAP_USD: ${DAILY_SPEND_CAP_USD:-5}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OSSUARY_MCP_KEY: ${OSSUARY_MCP_KEY:-}
+
+  seance:
+    profiles: ["apps"]
+    build:
+      context: .
+      dockerfile: apps/seance/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3002:3002"
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OSSUARY_PROVIDER: ${OSSUARY_PROVIDER:-fake}
+      WORKSPACE_SECRET: ${WORKSPACE_SECRET:-local-compose-workspace-secret}
+      DAILY_SPEND_CAP_USD: ${DAILY_SPEND_CAP_USD:-5}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_AGENT_ID: ${ELEVENLABS_AGENT_ID:-}
+      VOICE_LLM_SECRET: ${VOICE_LLM_SECRET:-}
+      OSSUARY_MCP_KEY: ${OSSUARY_MCP_KEY:-}
 
 volumes:
   ossuary-pg: {}

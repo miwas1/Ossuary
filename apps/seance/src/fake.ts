@@ -50,9 +50,10 @@ export const script: FakeScript = (req) => {
     return json({ verdict: ok ? "correct" : "wrong" });
   }
   if (system.startsWith(RECHECK_MARKER)) {
-    // A placeholder is on topic by construction (its stem names the topic), and its key is checked in code.
+    // A script can't judge whether a question fits its topic, so the fake agrees with every question; only a live run
+    // of bank-002 means anything (its task says so). A question marked "[off-topic]" lets a test see a disagreement.
     const b = JSON.parse(turn) as { topic: string; question: string };
-    return json({ onTopic: b.question.includes(b.topic), keyCorrect: true, note: "Placeholder question, checked on the fake provider." });
+    return json({ onTopic: !b.question.includes("[off-topic]"), keyCorrect: true, note: "Not judged: the fake provider can't tell topic fit." });
   }
   if (system.startsWith(PLAN_MARKER)) {
     const b = JSON.parse(turn) as { candidates: { id: string }[] };

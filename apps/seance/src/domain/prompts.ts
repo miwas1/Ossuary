@@ -17,6 +17,9 @@ Rules:
 - numeric: "key" is a number, fraction or decimal. "calc" is an arithmetic expression (+ - * / ^ and brackets, no words) that equals the key exactly, whenever one exists. "unit" and "tolerance" only if needed.
 - short: "key" is the model answer in one or two sentences; "accepted" lists other correct wordings.
 - "explanation" is a short worked solution a student can learn from.
+Options are the answers alone, without letters: "202", not "A. 202".
+If you are given "avoid", those questions are already in the bank: test a different fact or skill from every one of them.
+If you are given "focus", write about that part of the topic. If you are given "angle", write that kind of question.
 If you are given a disagreement to fix, revise the question so it is unambiguous and correct, and return the full JSON again.`;
 
 export const SOLVE_SYSTEM = `${SOLVE_MARKER}. You see only the question, never its answer.

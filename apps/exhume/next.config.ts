@@ -10,6 +10,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const repoRoot = path.join(process.cwd(), "../..");
+/** `pnpm cf:build` sets this for the Cloudflare Workers build (D-173). */
+const workers = process.env.OSSUARY_TARGET === "workers";
 
 /** The fixture folders the running app reads: DEMO_FIXTURES and SAMPLE_SET in src/domain/seed.ts. */
 export const RUNTIME_FIXTURES = ["core/core-001", "core/core-003", "core/core-006", "safety/safety-003"];
@@ -48,9 +50,14 @@ const config: NextConfig = {
       "./.blobs*/**",
     ],
   },
-  turbopack: { root: repoRoot },
+  turbopack: {
+    root: repoRoot,
+    // The Cloudflare Workers build (`pnpm cf:build`, D-173) can't carry sharp, a native module (the Images binding
+    // resizes there), and has no use for PGlite (Hyperdrive always supplies DATABASE_URL), so both resolve to stubs.
+    ...(workers ? { resolveAlias: { sharp: "../../packages/skeleton/src/workers/sharp-stub.ts", "@electric-sql/pglite": "../../packages/skeleton/src/workers/pglite-stub.ts" } } : {}),
+  },
   transpilePackages: ["@ossuary/skeleton"],
-  serverExternalPackages: ["@electric-sql/pglite", "pg", "exceljs", "unpdf", "pdf-lib"],
+  serverExternalPackages: [...(workers ? [] : ["@electric-sql/pglite"]), "pg", "exceljs", "unpdf", "pdf-lib"],
 };
 
 export default config;

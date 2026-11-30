@@ -1,0 +1,397 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "A rectangular classroom floor measures 8 metres by 5 metres. What is its area in square metres?",
+    "options": [
+      "13",
+      "26",
+      "40",
+      "80"
+    ],
+    "key": "C",
+    "accepted": [],
+    "explanation": "Area of a rectangle = length × breadth = 8 × 5 = 40 square metres. Option A (13) is half the perimeter, B (26) is the perimeter, and D (80) is twice the correct area.",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-001",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:07:38.197Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical water tank has a radius of 7 cm and a height of 10 cm. Taking π = 22/7, what is its volume in cm³?",
+    "options": [
+      "1 540",
+      "1 440",
+      "770",
+      "2 200"
+    ],
+    "key": "A",
+    "explanation": "Volume of a cylinder = πr²h. With r = 7, h = 10 and π = 22/7: (22/7) × 7² × 10 = (22/7) × 49 × 10 = 22 × 7 × 10 = 1 540 cm³. Option A is correct.",
+    "difficulty": 2,
+    "id": "q-jamb-math-07-002",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:07:44.754Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical water tank has a radius of 7 cm and a height of 20 cm. Taking π = 22/7, what is the volume of the tank in cubic centimetres?",
+    "options": [
+      "2640",
+      "3080",
+      "4400",
+      "6160"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Volume of a cylinder = πr²h. With π = 22/7, r = 7 and h = 20: V = (22/7) × 7² × 20 = (22/7) × 49 × 20 = 22 × 7 × 20 = 3080 cm³. Option B is correct.",
+    "difficulty": 2,
+    "id": "q-jamb-math-07-005",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:08:01.470Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular tank measures 2 m by 1.5 m by 1 m. What is its volume in cubic metres?",
+    "options": [
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "key": "B",
+    "explanation": "Volume of a cuboid = length x breadth x height = 2 x 1.5 x 1 = 3 cubic metres. Option B is correct.",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-010",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:08:29.791Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical water tank has a radius of 7 cm and a height of 10 cm. Taking π = 22/7, what is the volume of water the tank can hold?",
+    "options": [
+      "220 cm³",
+      "1540 cm³",
+      "440 cm³",
+      "770 cm³"
+    ],
+    "key": "B",
+    "explanation": "Volume of a cylinder = πr²h. Substitute r = 7 and h = 10 with π = 22/7: (22/7) × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+    "difficulty": 2,
+    "id": "q-jamb-math-07-017",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:09:09.719Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical water tank has a radius of 7 cm and a height of 10 cm. Taking pi as 22/7, what is the volume of the tank in cubic centimetres?",
+    "options": [
+      "1540",
+      "1100",
+      "220",
+      "440"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Volume of a cylinder = pi r^2 h. With r = 7, h = 10 and pi = 22/7: (22/7) x 49 x 10 = 22 x 7 x 10 = 1540 cm^3.",
+    "difficulty": 2,
+    "id": "q-jamb-math-07-020",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:22:25.780Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A cylindrical water tank has an internal radius of 0.7 m and a height of 2 m. Using π = 22/7, calculate the volume of water, in cubic metres, the tank holds when it is full.",
+    "key": "3.08",
+    "accepted": [
+      "3.08",
+      "77/25"
+    ],
+    "unit": "m^3",
+    "tolerance": "0.01",
+    "calc": "22/7*0.7^2*2",
+    "explanation": "Volume of a cylinder = πr²h. With r = 0.7 m, h = 2 m and π = 22/7: V = (22/7)(0.7)²(2) = (22/7)(0.49)(2) = (22/7)(0.98) = 21.56/7 = 3.08 m³.",
+    "difficulty": 3,
+    "id": "q-jamb-math-07-024",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:22:47.059Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular classroom floor measures 8 m by 5 m. What is the area of the floor?",
+    "options": [
+      "13 m²",
+      "26 m²",
+      "40 m²",
+      "80 m²"
+    ],
+    "key": "C",
+    "explanation": "Area of a rectangle = length × width = 8 m × 5 m = 40 m².",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-037",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:34:24.581Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A cylindrical water tank has an internal radius of 0.7 m and a height of 2 m. Using π = 22/7, calculate the volume of water in litres that the tank can hold when full. (1 m³ = 1000 litres)",
+    "key": "3080",
+    "accepted": [
+      "3080 litres",
+      "3080.0"
+    ],
+    "unit": "litres",
+    "tolerance": "0",
+    "calc": "22/7*0.7^2*2*1000",
+    "explanation": "Volume of a cylinder = πr²h = (22/7) × 0.7² × 2 = (22/7) × 0.49 × 2 = 3.08 m³. Converting to litres: 3.08 × 1000 = 3080 litres.",
+    "difficulty": 3,
+    "id": "q-jamb-math-07-039",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:34:32.759Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical tin has a radius of 7 cm and a height of 10 cm. Taking π = 22/7, what is its curved surface area?",
+    "options": [
+      "220 cm²",
+      "440 cm²",
+      "154 cm²",
+      "308 cm²"
+    ],
+    "key": "B",
+    "explanation": "Curved surface area of a cylinder = 2πrh. Substitute π = 22/7, r = 7 cm and h = 10 cm: 2 × (22/7) × 7 × 10 = 440 cm².",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-043",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:47:12.201Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular tank has length 6 m, width 4 m and depth 2 m. What is its volume in cubic metres?",
+    "options": [
+      "12",
+      "24",
+      "48",
+      "36"
+    ],
+    "key": "C",
+    "explanation": "Volume of a cuboid = length × width × height = 6 × 4 × 2 = 48 m^3, which is option C.",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-046",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:47:31.623Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular tank has length 4 m, width 3 m and height 2 m. What is its volume in cubic metres?",
+    "options": [
+      "9",
+      "14",
+      "24",
+      "36"
+    ],
+    "key": "C",
+    "explanation": "Volume of a cuboid = length × width × height = 4 × 3 × 2 = 24 m^3.",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-052",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:48:05.574Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular tank measures 8 cm by 5 cm by 3 cm. What is its volume?",
+    "options": [
+      "120 cm³",
+      "100 cm³",
+      "60 cm³",
+      "240 cm³"
+    ],
+    "key": "A",
+    "explanation": "Volume of a cuboid = length × width × height = 8 × 5 × 3 = 120 cm³.",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-055",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:54:30.041Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cylindrical water tank has a radius of 7 cm and a height of 10 cm. Taking π = 22/7, what is its total surface area, including both circular ends?",
+    "options": [
+      "748 cm²",
+      "440 cm²",
+      "308 cm²",
+      "374 cm²"
+    ],
+    "key": "A",
+    "explanation": "Total surface area of a closed cylinder = 2πr(r + h). With π = 22/7, r = 7 and h = 10: 2 × (22/7) × 7 × (7 + 10) = 2 × 22 × 17 = 748 cm².",
+    "difficulty": 2,
+    "id": "q-jamb-math-07-059",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:54:59.672Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular room measures 6 m by 4 m. What is the area of its floor in square metres?",
+    "options": [
+      "10",
+      "20",
+      "24",
+      "48"
+    ],
+    "key": "C",
+    "explanation": "Area of a rectangle = length × width = 6 m × 4 m = 24 m².",
+    "difficulty": 1,
+    "id": "q-jamb-math-07-061",
+    "topicCode": "JAMB-MATH-07",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T14:00:12.111Z"
+    }
+  }
+]

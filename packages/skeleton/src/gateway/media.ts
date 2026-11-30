@@ -1,7 +1,9 @@
 // Images and PDFs (D-104, D-105). fitWithin is pure; prepareImage resizes with sharp (prebuilt
-// binaries, loaded on first use) and pdfPart counts pages with pdf-lib, so the estimate and the
-// spend reservation count each image and page at the model's allowance, never by bytes.
+// binaries, loaded on first use), or on a Cloudflare Worker, where sharp can't load, with the Worker's
+// Images binding (D-173); pdfPart counts pages with pdf-lib, so the estimate and the spend reservation
+// count each image and page at the model's allowance, never by bytes.
 import { GatewayError } from "../errors.ts";
+import { binding, onWorkers } from "../runtime/platform.ts";
 import type { Part, Segment } from "./types.ts";
 
 /** Anthropic's standard resolution, which also fits OpenAI's 2,500-patch `high` detail budget (D-104). */
@@ -30,9 +32,41 @@ type Sharp = typeof import("sharp");
 let sharpModule: Promise<Sharp> | undefined;
 const loadSharp = () => (sharpModule ??= import("sharp").then((m) => ((m as unknown as { default?: Sharp }).default ?? m) as Sharp));
 
+/** The part of a Worker's Images binding used here. */
+interface ImagesBinding {
+  info(stream: ReadableStream<Uint8Array>): Promise<{ width?: number; height?: number }>;
+  input(stream: ReadableStream<Uint8Array>): {
+    transform(t: { width: number; height: number; fit: "scale-down" }): { output(o: { format: string }): Promise<{ response(): Response }> };
+  };
+}
+
+const streamOf = (data: Uint8Array) => new Blob([data as Uint8Array<ArrayBuffer>]).stream();
+
+/** prepareImage on a Worker: the Images binding reads and resizes; without one, only an image that needs no resizing passes. */
+async function prepareOnWorkers(data: Uint8Array, mediaType: string): Promise<Extract<Part, { type: "image" }>> {
+  const images = binding<ImagesBinding>("IMAGES");
+  if (!images) {
+    if (SENDABLE.has(mediaType) && data.byteLength <= 1_000_000) return { type: "image", mediaType, data };
+    throw new GatewayError("this image needs resizing, and this deployment has no Images binding to do it; try a smaller image");
+  }
+  let info: { width?: number; height?: number };
+  try {
+    info = await images.info(streamOf(data));
+  } catch {
+    throw new GatewayError(`the ${mediaType} image can't be read`);
+  }
+  const target = fitWithin(info.width ?? 0, info.height ?? 0);
+  const resized = target.width !== info.width || target.height !== info.height;
+  if (!resized && SENDABLE.has(mediaType)) return { type: "image", mediaType, data };
+  const format = mediaType === "image/jpeg" ? "image/jpeg" : mediaType === "image/webp" ? "image/webp" : "image/png";
+  const out = await images.input(streamOf(data)).transform({ width: target.width, height: target.height, fit: "scale-down" }).output({ format });
+  return { type: "image", mediaType: format, data: new Uint8Array(await out.response().arrayBuffer()) };
+}
+
 /** An image part sized to the standard resolution. Images already within it pass through untouched. */
 export async function prepareImage(data: Uint8Array, mediaType: string): Promise<Extract<Part, { type: "image" }>> {
   if (!ACCEPTED.has(mediaType)) throw new GatewayError(`images must be JPEG, PNG, WebP or GIF, not ${mediaType}`);
+  if (onWorkers()) return prepareOnWorkers(data, mediaType);
   const sharp = await loadSharp();
   let meta: { width?: number | undefined; height?: number | undefined };
   try {

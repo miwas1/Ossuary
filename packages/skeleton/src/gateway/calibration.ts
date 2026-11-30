@@ -2,6 +2,7 @@
 // writes fixtures/token-counts.json; P1-5 reads it; /bones shows this status from Phase 3.
 import path from "node:path";
 import fs from "node:fs";
+import { files } from "../runtime/files.ts";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { isPlaceholder, vendorOf, type Models, type Tier } from "../manifest/schemas.ts";
@@ -24,8 +25,8 @@ export type TokenCountEntry = z.infer<typeof Entry>;
 
 export function readTokenCounts(file: string = TOKEN_COUNTS_FILE): TokenCountEntry[] {
   // `file` can be any path, so the ignore comments stop Next.js tracing the whole project for these reads.
-  if (!fs.existsSync(/* turbopackIgnore: true */ file)) return [];
-  return z.array(Entry).parse(JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ file, "utf8")));
+  if (!files.existsSync(/* turbopackIgnore: true */ file)) return [];
+  return z.array(Entry).parse(JSON.parse(files.readFileSync(/* turbopackIgnore: true */ file, "utf8")));
 }
 
 /** Replace one vendor's entries and keep the rest, sorted (Requirement 25.4). */

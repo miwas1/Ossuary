@@ -107,3 +107,42 @@ The sampled gate at the end of `pnpm verify` printed `echo/regression: no tasks;
 - `POST /api/mcp` with no key → 401 `unauthorized: no MCP key is configured (OSSUARY_MCP_KEY)`
 
 What a check caught: the first `/api/health` request returned 500, because Turbopack treats `new URL("<literal>", import.meta.url)` as an asset to bundle and couldn't resolve the `./migrations` folder or the app folder. The skeleton (`db/client.ts`, `gateway/calibration.ts`) and Echo now build those paths with `path.join` on `fileURLToPath(import.meta.url)`, and the CLI scaffold does the same.
+
+## 03-skeleton-hardening
+
+### What the spec decided
+Hardened the skeleton into a six-pattern runtime (`pipeline`, `generateEvaluate`, `plannerExecutor`, `retrievalAnswer`, `monitor`, `realtimeSplit`) with streaming (`ScopedGateway.stream`), stop-reason & typed `Refused`/`Truncated` handling, per-step `thinking` controls, `sharp` image resizing & PDF page token allowances, local/S3 SigV4 `BlobStore`, atomic `SKIP LOCKED` job leases, anonymous HMAC workspaces, OTLP span export, and standalone `dist/` packaging (`D-100` to `D-138`, `D-150` to `D-162`, `D-166`).
+
+### What verification and review caught
+- Real Anthropic smoke calibration showed base64 (0.98 tokens/byte), Yoruba (0.71), emoji (0.65), and JSON (0.58) all exceeded the old `bytes / 2.5` estimator, failing P1-5 on live data; `promptTokenEstimate` was tightened to 1 token/byte (`D-133`).
+- Review passes caught tool-loop approval scoping (binding approvals to call ID + input hash, `D-126`), Anthropic structured-output JSON Schema limits (`D-129`), stream abort charging (`D-150`), pre-release sentence filtering for voice/streamed output (`D-134`, `D-152`), atomic task claims (`D-153`), and MCP v2 protocol `2026-07-28` with 2025 stateless fallback (`D-166`).
+- Property tests and end-to-end `packages/skeleton/test-apps/` exercise all six patterns through the public `@ossuary/skeleton` entry only.
+
+### What changed by hand
+- Approved review fixes and upgraded the MCP server to `@modelcontextprotocol/server` 2.4.0 while retaining the 1.x SDK client for backward-compatibility testing.
+
+## Phase 4: 04-exhume (Supplier Quote Comparer, `EXT-A2-R2`)
+
+### What the spec decided
+Replaced the initial receipt brief with a Nigerian importer landed-cost quote comparer (`docs/exhume.md`, `D-139`), added a vendor/tier allowlist (`models` block in `product.yaml`, `D-140`, `D-146`), app-scoped Postgres migrations (`applyAppMigrations`, `D-147`), code-first citation verification with Sonnet judge fallback (`D-163`), and numeric-only ranking that puts incomplete quotes last (`D-142`, `D-164`).
+
+### What verification and review caught
+- Property tests `P4-1` through `P4-6` verified BigInt kobo sum invariants, exact rational unit round-trips, zero text influence on ranking, reversible shortlist undo, citation-snippet containment, `not_quoted` ≠ 0, and allowlist enforcement.
+- Review hardened currency/decimal parsing (`D-164`), transactional comparison writes and 30-day retention purges (`D-165`), HMAC-signed 24h MCP approval links, and a `regression` eval set alongside 30 `core`, 10 `safety`, and 20 `held-out` synthetic quote tasks.
+- Fake-provider eval results are recorded in `apps/exhume/evals/results/2026-11-27-6348e18.json` (`provider=fake`, not counted toward release).
+
+### Open items
+Live Claude Haiku/Sonnet eval runs, removing `phase0_probe` from `apps/exhume/evals/thresholds.yaml` via a `thresholds-change` PR, human timing in `docs/baseline.md`, and running the read-only `judge` agent (`04-exhume` task 11.4).
+
+## Phase 5: 05-seance (WAEC & JAMB Practice Examiner, `CNV-A0-R2`)
+
+### What the spec decided
+Replaced the interview coach brief with a WAEC/JAMB Mathematics & Biology practice examiner designed for minors (`docs/seance.md`, `D-143`, `D-144`): practice-only R2 justification in `THREATS.md`, `/safety` disclosure page, dual-model verified question bank (`scripts/make-bank.ts`), `realtimeSplit` with optional post-session `evaluate` judge and `task` grading step for MCP `run` (`D-148`, `D-167`), and ElevenLabs Custom LLM voice on top of text mode.
+
+### What verification and review caught
+- Property tests `P5-1` through `P5-6` verified turn-1 AI disclosure, verified-only question serving, personal-detail blocking, cross-model scorecard separation, crisis detection & helpline-only guidance, and allowlist compliance (290 passing unit/property tests in `apps/seance`).
+- Review fixes (`D-168`, `D-169`) tightened crisis priority in every session state and MCP `run`, refined idiom/intent handling (`"beats me"`, `"phagocytes kill them"`), added canonical unit equivalence, added heard-question interruption tracking, and added full simulated-student eval sets (`core` 20, `safety` 10, `regression` 10, `bank` 2, `consistency` 10) with fake results in `apps/seance/evals/results/2026-11-27-b2cff6b.json`.
+- Post-audit hardening (`D-170`, `D-171`) added `CNV` scaffolding to `create-ossuary`, standalone `outputFileTracingIncludes` + `Dockerfile.dockerignore` + `docker-seance` CI smoke test, and the `docker-compose.yml` `apps` profile on Postgres 16.
+
+### Open items
+Generating the real Claude-verified question bank (`scripts/make-bank.ts` live), filling in `apps/seance/data/helplines.json`, configuring the ElevenLabs Custom LLM agent, running live evals + authoring `apps/seance/evals/thresholds.yaml`, and invoking the `judge` agent (`05-seance` task 11.5).

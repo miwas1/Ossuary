@@ -12,8 +12,9 @@ steps:
   plan: { tier: mid, effort: medium, thinking: off, timeout_ms: 30000, max_output_tokens: 500, thinking_tokens: 2048 }
   # The scorecard, written after the session. role: judge keeps it off the model that ran the turns (HAR-02, P5-4).
   scorecard: { tier: mid, effort: medium, role: judge, thinking: off, timeout_ms: 60000, max_output_tokens: 3000, thinking_tokens: 2048 }
-  # The question-bank pipeline (CLI, offline): Sonnet writes and revises, Haiku solves without seeing the key.
-  bank_write: { tier: mid, effort: medium, thinking: off, timeout_ms: 60000, max_output_tokens: 1500, thinking_tokens: 2048 }
+  # The question-bank pipeline (CLI, offline): Haiku writes and revises, and Haiku solves in a separate call that
+  # never sees the key (D-172). Agreement in code, not the writer's say-so, decides what is kept.
+  bank_write: { tier: small, effort: medium, thinking: off, timeout_ms: 60000, max_output_tokens: 1500, thinking_tokens: 2048 }
   bank_solve: { tier: small, effort: medium, thinking: off, timeout_ms: 30000, max_output_tokens: 800, thinking_tokens: 1024 }
   # Eval only: Sonnet re-checks a sample of bank questions against their syllabus topic.
   bank_recheck: { tier: mid, effort: low, thinking: off, timeout_ms: 30000, max_output_tokens: 400, thinking_tokens: 2048 }

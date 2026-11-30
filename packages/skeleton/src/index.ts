@@ -38,8 +38,8 @@ export { createDb, type DbHandle } from "./db/client.ts";
 export { applyAppMigrations, type AppMigration } from "./db/app-schema.ts";
 // The drizzle `sql` tag, so an app can write queries for its own tables without importing drizzle (D-147).
 export { sql } from "drizzle-orm";
-export { createBlobStore, localBlobStore, s3BlobStore, type BlobStore } from "./blob/index.ts";
-export type { BlobStoreOptions } from "./blob/index.ts";
+export { createBlobStore, localBlobStore, s3BlobStore, r2BlobStore, type BlobStore } from "./blob/index.ts";
+export type { BlobStoreOptions, R2BucketLike } from "./blob/index.ts";
 // guard
 export { quarantine, type QuarantineResult, type UntrustedInput } from "./guard/quarantine.ts";
 export { scanForInjection } from "./guard/injection.ts";
@@ -59,7 +59,10 @@ export { parseThresholds } from "./evals/thresholds.ts";
 export { createMcpHandler, STANDARD_TOOLS, OUTPUT_SCHEMAS as MCP_OUTPUT_SCHEMAS, type McpAppTool, type McpHandlerOptions, type McpToolContext } from "./mcp/handler.ts";
 export { loadSkills, type Skill } from "./mcp/skills.ts";
 // runtime: jobs, workspaces, events and the web routes
-export { enqueue, claimJob, finishJob, heartbeat, sweep, createWorker, nextStatus, type Job, type JobHandler, type Worker } from "./runtime/jobs.ts";
+export { enqueue, claimJob, finishJob, heartbeat, sweep, createWorker, nextStatus, onEnqueued, type DrainOptions, type Job, type JobHandler, type Worker } from "./runtime/jobs.ts";
+// Platforms without a disk or a long-lived process (Cloudflare Workers, D-173)
+export { files, filesAreBundled, registerBundledFiles, type BundledFile, type DirEntry } from "./runtime/files.ts";
+export { background, binding, onWorkers, platform, withPlatform, type PlatformContext } from "./runtime/platform.ts";
 export { createWebRuntime, type WebRuntimeOptions } from "./runtime/web.ts";
 export { readJsonBody, readBodyBytes, safeTaskError } from "./runtime/web.ts";
 export { claimDailyTaskSlot, dailyTasksLeft, type DailyTaskCap } from "./runtime/task-cap.ts";
@@ -69,7 +72,7 @@ export { publish, subscribe, type TaskEvent } from "./runtime/events.ts";
 // dashboard and app server
 export { dashboardData, type DashboardData, type QualityRow } from "./trace/dashboard.ts";
 export { createAppServer, type AppServer, type AppServerOptions } from "./app-server.ts";
-export { appProviderMode } from "./app-server.ts";
+export { appProviderMode, CRON_DRAIN_MS, REQUEST_DRAIN_IDLE_MS, REQUEST_DRAIN_MS } from "./app-server.ts";
 // ui (browser code imports the same kit from @ossuary/skeleton/ui, D-82)
 export * from "./ui/index.ts";
 

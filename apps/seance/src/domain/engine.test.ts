@@ -314,7 +314,9 @@ describe("the session routes", () => {
     const v = e.visitor();
     const lobby = await v.json<{ exams: { exam: string; subjects: { subject: string; topics: unknown[] }[] }[]; seededScorecard: string; placeholder: boolean }>("GET", "/api/seance/lobby");
     expect(lobby.body.exams.map((x) => x.exam).sort()).toEqual(["jamb", "waec"]);
-    for (const ex of lobby.body.exams) for (const s of ex.subjects) expect(s.topics).toHaveLength(6);
+    // Exactly the topics the bank has questions for, however much of the syllabus it covers.
+    const served = (await deps()).bank();
+    for (const ex of lobby.body.exams) for (const s of ex.subjects) expect(s.topics).toHaveLength(served.topicsWithQuestions(ex.exam as "waec", s.subject as "mathematics").length);
     expect(lobby.body.placeholder).toBe(true);
     const seeded = await v.json<{ card: { answered: number; missed: { sourceUrl: string }[] } }>("GET", `/api/seance/scorecard/${lobby.body.seededScorecard}`);
     expect(seeded.status).toBe(200);
@@ -325,11 +327,19 @@ describe("the session routes", () => {
   it("refuses a topic outside the syllabus, one with no questions, and a malformed body", T, async () => {
     const v = e.visitor();
     expect((await v.json("POST", "/api/seance/start", { exam: "waec", subject: "mathematics", topics: ["JAMB-MATH-01"] })).status).toBe(400);
-    const none = await v.json<{ error: string; topic: string }>("POST", "/api/seance/start", { exam: "waec", subject: "mathematics", topics: ["WAEC-MATH-08"] });
-    expect(none.status).toBe(409);
-    expect(none.body.topic).toBe("WAEC-MATH-08");
     expect((await v.json("POST", "/api/seance/start", { exam: "nope" })).status).toBe(400);
     expect((await v.json("POST", "/api/chat", { session: "x" })).status).toBe(400);
+    // A syllabus topic the bank has no questions for, whatever the bank on disk covers: the same bank without it.
+    const full = (await deps()).bank();
+    const eng = makeEngine({ bank: buildBank([{ file: "t.json", data: full.questions.filter((q) => q.topicCode !== "WAEC-MATH-08") }], "fake") });
+    try {
+      const none = await eng.visitor().json<{ error: string; topic: string }>("POST", "/api/seance/start", { exam: "waec", subject: "mathematics", topics: ["WAEC-MATH-08"] });
+      expect(none.status).toBe(409);
+      expect(none.body.topic).toBe("WAEC-MATH-08");
+    } finally {
+      await eng.server.close();
+      e.bind();
+    }
   });
 
   it("keeps one visitor's session from another", T, async () => {

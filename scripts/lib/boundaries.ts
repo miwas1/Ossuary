@@ -75,6 +75,7 @@ export const RESTRICTED: readonly Rule[] = [
 export const DYNAMIC_IMPORT_ALLOWED: Readonly<Record<string, string>> = {
   "packages/skeleton/src/evals/run.ts": "loads an app's evals/eval.config.ts by path (D-99)",
   "packages/skeleton/src/test-apps.test.ts": "loads each test app by folder name (D-114)",
+  "packages/skeleton/src/workers/bundle-files.ts": "loads an app's next.config.ts by path to read its tracing includes (D-173)",
 };
 
 /** The package a bare specifier refers to, or null for relative, absolute, URL and node: specifiers. */

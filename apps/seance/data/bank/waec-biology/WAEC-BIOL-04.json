@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 7 + 3?",
+    "stem": "Which of the following structures in a dicotyledonous plant is mainly responsible for the transport of manufactured food from the leaves to other parts of the plant?",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+      "Xylem",
+      "Phloem",
+      "Cambium",
+      "Epidermis"
     ],
-    "key": "A",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "key": "B",
+    "explanation": "Phloem tissue consists of sieve tubes and companion cells, and it carries manufactured food such as sucrose from the leaves (source) to storage organs and growing regions (sinks). Xylem carries water and mineral salts upward from the roots, cambium is a meristem that produces new cells, and the epidermis is a protective outer layer.",
     "difficulty": 1,
     "id": "q-waec-biol-04-001",
     "topicCode": "WAEC-BIOL-04",
@@ -17,25 +17,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.394Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:37.145Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 14 + 8?",
+    "stem": "A plant cell is placed in a concentrated sugar solution. Which of the following best describes what happens to the cell and the process involved?",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "The cell swells because water moves into it by osmosis",
+      "The cell shrinks (plasmolysis) because water moves out of it by osmosis",
+      "The cell shrinks because sugar molecules move into it by active transport",
+      "The cell remains unchanged because sugar and water cannot move across the cell membrane"
     ],
     "key": "B",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
+    "accepted": [],
+    "explanation": "The sugar solution is hypertonic to the cell sap, so its water potential is lower. Water leaves the cell by osmosis through the partially permeable membrane. As the cytoplasm loses water, the protoplast pulls away from the cell wall, a condition called plasmolysis. Option A describes a hypotonic solution, option C wrongly uses active transport for water and sugar movement that is driven by concentration, and option D ignores osmosis, which occurs through the membrane.",
     "difficulty": 2,
     "id": "q-waec-biol-04-002",
     "topicCode": "WAEC-BIOL-04",
@@ -43,25 +44,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.402Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:40.786Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 4 + 2?",
+    "stem": "A plant cell is placed in a concentrated sucrose solution and becomes flaccid. Which of the following correctly describes the movement of water and the state of the cell's protoplast during this process?",
     "options": [
-      "4",
-      "5",
-      "6",
-      "7"
+      "Water moves into the cell by osmosis and the protoplast pushes firmly against the cell wall",
+      "Water moves out of the cell by osmosis and the protoplast shrinks away from the cell wall",
+      "Sucrose moves into the cell by diffusion and the cell wall expands",
+      "Water moves out of the cell by active transport and the protoplast swells"
     ],
-    "key": "C",
-    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
+    "key": "B",
+    "explanation": "The sucrose solution outside is more concentrated (lower water potential) than the cell sap, so water leaves the cell by osmosis. As the vacuole loses water, the protoplast shrinks and pulls away from the cell wall, a condition called plasmolysis. Flaccidity follows when the cell loses turgor. Water is not moved by active transport, and sucrose does not enter the cell in any significant amount.",
     "difficulty": 3,
     "id": "q-waec-biol-04-003",
     "topicCode": "WAEC-BIOL-04",
@@ -69,25 +70,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.410Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:48.551Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 11 + 7?",
+    "stem": "Which of the following tissues is responsible for the transport of water and dissolved mineral salts from the roots to the leaves in a flowering plant?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "Phloem",
+      "Xylem",
+      "Cambium",
+      "Epidermis"
     ],
-    "key": "D",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "key": "B",
+    "explanation": "Xylem vessels are non-living tubes that carry water and dissolved mineral salts upward from the roots to the leaves. Phloem carries manufactured food (sucrose) from the leaves to other parts of the plant, cambium is a meristem that produces new xylem and phloem, and epidermis is the outer protective layer.",
     "difficulty": 1,
     "id": "q-waec-biol-04-004",
     "topicCode": "WAEC-BIOL-04",
@@ -95,25 +96,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.414Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:53.011Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 18 + 12?",
-    "options": [
-      "30",
-      "31",
-      "32",
-      "33"
+    "kind": "short",
+    "stem": "Explain why the rate of water uptake by a plant root increases when the soil is warm, and state the process by which water moves from the soil into the root hair cell.",
+    "key": "Warmer soil increases the kinetic energy of water molecules and makes root membranes more permeable, so water moves faster; water enters the root hair cell by osmosis, from higher to lower water potential.",
+    "accepted": [
+      "Warm soil raises molecular kinetic energy and speeds up membrane permeability, so uptake is faster; water enters the root hair by osmosis down a water potential gradient.",
+      "Higher temperature speeds water movement and root metabolism; water enters the root hair by osmosis from higher to lower water potential."
     ],
-    "key": "A",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "explanation": "Temperature affects the rate of transport: warmer soil gives water molecules more kinetic energy and makes membranes more permeable, so water crosses faster. Water enters root hair cells by osmosis, the movement of water across a partially permeable membrane from a dilute solution (higher water potential) to a more concentrated cell sap (lower water potential).",
     "difficulty": 2,
     "id": "q-waec-biol-04-005",
     "topicCode": "WAEC-BIOL-04",
@@ -121,25 +120,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.418Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:00.609Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 8 + 6?",
+    "stem": "A plant cell is placed in a concentrated sugar solution and becomes flaccid. Which process is responsible for this change?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "Osmosis, with water moving out of the cell into the solution",
+      "Active transport, with sugar being pumped into the cell",
+      "Diffusion of sugar into the cell sap",
+      "Osmosis, with water moving into the cell from the solution"
     ],
-    "key": "B",
-    "explanation": "Add 8 and 6 to get 14. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "The sugar solution is hypertonic to the cell sap, so its water potential is lower. Water leaves the cell by osmosis through the partially permeable cell membrane, the vacuole loses turgor and the cell becomes flaccid. Sugar entering the cell or active pumping does not explain the loss of turgor, and water does not move into the cell in this situation.",
     "difficulty": 3,
     "id": "q-waec-biol-04-006",
     "topicCode": "WAEC-BIOL-04",
@@ -147,51 +147,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.436Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:05.743Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 15 + 11?",
+    "stem": "In a leaf, water moves from the roots to the leaves mainly through which tissue, and what process drives most of this upward movement?",
     "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+      "Phloem, by active transport of sucrose",
+      "Xylem, by transpiration pull",
+      "Xylem, by root pressure alone",
+      "Phloem, by osmosis into the guard cells"
     ],
-    "key": "C",
-    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-04-007",
-    "topicCode": "WAEC-BIOL-04",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.450Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 5 + 5?",
-    "options": [
-      "7",
-      "8",
-      "9",
-      "10"
-    ],
-    "key": "D",
-    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
+    "key": "B",
+    "explanation": "Water and dissolved mineral salts are carried upward from the roots in the xylem vessels. The main force that pulls the water column up is transpiration pull: water evaporates from the leaf stomata, creating a tension that draws more water up through the continuous column of water in the xylem. Phloem carries sugars (sucrose) from the leaves to other parts of the plant, not water upward, and root pressure contributes only a small share of the movement.",
     "difficulty": 2,
     "id": "q-waec-biol-04-008",
     "topicCode": "WAEC-BIOL-04",
@@ -199,25 +173,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.457Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:16.534Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 12 + 10?",
+    "stem": "A plant cell is placed in a solution and becomes flaccid, with its cell membrane pulled away from the cell wall. Which of the following best explains this observation and the type of solution involved?",
     "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+      "Water moved into the cell by osmosis; the solution is hypotonic",
+      "Water moved out of the cell by osmosis; the solution is hypertonic",
+      "Solute moved into the cell by diffusion; the solution is isotonic",
+      "Water moved into the cell by active transport; the solution is hypertonic"
     ],
-    "key": "A",
-    "explanation": "Add 12 and 10 to get 22. This is a placeholder.",
+    "key": "B",
+    "explanation": "When a plant cell loses water, its protoplast shrinks and the cell membrane pulls away from the rigid cell wall, a state called plasmolysis, and the cell becomes flaccid. This happens when water leaves the cell by osmosis because the external solution has a higher solute concentration (hypertonic) than the cell sap. Osmosis is passive movement of water, not active transport, and it moves water down its concentration gradient, so option B is correct.",
     "difficulty": 3,
     "id": "q-waec-biol-04-009",
     "topicCode": "WAEC-BIOL-04",
@@ -225,25 +199,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.463Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:22.027Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 19 + 4?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+    "kind": "short",
+    "stem": "Define osmosis and state the direction in which water moves across a partially permeable membrane when a plant cell is placed in a solution that is more dilute than its cell sap.",
+    "key": "Osmosis is the net movement of water molecules from a region of higher water potential (lower solute concentration) to a region of lower water potential (higher solute concentration) across a partially permeable membrane; when the cell is placed in a more dilute solution, water moves into the cell.",
+    "accepted": [
+      "Osmosis is the movement of water from a dilute solution to a concentrated solution through a partially permeable membrane; in a dilute external solution water enters the plant cell.",
+      "Osmosis is the diffusion of water across a partially permeable membrane from high to low water concentration; water flows into the cell when the outside solution is more dilute."
     ],
-    "key": "B",
-    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "explanation": "Osmosis is a special case of diffusion involving only water. Water always moves down its water potential gradient, from the dilute solution (more free water) to the concentrated solution (less free water). A plant cell placed in a more dilute solution gains water by osmosis, causing the cell to become turgid.",
     "difficulty": 1,
     "id": "q-waec-biol-04-010",
     "topicCode": "WAEC-BIOL-04",
@@ -251,25 +223,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.467Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:29.744Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 9 + 9?",
+    "stem": "In a plant, water moves up from the roots to the leaves mainly through the xylem. Which process best explains the upward movement of water in tall trees?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Osmosis in the phloem sap",
+      "Transpiration pull created by water loss from the leaves",
+      "Active transport of water by root hairs only",
+      "Diffusion of water vapour through the stomata"
     ],
-    "key": "C",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Water evaporating from the leaves through the stomata (transpiration) creates a tension or pull that draws a continuous column of water up the xylem vessels. Cohesion between water molecules keeps the column intact. Root pressure and osmosis at the roots contribute little in tall trees, and the phloem carries sugars rather than water upward, so option B is correct.",
     "difficulty": 2,
     "id": "q-waec-biol-04-011",
     "topicCode": "WAEC-BIOL-04",
@@ -277,25 +250,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.472Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:34.278Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 16 + 3?",
+    "stem": "A plant cell is placed in a concentrated sucrose solution and becomes flaccid. Which of the following correctly describes the movement of water and the state of the cell's vacuole?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "Water moves into the cell by osmosis and the vacuole shrinks",
+      "Water moves out of the cell by osmosis and the vacuole shrinks",
+      "Water moves out of the cell by diffusion and the vacuole expands",
+      "Sucrose moves into the cell by osmosis and the vacuole expands"
     ],
-    "key": "D",
-    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
+    "key": "B",
+    "explanation": "The sucrose solution is hypertonic to the cell sap, so its water potential is lower. Water leaves the cell by osmosis through the partially permeable membrane. As water is lost, the vacuole shrinks and the protoplast pulls away from the cell wall, causing plasmolysis and flaccidity. Sucrose cannot pass into the cell in this way, and water movement across a membrane is osmosis, not simple diffusion of water.",
     "difficulty": 3,
     "id": "q-waec-biol-04-012",
     "topicCode": "WAEC-BIOL-04",
@@ -303,25 +276,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.476Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:40.523Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 6 + 8?",
+    "stem": "Which of the following is the main process by which water moves up the xylem of a tall plant against gravity?",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "Osmosis in the root hair cells only",
+      "Transpiration pull together with cohesion and adhesion of water molecules",
+      "Active transport of water by phloem sieve tubes",
+      "Diffusion of water vapour through the stomata alone"
     ],
-    "key": "A",
-    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "key": "B",
+    "explanation": "Water rises in the xylem mainly through the transpiration pull: water evaporates from leaves, creating a tension that pulls water upward. Cohesion (water molecules sticking to each other) and adhesion (water sticking to xylem walls) keep the continuous water column from breaking. Osmosis at the roots helps push water in but cannot lift it to the top of a tall tree, phloem carries food rather than water, and stomatal diffusion is only the loss of vapour, not the whole lifting mechanism.",
     "difficulty": 1,
     "id": "q-waec-biol-04-013",
     "topicCode": "WAEC-BIOL-04",
@@ -329,25 +302,28 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.480Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:46.356Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 13 + 2?",
+    "stem": "A student places a fresh potato cylinder in a concentrated salt solution. After one hour, the cylinder is found to be limp and smaller in mass. Which process best explains this observation?",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "Osmosis, with water moving from the potato cells into the salt solution",
+      "Osmosis, with water moving from the salt solution into the potato cells",
+      "Diffusion of salt particles into the potato cells, raising their turgor pressure",
+      "Active transport of salt ions out of the potato cells into the solution"
     ],
-    "key": "B",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "key": "A",
+    "accepted": [
+      "A"
+    ],
+    "explanation": "The salt solution is hypertonic to the potato cell sap, so it has a lower water potential. Water leaves the potato cells by osmosis through the partially permeable cell membrane, the cells lose turgor and the tissue becomes limp and loses mass. Option B reverses the direction of water movement, C ignores the role of water, and D describes an energy-using ion movement that does not explain the loss of mass.",
     "difficulty": 2,
     "id": "q-waec-biol-04-014",
     "topicCode": "WAEC-BIOL-04",
@@ -355,25 +331,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.484Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:50.287Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Transport in plants and animals\" (fake provider). What is 3 + 7?",
-    "options": [
-      "8",
-      "9",
-      "10",
-      "11"
+    "kind": "short",
+    "stem": "Explain how the arrangement of xylem and phloem in a plant stem enables the transport of water and food, and state the direction in which each moves.",
+    "key": "Xylem vessels carry water and dissolved mineral salts upward from the roots to the leaves, while phloem sieve tubes carry manufactured food (sucrose) from the leaves to other parts of the plant in both directions, so the two tissues work together to move substances through the whole plant.",
+    "accepted": [
+      "Xylem transports water and mineral ions upwards from roots to leaves; phloem transports sugars from leaves to storage organs and growing regions, moving up or down.",
+      "Water and minerals move upward through xylem from roots to leaves, and food moves through phloem from the leaves to other parts in either direction."
     ],
-    "key": "C",
-    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "explanation": "Xylem is made of dead, hollow lignified vessels that conduct water and minerals upward by transpiration pull, mainly from roots to leaves. Phloem is made of living sieve tubes with companion cells that conduct food (mainly sucrose) by translocation, from sources such as leaves to sinks such as roots, fruits and growing points, so its flow can be upward or downward. A complete answer names the materials carried and the direction of flow for both tissues.",
     "difficulty": 3,
     "id": "q-waec-biol-04-015",
     "topicCode": "WAEC-BIOL-04",
@@ -381,12 +355,39 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.506Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:45:59.138Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a plant stem placed in a solution of coloured dye, the dye is seen moving upward through the xylem vessels. Which process mainly drives the upward movement of water and dissolved minerals in the xylem against gravity over a long distance?",
+    "options": [
+      "Osmosis in root hair cells only",
+      "Transpiration pull",
+      "Active transport in the phloem",
+      "Diffusion of carbon dioxide"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Water evaporates from the leaves through stomata during transpiration. This creates a negative pressure that pulls a continuous column of water upward through the xylem, held together by cohesion between water molecules and adhesion to the vessel walls. Osmosis at the roots helps push water in, but transpiration pull is the main force moving water over long distances. Phloem transports sugars, not water, and carbon dioxide diffuses into leaves rather than driving xylem flow.",
+    "difficulty": 2,
+    "id": "q-waec-biol-04-017",
+    "topicCode": "WAEC-BIOL-04",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:41.780Z"
     }
   }
 ]

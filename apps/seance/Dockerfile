@@ -1,5 +1,8 @@
-# Seance: multi-stage build of Next.js standalone output, run as a non-root user (D-35).
+# Seance: multi-stage build of Next.js standalone output, run as a non-root user (D-35, D-171).
 # Build from the repo root: docker build -f apps/seance/Dockerfile .
+# Dockerfile.dockerignore keeps eval tasks and results out of the build context. next.config.ts traces the
+# runtime files (migrations, models.yaml, product.yaml, routing.yaml, THREATS.md, skills/ and data/) into
+# the standalone output.
 FROM node:24-slim AS base
 RUN corepack enable
 WORKDIR /repo

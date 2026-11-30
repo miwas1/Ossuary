@@ -1,15 +1,16 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 7 + 3?",
+    "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer Physics, and 6 offer both. How many students offer neither Mathematics nor Physics?",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+      "3",
+      "6",
+      "9",
+      "12"
     ],
     "key": "A",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "accepted": [],
+    "explanation": "Students offering Mathematics or Physics = 18 + 15 - 6 = 27. Students offering neither = 30 - 27 = 3.",
     "difficulty": 1,
     "id": "q-waec-math-04-001",
     "topicCode": "WAEC-MATH-04",
@@ -17,46 +18,23 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.670Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 14 + 8?",
-    "options": [
-      "21",
-      "22",
-      "23",
-      "24"
-    ],
-    "key": "B",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-04-002",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.679Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:42.349Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 4 × 2?",
-    "key": "8",
-    "calc": "4*2",
-    "explanation": "Multiply 4 by 2 to get 8. This is a placeholder.",
+    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics and 10 offer neither subject. How many students offer both Mathematics and Physics?",
+    "key": "13",
+    "accepted": [],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "35+28-(60-10)",
+    "explanation": "Students offering at least one subject = 60 - 10 = 50. By the inclusion-exclusion principle, n(M union P) = n(M) + n(P) - n(M intersection P). So 50 = 35 + 28 - n(M intersection P), giving n(M intersection P) = 63 - 50 = 13.",
     "difficulty": 3,
     "id": "q-waec-math-04-003",
     "topicCode": "WAEC-MATH-04",
@@ -64,51 +42,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.686Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:46:57.558Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 11 + 7?",
+    "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics and 6 offer neither subject. How many students offer both Mathematics and Physics?",
     "options": [
-      "15",
-      "16",
-      "17",
-      "18"
+      "5",
+      "9",
+      "11",
+      "13"
     ],
-    "key": "D",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-04-004",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.712Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 18 + 12?",
-    "options": [
-      "30",
-      "31",
-      "32",
-      "33"
-    ],
-    "key": "A",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Students offering at least one subject = 40 - 6 = 34. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 34 = 25 + 18 - n(M ∩ P), so n(M ∩ P) = 43 - 34 = 9.",
     "difficulty": 2,
     "id": "q-waec-math-04-005",
     "topicCode": "WAEC-MATH-04",
@@ -116,46 +69,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.721Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 8 × 6?",
-    "key": "48",
-    "calc": "8*6",
-    "explanation": "Multiply 8 by 6 to get 48. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-04-006",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.730Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:04.942Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 15 + 11?",
+    "stem": "If U = {1, 2, 3, 4, 5, 6, 7, 8}, P = {2, 4, 6, 8} and Q = {1, 2, 3, 4}, find P ∪ Q.",
     "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+      "{2, 4}",
+      "{1, 2, 3, 4, 6, 8}",
+      "{1, 3, 5, 7}",
+      "{1, 2, 3, 4, 5, 6, 7, 8}"
     ],
-    "key": "C",
-    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "key": "B",
+    "explanation": "The union P ∪ Q contains every element that is in P or in Q (or both). P = {2, 4, 6, 8} and Q = {1, 2, 3, 4}. Combining them and listing each element once gives {1, 2, 3, 4, 6, 8}. Option A is the intersection, option C is the complement of P, and option D is the universal set.",
     "difficulty": 1,
     "id": "q-waec-math-04-007",
     "topicCode": "WAEC-MATH-04",
@@ -163,72 +95,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.735Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:14.149Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 5 + 5?",
+    "stem": "If set A = {1, 2, 3, 4, 5} and set B = {2, 4, 6, 8}, find A ∩ B.",
     "options": [
-      "7",
-      "8",
-      "9",
-      "10"
+      "{2, 4}",
+      "{1, 3, 5}",
+      "{2, 4, 6, 8}",
+      "{1, 2, 3, 4, 5, 6, 8}"
     ],
-    "key": "D",
-    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-04-008",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.741Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 12 × 10?",
-    "key": "120",
-    "calc": "12*10",
-    "explanation": "Multiply 12 by 10 to get 120. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-04-009",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.745Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 19 + 4?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "key": "B",
-    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "key": "A",
+    "explanation": "A ∩ B contains only the elements common to both sets. The elements 2 and 4 appear in both A and B, so A ∩ B = {2, 4}. Option B lists elements found only in A, option C is B alone, and option D is A ∪ B.",
     "difficulty": 1,
     "id": "q-waec-math-04-010",
     "topicCode": "WAEC-MATH-04",
@@ -236,25 +121,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.748Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:28.884Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 9 + 9?",
+    "stem": "In a class of 40 students, 25 offer Mathematics, 22 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "5",
+      "10",
+      "15",
+      "17"
     ],
     "key": "C",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "explanation": "Students offering at least one subject = 40 - 8 = 32. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 32 = 25 + 22 - n(M ∩ P), so n(M ∩ P) = 47 - 32 = 15.",
     "difficulty": 2,
     "id": "q-waec-math-04-011",
     "topicCode": "WAEC-MATH-04",
@@ -262,20 +147,23 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.752Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:33.945Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 16 × 3?",
-    "key": "48",
-    "calc": "16*3",
-    "explanation": "Multiply 16 by 3 to get 48. This is a placeholder.",
+    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics and 12 offer neither subject. Find the number of students who offer both Mathematics and Physics.",
+    "key": "15",
+    "accepted": [],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "35+28-(60-12)",
+    "explanation": "Students offering at least one subject = 60 - 12 = 48. By the union formula n(M ∪ P) = n(M) + n(P) - n(M ∩ P), so n(M ∩ P) = 35 + 28 - 48 = 15.",
     "difficulty": 3,
     "id": "q-waec-math-04-012",
     "topicCode": "WAEC-MATH-04",
@@ -283,25 +171,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.763Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:38.012Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 6 + 8?",
+    "stem": "If U = {1, 2, 3, 4, 5, 6, 7, 8} and A = {2, 4, 6, 8}, find the complement of A, written A′.",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "{1, 3, 5, 7}",
+      "{2, 4, 6, 8}",
+      "{1, 2, 3, 4}",
+      "{5, 6, 7, 8}"
     ],
     "key": "A",
-    "explanation": "Add 6 and 8 to get 14. This is a placeholder.",
+    "explanation": "The complement of A contains all elements of the universal set U that are not in A. U = {1, 2, 3, 4, 5, 6, 7, 8} and A = {2, 4, 6, 8}. Removing the elements of A from U leaves {1, 3, 5, 7}.",
     "difficulty": 1,
     "id": "q-waec-math-04-013",
     "topicCode": "WAEC-MATH-04",
@@ -309,59 +197,164 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.778Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:42.842Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 13 + 2?",
+    "stem": "If set P = {2, 4, 6, 8, 10} and set Q = {4, 8, 12}, find P ∩ Q.",
     "options": [
-      "14",
-      "15",
-      "16",
-      "17"
+      "{2, 4, 6}",
+      "{4, 8}",
+      "{4, 8, 12}",
+      "{2, 6, 10}"
     ],
     "key": "B",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-04-014",
+    "explanation": "The intersection P ∩ Q contains only the elements that belong to both sets. Checking each element of Q: 4 is in P, 8 is in P, but 12 is not in P. So P ∩ Q = {4, 8}.",
+    "difficulty": 1,
+    "id": "q-waec-math-04-016",
     "topicCode": "WAEC-MATH-04",
     "exam": "waec",
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.785Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:47:58.350Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Sets\" (fake provider). What is 3 × 7?",
-    "key": "21",
-    "calc": "3*7",
-    "explanation": "Multiply 3 by 7 to get 21. This is a placeholder.",
+    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics and 12 offer both. How many students offer neither Mathematics nor Physics? Let U be the set of all 60 students.",
+    "key": "9",
+    "accepted": [
+      "9"
+    ],
+    "calc": "60-(35+28-12)",
+    "explanation": "By the inclusion-exclusion principle, the number offering at least one subject is n(M union P) = n(M) + n(P) - n(M intersect P) = 35 + 28 - 12 = 51. So the number offering neither is 60 - 51 = 9.",
     "difficulty": 3,
-    "id": "q-waec-math-04-015",
+    "id": "q-waec-math-04-018",
     "topicCode": "WAEC-MATH-04",
     "exam": "waec",
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.796Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:48:08.703Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer Physics and 8 offer both. How many students offer neither subject?",
+    "options": [
+      "7",
+      "5",
+      "3",
+      "12"
+    ],
+    "key": "B",
+    "explanation": "Students offering at least one subject = n(M) + n(P) - n(M and P) = 18 + 15 - 8 = 25. Students offering neither = 30 - 25 = 5. The answer is option B.",
+    "difficulty": 1,
+    "id": "q-waec-math-04-019",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:17:05.463Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer English, and 5 offer neither subject. How many students offer both Mathematics and English?",
+    "options": [
+      "3",
+      "8",
+      "10",
+      "13"
+    ],
+    "key": "B",
+    "explanation": "Students offering at least one subject = 30 - 5 = 25. Using n(M ∪ E) = n(M) + n(E) - n(M ∩ E): 25 = 18 + 15 - n(M ∩ E), so n(M ∩ E) = 33 - 25 = 8.",
+    "difficulty": 1,
+    "id": "q-waec-math-04-022",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:17:19.556Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "In a class of 50 students, 32 offer Mathematics, 27 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
+    "key": "17",
+    "accepted": [],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "32+27-(50-8)",
+    "explanation": "Students offering at least one subject = 50 - 8 = 42. Using n(M∪P) = n(M) + n(P) - n(M∩P): 42 = 32 + 27 - n(M∩P), so n(M∩P) = 59 - 42 = 17.",
+    "difficulty": 3,
+    "id": "q-waec-math-04-027",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:17:46.594Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a survey of 60 traders in a Lagos market, 34 sell rice, 29 sell beans and 9 sell neither. How many traders sell both rice and beans?",
+    "options": [
+      "2",
+      "12",
+      "14",
+      "22"
+    ],
+    "key": "B",
+    "explanation": "Traders selling at least one item = 60 - 9 = 51. Using n(R union B) = n(R) + n(B) - n(R intersect B): 51 = 34 + 29 - n(R intersect B), so n(R intersect B) = 63 - 51 = 12. The answer is option B.",
+    "difficulty": 2,
+    "id": "q-waec-math-04-029",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:44:55.882Z"
     }
   }
 ]

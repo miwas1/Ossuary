@@ -1,0 +1,10 @@
+# Local secrets for `wrangler dev` (copy to .dev.vars, which git ignores). In production set them with
+# `pnpm exec wrangler secret put <NAME>` (docs/deploy-cloudflare.md).
+WORKSPACE_SECRET=change-me-to-a-long-random-string
+ANTHROPIC_API_KEY=
+OSSUARY_MCP_KEY=
+ELEVENLABS_API_KEY=
+ELEVENLABS_AGENT_ID=
+VOICE_LLM_SECRET=
+# Spend nothing locally: the scripted fake model instead of Claude.
+OSSUARY_PROVIDER=fake

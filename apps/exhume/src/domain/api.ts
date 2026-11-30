@@ -194,9 +194,8 @@ export function createApi(server: ExhumeServer) {
     const input = ComparisonInput.parse({ files: refs, ...(today ? { today } : {}) });
     const { taskId } = await createTask(server.app, { db, input, workspaceId: ws, actingFor: `workspace:${ws}` });
     await enqueue(db, { appId: server.app.id, workspaceId: ws, taskId, kind: "run" });
-    // The skeleton starts its worker on the first request it routes; reading the new task back is that request.
-    const cookie = w.setCookie ? w.setCookie.split(";")[0]! : (req.headers.get("cookie") ?? "");
-    await server.handle(new Request(new URL(`/api/tasks/${encodeURIComponent(taskId)}`, req.url), { headers: { cookie } }));
+    // Run it: the worker loop on a long-lived server, a drain under this request's waitUntil on a Worker (D-173).
+    server.kick();
     return json({ id: taskId, daily: { left: slot.remaining, cap } }, 202);
   }
 

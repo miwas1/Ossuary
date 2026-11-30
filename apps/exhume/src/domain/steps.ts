@@ -3,9 +3,8 @@
 // Nothing is written to the comparison tables until `analyse` has the whole result, and then in one transaction,
 // so a run that fails part-way leaves no comparison behind (M10).
 import { createHash } from "node:crypto";
-import fs from "node:fs";
 import path from "node:path";
-import { pdfPart, quarantine, type Part, type RunContext, type Step } from "@ossuary/skeleton";
+import { files, pdfPart, quarantine, type Part, type RunContext, type Step } from "@ossuary/skeleton";
 import { analyse, type Analysis } from "./analysis.ts";
 import { categoryCodeCheck, categoryKey, categoryPath } from "./categories.ts";
 import { codeChecks } from "./citations.ts";
@@ -84,8 +83,8 @@ async function loadBytes(f: ComparisonInput["files"][number], d: Deps, workspace
   if (!d.fixturesDir) throw new FixtureError("fixture references are only honoured when EXHUME_FIXTURES_DIR is set (tests and evals)");
   const file = path.resolve(d.fixturesDir, f.fixture);
   if (!file.startsWith(d.fixturesDir + path.sep)) throw new FixtureError("a fixture reference must stay inside the fixtures folder");
-  if (!fs.existsSync(file)) throw new FixtureError(`fixture not found: ${f.fixture}`);
-  return { bytes: new Uint8Array(fs.readFileSync(file)), mime: f.mime ?? null };
+  if (!files.existsSync(file)) throw new FixtureError(`fixture not found: ${f.fixture}`);
+  return { bytes: new Uint8Array(files.readFileSync(file)), mime: f.mime ?? null };
 }
 async function reload(doc: DocRef, d: Deps): Promise<{ bytes: Uint8Array; parsed: ParsedDoc }> {
   const b = await d.blobs.get(doc.blobKey);

@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 9 + 9?",
+    "stem": "Solve the quadratic equation x^2 - 5x + 6 = 0. Which of the following gives the correct roots?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "x = 2 or x = 3",
+      "x = -2 or x = -3",
+      "x = 1 or x = 6",
+      "x = -1 or x = 6"
     ],
     "key": "A",
-    "explanation": "Add 9 and 9 to get 18. This is a placeholder.",
+    "explanation": "Factorise x^2 - 5x + 6 = (x - 2)(x - 3) = 0, since 2 x 3 = 6 and 2 + 3 = 5. Setting each factor to zero gives x = 2 or x = 3.",
     "difficulty": 1,
     "id": "q-waec-math-06-001",
     "topicCode": "WAEC-MATH-06",
@@ -17,46 +17,21 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.962Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 16 + 3?",
-    "options": [
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "key": "B",
-    "explanation": "Add 16 and 3 to get 19. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-06-002",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.973Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:04.022Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 6 × 8?",
-    "key": "48",
-    "calc": "6*8",
-    "explanation": "Multiply 6 by 8 to get 48. This is a placeholder.",
+    "stem": "The roots of the quadratic equation x^2 - 5x + 6 = 0 are p and q, where p > q. Find the value of p - q.",
+    "key": "1",
+    "accepted": [],
+    "calc": "(5+1)/2-(5-1)/2",
+    "explanation": "Factorise x^2 - 5x + 6 = (x - 2)(x - 3) = 0, so the roots are x = 2 and x = 3. With p = 3 and q = 2, p - q = 1. Alternatively, the difference of roots is sqrt(b^2 - 4ac)/a = sqrt(25 - 24) = 1.",
     "difficulty": 3,
     "id": "q-waec-math-06-003",
     "topicCode": "WAEC-MATH-06",
@@ -64,25 +39,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.979Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:10.140Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 13 + 2?",
+    "stem": "Which of the following is a root of the quadratic equation x^2 - 5x + 6 = 0?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "-2",
+      "1",
+      "2",
+      "5"
     ],
-    "key": "D",
-    "explanation": "Add 13 and 2 to get 15. This is a placeholder.",
+    "key": "C",
+    "accepted": [],
+    "explanation": "Factorise the quadratic: x^2 - 5x + 6 = (x - 2)(x - 3) = 0. So x = 2 or x = 3. Of the options given, only 2 is a root, so the answer is C.",
     "difficulty": 1,
     "id": "q-waec-math-06-004",
     "topicCode": "WAEC-MATH-06",
@@ -90,25 +66,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.984Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:13.295Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 3 + 7?",
+    "stem": "The sum of two numbers is 11 and their product is 24. Find the larger of the two numbers.",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
+      "3",
+      "6",
+      "8",
+      "12"
     ],
-    "key": "A",
-    "explanation": "Add 3 and 7 to get 10. This is a placeholder.",
+    "key": "C",
+    "explanation": "Let the numbers be x and 11 - x. Then x(11 - x) = 24, so x^2 - 11x + 24 = 0. Factorising gives (x - 3)(x - 8) = 0, so x = 3 or x = 8. The two numbers are 3 and 8, and the larger is 8.",
     "difficulty": 2,
     "id": "q-waec-math-06-005",
     "topicCode": "WAEC-MATH-06",
@@ -116,20 +92,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.997Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:18.767Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 10 × 12?",
-    "key": "120",
-    "calc": "10*12",
-    "explanation": "Multiply 10 by 12 to get 120. This is a placeholder.",
+    "stem": "The quadratic equation 2x^2 - 7x + 3 = 0 has roots p and q, where p is greater than q. Find the value of p - q.",
+    "key": "2.5",
+    "accepted": [
+      "5/2",
+      "2.50"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "5/2",
+    "explanation": "For ax^2 + bx + c = 0, the difference of roots is sqrt(b^2 - 4ac)/a. Here b^2 - 4ac = 49 - 24 = 25, so sqrt(25) = 5 and a = 2. Therefore p - q = 5/2 = 2.5. Check: the roots are (7+5)/4 = 3 and (7-5)/4 = 1/2, and 3 - 1/2 = 2.5.",
     "difficulty": 3,
     "id": "q-waec-math-06-006",
     "topicCode": "WAEC-MATH-06",
@@ -137,51 +119,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.012Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:25.519Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 17 + 6?",
+    "stem": "The product of two consecutive positive integers is 210. Which of the following equations represents this situation if x is the smaller integer?",
     "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "x^2 + x - 210 = 0",
+      "x^2 - x - 210 = 0",
+      "x^2 + 2x - 210 = 0",
+      "2x^2 + x - 210 = 0"
     ],
-    "key": "C",
-    "explanation": "Add 17 and 6 to get 23. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-06-007",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.019Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 7 + 11?",
-    "options": [
-      "15",
-      "16",
-      "17",
-      "18"
-    ],
-    "key": "D",
-    "explanation": "Add 7 and 11 to get 18. This is a placeholder.",
+    "key": "A",
+    "explanation": "Consecutive integers are x and x + 1. Their product is x(x + 1) = 210, which expands to x^2 + x = 210, so x^2 + x - 210 = 0. Factorising gives (x + 15)(x - 14) = 0, so x = 14 (the positive root), and the integers are 14 and 15, whose product is 210.",
     "difficulty": 2,
     "id": "q-waec-math-06-008",
     "topicCode": "WAEC-MATH-06",
@@ -189,72 +145,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.027Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 14 × 5?",
-    "key": "70",
-    "calc": "14*5",
-    "explanation": "Multiply 14 by 5 to get 70. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-06-009",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.032Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:34.868Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 4 + 10?",
+    "stem": "The sum of two positive integers is 14 and their product is 45. Which of the following quadratic equations has these two numbers as its roots?",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "x^2 + 14x + 45 = 0",
+      "x^2 - 14x + 45 = 0",
+      "x^2 - 14x - 45 = 0",
+      "x^2 + 45x + 14 = 0"
     ],
     "key": "B",
-    "explanation": "Add 4 and 10 to get 14. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-06-010",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.037Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 11 + 4?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "key": "C",
-    "explanation": "Add 11 and 4 to get 15. This is a placeholder.",
+    "accepted": [],
+    "explanation": "If the roots are p and q, then the quadratic is x^2 - (p+q)x + pq = 0. Here p+q = 14 and pq = 45, so the equation is x^2 - 14x + 45 = 0. Check: the roots are 5 and 9, since 5+9 = 14 and 5×9 = 45.",
     "difficulty": 2,
     "id": "q-waec-math-06-011",
     "topicCode": "WAEC-MATH-06",
@@ -262,72 +172,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.041Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 18 × 9?",
-    "key": "162",
-    "calc": "18*9",
-    "explanation": "Multiply 18 by 9 to get 162. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-06-012",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.046Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:51.832Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 8 + 3?",
+    "stem": "The product of two consecutive positive integers is 110. Find the larger integer.",
     "options": [
+      "10",
       "11",
       "12",
-      "13",
-      "14"
-    ],
-    "key": "A",
-    "explanation": "Add 8 and 3 to get 11. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-06-013",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.049Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 15 + 8?",
-    "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+      "13"
     ],
     "key": "B",
-    "explanation": "Add 15 and 8 to get 23. This is a placeholder.",
+    "explanation": "Let the integers be x and x+1. Then x(x+1)=110, so x^2+x-110=0. Factorising gives (x+11)(x-10)=0, so x=10 (x=-11 is rejected since the integers are positive). The larger integer is x+1=11, which is option B.",
     "difficulty": 2,
     "id": "q-waec-math-06-014",
     "topicCode": "WAEC-MATH-06",
@@ -335,33 +198,189 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.071Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:52:09.261Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Quadratic equations and variation\" (fake provider). What is 5 × 2?",
-    "key": "10",
-    "calc": "5*2",
-    "explanation": "Multiply 5 by 2 to get 10. This is a placeholder.",
+    "stem": "The roots of the quadratic equation 2x^2 - 7x + k = 0 differ by 5/2. Find the value of k.",
+    "key": "3",
+    "accepted": [],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(7^2-(5/2)^2*4)/(4*2)",
+    "explanation": "For ax^2 + bx + c = 0 with roots p and q: p + q = -b/a = 7/2 and pq = c/a = k/2. Since p - q = 5/2, adding gives 2p = 6 so p = 3 and q = 1/2. Then pq = 3/2 = k/2, so k = 3.",
     "difficulty": 3,
-    "id": "q-waec-math-06-015",
+    "id": "q-waec-math-06-018",
     "topicCode": "WAEC-MATH-06",
     "exam": "waec",
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:21.081Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:52:23.804Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A quantity P varies directly as the square of Q. When Q = 3, P = 36. Find the value of P when Q = 5.",
+    "options": [
+      "60",
+      "100",
+      "120",
+      "180"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Since P varies directly as Q squared, P = kQ^2. Substituting Q = 3 and P = 36 gives 36 = 9k, so k = 4. When Q = 5, P = 4 x 25 = 100.",
+    "difficulty": 2,
+    "id": "q-waec-math-06-020",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:52:29.939Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "The variable y varies directly as the square of x, and y = 48 when x = 4. Find the value of y when x = 6.",
+    "key": "108",
+    "accepted": [],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "48/(4^2)*(6^2)",
+    "explanation": "Direct variation with square gives y = kx^2. From y = 48 when x = 4: k = 48/16 = 3. So y = 3x^2. When x = 6, y = 3 x 36 = 108.",
+    "difficulty": 3,
+    "id": "q-waec-math-06-021",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:52:33.520Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular garden has a length that is 3 metres more than its width. If its area is 40 square metres, which of the following is the width of the garden?",
+    "options": [
+      "4 m",
+      "5 m",
+      "8 m",
+      "10 m"
+    ],
+    "key": "B",
+    "explanation": "Let the width be w, so the length is w + 3. Then w(w + 3) = 40, giving w^2 + 3w - 40 = 0. Factorising gives (w + 8)(w - 5) = 0, so w = 5 or w = -8. Since a width cannot be negative, w = 5 m.",
+    "difficulty": 2,
+    "id": "q-waec-math-06-026",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:52:54.410Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "The roots of the quadratic equation x^2 - 5x + k = 0 differ by 3. Find the value of k.",
+    "key": "4",
+    "accepted": [],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "((5+3)/2)*((5-3)/2)",
+    "explanation": "Let the roots be a and b with a > b. Then a + b = 5 and a - b = 3. Adding gives 2a = 8, so a = 4 and b = 1. The product of the roots equals k, so k = 4 x 1 = 4. Check: x^2 - 5x + 4 = (x-4)(x-1) = 0 has roots 4 and 1, which differ by 3.",
+    "difficulty": 3,
+    "id": "q-waec-math-06-027",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:30:47.892Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A variable y varies directly as the square of x and inversely as z. When x = 3 and z = 2, y = 9. Find the value of y when x = 2 and z = 4.",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "key": "A",
+    "explanation": "Write y = kx^2/z. Substituting x = 3, z = 2, y = 9 gives 9 = k(9)/2, so k = 2. For x = 2, z = 4: y = 2(4)/4 = 2. The value is 2, which is option A.",
+    "difficulty": 2,
+    "id": "q-waec-math-06-029",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:45:44.189Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "The sum of a number and its reciprocal is 5/2. Which of the following quadratic equations gives the possible values of the number?",
+    "options": [
+      "2x^2 - 5x + 2 = 0",
+      "2x^2 + 5x + 2 = 0",
+      "x^2 - 5x + 2 = 0",
+      "2x^2 - 5x - 2 = 0"
+    ],
+    "key": "A",
+    "explanation": "Let the number be x. Then x + 1/x = 5/2. Multiply through by 2x to get 2x^2 + 2 = 5x, which rearranges to 2x^2 - 5x + 2 = 0. This is option A.",
+    "difficulty": 2,
+    "id": "q-waec-math-06-035",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T13:46:16.739Z"
     }
   }
 ]

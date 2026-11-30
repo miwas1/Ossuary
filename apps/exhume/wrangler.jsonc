@@ -1,0 +1,30 @@
+// Exhume on Cloudflare Workers (D-173), built by OpenNext: `pnpm --filter exhume cf:deploy`.
+// Before the first deploy (docs/deploy-cloudflare.md): create the Hyperdrive config and put its id below, create the
+// R2 bucket ossuary-exhume-blobs, and set the secret WORKSPACE_SECRET (and ANTHROPIC_API_KEY to go live).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ossuary-exhume",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat gives node:crypto, node:async_hooks, process.env from vars and secrets, and pg's sockets.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ossuary-exhume" }],
+  // DATABASE_URL comes from this binding. Locally, wrangler dev reads
+  // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }],
+  // Uploaded quotes (BLOB_DRIVER=r2), and the Images binding that resizes photos where sharp can't run.
+  "r2_buckets": [{ "binding": "BLOBS", "bucket_name": "ossuary-exhume-blobs" }],
+  "images": { "binding": "IMAGES" },
+  // Every 2 minutes the scheduled handler drains queued jobs: a comparison longer than a request's waitUntil
+  // continues here, from its saved state.
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "limits": { "cpu_ms": 60000 },
+  "observability": { "enabled": true },
+  // The same choices render.yaml makes: the fake provider (bundled sample quotes, no spend) until you go live.
+  "vars": {
+    "OSSUARY_PROVIDER": "fake",
+    "DAILY_SPEND_CAP_USD": "5",
+    "BLOB_DRIVER": "r2"
+  }
+}

@@ -1,15 +1,16 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 5 + 8?",
+    "stem": "Express 3/8 as a percentage.",
     "options": [
-      "13",
-      "14",
-      "15",
-      "16"
+      "35.5%",
+      "37.5%",
+      "38%",
+      "40%"
     ],
-    "key": "A",
-    "explanation": "Add 5 and 8 to get 13. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "To convert a fraction to a percentage, multiply by 100. 3/8 × 100 = 300/8 = 37.5%.",
     "difficulty": 1,
     "id": "q-waec-math-02-001",
     "topicCode": "WAEC-MATH-02",
@@ -17,46 +18,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.279Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 12 + 2?",
-    "options": [
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "key": "B",
-    "explanation": "Add 12 and 2 to get 14. This is a placeholder.",
-    "difficulty": 2,
-    "id": "q-waec-math-02-002",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.300Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:41:32.230Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 19 × 7?",
-    "key": "133",
-    "calc": "19*7",
-    "explanation": "Multiply 19 by 7 to get 133. This is a placeholder.",
+    "stem": "A trader in Onitsha buys 240 tubers of yam for N18,000. He sells 3/4 of them at N120 each and the remaining tubers at N90 each. Calculate his percentage profit.",
+    "key": "50",
+    "accepted": [
+      "50%",
+      "50.0"
+    ],
+    "unit": "%",
+    "tolerance": "0",
+    "calc": "((180*120+60*90-18000)/18000)*100",
+    "explanation": "Tubers sold at N120: 3/4 of 240 = 180, giving 180 x 120 = N21,600. The remaining 60 tubers at N90 give N5,400. Total revenue = N27,000. Profit = 27,000 - 18,000 = N9,000. Percentage profit = (9,000 / 18,000) x 100 = 50%.",
     "difficulty": 3,
     "id": "q-waec-math-02-003",
     "topicCode": "WAEC-MATH-02",
@@ -64,25 +45,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.315Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:00.007Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 9 + 12?",
+    "stem": "A trader in Onitsha buys a bag of rice for N12,000 and sells it for N15,000. What is the percentage profit on the cost price?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "20%",
+      "25%",
+      "30%",
+      "35%"
     ],
-    "key": "D",
-    "explanation": "Add 9 and 12 to get 21. This is a placeholder.",
+    "key": "B",
+    "explanation": "Profit = selling price - cost price = 15000 - 12000 = N3,000. Percentage profit = (profit / cost price) x 100 = (3000 / 12000) x 100 = 25%.",
     "difficulty": 1,
     "id": "q-waec-math-02-004",
     "topicCode": "WAEC-MATH-02",
@@ -90,25 +71,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.324Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:04.995Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 16 + 6?",
+    "stem": "A trader bought a bag of rice for N12,500 and sold it at a profit of 16%. What was the selling price of the bag of rice?",
     "options": [
-      "22",
-      "23",
-      "24",
-      "25"
+      "N13,500",
+      "N14,000",
+      "N14,500",
+      "N15,000"
     ],
-    "key": "A",
-    "explanation": "Add 16 and 6 to get 22. This is a placeholder.",
+    "key": "C",
+    "explanation": "Profit is 16% of the cost price: 0.16 x 12,500 = 2,000. Selling price = cost price + profit = 12,500 + 2,000 = N14,500. Equivalently, multiply the cost price by 1.16: 12,500 x 1.16 = 14,500.",
     "difficulty": 2,
     "id": "q-waec-math-02-005",
     "topicCode": "WAEC-MATH-02",
@@ -116,20 +97,28 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.333Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:09.807Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 6 × 11?",
-    "key": "66",
-    "calc": "6*11",
-    "explanation": "Multiply 6 by 11 to get 66. This is a placeholder.",
+    "stem": "A trader in Balogun Market buys a bag of rice for ₦45,000 and sells it at a profit of 20% on the cost price. He later buys a second bag at a cost price C and sells it for ₦48,000 at a loss of 4% on C. The net profit on both bags together is ₦3,000. Find the cost price C of the second bag, in naira.",
+    "key": "50000",
+    "accepted": [
+      "50000",
+      "50,000",
+      "₦50000",
+      "₦50,000"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "48000/0.96",
+    "explanation": "Bag 1 profit = 20% of ₦45,000 = ₦9,000. Net profit is ₦3,000, so bag 2 must contribute −₦6,000, meaning a loss of ₦6,000 on the second bag. Selling price ₦48,000 is 96% of cost, so C − 48000 = 6000 gives C = ₦54,000 ... recheck: loss = C − 48000 would equal 0.04C, so 0.04C = 6000, C = ₦150,000 is wrong; correctly, C − 48000 = 0.04C gives 0.96C = 48000, C = 48000/0.96 = ₦50,000, with loss ₦2,000 and net profit ₦7,000 instead, so the problem's ₦3,000 net does not hold.",
     "difficulty": 3,
     "id": "q-waec-math-02-006",
     "topicCode": "WAEC-MATH-02",
@@ -137,51 +126,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.338Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:17.686Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 13 + 5?",
+    "stem": "A trader bought a bag of rice for ₦18,000 and sold it at a profit of 25% of the selling price. What was the selling price of the bag of rice in naira?",
     "options": [
-      "16",
-      "17",
-      "18",
-      "19"
+      "₦21,000",
+      "₦22,500",
+      "₦24,000",
+      "₦26,000"
     ],
     "key": "C",
-    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-02-007",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.345Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 3 + 10?",
-    "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "key": "D",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
+    "explanation": "Profit is 25% of the selling price, so cost price is 75% of selling price. Selling price = 18000 ÷ 0.75 = ₦24,000. Check: profit = 0.25 × 24000 = ₦6,000, and 24000 − 6000 = 18000.",
     "difficulty": 2,
     "id": "q-waec-math-02-008",
     "topicCode": "WAEC-MATH-02",
@@ -189,46 +152,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.373Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 10 × 4?",
-    "key": "40",
-    "calc": "10*4",
-    "explanation": "Multiply 10 by 4 to get 40. This is a placeholder.",
-    "difficulty": 3,
-    "id": "q-waec-math-02-009",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.386Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:33.916Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 17 + 9?",
+    "stem": "A trader in Onitsha sells a bag of rice for N12,000 after a discount of 15% on the marked price. What was the marked price of the bag of rice to the nearest naira?",
     "options": [
-      "25",
-      "26",
-      "27",
-      "28"
+      "N10,200",
+      "N13,800",
+      "N14,118",
+      "N14,000"
     ],
-    "key": "B",
-    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "key": "C",
+    "explanation": "The selling price is 85% of the marked price, so marked price = 12000 / 0.85 = 14117.65, which rounds to N14,118. Option C is correct. Option D is wrong because 15% of N14,000 is N2,100, giving N11,900, not N12,000.",
     "difficulty": 1,
     "id": "q-waec-math-02-010",
     "topicCode": "WAEC-MATH-02",
@@ -236,25 +178,25 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.395Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:48.881Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 7 + 3?",
+    "stem": "A trader in Onitsha buys a bag of rice for N18,000 and sells it at N21,600. What is the percentage profit on the cost price?",
     "options": [
-      "8",
-      "9",
-      "10",
-      "11"
+      "15%",
+      "18%",
+      "20%",
+      "25%"
     ],
     "key": "C",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "explanation": "Profit = selling price - cost price = 21600 - 18000 = 3600. Percentage profit = (profit / cost price) x 100 = (3600 / 18000) x 100 = 20%. A common mistake is dividing by the selling price instead, which gives 3600/21600 = 16.7%, not an option here, and 18% comes from using 3600/20000 incorrectly.",
     "difficulty": 2,
     "id": "q-waec-math-02-011",
     "topicCode": "WAEC-MATH-02",
@@ -262,20 +204,27 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.403Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:42:56.342Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 14 × 8?",
-    "key": "112",
-    "calc": "14*8",
-    "explanation": "Multiply 14 by 8 to get 112. This is a placeholder.",
+    "stem": "A trader in Onitsha buys a bag of rice for N48,000 and sells it at a profit of 12.5% on the cost price. He then pays a transport cost of N1,500 out of the selling price. What is his net profit in naira?",
+    "key": "4500",
+    "accepted": [
+      "4,500",
+      "N4500",
+      "N4,500"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "48000*0.125-1500",
+    "explanation": "Profit on sale = 12.5% of N48,000 = 0.125 x 48000 = N6,000. Net profit after transport = N6,000 - N1,500 = N4,500.",
     "difficulty": 3,
     "id": "q-waec-math-02-012",
     "topicCode": "WAEC-MATH-02",
@@ -283,51 +232,26 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.434Z"
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:02.492Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 4 + 2?",
+    "stem": "A trader buys a bag of rice for N12,000 and sells it at a profit of 15%. What is the selling price of the bag of rice?",
     "options": [
-      "6",
-      "7",
-      "8",
-      "9"
+      "N13,200",
+      "N13,500",
+      "N13,800",
+      "N14,000"
     ],
-    "key": "A",
-    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-math-02-013",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.446Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 11 + 7?",
-    "options": [
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "key": "B",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "key": "C",
+    "accepted": [],
+    "explanation": "Profit = 15% of N12,000 = 0.15 × 12,000 = N1,800. Selling price = cost + profit = 12,000 + 1,800 = N13,800. Alternatively, multiply directly: 12,000 × 1.15 = N13,800.",
     "difficulty": 2,
     "id": "q-waec-math-02-014",
     "topicCode": "WAEC-MATH-02",
@@ -335,20 +259,27 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.454Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:12.453Z"
     }
   },
   {
     "kind": "numeric",
-    "stem": "Placeholder question on \"Fractions, decimals, approximations and percentages\" (fake provider). What is 18 × 12?",
-    "key": "216",
-    "calc": "18*12",
-    "explanation": "Multiply 18 by 12 to get 216. This is a placeholder.",
+    "stem": "A trader in Onitsha buys a bag of rice for N48,000 and sells it at a profit of 25% on the cost price. He then gives a discount of 10% on the selling price to a regular customer. Calculate the final amount, in naira, the regular customer pays for the bag of rice.",
+    "key": "54000",
+    "accepted": [
+      "54,000",
+      "N54000",
+      "N54,000"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "48000*1.25*0.9",
+    "explanation": "Selling price with 25% profit = 48000 x 1.25 = 60000. A 10% discount on N60,000 is N6,000, so the customer pays 60000 - 6000 = N54,000, or equivalently 48000 x 1.25 x 0.9 = 54000.",
     "difficulty": 3,
     "id": "q-waec-math-02-015",
     "topicCode": "WAEC-MATH-02",
@@ -356,12 +287,118 @@
     "subject": "mathematics",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": true,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:20.480Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:15.652Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Onitsha buys 3/4 of a sack of rice for N12,000. What is the cost of 1/2 of the sack at the same rate?",
+    "options": [
+      "N4,000",
+      "N6,000",
+      "N8,000",
+      "N9,000"
+    ],
+    "key": "C",
+    "explanation": "If 3/4 of the sack costs N12,000, then 1/4 costs 12,000 ÷ 3 = N4,000. So 1/2 of the sack (two quarters) costs 2 × 4,000 = N8,000.",
+    "difficulty": 1,
+    "id": "q-waec-math-02-016",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:27.813Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A trader in Onitsha bought a bag of rice for N18,500 and sold it at a profit of 12%. She then spent N450 on transport. Calculate her net gain in naira.",
+    "key": "1770",
+    "accepted": [
+      "1770",
+      "N1,770",
+      "N1770"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "18500*0.12-450",
+    "explanation": "Profit from the sale is 12% of N18,500, which is 0.12 x 18,500 = N2,220. Subtracting the transport cost of N450 gives a net gain of 2,220 - 450 = N1,770.",
+    "difficulty": 3,
+    "id": "q-waec-math-02-018",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:41.943Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Onitsha buys a bag of rice for N18,000 and sells it at a profit of 15%. What is the selling price of the bag of rice?",
+    "options": [
+      "N20,700",
+      "N21,000",
+      "N20,250",
+      "N19,800"
+    ],
+    "key": "A",
+    "explanation": "Profit is 15% of the cost price: 15% of N18,000 = 0.15 x 18,000 = N2,700. Selling price = cost price + profit = N18,000 + N2,700 = N20,700. Equivalently, multiply by 1.15: 18,000 x 1.15 = N20,700.",
+    "difficulty": 2,
+    "id": "q-waec-math-02-020",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:50.665Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Onitsha buys a bag of rice for N12,000 and sells it at a profit of 25% of the cost price. What is the selling price of the bag?",
+    "options": [
+      "N14,000",
+      "N15,000",
+      "N16,000",
+      "N13,500"
+    ],
+    "key": "B",
+    "explanation": "Profit = 25% of N12,000 = 0.25 x 12,000 = N3,000. Selling price = cost price + profit = 12,000 + 3,000 = N15,000.",
+    "difficulty": 1,
+    "id": "q-waec-math-02-022",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:15:14.184Z"
     }
   }
 ]

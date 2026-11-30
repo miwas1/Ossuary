@@ -122,10 +122,11 @@ describe("the packed skeleton (03 Requirement 22)", () => {
     expect(pkg.exports).toEqual({
       ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
       "./ui": { types: "./dist/ui/index.d.ts", default: "./dist/ui/index.js" },
+      "./workers": { types: "./dist/workers/index.d.ts", default: "./dist/workers/index.js" },
       "./costumes.css": "./dist/ui/costumes.css",
     });
     expect(fs.existsSync(path.join(installed, "src"))).toBe(false);
-    for (const f of ["dist/index.js", "dist/index.d.ts", "dist/db/migrations/meta/_journal.json", "dist/ui/costumes.css", "dist/gateway/fixtures/token-counts.json"]) {
+    for (const f of ["dist/index.js", "dist/index.d.ts", "dist/workers/index.js", "dist/workers/index.d.ts", "dist/db/migrations/meta/_journal.json", "dist/ui/costumes.css", "dist/gateway/fixtures/token-counts.json"]) {
       expect(fs.existsSync(path.join(installed, f)), f).toBe(true);
     }
     const tests = fs.readdirSync(path.join(installed, "dist"), { recursive: true }).map(String).filter((f) => /\.test\.|__tests__/.test(f));

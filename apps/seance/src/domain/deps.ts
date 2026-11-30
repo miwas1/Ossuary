@@ -1,9 +1,8 @@
 // What the steps and routes need from outside: a database, the question bank, the helplines file and the clock.
 // The server binds its own; a run with nothing bound (the eval runner, a unit test) gets an in-memory database and
 // the bank for the current provider mode. Steps never read process.env or open files for themselves.
-import fs from "node:fs";
 import path from "node:path";
-import { createDb, type DbHandle } from "@ossuary/skeleton";
+import { createDb, files, type DbHandle } from "@ossuary/skeleton";
 import { bank as loadedBank, bankMode, type Bank } from "./bank.ts";
 import { HelplinesSchema, type Helplines } from "./crisis.ts";
 import { dataDir } from "./paths.ts";
@@ -21,7 +20,7 @@ export interface Deps {
 
 export function readHelplines(dir: string = dataDir()): Helplines {
   try {
-    const parsed = HelplinesSchema.safeParse(JSON.parse(fs.readFileSync(path.join(dir, "helplines.json"), "utf8")));
+    const parsed = HelplinesSchema.safeParse(JSON.parse(files.readFileSync(path.join(dir, "helplines.json"), "utf8")));
     return parsed.success ? parsed.data : { lines: [] };
   } catch {
     return { lines: [] };

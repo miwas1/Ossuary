@@ -266,7 +266,8 @@ export function createApi(server: AppServer, o: ApiOptions = {}) {
   return async function handle(req: Request): Promise<Response> {
     const w = server.workspace(req);
     if (!w) return json({ error: "WORKSPACE_SECRET is not set, so practice can't be tied to a visitor" }, 503);
-    if (o.startWorker !== false) server.worker().start();
+    // The worker loop on a long-lived server; on a Worker, a drain under this request's waitUntil (D-173).
+    if (o.startWorker !== false) server.kick();
     if (purges) purgeSometimes(server);
     let res: Response;
     try {

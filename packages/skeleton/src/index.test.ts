@@ -71,8 +71,8 @@ describe("public entry (Requirement 1)", () => {
     expect(g.killedVendors()).toEqual([]);
   });
 
-  it("lists the root, the browser-safe UI kit and the costumes in exports (D-07, D-82)", () => {
+  it("lists the root, the browser-safe UI kit, the Worker entry and the costumes in exports (D-07, D-82, D-173)", () => {
     const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { exports: Record<string, string> };
-    expect(pkg.exports).toEqual({ ".": "./src/index.ts", "./ui": "./src/ui/index.ts", "./costumes.css": "./src/ui/costumes.css" });
+    expect(pkg.exports).toEqual({ ".": "./src/index.ts", "./ui": "./src/ui/index.ts", "./workers": "./src/workers/index.ts", "./costumes.css": "./src/ui/costumes.css" });
   });
 });

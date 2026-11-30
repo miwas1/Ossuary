@@ -47,11 +47,17 @@ describe("scaffold (Requirement 22)", () => {
   });
 
   it("starts the app with a working first screen on the browser routes (03 Requirement 20)", () => {
-    for (const code of ["GEN-A1-R1", "EXT-A2-R2"]) {
+    for (const code of ["GEN-A1-R1", "EXT-A2-R2", "CNV-A0-R2"]) {
       const { files } = scaffold({ ...base, code });
       const page = files.get("src/app/page.tsx")!;
       expect(page).toContain('import { TaskScreen } from "@ossuary/skeleton/ui"');
-      expect(page).toMatch(code.startsWith("GEN") ? /field="subject"[^>]*textPath="candidate"[^>]*verdictPath="verdict"/ : /field="text"[^>]*multiline/);
+      expect(page).toMatch(
+        code.startsWith("GEN")
+          ? /field="subject"[^>]*textPath="candidate"[^>]*verdictPath="verdict"/
+          : code.startsWith("CNV")
+            ? /field="message"[^>]*textPath="reply"/
+            : /field="text"[^>]*multiline/,
+      );
       expect(page).not.toMatch(/\b[A-Z]{2,4}-\d+\b/); // no rule IDs in what people read
       for (const route of ["tasks", "approvals"]) expect(files.get(`src/app/api/${route}/[[...path]]/route.ts`)).toContain("server.handle(req)");
       expect(files.get("src/app.test.ts")).toContain('"/api/tasks"');
@@ -59,6 +65,18 @@ describe("scaffold (Requirement 22)", () => {
       expect(files.get("routing.yaml")!.split("\n").filter((l) => l.includes("tier:")).every((l) => l.includes("thinking: off"))).toBe(true);
     }
     expect(scaffold(base).files.get("src/domain/app.ts")).toContain("ctx.gateway.stream(");
+  });
+
+  it("scaffolds CNV apps on realtimeSplit with the seance costume, max_retry_wait_ms: 0 and THREATS.md (D-170)", () => {
+    const { files } = scaffold({ ...base, name: "oracle", code: "CNV-A0-R2", purpose: "practises spoken explanations" });
+    const product = parse(files.get("product.yaml")!) as Record<string, unknown>;
+    expect(product).toMatchObject({ id: "oracle", code: "CNV-A0-R2", costume: "seance", release: { threshold: 0.5 }, pricing: { model: "per_unit", unit: "minute" } });
+    const routing = parse(files.get("routing.yaml")!) as { steps: Record<string, Record<string, unknown>> };
+    expect(routing.steps.respond).toMatchObject({ tier: "small", thinking: "off", max_retry_wait_ms: 0 });
+    expect(routing.steps.evaluate).toMatchObject({ tier: "mid", role: "judge", thinking: "off" });
+    expect(files.get("src/domain/app.ts")).toContain("realtimeSplit(");
+    expect(files.get("src/app/layout.tsx")).toContain('data-costume="seance"');
+    expect(files.has("THREATS.md")).toBe(true);
   });
 
   it("fills product.yaml, routing.yaml and the seed tasks from the options", () => {
@@ -96,7 +114,7 @@ describe("scaffold (Requirement 22)", () => {
   it.each([
     [{ ...base, name: "Bad_Name" }, /kebab-case/],
     [{ ...base, code: "GEN-A1-R4" }, /R4/],
-    [{ ...base, code: "CNV-A0-R2" }, /isn't built yet/],
+    [{ ...base, code: "ANS-A1-R1" }, /isn't templated/],
     [{ ...base, code: "nope" }, /archetype/],
     [{ ...base, purpose: " " }, /--purpose is required/],
   ])("refuses %o", (opts, re) => {

@@ -1,15 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 6 + 11?",
+    "stem": "Which of the following is the main product of photosynthesis that is stored by green plants as starch?",
     "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+      "Carbon dioxide",
+      "Glucose",
+      "Oxygen",
+      "Nitrogen"
     ],
-    "key": "A",
-    "explanation": "Add 6 and 11 to get 17. This is a placeholder.",
+    "key": "B",
+    "explanation": "In photosynthesis, carbon dioxide and water are combined in the presence of sunlight and chlorophyll to make glucose and release oxygen. Plants convert excess glucose into starch for storage. Carbon dioxide is a reactant, oxygen is a by-product, and nitrogen is not a product of photosynthesis, so glucose (B) is correct.",
     "difficulty": 1,
     "id": "q-waec-biol-03-001",
     "topicCode": "WAEC-BIOL-03",
@@ -17,25 +17,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.279Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:12.193Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 13 + 5?",
+    "stem": "Which of the following is the correct sequence of events in holozoic nutrition in humans?",
     "options": [
-      "17",
-      "18",
-      "19",
-      "20"
+      "Ingestion, digestion, absorption, assimilation, egestion",
+      "Digestion, ingestion, egestion, absorption, assimilation",
+      "Ingestion, absorption, digestion, assimilation, egestion",
+      "Absorption, ingestion, digestion, egestion, assimilation"
     ],
-    "key": "B",
-    "explanation": "Add 13 and 5 to get 18. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Holozoic nutrition involves taking in whole food (ingestion), breaking it into smaller soluble molecules (digestion), passing these into the blood (absorption), using them in cells (assimilation), and removing undigested waste (egestion). Ingestion must come first and absorption must follow digestion, so option A is correct.",
     "difficulty": 2,
     "id": "q-waec-biol-03-002",
     "topicCode": "WAEC-BIOL-03",
@@ -43,25 +44,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.285Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:15.385Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 3 + 10?",
+    "stem": "In the digestive system of a mammal, which enzyme, secreted by the pancreas, is responsible for breaking down starch into maltose in the small intestine?",
     "options": [
-      "11",
-      "12",
-      "13",
-      "14"
+      "Pepsin",
+      "Pancreatic amylase",
+      "Lipase",
+      "Trypsin"
     ],
-    "key": "C",
-    "explanation": "Add 3 and 10 to get 13. This is a placeholder.",
+    "key": "B",
+    "explanation": "Pancreatic amylase is secreted by the pancreas into the duodenum, where it hydrolyses starch (a polysaccharide) into maltose, a disaccharide. Pepsin acts on proteins in the stomach, lipase breaks down fats into fatty acids and glycerol, and trypsin is a protease that acts on proteins in the small intestine.",
     "difficulty": 3,
     "id": "q-waec-biol-03-003",
     "topicCode": "WAEC-BIOL-03",
@@ -69,51 +70,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.292Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:19.823Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 10 + 4?",
-    "options": [
-      "11",
-      "12",
-      "13",
-      "14"
+    "kind": "short",
+    "stem": "Explain why photosynthesis is described as the ultimate source of food for nearly all living organisms.",
+    "key": "Photosynthesis uses light energy to convert carbon dioxide and water into glucose, storing energy in chemical bonds; green plants, the producers, pass this energy along food chains to consumers and decomposers.",
+    "accepted": [
+      "Photosynthesis traps light energy and stores it as glucose in plants, and this energy is transferred through food chains to all other organisms.",
+      "Plants make glucose from carbon dioxide and water using sunlight, and animals depend on this stored energy directly or by feeding on organisms that eat plants."
     ],
-    "key": "D",
-    "explanation": "Add 10 and 4 to get 14. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-03-004",
-    "topicCode": "WAEC-BIOL-03",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.297Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 17 + 9?",
-    "options": [
-      "26",
-      "27",
-      "28",
-      "29"
-    ],
-    "key": "A",
-    "explanation": "Add 17 and 9 to get 26. This is a placeholder.",
+    "explanation": "Green plants are autotrophs (producers) that carry out photosynthesis: 6CO2 + 6H2O + light energy -> C6H12O6 + 6O2. The glucose made is used for respiration and stored as starch. Herbivores eat plants, carnivores eat herbivores, and decomposers break down dead material, so energy originally captured from sunlight flows through almost every food chain.",
     "difficulty": 2,
     "id": "q-waec-biol-03-005",
     "topicCode": "WAEC-BIOL-03",
@@ -121,25 +94,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.301Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:31.849Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 7 + 3?",
+    "stem": "In a healthy adult, which of the following correctly pairs a digestive enzyme with the substrate it acts upon and the product formed?",
     "options": [
-      "9",
-      "10",
-      "11",
-      "12"
+      "Pepsin acts on starch and produces maltose",
+      "Lipase acts on fats and produces fatty acids and glycerol",
+      "Trypsin acts on maltose and produces glucose",
+      "Amylase acts on proteins and produces amino acids"
     ],
     "key": "B",
-    "explanation": "Add 7 and 3 to get 10. This is a placeholder.",
+    "accepted": [],
+    "explanation": "Lipase breaks down emulsified fats (triglycerides) into fatty acids and glycerol. Pepsin acts on proteins, not starch, and produces peptides. Trypsin acts on proteins/peptides, not maltose. Amylase acts on starch, not proteins, producing maltose.",
     "difficulty": 3,
     "id": "q-waec-biol-03-006",
     "topicCode": "WAEC-BIOL-03",
@@ -147,51 +121,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.324Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:38.151Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 14 + 8?",
+    "stem": "Which of the following is the correct sequence of the main stages of holozoic nutrition in an animal such as man?",
     "options": [
-      "20",
-      "21",
-      "22",
-      "23"
+      "Ingestion, digestion, absorption, assimilation, egestion",
+      "Digestion, ingestion, egestion, absorption, assimilation",
+      "Ingestion, absorption, digestion, egestion, assimilation",
+      "Absorption, ingestion, assimilation, digestion, egestion"
     ],
-    "key": "C",
-    "explanation": "Add 14 and 8 to get 22. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-03-007",
-    "topicCode": "WAEC-BIOL-03",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.334Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 4 + 2?",
-    "options": [
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "key": "D",
-    "explanation": "Add 4 and 2 to get 6. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Holozoic nutrition proceeds in a fixed order: the food is first taken in (ingestion), then broken down mechanically and chemically into soluble molecules (digestion), these molecules pass into the blood or lymph (absorption), they are used by the body cells (assimilation), and undigested residues are removed as faeces (egestion). Option A follows this order exactly.",
     "difficulty": 2,
     "id": "q-waec-biol-03-008",
     "topicCode": "WAEC-BIOL-03",
@@ -199,25 +148,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.343Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:46.943Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 11 + 7?",
+    "stem": "A Nigerian farmer notices that cassava leaves on a particular plot are turning yellow between the veins while older leaves remain green. Which mineral deficiency is most likely responsible, and why does it affect the younger leaves less severely than the older ones?",
     "options": [
-      "18",
-      "19",
-      "20",
-      "21"
+      "Magnesium, because it is immobile and cannot be moved from older leaves to younger ones",
+      "Nitrogen, because it is mobile and is translocated from older leaves to developing younger leaves",
+      "Calcium, because it is mobile and is translocated from older leaves to developing younger leaves",
+      "Potassium, because it is immobile and accumulates in the youngest leaves"
     ],
     "key": "A",
-    "explanation": "Add 11 and 7 to get 18. This is a placeholder.",
+    "explanation": "Interveinal yellowing (chlorosis) of older leaves while veins stay green is the classic sign of magnesium deficiency, since magnesium is a central atom in chlorophyll. Magnesium is mobile in the phloem, so when supply runs short the plant moves it out of older leaves to support new growth, which is why the older leaves show symptoms first. Nitrogen deficiency also yellows older leaves but gives a uniform pale colour rather than the vein-patterned chlorosis described. Calcium is immobile, so deficiency shows first in young tissues, not old ones. Potassium deficiency appears as marginal scorching of older leaves, not interveinal chlorosis.",
     "difficulty": 3,
     "id": "q-waec-biol-03-009",
     "topicCode": "WAEC-BIOL-03",
@@ -225,25 +174,24 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.348Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:54.072Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 18 + 12?",
-    "options": [
-      "29",
-      "30",
-      "31",
-      "32"
+    "kind": "short",
+    "stem": "State two differences between autotrophic and heterotrophic nutrition.",
+    "key": "Autotrophs make their own food from simple inorganic substances such as carbon dioxide and water using light energy, whereas heterotrophs cannot make their own food and depend on ready-made organic food from other organisms.",
+    "accepted": [
+      "Autotrophs manufacture food by photosynthesis from inorganic raw materials, while heterotrophs obtain food ready-made from other organisms.",
+      "Autotrophic organisms synthesise their own organic food from CO2 and water; heterotrophic organisms feed on organic matter made by others.",
+      "Autotrophs produce their own food from inorganic substances; heterotrophs depend on other organisms for food."
     ],
-    "key": "B",
-    "explanation": "Add 18 and 12 to get 30. This is a placeholder.",
+    "explanation": "Autotrophic nutrition means the organism manufactures its own organic food from simple inorganic substances, usually by photosynthesis in green plants. Heterotrophic nutrition means the organism must take in organic food made by other organisms, as animals and fungi do. Any two clear differences, such as the source of raw materials, the need for light, or the dependence on other organisms, earn full credit.",
     "difficulty": 1,
     "id": "q-waec-biol-03-010",
     "topicCode": "WAEC-BIOL-03",
@@ -251,25 +199,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.352Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:43:59.169Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 8 + 6?",
+    "stem": "Which of the following is the correct sequence of events in the digestion and absorption of starch in the human alimentary canal?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "15"
+      "Salivary amylase in the mouth hydrolyses starch to maltose; pancreatic amylase in the small intestine completes hydrolysis to glucose, which is absorbed into the blood capillaries of the villi",
+      "Pepsin in the stomach hydrolyses starch to glucose, which is absorbed in the stomach wall",
+      "Bile in the duodenum hydrolyses starch directly to fatty acids, which are absorbed into the lacteals",
+      "Starch is absorbed unchanged into the blood and broken down in the liver to glucose"
     ],
-    "key": "C",
-    "explanation": "Add 8 and 6 to get 14. This is a placeholder.",
+    "key": "A",
+    "accepted": [],
+    "explanation": "Starch digestion begins in the mouth, where salivary amylase converts starch into maltose. Little digestion occurs in the stomach because pepsin acts on proteins, not starch. In the small intestine, pancreatic amylase and intestinal enzymes such as maltase convert the remaining products into glucose. Glucose is then absorbed by the villi into the blood capillaries. Bile emulsifies fats and does not digest starch, and starch is not absorbed unchanged.",
     "difficulty": 2,
     "id": "q-waec-biol-03-011",
     "topicCode": "WAEC-BIOL-03",
@@ -277,25 +226,26 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.357Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:05.690Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 15 + 11?",
+    "stem": "A student set up two test tubes containing equal volumes of starch suspension. Tube X was given a few drops of saliva and kept at 37 °C for 10 minutes; Tube Y was given a few drops of distilled water and kept at the same temperature. Iodine solution was then added to both tubes. Which result would be observed, and what does it show?",
     "options": [
-      "23",
-      "24",
-      "25",
-      "26"
+      "Both tubes turn blue-black; saliva has no effect on starch.",
+      "Tube X remains yellow-brown and Tube Y turns blue-black; saliva digests starch to a sugar that does not react with iodine.",
+      "Tube X turns blue-black and Tube Y remains yellow-brown; saliva digests starch into iodine.",
+      "Both tubes remain yellow-brown; iodine digests starch in the presence of saliva."
     ],
-    "key": "D",
-    "explanation": "Add 15 and 11 to get 26. This is a placeholder.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "Starch gives a blue-black colour with iodine. Saliva contains amylase, which breaks starch down into maltose (a sugar), which does not give that colour. So Tube X, containing saliva, stays yellow-brown, while Tube Y, with only water, still contains starch and turns blue-black. This shows salivary amylase digests starch, a carbohydrate-digestion step in human nutrition.",
     "difficulty": 3,
     "id": "q-waec-biol-03-012",
     "topicCode": "WAEC-BIOL-03",
@@ -303,51 +253,25 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.361Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:11.789Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 5 + 5?",
+    "stem": "Which of the following correctly describes the role of bile in the digestion of fats in humans?",
     "options": [
-      "10",
-      "11",
-      "12",
-      "13"
-    ],
-    "key": "A",
-    "explanation": "Add 5 and 5 to get 10. This is a placeholder.",
-    "difficulty": 1,
-    "id": "q-waec-biol-03-013",
-    "topicCode": "WAEC-BIOL-03",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "mid",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.364Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 12 + 10?",
-    "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+      "Bile contains enzymes that break fats into fatty acids and glycerol",
+      "Bile emulsifies large fat globules into smaller droplets, increasing the surface area for lipase action",
+      "Bile converts fats directly into glucose in the small intestine",
+      "Bile is secreted by the pancreas and digests proteins in the stomach"
     ],
     "key": "B",
-    "explanation": "Add 12 and 10 to get 22. This is a placeholder.",
+    "explanation": "Bile is produced by the liver and stored in the gall bladder. It contains bile salts that emulsify large fat globules into tiny droplets, increasing the surface area available for the enzyme lipase to act on. Bile does not contain digestive enzymes, does not convert fat to glucose, and is not made by the pancreas.",
     "difficulty": 2,
     "id": "q-waec-biol-03-014",
     "topicCode": "WAEC-BIOL-03",
@@ -355,25 +279,23 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.367Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:23.001Z"
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Placeholder question on \"Nutrition in plants and animals\" (fake provider). What is 19 + 4?",
-    "options": [
-      "21",
-      "22",
-      "23",
-      "24"
+    "kind": "short",
+    "stem": "Explain why the rate of photosynthesis in a green leaf increases when the light intensity rises from low to moderate, but levels off at very high light intensity even though light is still available.",
+    "key": "At moderate light intensity, light is the limiting factor, so more light energy gives more photosynthesis; at very high intensity another factor such as carbon dioxide concentration, temperature or the amount of chlorophyll and enzyme activity becomes limiting, so the rate stops increasing.",
+    "accepted": [
+      "Light is limiting at low to moderate intensity, but at high intensity another factor such as CO2 concentration or temperature becomes the limiting factor, so the rate levels off.",
+      "Increasing light raises the rate until some other factor (carbon dioxide, temperature, enzyme or chlorophyll capacity) runs short and becomes the limiting factor."
     ],
-    "key": "C",
-    "explanation": "Add 19 and 4 to get 23. This is a placeholder.",
+    "explanation": "Photosynthesis depends on several factors: light intensity, carbon dioxide concentration and temperature. The overall rate is controlled by whichever factor is in shortest supply (the limiting factor). When light is low, it limits the rate, so raising it speeds up photosynthesis. Once light is abundant, the chloroplasts can only process so much carbon dioxide and enzymes can only work so fast at the existing temperature, so these factors take over as limiting and the curve flattens.",
     "difficulty": 3,
     "id": "q-waec-biol-03-015",
     "topicCode": "WAEC-BIOL-03",
@@ -381,12 +303,88 @@
     "subject": "biology",
     "verified": true,
     "provenance": {
-      "writer": "mid",
+      "writer": "small",
       "solver": "small",
       "numericCheck": false,
       "revised": false,
-      "provider": "fake",
-      "generatedAt": "2026-11-27T06:28:42.380Z"
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:28.495Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the correct sequence of the stages of photosynthesis in green plants?",
+    "options": [
+      "Absorption of light by chlorophyll, photolysis of water, then fixation of carbon dioxide in the Calvin cycle",
+      "Fixation of carbon dioxide, then absorption of light, then photolysis of water",
+      "Photolysis of water, then fixation of carbon dioxide, then absorption of light",
+      "Absorption of carbon dioxide by the stomata, then formation of glucose, then release of oxygen only"
+    ],
+    "key": "A",
+    "explanation": "Photosynthesis begins when chlorophyll absorbs light energy. This energy splits water molecules (photolysis), releasing oxygen and producing ATP and reduced NADP. In the light-independent Calvin cycle, carbon dioxide is fixed into organic compounds that are eventually converted into glucose. So the correct order is absorption of light, photolysis of water, then carbon dioxide fixation.",
+    "difficulty": 1,
+    "id": "q-waec-biol-03-016",
+    "topicCode": "WAEC-BIOL-03",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:44:34.080Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student places a green leaf in boiling water for two minutes, then in warm ethanol until it turns colourless, and finally rinses it and adds iodine solution. The leaf turns blue-black. Which conclusion is correctly supported by this observation, and what does the ethanol step achieve?",
+    "options": [
+      "The leaf stored starch; ethanol removes chlorophyll so the iodine colour change is clearly visible",
+      "The leaf stored protein; ethanol converts protein into starch so iodine can detect it",
+      "The leaf stored glucose; boiling water releases the glucose so iodine can react with it",
+      "The leaf stored fat; ethanol dissolves the fat so iodine can stain it"
+    ],
+    "key": "A",
+    "explanation": "Iodine solution turns blue-black in the presence of starch. Boiling kills the leaf and stops metabolism, and warm ethanol dissolves chlorophyll, leaving a colourless leaf so the blue-black colour can be seen clearly. Protein, glucose and fat do not give this reaction with iodine, so the leaf must have stored starch made by photosynthesis.",
+    "difficulty": 3,
+    "id": "q-waec-biol-03-018",
+    "topicCode": "WAEC-BIOL-03",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:22.247Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Explain the role of bile in the digestion of fats in humans, stating where it is produced and where it acts.",
+    "key": "Bile is produced by the liver and stored in the gall bladder; it emulsifies large fat globules into smaller droplets in the small intestine (duodenum), increasing the surface area for the action of lipase.",
+    "accepted": [
+      "Bile, made in the liver and stored in the gall bladder, breaks large fat globules into tiny droplets in the duodenum so lipase can act faster.",
+      "Produced by the liver, bile emulsifies fats in the small intestine, increasing surface area for lipase enzymes."
+    ],
+    "explanation": "Bile contains bile salts but no digestive enzymes. Its job is physical: emulsification. By breaking fat into small droplets it greatly increases the surface area available to lipase, which then breaks fats into fatty acids and glycerol. Remember: liver makes it, gall bladder stores it, small intestine uses it.",
+    "difficulty": 2,
+    "id": "q-waec-biol-03-020",
+    "topicCode": "WAEC-BIOL-03",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:16:32.288Z"
     }
   }
 ]

@@ -207,8 +207,10 @@ async function observe(app: AppDefinition<Pattern>, o: RunTaskOptions, taskId: s
 
 async function gradeFixed(app: AppDefinition<Pattern>, o: RunTaskOptions, g: z.infer<typeof Grade>): Promise<TaskResult> {
   const bank = (await deps()).bank();
+  // A position counts among the topic's questions that code marks (letters and numbers): consistency is about that
+  // marking, and short answers go to a model. Every placeholder was code-marked, so the tasks keep their meaning (D-172).
   const answers = g.answers.map((a) => {
-    const q = bank.forTopic(a.topic)[a.index];
+    const q = bank.forTopic(a.topic).filter((x) => x.kind !== "short")[a.index];
     if (!q) return { questionId: `missing-${a.topic}-${a.index}`, answer: a.answer };
     return { questionId: q.id, answer: a.answer.replace("{right}", q.key).replace("{wrong}", sampleWrong(q)) };
   });

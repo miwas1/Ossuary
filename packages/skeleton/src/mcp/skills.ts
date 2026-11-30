@@ -1,6 +1,6 @@
 // Skills (INT-02): skills/<name>/SKILL.md with name and description front matter, a body under
 // 5,000 tokens, served as MCP resources.
-import fs from "node:fs";
+import { files } from "../runtime/files.ts";
 import path from "node:path";
 import { parse } from "yaml";
 import { ManifestError } from "../errors.ts";
@@ -39,15 +39,15 @@ export function parseSkill(folder: string, text: string, appId: string, file = `
 /** Every Skill in appDir/skills/, checked against product.yaml interfaces.skills. */
 export function loadSkills(appDir: string, opts: { appId: string; declared?: readonly string[] }): Skill[] {
   const dir = path.join(appDir, "skills");
-  const folders = fs.existsSync(dir)
-    ? fs
+  const folders = files.existsSync(dir)
+    ? files
         .readdirSync(dir, { withFileTypes: true })
-        .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, "SKILL.md")))
+        .filter((d) => d.isDirectory() && files.existsSync(path.join(dir, d.name, "SKILL.md")))
         .map((d) => d.name)
         .sort()
     : [];
   for (const name of opts.declared ?? []) {
     if (!folders.includes(name)) throw new ManifestError(`${opts.appId}/product.yaml`, [{ path: "interfaces.skills", message: `names "${name}", but skills/${name}/SKILL.md doesn't exist` }]);
   }
-  return folders.map((f) => parseSkill(f, fs.readFileSync(path.join(dir, f, "SKILL.md"), "utf8"), opts.appId));
+  return folders.map((f) => parseSkill(f, files.readFileSync(path.join(dir, f, "SKILL.md"), "utf8"), opts.appId));
 }

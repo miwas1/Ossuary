@@ -19,7 +19,7 @@ export class ScaffoldError extends Error {
   override name = "ScaffoldError";
 }
 
-const TEMPLATED = new Set(["GEN", "EXT"]);
+const TEMPLATED = new Set(["GEN", "EXT", "CNV"]);
 
 export function titleOf(name: string): string {
   return name
@@ -33,7 +33,7 @@ export function scaffold(opts: ScaffoldOptions): { dir: string; files: Map<strin
   // resolvePolicy throws a PolicyError for a bad code and refuses R4 (framework §3.3).
   const policy = resolvePolicy(opts.code);
   if (!TEMPLATED.has(policy.archetype)) {
-    throw new ScaffoldError(`${policy.code}: the ${policy.pattern} pattern isn't built yet, so create-ossuary can't raise ${policy.archetype} apps (only GEN and EXT)`);
+    throw new ScaffoldError(`${policy.code}: the ${policy.pattern} pattern isn't templated in create-ossuary yet (supported: GEN, EXT, CNV)`);
   }
   const purpose = opts.purpose.trim().replace(/\.$/, "");
   if (!purpose) throw new ScaffoldError("--purpose is required: say what the app does, for example \"writes a short epitaph\"");
@@ -44,7 +44,7 @@ export function scaffold(opts: ScaffoldOptions): { dir: string; files: Map<strin
     name: opts.name,
     title: titleOf(opts.name),
     code: policy.code,
-    archetype: policy.archetype as "GEN" | "EXT",
+    archetype: policy.archetype as "GEN" | "EXT" | "CNV",
     autonomy: policy.autonomy,
     risk: policy.risk,
     dir,
@@ -60,7 +60,7 @@ export function scaffold(opts: ScaffoldOptions): { dir: string; files: Map<strin
   const files = new Map<string, string>([
     ["package.json", t.packageJson(c)],
     ["tsconfig.json", t.tsconfig()],
-    ["next.config.ts", t.nextConfig()],
+    ["next.config.ts", t.nextConfig(c)],
     ["vitest.config.ts", t.vitestConfig()],
     ["turbo.json", t.turboJson()],
     ["product.yaml", t.productYaml(c)],

@@ -1,0 +1,391 @@
+[
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organisms are the primary producers?",
+    "options": [
+      "Herbivores",
+      "Carnivores",
+      "Green plants",
+      "Decomposers"
+    ],
+    "key": "C",
+    "explanation": "Primary producers are autotrophs that make their own food by photosynthesis. Green plants capture light energy and convert it to chemical energy, forming the base of the food chain. Herbivores are primary consumers, carnivores are secondary or tertiary consumers, and decomposers break down dead matter.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-08-001",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:49:38.720Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a pond ecosystem, the producers fix 10,000 kJ of energy per year. Assuming the standard 10% energy transfer between trophic levels, how much energy is available to the tertiary consumers, the fourth trophic level after producers, primary consumers and secondary consumers?",
+    "options": [
+      "10 kJ",
+      "100 kJ",
+      "1,000 kJ",
+      "10,000 kJ"
+    ],
+    "key": "A",
+    "explanation": "Producers hold 10,000 kJ. Primary consumers get 10% of that: 1,000 kJ. Secondary consumers get 10% of 1,000 kJ: 100 kJ. Tertiary consumers get 10% of 100 kJ: 10 kJ.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-08-002",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:49:44.663Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, 10000 kJ of energy is fixed by the producers. Assuming a 10% energy transfer efficiency between each trophic level, how much energy reaches the secondary consumers?",
+    "options": [
+      "10 kJ",
+      "100 kJ",
+      "1000 kJ",
+      "10000 kJ"
+    ],
+    "key": "B",
+    "explanation": "Energy at each trophic level is about 10% of the level below. Producers: 10000 kJ. Primary consumers: 10% of 10000 = 1000 kJ. Secondary consumers: 10% of 1000 = 100 kJ. So the answer is B.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-003",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:49:48.604Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organisms are the primary producers that capture energy from sunlight through photosynthesis?",
+    "options": [
+      "Herbivores",
+      "Carnivores",
+      "Green plants",
+      "Decomposers"
+    ],
+    "key": "C",
+    "explanation": "Primary producers are autotrophs, mainly green plants, that use sunlight, carbon dioxide and water to make food by photosynthesis. Herbivores are primary consumers, carnivores are secondary or higher consumers, and decomposers break down dead matter.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-08-004",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:49:54.583Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Define a food chain and state the role of decomposers in an ecosystem.",
+    "key": "A food chain is a sequence showing the transfer of energy from one organism to the next, starting from a producer and moving through consumers; decomposers such as bacteria and fungi break down dead organic matter and waste, returning nutrients to the soil so producers can reuse them.",
+    "accepted": [
+      "A food chain shows how energy passes from producers to consumers in a series of feeding levels; decomposers break down dead plants and animals and recycle mineral nutrients back into the environment.",
+      "A food chain is a linear series of organisms in which each feeds on the one before it, transferring energy; decomposers decompose dead matter and release nutrients to the soil for reuse by plants."
+    ],
+    "explanation": "A food chain is a one-directional path of energy flow, beginning with a producer (green plant that makes food by photosynthesis), followed by primary, secondary and tertiary consumers. Decomposers (bacteria and fungi) are not usually drawn in food chains, but they are essential because they convert dead organisms and waste into inorganic nutrients such as nitrates and phosphates, which are absorbed again by producers, completing the nutrient cycle.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-08-005",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:00.871Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, grass captures 20,000 kJ of energy per square metre per year. Assuming a 10 per cent energy transfer efficiency between each trophic level, how much energy reaches the secondary consumers?",
+    "options": [
+      "200 kJ",
+      "2,000 kJ",
+      "20 kJ",
+      "100 kJ"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Energy passes from producers to primary consumers at 10 per cent, then to secondary consumers at another 10 per cent. Primary consumers receive 20,000 x 0.10 = 2,000 kJ. Secondary consumers receive 2,000 x 0.10 = 200 kJ. Each step loses most energy as heat through respiration and excretion, which is why food chains are usually short.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-006",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:04.047Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a food chain, which organisms are called primary producers?",
+    "options": [
+      "Herbivores that feed directly on plants",
+      "Green plants that manufacture food by photosynthesis",
+      "Carnivores that feed on other carnivores",
+      "Decomposers that break down dead organic matter"
+    ],
+    "key": "B",
+    "explanation": "Primary producers are autotrophs, mainly green plants and algae, that use sunlight, carbon dioxide and water to make food by photosynthesis. Herbivores are primary consumers, carnivores are secondary or higher consumers, and decomposers recycle nutrients rather than starting the food chain.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-08-007",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:09.451Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland ecosystem, the primary producers fix 20,000 kJ of energy per square metre per year. Assuming the standard 10 percent energy transfer efficiency between trophic levels, approximately how much energy reaches the tertiary consumers (the level above secondary consumers)?",
+    "options": [
+      "20 kJ/m²/year",
+      "200 kJ/m²/year",
+      "2,000 kJ/m²/year",
+      "20,000 kJ/m²/year"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Energy passes from producers (20,000) to primary consumers (2,000), then secondary consumers (200), then tertiary consumers (20 kJ/m²/year). Each step keeps 10 percent, so the tertiary level receives 20000 × 0.1 × 0.1 × 0.1 = 20 kJ/m²/year.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-009",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:21.929Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Define a food chain and give one example of a food chain that has three trophic levels.",
+    "key": "A food chain is a sequence showing the transfer of food energy from one organism to the next, starting with a producer and ending with a consumer, for example grass → grasshopper → frog.",
+    "accepted": [
+      "A food chain is a linear series of organisms in which each organism feeds on the one before it, passing energy along, e.g. maize → rat → snake.",
+      "A food chain shows who eats whom in a community, from producer to top consumer, e.g. leaves → caterpillar → bird."
+    ],
+    "explanation": "A food chain traces energy flow in one direction, always beginning with a producer (green plant that makes its own food by photosynthesis). Each arrow means 'is eaten by'. A chain with three trophic levels has a producer, a primary consumer and a secondary consumer, such as grass → grasshopper → lizard. Note that the number of trophic levels counts the feeding stages, not the number of organisms.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-08-010",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:27.935Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Which organism occupies the tertiary consumer trophic level?",
+    "options": [
+      "Grass",
+      "Grasshoppers",
+      "Frogs",
+      "Snakes"
+    ],
+    "key": "D",
+    "explanation": "Grass is the producer (first trophic level). Grasshoppers are primary consumers (second level), frogs are secondary consumers (third level), and snakes, which eat frogs, are tertiary consumers (fourth level). So the tertiary consumer here is the snake.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-08-011",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:32.877Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, the energy available at the producer level is 20,000 kJ. Assuming a 10% energy transfer efficiency between trophic levels, how much energy reaches the secondary consumer level?",
+    "options": [
+      "200 kJ",
+      "2,000 kJ",
+      "20 kJ",
+      "20,000 kJ"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Energy passes from producers to primary consumers at 10%, giving 20,000 × 0.1 = 2,000 kJ. Passing from primary to secondary consumers again at 10% gives 2,000 × 0.1 = 200 kJ. Energy decreases at each trophic level, so the secondary consumer receives 200 kJ.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-012",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:37.911Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a pond ecosystem, phytoplankton convert solar energy into chemical energy through photosynthesis. Which trophic level do the phytoplankton occupy, and what is the main reason only about 10 percent of the energy passes to the next trophic level?",
+    "options": [
+      "Primary producers; the rest is lost mainly as heat through respiration and as undigested material in faeces",
+      "Primary consumers; the rest is stored permanently in the water as dissolved oxygen",
+      "Secondary consumers; the rest is converted directly into mineral nutrients in the soil",
+      "Decomposers; the rest is absorbed unchanged by the zooplankton"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Phytoplankton are autotrophs that fix solar energy, so they are the producers (first trophic level). Energy transfer between trophic levels is inefficient, roughly 10 percent, because much energy is lost as heat during respiration, and some is not eaten or digested and leaves in faeces. Option A states both the trophic level and the main losses correctly.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-08-014",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:48.776Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "In a grassland food chain, explain why the total energy available at each successive trophic level is much less than at the level below it, and state the approximate percentage of energy usually passed on from one trophic level to the next.",
+    "key": "Energy is lost at each trophic level mainly as heat from respiration, through metabolic activity, and in undigested or unused parts such as faeces, urine and dead remains, so only about 10 percent of the energy is transferred to the next trophic level.",
+    "accepted": [
+      "Much of the energy is lost as heat during respiration and through excretion and undigested material, so roughly 10 percent passes to the next level.",
+      "Energy is dissipated as heat through metabolism and lost in waste and dead matter; about 10% is transferred between trophic levels."
+    ],
+    "explanation": "Energy flows one way through an ecosystem and is not recycled like nutrients. Organisms use most of the energy they take in for respiration, movement and body heat, which is released as heat and cannot be used by the next level. Some food is also not eaten or digested. Because of these losses, the rule of thumb is that about 10 percent of the energy at one trophic level becomes biomass at the next, which is why food chains rarely have more than four or five levels.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-015",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:50:54.823Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a pond ecosystem, phytoplankton are eaten by zooplankton, which are in turn eaten by small fish. Which of the following correctly identifies the trophic level occupied by the zooplankton?",
+    "options": [
+      "Producer",
+      "Primary consumer",
+      "Secondary consumer",
+      "Decomposer"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Phytoplankton are photosynthetic and form the producer level (first trophic level). Zooplankton feed directly on producers, so they occupy the second trophic level as primary consumers. Small fish that eat zooplankton would be secondary consumers, and decomposers break down dead matter rather than occupying a feeding level in the chain.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-08-017",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-28T08:51:03.359Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a grassland food chain, producers capture 10,000 J of energy. Assuming the standard 10% energy transfer between trophic levels, how much energy is available to a tertiary consumer?",
+    "options": [
+      "10 J",
+      "100 J",
+      "1,000 J",
+      "10,000 J"
+    ],
+    "key": "A",
+    "explanation": "Producers capture 10,000 J. Primary consumers receive 10% of that: 10,000 × 0.1 = 1,000 J. Secondary consumers receive 10%: 1,000 × 0.1 = 100 J. Tertiary consumers receive 10%: 100 × 0.1 = 10 J.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-08-018",
+    "topicCode": "JAMB-BIOL-08",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-28T09:17:29.974Z"
+    }
+  }
+]
