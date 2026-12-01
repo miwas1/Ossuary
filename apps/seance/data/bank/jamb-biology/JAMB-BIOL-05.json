@@ -3,13 +3,13 @@
     "kind": "mcq",
     "stem": "Which of the following is the correct word equation for aerobic respiration in living cells?",
     "options": [
-      "Glucose + oxygen → carbon dioxide + water + energy",
-      "Glucose → lactic acid + energy",
       "Carbon dioxide + water → glucose + oxygen",
-      "Glucose + carbon dioxide → starch + water"
+      "Glucose + carbon dioxide → starch + water",
+      "Glucose → lactic acid + energy",
+      "Glucose + oxygen → carbon dioxide + water + energy"
     ],
-    "key": "A",
-    "explanation": "Aerobic respiration breaks down glucose using oxygen to release carbon dioxide, water and energy (ATP). Option B describes anaerobic respiration in muscles, option C is photosynthesis, and option D is not a respiration reaction.",
+    "key": "D",
+    "explanation": "Aerobic respiration breaks down glucose using oxygen to release carbon dioxide, water and energy (ATP). Option C describes anaerobic respiration in muscles, option A is photosynthesis, and option B is not a respiration reaction.",
     "difficulty": 1,
     "id": "q-jamb-biol-05-001",
     "topicCode": "JAMB-BIOL-05",
@@ -29,12 +29,12 @@
     "kind": "mcq",
     "stem": "Which of the following is the best estimate of the net ATP yield from the complete aerobic respiration of one glucose molecule in a eukaryotic cell, after the two ATP used in the early steps of glycolysis are subtracted?",
     "options": [
+      "38 ATP",
       "2 ATP",
       "30 ATP",
-      "36 ATP",
-      "38 ATP"
+      "36 ATP"
     ],
-    "key": "B",
+    "key": "C",
     "accepted": [],
     "explanation": "Glycolysis makes 4 ATP but uses 2, a net gain of 2 ATP. The Krebs cycle gives 2 ATP directly. Oxidative phosphorylation from the NADH and FADH2 formed gives about 26 to 28 ATP, so the net total is about 30 ATP. The values 36 and 38 are older textbook figures that assume a different mitochondrial shuttle system and are not the standard modern net figure.",
     "difficulty": 2,
@@ -56,12 +56,12 @@
     "kind": "mcq",
     "stem": "During anaerobic respiration in yeast, one molecule of glucose is converted into two molecules of ethanol and two molecules of carbon dioxide. What is the net yield of ATP from glycolysis per molecule of glucose under these conditions?",
     "options": [
-      "0 ATP",
       "2 ATP",
-      "4 ATP",
-      "36 ATP"
+      "0 ATP",
+      "36 ATP",
+      "4 ATP"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Glycolysis produces 4 ATP and uses 2 ATP per glucose, giving a net gain of 2 ATP. Fermentation in yeast does not produce additional ATP; it only regenerates NAD+ so glycolysis can continue. The 36 ATP figure applies to complete aerobic respiration, not anaerobic fermentation.",
     "difficulty": 3,
     "id": "q-jamb-biol-05-003",
@@ -80,40 +80,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "During anaerobic respiration in yeast, glucose is converted into ethanol and carbon dioxide. Which of the following correctly identifies the net ATP yield per glucose molecule from glycolysis alone, and the stage at which carbon dioxide is released?",
-    "options": [
-      "2 ATP; CO2 is released during glycolysis",
-      "2 ATP; CO2 is released during the decarboxylation of pyruvate",
-      "36 ATP; CO2 is released during the Krebs cycle",
-      "4 ATP; CO2 is released during the electron transport chain"
-    ],
-    "key": "B",
-    "explanation": "Glycolysis produces 4 ATP but uses 2 ATP in its investment phase, giving a net yield of 2 ATP per glucose. In yeast fermentation, pyruvate is first decarboxylated to ethanal (acetaldehyde) releasing CO2, which is then reduced to ethanol. Glycolysis itself does not release CO2, and the Krebs cycle and electron transport chain are aerobic stages that do not operate in this anaerobic pathway.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-05-006",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:16.711Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "In aerobic respiration, which of the following is the final electron acceptor in the electron transport chain?",
     "options": [
-      "Carbon dioxide",
       "Oxygen",
       "Water",
-      "Pyruvate"
+      "Pyruvate",
+      "Carbon dioxide"
     ],
-    "key": "B",
+    "key": "A",
     "accepted": [],
     "explanation": "In aerobic respiration, electrons passed down the electron transport chain in the inner mitochondrial membrane are finally accepted by oxygen, which combines with protons to form water. Carbon dioxide is released earlier in the Krebs cycle, water is the product rather than the acceptor, and pyruvate is an intermediate of glycolysis.",
     "difficulty": 2,
@@ -133,66 +107,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "During anaerobic respiration in yeast, glucose is converted into ethanol and carbon dioxide. Which of the following correctly states the net yield of ATP per molecule of glucose in this process?",
-    "options": [
-      "36 ATP",
-      "38 ATP",
-      "2 ATP",
-      "4 ATP"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Glycolysis converts one glucose molecule to two pyruvate molecules, producing a net gain of 2 ATP (4 ATP formed minus 2 ATP used in the energy-investment steps). In yeast, pyruvate is then decarboxylated to ethanal and reduced to ethanol using NADH, which regenerates NAD+ but produces no additional ATP. Aerobic respiration yields about 36 to 38 ATP, so those options refer to the aerobic pathway and not fermentation.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-05-009",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:31.228Z"
-    }
-  },
-  {
-    "kind": "short",
-    "stem": "State the word equation for aerobic respiration in living organisms and name the two main products that are released as waste.",
-    "key": "Glucose + oxygen → carbon dioxide + water (+ energy). The two waste products are carbon dioxide and water.",
-    "accepted": [
-      "glucose + oxygen gives carbon dioxide and water, releasing energy",
-      "C6H12O6 + 6O2 → 6CO2 + 6H2O + energy; waste products are carbon dioxide and water",
-      "Aerobic respiration: glucose reacts with oxygen to produce carbon dioxide, water and energy"
-    ],
-    "explanation": "Aerobic respiration breaks down glucose in the presence of oxygen to release energy stored in its chemical bonds. The reactants are glucose and oxygen; the products are carbon dioxide, water and energy. Since carbon dioxide and water are the waste products, they are the two answers required.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-05-010",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:35.677Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Which of the following is the correct net yield of ATP from the complete aerobic respiration of one molecule of glucose in eukaryotic cells, using the commonly taught textbook figures?",
     "options": [
       "2 ATP",
-      "4 ATP",
       "36 ATP",
+      "4 ATP",
       "38 ATP"
     ],
-    "key": "C",
+    "key": "B",
     "explanation": "Glycolysis gives a net 2 ATP, the Krebs cycle gives 2 ATP (one per glucose turn), and oxidative phosphorylation of the NADH and FADH2 produced gives about 32 more ATP, for a total of about 36 ATP in the standard textbook counting used in WAEC and JAMB. Many modern sources quote 30 to 32 ATP because of transport costs, but 36 is the answer expected in these exams.",
     "difficulty": 2,
     "id": "q-jamb-biol-05-011",
@@ -211,41 +133,15 @@
   },
   {
     "kind": "mcq",
-    "stem": "During anaerobic respiration in yeast, glucose is converted into ethanol and carbon dioxide. Which of the following correctly describes the net yield of ATP per molecule of glucose and the reason for the low yield compared with aerobic respiration?",
-    "options": [
-      "36 ATP; because all pyruvate enters the Krebs cycle",
-      "2 ATP; because only glycolysis produces ATP and the end products still contain much chemical energy",
-      "38 ATP; because oxidative phosphorylation occurs in the cytoplasm",
-      "4 ATP; because pyruvate is fully oxidised to carbon dioxide and water"
-    ],
-    "key": "B",
-    "explanation": "Glycolysis converts one glucose to two pyruvate with a net gain of 2 ATP. In yeast, anaerobic respiration regenerates NAD+ by reducing pyruvate to ethanol, so no Krebs cycle or electron transport chain operates. Ethanol and CO2 still hold much unreleased chemical energy, which explains the low yield compared with about 36 to 38 ATP in aerobic respiration.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-05-012",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:46.663Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Which of the following produces the greatest net yield of ATP per molecule of glucose during aerobic respiration in a eukaryotic cell?",
     "options": [
       "Glycolysis alone, producing 2 ATP",
-      "Krebs cycle alone, producing 2 ATP",
       "Complete aerobic respiration of one glucose molecule, yielding about 30 to 32 ATP",
+      "Krebs cycle alone, producing 2 ATP",
       "Anaerobic fermentation in yeast, yielding 4 ATP"
     ],
-    "key": "C",
-    "explanation": "Glycolysis gives a net 2 ATP, and the Krebs cycle directly gives 2 ATP per glucose. Complete aerobic respiration, combining glycolysis, the link reaction, the Krebs cycle and oxidative phosphorylation, yields about 30 to 32 ATP per glucose. Fermentation gives only 2 ATP net, so option C is the correct answer.",
+    "key": "B",
+    "explanation": "Glycolysis gives a net 2 ATP, and the Krebs cycle directly gives 2 ATP per glucose. Complete aerobic respiration, combining glycolysis, the link reaction, the Krebs cycle and oxidative phosphorylation, yields about 30 to 32 ATP per glucose. Fermentation gives only 2 ATP net, so option B is the correct answer.",
     "difficulty": 2,
     "id": "q-jamb-biol-05-014",
     "topicCode": "JAMB-BIOL-05",
@@ -262,43 +158,20 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why anaerobic respiration in yeast produces far less ATP per glucose molecule than aerobic respiration, and name the two end products of alcoholic fermentation in yeast.",
-    "key": "Anaerobic respiration yields only 2 ATP per glucose from glycolysis because no oxygen is available as the final electron acceptor, so the Krebs cycle and electron transport chain cannot produce most of the ATP; the two end products are ethanol and carbon dioxide.",
-    "accepted": [
-      "Without oxygen, only glycolysis gives ATP (2 per glucose), while aerobic respiration also runs the Krebs cycle and electron transport chain for about 36 to 38 ATP; the products are ethanol and CO2."
-    ],
-    "explanation": "Glycolysis in the cytoplasm splits one glucose into two pyruvate and yields a net 2 ATP. In aerobic respiration, pyruvate enters the mitochondria, feeds the Krebs cycle, and electrons pass along the electron transport chain to oxygen, generating roughly 34 more ATP. Without oxygen, NADH cannot be reoxidised through the chain, so yeast regenerates NAD+ by converting pyruvate to ethanol and carbon dioxide, leaving only the 2 ATP from glycolysis.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-05-015",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:05.400Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following correctly identifies the net yield of ATP from the complete aerobic respiration of one molecule of glucose in a eukaryotic cell, using the textbook value of 2 ATP from glycolysis, 2 ATP from the Krebs cycle and 34 ATP from oxidative phosphorylation?",
     "options": [
+      "38 ATP",
       "2 ATP",
       "32 ATP",
-      "36 ATP",
-      "38 ATP"
+      "36 ATP"
     ],
-    "key": "C",
+    "key": "D",
     "accepted": [
       "36 ATP",
       "C. 36 ATP"
     ],
-    "explanation": "Aerobic respiration of one glucose molecule yields ATP in three stages: glycolysis gives a net 2 ATP, the Krebs cycle gives 2 ATP (as GTP/ATP), and oxidative phosphorylation of the reduced coenzymes (NADH and FADH2) gives about 34 ATP. The total is 2 + 2 + 34 = 36 ATP. Anaerobic respiration yields only 2 ATP, which is why option A is incorrect.",
+    "explanation": "Aerobic respiration of one glucose molecule yields ATP in three stages: glycolysis gives a net 2 ATP, the Krebs cycle gives 2 ATP (as GTP/ATP), and oxidative phosphorylation of the reduced coenzymes (NADH and FADH2) gives about 34 ATP. The total is 2 + 2 + 34 = 36 ATP. Anaerobic respiration yields only 2 ATP, which is why option B is incorrect.",
     "difficulty": 2,
     "id": "q-jamb-biol-05-017",
     "topicCode": "JAMB-BIOL-05",
@@ -318,13 +191,13 @@
     "kind": "mcq",
     "stem": "During alcoholic fermentation in yeast, glucose is converted to ethanol and carbon dioxide. Which option correctly gives the net ATP yield per glucose molecule and the final electron acceptor in this pathway?",
     "options": [
-      "36 ATP; oxygen",
-      "2 ATP; ethanal (acetaldehyde)",
       "2 ATP; pyruvate",
+      "2 ATP; ethanal (acetaldehyde)",
+      "36 ATP; oxygen",
       "4 ATP; carbon dioxide"
     ],
     "key": "B",
-    "explanation": "Glycolysis yields a net gain of 2 ATP per glucose. In alcoholic fermentation, pyruvate is decarboxylated to ethanal (acetaldehyde), which is then reduced by NADH to ethanol. Ethanal is therefore the final electron acceptor, regenerating NAD+ so glycolysis can continue. Option A describes aerobic respiration, which yields about 36 to 38 ATP with oxygen as acceptor, and option C is incorrect because pyruvate is an intermediate, not the final acceptor.",
+    "explanation": "Glycolysis yields a net gain of 2 ATP per glucose. In alcoholic fermentation, pyruvate is decarboxylated to ethanal (acetaldehyde), which is then reduced by NADH to ethanol. Ethanal is therefore the final electron acceptor, regenerating NAD+ so glycolysis can continue. Option C describes aerobic respiration, which yields about 36 to 38 ATP with oxygen as acceptor, and option A is incorrect because pyruvate is an intermediate, not the final acceptor.",
     "difficulty": 3,
     "id": "q-jamb-biol-05-018",
     "topicCode": "JAMB-BIOL-05",
@@ -341,39 +214,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why anaerobic respiration in yeast during alcoholic fermentation produces far less energy per glucose molecule than aerobic respiration, and name the two products formed.",
-    "key": "Anaerobic respiration only partially breaks down glucose (glycolysis alone), releasing about 2 ATP per glucose, because the pyruvate is not fully oxidised in the Krebs cycle and electron transport chain; the products are ethanol and carbon dioxide.",
-    "accepted": [
-      "Fermentation stops after glycolysis so only about 2 ATP is made per glucose, compared with about 36-38 in aerobic respiration; products are ethanol and carbon dioxide.",
-      "Without oxygen, glucose is only partly oxidised to pyruvate, giving 2 ATP; the pyruvate is converted to ethanol and CO2 instead of entering the Krebs cycle."
-    ],
-    "explanation": "In aerobic respiration glucose is fully oxidised to CO2 and water, passing through glycolysis, the Krebs cycle and the electron transport chain, yielding about 36-38 ATP. In alcoholic fermentation, oxygen is absent, so the Krebs cycle and electron transport chain cannot operate. Only glycolysis (net 2 ATP) occurs. Pyruvate is decarboxylated to ethanal and then reduced to ethanol, regenerating NAD+ for glycolysis, and CO2 is released.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-05-020",
-    "topicCode": "JAMB-BIOL-05",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:15:27.910Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In aerobic respiration, how many molecules of ATP are net produced from the complete oxidation of one molecule of glucose in the cytoplasm (glycolysis) alone, excluding the Krebs cycle and electron transport chain?",
     "options": [
-      "2",
-      "4",
       "6",
+      "4",
+      "2",
       "38"
     ],
-    "key": "A",
+    "key": "C",
     "accepted": [],
     "explanation": "Glycolysis splits one glucose (6C) into two pyruvate (3C) molecules. It uses 2 ATP in the energy-investment phase and generates 4 ATP by substrate-level phosphorylation, giving a net gain of 2 ATP. The 6 ATP option would include NADH contributions from later stages, and 38 is the total theoretical yield for the whole aerobic pathway under older textbook figures, not glycolysis alone.",
     "difficulty": 3,
@@ -389,6 +238,162 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:15:31.540Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A poultry farmer in Ibadan notices that a tightly sealed bag of freshly harvested maize grains, kept in a closed store overnight, becomes warm and the air inside the bag contains more carbon dioxide than before. Which process in the grains is most likely responsible?",
+    "options": [
+      "Osmosis, because water moves into the grains from the air",
+      "Respiration, because the grains break down stored food and release carbon dioxide",
+      "Transpiration, because water vapour leaves the grains",
+      "Photosynthesis, because the grains are green and receive light"
+    ],
+    "key": "B",
+    "explanation": "Living cells in the grains carry out respiration, breaking down sugars and releasing energy as heat and carbon dioxide. This explains the warmth and rising carbon dioxide. Photosynthesis needs light and uses carbon dioxide rather than producing it, transpiration is water loss from leaves, and osmosis is water movement across membranes, none of which explain the carbon dioxide build-up.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-022",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:27.242Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about respiration in living organisms is correct?",
+    "options": [
+      "Oxygen is used up and carbon dioxide is released during aerobic respiration in mitochondria",
+      "The Krebs cycle takes place in the cytoplasm and does not require oxygen directly",
+      "Fermentation in muscle cells produces ethanol and carbon dioxide as end products",
+      "Anaerobic respiration releases more energy per glucose molecule than aerobic respiration"
+    ],
+    "key": "A",
+    "explanation": "Aerobic respiration consumes oxygen and releases carbon dioxide and water, with most ATP made in the mitochondria. Option D is wrong because anaerobic respiration releases far less energy per glucose than aerobic respiration. Option C is wrong because human muscle cells produce lactic acid, not ethanol, during anaerobic respiration. Option B is wrong because the Krebs cycle occurs in the mitochondrial matrix.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-023",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:30.687Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student sets up two boiling tubes. Tube X contains 10 germinating peas and tube Y contains 10 boiled (dead) peas. Both tubes are sealed with cotton wool and left for 24 hours at 25°C. A small bead of potassium hydroxide solution is placed in each tube to absorb carbon dioxide, and the tubes are then sealed again. Over the next hour, the coloured liquid in the capillary tube attached to tube X moves inward by 4 mm, while the liquid attached to tube Y does not move. Which of the following best explains the observation in tube X, and what does it imply about the volume of oxygen consumed by the germinating peas?",
+    "options": [
+      "Oxygen is released by photosynthesis in the germinating peas, which increases the gas volume and pushes the liquid outward.",
+      "The germinating peas produce heat that expands the air, pushing the liquid inward, so no oxygen consumption is implied.",
+      "Ethanol is produced by the peas, which dissolves in the potassium hydroxide, so the volume decrease reflects anaerobic fermentation only.",
+      "Carbon dioxide is released and absorbed by potassium hydroxide, so the decrease in volume shows that oxygen is consumed by the germinating peas."
+    ],
+    "key": "D",
+    "explanation": "Step 1: Potassium hydroxide absorbs CO2 produced by respiration, so the gas remaining is mainly oxygen that was consumed. Step 2: Because CO2 is removed, the inward movement of the liquid in tube X shows a fall in gas volume equal to the O2 consumed by the living peas. Tube Y, with dead peas, does not respire, so no movement occurs and the control confirms the change is due to living respiration.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-05-024",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:38.358Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which organelle is the main site of aerobic respiration in a eukaryotic cell?",
+    "options": [
+      "Chloroplast",
+      "Golgi apparatus",
+      "Mitochondrion",
+      "Ribosome"
+    ],
+    "key": "C",
+    "explanation": "Aerobic respiration occurs mainly in the mitochondria, where the Krebs cycle and the electron transport chain take place. Ribosomes make proteins, chloroplasts carry out photosynthesis, and the Golgi apparatus packages and modifies proteins.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-025",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:41.728Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A bakery in Kano uses yeast to raise bread dough. The dough is kept in a sealed container without air. Yeast converts glucose to ethanol and carbon dioxide. A baker notes that a batch of dough rose well overnight. Which statement best explains what is happening in the yeast cells?",
+    "options": [
+      "Yeast cells are carrying out anaerobic respiration (fermentation), releasing carbon dioxide that causes the dough to rise while producing only a small amount of ATP.",
+      "Yeast cells are carrying out aerobic respiration using oxygen trapped in the dough, which releases the most energy per glucose molecule.",
+      "Yeast cells are carrying out respiration in the mitochondria using a complete Krebs cycle, which produces large amounts of carbon dioxide and water.",
+      "Yeast cells are carrying out photosynthesis, using the heat of the dough as the energy source to make glucose."
+    ],
+    "key": "A",
+    "explanation": "Without oxygen, yeast respires anaerobically (fermentation): glucose gives ethanol and CO2 with only 2 ATP per glucose. The CO2 gas makes the dough rise. Aerobic respiration needs oxygen, photosynthesis needs light, and the Krebs cycle is an aerobic process, so options B, D and C are wrong.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-05-026",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:46.334Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A glucose molecule is completely oxidised in aerobic respiration, and the energy released is used to make ATP. Glycolysis produces 2 ATP net. The Krebs cycle and electron transport chain together produce 34 ATP. If a cell makes 36 ATP from one glucose, how many ATP are produced in total by the stages after glycolysis, and which statement is correct about the cell's total ATP yield?",
+    "options": [
+      "The stages after glycolysis produce 32 ATP, so the total is 34 ATP.",
+      "The stages after glycolysis produce 2 ATP, so the total is 38 ATP.",
+      "The stages after glycolysis produce 34 ATP, so the total is 36 ATP.",
+      "The stages after glycolysis produce 36 ATP, so the total is 38 ATP."
+    ],
+    "key": "C",
+    "explanation": "Step 1: Total ATP is 36, and glycolysis gives 2, so the stages after glycolysis give 36 - 2 = 34 ATP. Step 2: Adding glycolysis back gives 34 + 2 = 36 ATP in total, which matches the statement in option C.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-05-028",
+    "topicCode": "JAMB-BIOL-05",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:55.677Z"
     }
   }
 ]

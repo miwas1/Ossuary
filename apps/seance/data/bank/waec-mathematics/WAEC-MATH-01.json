@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "Convert the binary number 1011 to base 10.",
     "options": [
-      "9",
-      "10",
       "11",
-      "13"
+      "9",
+      "13",
+      "10"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "1011 in base 2 means 1x8 + 0x4 + 1x2 + 1x1 = 8 + 0 + 2 + 1 = 11.",
     "difficulty": 1,
     "id": "q-waec-math-01-001",
@@ -29,12 +29,12 @@
     "kind": "mcq",
     "stem": "Convert the binary number 1101₂ to base ten.",
     "options": [
+      "15",
       "11",
       "12",
-      "13",
-      "15"
+      "13"
     ],
-    "key": "C",
+    "key": "D",
     "accepted": [],
     "explanation": "Write the place values from right to left as powers of 2: 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = 13. So 1101₂ = 13₁₀.",
     "difficulty": 2,
@@ -50,32 +50,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-27T23:31:51.211Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Convert the binary number 11010 to base ten.",
-    "options": [
-      "16",
-      "26",
-      "22",
-      "30"
-    ],
-    "key": "B",
-    "explanation": "Write each binary digit with its place value, powers of 2 from the right: 1x16 + 1x8 + 0x4 + 1x2 + 0x1 = 16 + 8 + 0 + 2 + 0 = 26.",
-    "difficulty": 2,
-    "id": "q-waec-math-01-005",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:32:08.316Z"
     }
   },
   {
@@ -106,38 +80,12 @@
   },
   {
     "kind": "mcq",
-    "stem": "Convert the binary number 101101 to base ten.",
-    "options": [
-      "41",
-      "45",
-      "49",
-      "53"
-    ],
-    "key": "B",
-    "explanation": "Write the place values from the right as powers of 2: 1x2^0 + 0x2^1 + 1x2^2 + 1x2^3 + 0x2^4 + 1x2^5 = 1 + 0 + 4 + 8 + 0 + 32 = 45.",
-    "difficulty": 2,
-    "id": "q-waec-math-01-008",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:32:21.641Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Convert 1101 (base 2) to base 10.",
     "options": [
-      "11",
+      "15",
       "12",
       "13",
-      "15"
+      "11"
     ],
     "key": "C",
     "explanation": "Write the place values from the right as powers of 2: 1x2^0 + 0x2^1 + 1x2^2 + 1x2^3 = 1 + 0 + 4 + 8 = 13. So 1101 in base 2 equals 13 in base 10.",
@@ -209,32 +157,6 @@
     }
   },
   {
-    "kind": "mcq",
-    "stem": "Convert the binary number 11011 to base ten.",
-    "options": [
-      "25",
-      "27",
-      "29",
-      "31"
-    ],
-    "key": "B",
-    "explanation": "Write the place values of 11011 in base two: 1x16 + 1x8 + 0x4 + 1x2 + 1x1 = 16 + 8 + 0 + 2 + 1 = 27. So 11011 in base two equals 27 in base ten.",
-    "difficulty": 2,
-    "id": "q-waec-math-01-017",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:33:05.107Z"
-    }
-  },
-  {
     "kind": "numeric",
     "stem": "Convert 1101₂ to base 10, then add 2A₁₆ to the result. Give the final answer in base 10.",
     "key": "55",
@@ -256,30 +178,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-27T23:33:10.374Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Convert the binary number 110101 to base ten, then multiply the result by 6 and state the final answer in base ten.",
-    "key": "318",
-    "accepted": [],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "(2^5+2^4+2^2+2^0)*6",
-    "explanation": "Convert 110101 to base ten: 1×2^5 + 1×2^4 + 0×2^3 + 1×2^2 + 0×2^1 + 1×2^0 = 32 + 16 + 0 + 4 + 0 + 1 = 53. Then 53 × 6 = 318.",
-    "difficulty": 3,
-    "id": "q-waec-math-01-024",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:33:38.951Z"
     }
   },
   {
@@ -312,12 +210,12 @@
     "kind": "mcq",
     "stem": "Convert the base-five numeral 234 (base 5) to base ten.",
     "options": [
-      "69",
       "59",
+      "79",
       "49",
-      "79"
+      "69"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
     "explanation": "In base 5, 234 means 2×5² + 3×5¹ + 4×5⁰ = 2×25 + 3×5 + 4×1 = 50 + 15 + 4 = 69.",
     "difficulty": 1,
@@ -333,32 +231,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:14:57.680Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Convert the base-five numeral 2134 to base ten.",
-    "options": [
-      "294",
-      "319",
-      "344",
-      "369"
-    ],
-    "key": "A",
-    "explanation": "Expand each digit by its place value in base five: 2×5³ + 1×5² + 3×5¹ + 4×5⁰ = 2×125 + 1×25 + 3×5 + 4×1 = 250 + 25 + 15 + 4 = 294. The correct option is 294, which is option A.",
-    "difficulty": 2,
-    "id": "q-waec-math-01-032",
-    "topicCode": "WAEC-MATH-01",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:15:02.118Z"
     }
   },
   {
@@ -385,6 +257,136 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:26:11.416Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A market trader in Onitsha packs oranges in crates. Each crate holds 106 in base eight, meaning 1 × 8² + 0 × 8 + 6 oranges. How many oranges are in one crate, written in base ten?",
+    "options": [
+      "102",
+      "70",
+      "86",
+      "68"
+    ],
+    "key": "B",
+    "explanation": "In base eight, each digit is a power of 8: 1×8² + 0×8¹ + 6×8⁰ = 64 + 0 + 6 = 70. So one crate holds 70 oranges.",
+    "difficulty": 1,
+    "id": "q-waec-math-01-034",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:44:23.805Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the base-ten equivalent of the binary number 1111₂?",
+    "options": [
+      "15",
+      "12",
+      "16",
+      "14"
+    ],
+    "key": "A",
+    "explanation": "In binary, 1111 means 1×8 + 1×4 + 1×2 + 1×1 = 15 in base ten. Each place value is a power of 2: 2³, 2², 2¹, 2⁰.",
+    "difficulty": 1,
+    "id": "q-waec-math-01-037",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:44:50.784Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A poultry farmer in Ibadan records the number of eggs collected each day in base five. On Monday she collected 223 eggs (base five). How many eggs did she collect in base ten?",
+    "options": [
+      "48",
+      "63",
+      "58",
+      "73"
+    ],
+    "key": "B",
+    "explanation": "Expand 223 in base five using place values: 2×5² + 2×5¹ + 3×5⁰ = 2×25 + 2×5 + 3×1 = 50 + 10 + 3 = 63. So she collected 63 eggs.",
+    "difficulty": 2,
+    "id": "q-waec-math-01-038",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:44:55.739Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "Two students each convert a base-six numeral and a base-seven numeral to base ten. The first says 135 in base six equals 59 in base ten. The second says 135 in base seven equals 75 in base ten. Find the base-ten value of 135 in base six minus the base-ten value of 135 in base seven. Give your answer as a whole number in base ten.",
+    "key": "-16",
+    "accepted": [
+      "-16"
+    ],
+    "unit": "",
+    "tolerance": "0",
+    "calc": "(1*6^2+3*6+5)-(1*7^2+3*7+5)",
+    "explanation": "In base six, 135 = 1×6² + 3×6 + 5 = 36 + 18 + 5 = 59. In base seven, 135 = 1×7² + 3×7 + 5 = 49 + 21 + 5 = 75. The difference is 59 − 75 = −16.",
+    "difficulty": 3,
+    "id": "q-waec-math-01-039",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:45:06.039Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following numerals is the base-five representation of the decimal number 13?",
+    "options": [
+      "103",
+      "43",
+      "23",
+      "28"
+    ],
+    "key": "C",
+    "explanation": "Divide 13 by 5 repeatedly: 13 = 2×5 + 3, so the base-five form is 23 (2 fives and 3 units). Check: 2×5 + 3 = 13.",
+    "difficulty": 2,
+    "id": "q-waec-math-01-041",
+    "topicCode": "WAEC-MATH-01",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:45:19.924Z"
     }
   }
 ]

@@ -4,11 +4,11 @@
     "stem": "Which of the following is the male reproductive organ that produces sperm cells in humans?",
     "options": [
       "Ovary",
-      "Testis",
+      "Prostate gland",
       "Uterus",
-      "Prostate gland"
+      "Testis"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "The testes (testis) are the male gonads. They produce sperm cells through spermatogenesis in the seminiferous tubules and also produce the male hormone testosterone. The ovary is the female organ that produces eggs, the uterus houses the developing foetus, and the prostate gland contributes fluid to semen but does not produce sperm.",
     "difficulty": 1,
@@ -30,12 +30,12 @@
     "kind": "mcq",
     "stem": "In flowering plants, the process by which pollen grains land on the stigma of a flower of the same species is called",
     "options": [
-      "fertilisation",
       "pollination",
-      "germination",
-      "dispersal"
+      "dispersal",
+      "fertilisation",
+      "germination"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Pollination is the transfer of pollen grains from the anther to the stigma. Fertilisation is the later fusion of the male and female gametes inside the ovule, germination is the sprouting of a seed, and dispersal is the spreading of seeds or fruits away from the parent plant.",
     "difficulty": 2,
     "id": "q-waec-biol-06-002",
@@ -82,9 +82,9 @@
     "kind": "mcq",
     "stem": "Which of the following structures in the flower is the male reproductive part that produces pollen grains?",
     "options": [
-      "Stigma",
-      "Style",
       "Ovary",
+      "Style",
+      "Stigma",
       "Anther"
     ],
     "key": "D",
@@ -134,11 +134,11 @@
     "options": [
       "The generative nucleus divides to form two male gametes that travel down the pollen tube",
       "The pollen tube grows down the style toward the ovule, guided by the tube nucleus",
-      "The egg cell is fertilised immediately by the tube nucleus within the stigma",
-      "The ovary wall thickens to form the fruit before any pollen tube is produced"
+      "The ovary wall thickens to form the fruit before any pollen tube is produced",
+      "The egg cell is fertilised immediately by the tube nucleus within the stigma"
     ],
     "key": "B",
-    "explanation": "After a compatible pollen grain lands on the stigma, it absorbs moisture and germinates, producing a pollen tube. The tube nucleus leads the tube down the style toward the ovule. The generative nucleus divides into two male gametes only while the tube is growing, and fertilisation occurs later at the ovule, so options A and C are out of sequence and D describes fruit development, which comes after fertilisation.",
+    "explanation": "After a compatible pollen grain lands on the stigma, it absorbs moisture and germinates, producing a pollen tube. The tube nucleus leads the tube down the style toward the ovule. The generative nucleus divides into two male gametes only while the tube is growing, and fertilisation occurs later at the ovule, so options A and D are out of sequence and C describes fruit development, which comes after fertilisation.",
     "difficulty": 3,
     "id": "q-waec-biol-06-006",
     "topicCode": "WAEC-BIOL-06",
@@ -159,11 +159,11 @@
     "stem": "Which of the following is the male gamete produced in the reproductive system of a flowering plant?",
     "options": [
       "Ovule",
-      "Pollen grain",
       "Embryo sac",
+      "Pollen grain",
       "Ovary"
     ],
-    "key": "B",
+    "key": "C",
     "accepted": [],
     "explanation": "In flowering plants, the male gametes are formed inside pollen grains, which develop in the anther of the stamen. The ovule, embryo sac and ovary are part of the female reproductive system, so they do not produce male gametes.",
     "difficulty": 1,
@@ -185,12 +185,12 @@
     "kind": "mcq",
     "stem": "In flowering plants, which part of the flower develops into the fruit after fertilisation?",
     "options": [
+      "The anther",
       "The ovule",
-      "The ovary",
       "The stigma",
-      "The anther"
+      "The ovary"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "After fertilisation, the ovary wall thickens and develops into the fruit, while the ovules inside the ovary develop into seeds. The stigma receives pollen, the anther produces pollen, and the ovule becomes the seed rather than the fruit.",
     "difficulty": 2,
     "id": "q-waec-biol-06-008",
@@ -211,12 +211,12 @@
     "kind": "mcq",
     "stem": "In a flowering plant, the male gametophyte develops inside the pollen grain. Which of the following structures in the pollen grain gives rise to the two male gametes during pollen tube growth?",
     "options": [
-      "Tube nucleus",
       "Generative cell",
-      "Synergid",
-      "Antipodal cell"
+      "Antipodal cell",
+      "Tube nucleus",
+      "Synergid"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Pollen grains are the male gametophyte. Inside a mature pollen grain there is a tube nucleus, which guides pollen tube growth, and a generative cell. The generative cell divides mitotically to produce two male gametes (sperm nuclei) that travel down the pollen tube to fertilise the egg and the polar nuclei. Synergids and antipodal cells belong to the female gametophyte (embryo sac), not the pollen grain.",
     "difficulty": 3,
     "id": "q-waec-biol-06-009",
@@ -262,9 +262,9 @@
     "stem": "In a flowering plant, a student observes that after fertilisation the ovary wall thickens and ripens while the ovules inside become seeds. Which of the following correctly identifies the structure that develops into the fruit and the structure that develops into the seed coat?",
     "options": [
       "Ovary wall becomes the fruit; integuments of the ovule become the seed coat",
-      "Ovule becomes the fruit; ovary wall becomes the seed coat",
       "Stigma becomes the fruit; style becomes the seed coat",
-      "Anther becomes the fruit; filament becomes the seed coat"
+      "Anther becomes the fruit; filament becomes the seed coat",
+      "Ovule becomes the fruit; ovary wall becomes the seed coat"
     ],
     "key": "A",
     "accepted": [],
@@ -288,12 +288,12 @@
     "kind": "mcq",
     "stem": "Which of the following is the male gamete produced in flowering plants during pollination and fertilisation?",
     "options": [
+      "Zygote",
       "Ovule",
       "Pollen grain",
-      "Embryo sac",
-      "Zygote"
+      "Embryo sac"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "In flowering plants, pollen grains are produced in the anther and carry the male gametes (generative nuclei). After pollination, a pollen tube carries these male gametes to the ovule, where one fertilises the egg cell. The ovule and embryo sac contain the female gamete, and the zygote is the fertilised egg formed after fusion.",
     "difficulty": 1,
     "id": "q-waec-biol-06-013",
@@ -339,12 +339,12 @@
     "kind": "mcq",
     "stem": "In a flowering plant, a pollen grain lands on a compatible stigma. Which structure in the ovule develops into the seed coat, and which cell fuses with the second male nucleus to form the endosperm nucleus?",
     "options": [
-      "Integument develops into the seed coat; the polar nuclei fuse with the second male nucleus to form the triploid endosperm nucleus",
-      "Ovary wall develops into the seed coat; the egg cell fuses with the second male nucleus",
       "Integument develops into the seed coat; the synergid fuses with the first male nucleus",
+      "Ovary wall develops into the seed coat; the egg cell fuses with the second male nucleus",
+      "Integument develops into the seed coat; the polar nuclei fuse with the second male nucleus to form the triploid endosperm nucleus",
       "Nucellus develops into the seed coat; the antipodal cells fuse with the second male nucleus"
     ],
-    "key": "A",
+    "key": "C",
     "explanation": "After double fertilisation, the integuments of the ovule harden into the testa (seed coat). The first male nucleus fuses with the egg to form the diploid zygote, while the second male nucleus fuses with the two polar nuclei in the central cell to form the triploid (3n) primary endosperm nucleus, which develops into the food store of the seed.",
     "difficulty": 3,
     "id": "q-waec-biol-06-018",
@@ -363,17 +363,17 @@
   },
   {
     "kind": "mcq",
-    "stem": "Which of the following is the part of the flower that develops into a fruit after fertilisation?",
+    "stem": "Which of the following statements about the female reproductive system of a flowering plant is correct?",
     "options": [
-      "Ovule",
-      "Ovary",
-      "Stigma",
-      "Anther"
+      "The filament is the sticky tip of the carpel that traps pollen",
+      "The ovule contains the embryo sac, in which the egg cell is produced",
+      "The anther is the female part that develops into the fruit after fertilisation",
+      "The style is the part of the carpel that receives pollen grains directly"
     ],
     "key": "B",
-    "explanation": "After fertilisation, the ovary of the flower grows and develops into the fruit, while the ovules inside the ovary develop into seeds. The stigma receives pollen, and the anther produces pollen, so neither becomes the fruit.",
+    "explanation": "The ovule, located in the ovary, contains the embryo sac (megagametophyte) which houses the egg cell. The stigma, not the style, receives pollen; the anther is male; the filament is part of the stamen, not a stigma.",
     "difficulty": 1,
-    "id": "q-waec-biol-06-022",
+    "id": "q-waec-biol-06-019",
     "topicCode": "WAEC-BIOL-06",
     "exam": "waec",
     "subject": "biology",
@@ -384,7 +384,7 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:22.240Z"
+      "generatedAt": "2026-12-01T11:41:55.083Z"
     }
   }
 ]

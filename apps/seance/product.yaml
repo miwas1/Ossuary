@@ -20,9 +20,9 @@ limits:
   max_spend_usd: 0.30
   max_workspace_spend_usd_per_day: 2.00
   max_tasks_per_workspace_per_day: 3
-# A0 has no numeric default bar, so a provisional one is required (D-43). It is deliberately low: raise it
-# (raising is always allowed, D-44) after the first real-model baseline run. Do not lower it.
-release: { threshold: 0.5 }
+# A0 has no numeric default bar, so one is required (D-43). Raised from the provisional 0.5 after the first
+# real-model baseline (1 Dec 2026: core pass@1 1.000); raising is always allowed (D-44). Do not lower it.
+release: { threshold: 0.85 }
 # Claude only (docs/seance.md, D-140). Vendors and tiers, never model IDs: those stay in models.yaml (MODEL-07).
 # Tier small is Haiku and tier mid is Sonnet; each falls back to the other. The OpenAI adapter stays in
 # the skeleton for other apps and never serves a Séance call.

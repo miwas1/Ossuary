@@ -4,12 +4,12 @@
     "stem": "Which of the following is the correct order of the taxonomic categories from the broadest to the most specific?",
     "options": [
       "Kingdom, Phylum, Class, Order, Family, Genus, Species",
+      "Kingdom, Phylum, Order, Class, Family, Species, Genus",
       "Kingdom, Class, Phylum, Order, Genus, Family, Species",
-      "Phylum, Kingdom, Class, Family, Order, Genus, Species",
-      "Kingdom, Phylum, Order, Class, Family, Species, Genus"
+      "Phylum, Kingdom, Class, Family, Order, Genus, Species"
     ],
     "key": "A",
-    "explanation": "The standard hierarchy of classification runs from the broadest group to the most specific as Kingdom, Phylum (or Division for plants), Class, Order, Family, Genus, Species. A memory aid is 'King Philip Came Over For Good Soup'. Option B swaps Class and Phylum, option C places Kingdom after Phylum, and option D swaps Order and Class and also Genus and Species, so only option A is correct.",
+    "explanation": "The standard hierarchy of classification runs from the broadest group to the most specific as Kingdom, Phylum (or Division for plants), Class, Order, Family, Genus, Species. A memory aid is 'King Philip Came Over For Good Soup'. Option C swaps Class and Phylum, option D places Kingdom after Phylum, and option B swaps Order and Class and also Genus and Species, so only option A is correct.",
     "difficulty": 1,
     "id": "q-waec-biol-01-001",
     "topicCode": "WAEC-BIOL-01",
@@ -29,13 +29,13 @@
     "kind": "mcq",
     "stem": "Which of the following correctly lists the taxonomic hierarchy from the most inclusive to the least inclusive category?",
     "options": [
-      "Kingdom, Phylum, Class, Order, Family, Genus, Species",
       "Species, Genus, Family, Order, Class, Phylum, Kingdom",
+      "Kingdom, Class, Phylum, Family, Order, Species, Genus",
       "Phylum, Kingdom, Order, Class, Genus, Family, Species",
-      "Kingdom, Class, Phylum, Family, Order, Species, Genus"
+      "Kingdom, Phylum, Class, Order, Family, Genus, Species"
     ],
-    "key": "A",
-    "explanation": "Classification proceeds from broad to narrow groups: Kingdom (most inclusive), then Phylum, Class, Order, Family, Genus, and Species (least inclusive). A memory aid is 'King Philip Came Over For Good Soup'. Option B reverses the order, C mixes up Phylum and Kingdom, and D places Class before Phylum and Species before Genus.",
+    "key": "D",
+    "explanation": "Classification proceeds from broad to narrow groups: Kingdom (most inclusive), then Phylum, Class, Order, Family, Genus, and Species (least inclusive). A memory aid is 'King Philip Came Over For Good Soup'. Option A reverses the order, C mixes up Phylum and Kingdom, and B places Class before Phylum and Species before Genus.",
     "difficulty": 2,
     "id": "q-waec-biol-01-002",
     "topicCode": "WAEC-BIOL-01",
@@ -153,13 +153,13 @@
     "kind": "mcq",
     "stem": "Which of the following correctly lists the hierarchy of classification from the broadest to the most specific group?",
     "options": [
-      "Kingdom, Phylum, Class, Order, Family, Genus, Species",
       "Kingdom, Class, Phylum, Order, Genus, Family, Species",
+      "Kingdom, Phylum, Order, Class, Family, Species, Genus",
       "Phylum, Kingdom, Class, Family, Order, Genus, Species",
-      "Kingdom, Phylum, Order, Class, Family, Species, Genus"
+      "Kingdom, Phylum, Class, Order, Family, Genus, Species"
     ],
-    "key": "A",
-    "explanation": "The taxonomic hierarchy runs from the broadest category to the most specific: Kingdom, Phylum (or Division for plants), Class, Order, Family, Genus, Species. Option B places Class before Phylum, option C puts Kingdom after Phylum, and option D reverses Genus and Species, so only A is correct. A useful memory aid is 'King Philip Came Over For Good Soup'.",
+    "key": "D",
+    "explanation": "The taxonomic hierarchy runs from the broadest category to the most specific: Kingdom, Phylum (or Division for plants), Class, Order, Family, Genus, Species. Option A places Class before Phylum, option C puts Kingdom after Phylum, and option B reverses Genus and Species, so only D is correct. A useful memory aid is 'King Philip Came Over For Good Soup'.",
     "difficulty": 3,
     "id": "q-waec-biol-01-024",
     "topicCode": "WAEC-BIOL-01",
@@ -173,31 +173,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-27T23:33:51.329Z"
-    }
-  },
-  {
-    "kind": "short",
-    "stem": "State two characteristics that distinguish living organisms from non-living things, and give one example of each characteristic in a named organism.",
-    "key": "Living organisms respire and grow; for example, a maize plant respires to release energy from glucose and grows taller over time.",
-    "accepted": [
-      "Living things respire, e.g. a goat breathes and releases energy from food",
-      "Living things grow and reproduce, e.g. a mango tree grows and produces fruit",
-      "Living things respond to stimuli, e.g. a cat withdraws its paw when pricked; respiration and growth are key features"
-    ],
-    "explanation": "Living organisms share features such as respiration (releasing energy from food), growth, reproduction, excretion, nutrition, movement and response to stimuli. Non-living things do not carry out these processes. Choose two features and give a clear example for each, naming the organism involved.",
-    "difficulty": 1,
-    "id": "q-waec-biol-01-025",
-    "topicCode": "WAEC-BIOL-01",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:14:25.679Z"
     }
   },
   {
@@ -252,13 +227,13 @@
     "kind": "mcq",
     "stem": "A student collects three organisms: a mushroom, a fern and a bacterium. Which pair of organisms is correctly matched with the kingdom they belong to?",
     "options": [
+      "Bacterium - Fungi; Fern - Animalia",
       "Mushroom - Plantae; Fern - Fungi",
       "Mushroom - Fungi; Fern - Plantae",
-      "Bacterium - Fungi; Fern - Animalia",
       "Mushroom - Protista; Bacterium - Plantae"
     ],
-    "key": "B",
-    "explanation": "Mushrooms are fungi because they lack chlorophyll and absorb nutrients from decaying matter, while ferns are plants (Plantae) because they are multicellular, photosynthetic and have vascular tissue. Option A reverses the two, option C wrongly places the fern in animals, and option D misplaces both the mushroom and the bacterium.",
+    "key": "C",
+    "explanation": "Mushrooms are fungi because they lack chlorophyll and absorb nutrients from decaying matter, while ferns are plants (Plantae) because they are multicellular, photosynthetic and have vascular tissue. Option B reverses the two, option A wrongly places the fern in animals, and option D misplaces both the mushroom and the bacterium.",
     "difficulty": 3,
     "id": "q-waec-biol-01-042",
     "topicCode": "WAEC-BIOL-01",
@@ -300,30 +275,6 @@
   },
   {
     "kind": "short",
-    "stem": "Explain why the binomial nomenclature system is used in classifying organisms, and state the two parts of a scientific name.",
-    "key": "Binomial nomenclature gives each organism a unique, universally accepted two-part scientific name, avoiding confusion from local common names; the two parts are the genus name (capitalised) and the species name (lower case), e.g. Homo sapiens.",
-    "accepted": [
-      "It gives each species one universal name so scientists worldwide refer to the same organism; the two parts are the genus and the species name.",
-      "Common names vary from place to place, so a standard Latin name is used; the first part is the genus and the second is the species."
-    ],
-    "explanation": "Common names differ between languages and regions, so the same organism can have many names. Binomial nomenclature, introduced by Linnaeus, assigns each species a unique two-part name: the genus (first word, capital letter) and the species (second word, small letter). For example, the scientific name of humans is Homo sapiens, where Homo is the genus and sapiens is the species.",
-    "difficulty": 2,
-    "id": "q-waec-biol-01-050",
-    "topicCode": "WAEC-BIOL-01",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:27:05.997Z"
-    }
-  },
-  {
-    "kind": "short",
     "stem": "State two characteristics that all living organisms share, and give one example of a living organism that is classified under the kingdom Protista.",
     "key": "Two shared characteristics: they respire, grow, reproduce, respond to stimuli, excrete wastes, and are made of cells (any two). Protista example: Amoeba, Paramecium, or Euglena.",
     "accepted": [
@@ -344,6 +295,85 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:27:33.576Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following organisms belongs to the kingdom Protista?",
+    "options": [
+      "Euglena",
+      "Penicillium",
+      "Hydra",
+      "Spirogyra"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Protista is a kingdom of mostly unicellular eukaryotes. Euglena is a unicellular organism with a flagellum that can photosynthesise, placing it in Protista. Spirogyra is a green alga (Plantae), Penicillium is a fungus (Fungi), and Hydra is an invertebrate animal (Animalia).",
+    "difficulty": 3,
+    "id": "q-waec-biol-01-057",
+    "topicCode": "WAEC-BIOL-01",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:00.030Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In the binomial nomenclature system, which statement correctly describes the two parts of a scientific name?",
+    "options": [
+      "The species name is written first with a capital letter, followed by the genus name in lowercase",
+      "The genus name is written first with a capital letter, followed by the species name in lowercase",
+      "The family name is written first, followed by the genus name in lowercase",
+      "Both the genus and species names are written with capital letters"
+    ],
+    "key": "B",
+    "explanation": "Every species has a two-part scientific name. The genus comes first and begins with a capital letter, then the species name follows in lowercase, as in Homo sapiens. Both parts are italicised or underlined when handwritten.",
+    "difficulty": 1,
+    "id": "q-waec-biol-01-058",
+    "topicCode": "WAEC-BIOL-01",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:05.839Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A farmer in Kano notices that a fungus growing on stored groundnuts releases spores and absorbs its food from the decaying nut material. Which group of organisms does the fungus belong to, and what is its mode of nutrition?",
+    "options": [
+      "Kingdom Plantae, autotrophic nutrition",
+      "Kingdom Protista, holozoic nutrition",
+      "Kingdom Fungi, saprophytic nutrition",
+      "Kingdom Monera, photosynthetic nutrition"
+    ],
+    "key": "C",
+    "explanation": "Fungi are placed in their own kingdom, Fungi. They lack chlorophyll and cannot make their own food, so they absorb nutrients from dead or decaying organic matter. This is saprophytic nutrition, which is why the fungus grows on the stored groundnuts. Plants are autotrophic, protists can be holozoic or other types, and monerans are bacteria, not fungi.",
+    "difficulty": 2,
+    "id": "q-waec-biol-01-059",
+    "topicCode": "WAEC-BIOL-01",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:12.158Z"
     }
   }
 ]

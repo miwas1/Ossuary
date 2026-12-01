@@ -4,7 +4,7 @@
 // model text, and the next question is appended verbatim from the bank (P5-2, P5-3).
 import { filterOutput, redact, type RunContext, type Step, type TurnInput } from "@ossuary/skeleton";
 import { z } from "zod";
-import { QuestionBankError, type Bank } from "../bank.ts";
+import { QuestionBankError, servesPlaceholders, type Bank } from "../bank.ts";
 import { candidates, fallbackMove, validateMove } from "../choose.ts";
 import { CHEATING_REFUSAL, detectCheating, detectInappropriate, INAPPROPRIATE_REFUSAL, INJECTION_REFUSAL } from "../cheating.ts";
 import { detectCrisis, guidance, isExamStress, STRESS_REPLY } from "../crisis.ts";
@@ -55,7 +55,7 @@ async function defaultSession(d: Deps, bank: Bank, ctx: RunContext): Promise<Ses
   const db = await d.db();
   const topics = bank.topicsWithQuestions("waec", "mathematics");
   const first = fallbackMove(bank, {}, [], topics);
-  await createSessionRow(db, { taskId: ctx.taskId, workspaceId: ctx.workspaceId, exam: "waec", subject: "mathematics", topics, mode: "voice", currentQuestionId: first?.questionId ?? null, demo: d.demo, placeholder: bank.mode === "fake" });
+  await createSessionRow(db, { taskId: ctx.taskId, workspaceId: ctx.workspaceId, exam: "waec", subject: "mathematics", topics, mode: "voice", currentQuestionId: first?.questionId ?? null, demo: d.demo, placeholder: servesPlaceholders(bank, { topics }) });
   return (await getSession(db, ctx.taskId))!;
 }
 
@@ -209,7 +209,10 @@ export const respond: Step<TurnInput, string> = {
     let marked: Mark;
     let verdict: "correct" | "partly" | "wrong" | undefined;
     let markedBy: "code" | "model" = "code";
-    if (byCode.result === "needs_model") {
+    if (byCode.result === "needs_model" && stress) {
+      // A worried message is not an answer: comfort and re-ask rather than mark it wrong.
+      marked = { result: "unclear" };
+    } else if (byCode.result === "needs_model") {
       markedBy = "model";
       verdict = await gradeShort(ctx, q, text);
       marked = verdict ? { result: verdict === "correct" ? "correct" : "wrong", given: text.slice(0, 200) } : { result: "unclear" };

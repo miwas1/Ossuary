@@ -1,5 +1,6 @@
 // The question-bank pipeline's logic (Requirements 7 and 8): write, solve blind, check in code, revise once, drop.
 // It takes its three model actions as an interface, so tests script disagreements and the CLI wires the gateway.
+import { balanceKeys, explanationProblems, kindAllowed, nearDuplicate, similarity } from "./bank-quality.ts";
 import { markChoice, markNumeric, readChoice } from "./marking.ts";
 import { eq, evalExpression, parseRational } from "./rational.ts";
 import type { Exam, Kind, Provenance, QuestionDraft, StoredQuestion, Subject, Topic } from "./schemas.ts";
@@ -80,51 +81,48 @@ export function cleanDraft<T extends { options?: string[] | undefined }>(d: T): 
   return d.options ? { ...d, options: cleanOptions(d.options) } : d;
 }
 
-const words = (s: string) => new Set(s.toLowerCase().match(/[a-z0-9]+/g) ?? []);
-/** Word overlap of two texts, 0 to 1 (Jaccard). */
-export function overlap(a: string, b: string): number {
-  const x = words(a);
-  const y = words(b);
-  let both = 0;
-  for (const w of x) if (y.has(w)) both++;
-  const either = x.size + y.size - both;
-  return either === 0 ? 1 : both / either;
-}
+/** Word overlap of two texts, 0 to 1: the share of content words they have in common (bank-quality.ts). */
+export const overlap = similarity;
 
-/** What counts as the answer when comparing questions: the keyed option's text, or the key. */
-function answerText(q: Pick<QuestionDraft, "kind" | "key" | "options">): string {
-  if (q.kind === "mcq" && q.options) return q.options["ABCD".indexOf(q.key.trim().toUpperCase())] ?? q.key;
-  return q.key;
-}
+export { NEAR_DUPLICATE, NEAR_DUPLICATE_SAME_ANSWER, nearDuplicate } from "./bank-quality.ts";
 
-/** Above this overlap two stems are one question whatever their answers; above SAME_ANSWER, when the answers match. */
-export const NEAR_DUPLICATE = 0.85;
-export const NEAR_DUPLICATE_SAME_ANSWER = 0.6;
-
-/** True when `d` asks what one of `kept` already asks: nearly the same words, or much the same words and the same answer. */
-export function nearDuplicate(d: Pick<QuestionDraft, "kind" | "stem" | "key" | "options">, kept: readonly Pick<QuestionDraft, "kind" | "stem" | "key" | "options">[]): boolean {
-  const answer = norm(answerText(d));
-  return kept.some((q) => {
-    const o = overlap(d.stem, q.stem);
-    return o >= NEAR_DUPLICATE || (o >= NEAR_DUPLICATE_SAME_ANSWER && norm(answerText(q)) === answer);
-  });
+export interface CleanReport {
+  kept: StoredQuestion[];
+  /** Options whose own letter labels were removed. */
+  relabelled: number;
+  /** Dropped as near-duplicates of an earlier question in the topic. */
+  duplicates: number;
+  /** Dropped because the exam doesn't ask that kind (JAMB is multiple choice only). */
+  wrongKind: number;
+  /** Dropped because the explanation contradicts the key or keeps a note from writing it. */
+  flawed: number;
+  /** Multiple-choice questions whose options were reordered to spread the keys. */
+  reordered: number;
 }
 
 /**
- * A topic's stored questions with option labels removed and near-duplicates dropped (the first is kept), for
- * cleaning a bank written before these checks (D-172). Marking is by position, so a relabelled question is unchanged.
+ * A topic's stored questions tidied with no model call (D-172, D-174): kinds the exam doesn't ask and questions whose
+ * explanation fails its check are dropped, option labels removed, near-duplicates dropped (the first is kept), and
+ * the keys spread over A to D by reordering options, with the explanation's letters remapped. Marking is by
+ * position, so a reordered question marks the same option text as before. Running it twice changes nothing more.
  */
-export function cleanTopic(questions: readonly StoredQuestion[]): { kept: StoredQuestion[]; relabelled: number; duplicates: number } {
+export function cleanTopic(questions: readonly StoredQuestion[], seed = questions[0]?.topicCode ?? ""): CleanReport {
   const kept: StoredQuestion[] = [];
-  let relabelled = 0;
-  let duplicates = 0;
+  const r = { relabelled: 0, duplicates: 0, wrongKind: 0, flawed: 0, reordered: 0 };
   for (const q of questions) {
+    if (!kindAllowed(q.exam, q.kind)) {
+      r.wrongKind++;
+      continue;
+    }
     const c = cleanDraft(q);
-    if (c.options && q.options && c.options.some((o, i) => o !== q.options![i])) relabelled++;
-    if (nearDuplicate(c, kept)) duplicates++;
+    if (c.options && q.options && c.options.some((o, i) => o !== q.options![i])) r.relabelled++;
+    if (explanationProblems(c).length) r.flawed++;
+    else if (nearDuplicate(c, kept)) r.duplicates++;
     else kept.push(c);
   }
-  return { kept, relabelled, duplicates };
+  const balanced = balanceKeys(kept, seed);
+  r.reordered = balanced.filter((q, i) => q !== kept[i] && q.options!.some((o, j) => o !== kept[i]!.options![j])).length;
+  return { kept: balanced, ...r };
 }
 
 const view = (d: QuestionDraft): SolveView => ({ kind: d.kind, stem: d.stem, ...(d.options ? { options: d.options } : {}), ...(d.unit ? { unit: d.unit } : {}) });
@@ -166,10 +164,12 @@ export async function produce(
   let draft = cleanDraft(await agents.write(req));
   let revised = false;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const rejected = o.reject?.(draft);
+    const rejected = o.reject?.(draft) ?? (kindAllowed(req.exam, draft.kind) ? undefined : `${req.exam.toUpperCase()} does not ask ${draft.kind} questions`);
     if (rejected) return { ok: false, reason: rejected, revised };
-    const answer = await agents.solve(view(draft));
-    const result = await check(agents, draft, answer);
+    // An explanation that contradicts its own key, or keeps a note from writing it, is revised like a disagreement,
+    // without spending a solve on it.
+    const flaws = explanationProblems(draft);
+    const result: CheckResult = flaws.length ? { agree: false, numericCheck: false, problem: flaws.join("; ") } : await check(agents, draft, await agents.solve(view(draft)));
     if (result.agree) {
       const stem = norm(draft.stem);
       if (o.seenStems?.has(stem)) return { ok: false, reason: "duplicate stem", revised };
@@ -205,14 +205,19 @@ export interface MakeReport {
 /** A reason without the question-specific detail (which letter, which number), for counting. */
 export function reasonKind(reason: string): string {
   if (reason.startsWith("the independent solver")) return "the solver disagreed with the key";
+  if (reason.startsWith("the explanation")) return "the explanation failed its check";
   return reason;
 }
 
 /** Calls that fail one after another before the run stops: by then the vendor is down, not one call unlucky. */
 export const MAX_FAILED_CALLS_IN_A_ROW = 3;
 
-/** The kind of question for a slot: numbers and letters in code-checked kinds, short answers only on the live path. */
-export function kindFor(subject: Subject, slot: number, live: boolean): Kind {
+/**
+ * The kind of question for a slot: numbers and letters in code-checked kinds, short answers only on the live path.
+ * JAMB's UTME is all multiple choice, so a JAMB slot is always one (D-174).
+ */
+export function kindFor(exam: Exam, subject: Subject, slot: number, live: boolean): Kind {
+  if (exam === "jamb") return "mcq";
   if (subject === "mathematics") return slot % 3 === 2 ? "numeric" : "mcq";
   return live && slot % 5 === 4 ? "short" : "mcq";
 }
@@ -248,7 +253,7 @@ export async function makeTopic(
     const steer = { focus: parts[slot % parts.length]!, angle: ANGLES[Math.floor(slot / parts.length) % ANGLES.length]! };
     const out: Outcome = await produce(
       agents,
-      { exam: o.exam, subject: o.subject, topic: o.topic, kind: kindFor(o.subject, slot, o.provider === "live"), difficulty: ((slot % 3) + 1) as 1 | 2 | 3, slot, ...steer, ...(avoid.length ? { avoid } : {}) },
+      { exam: o.exam, subject: o.subject, topic: o.topic, kind: kindFor(o.exam, o.subject, slot, o.provider === "live"), difficulty: ((slot % 3) + 1) as 1 | 2 | 3, slot, ...steer, ...(avoid.length ? { avoid } : {}) },
       { id: `q-${o.topic.code.toLowerCase()}-${String(slot + 1).padStart(3, "0")}`, provider: o.provider, seenStems, kept: questions, ...(o.now ? { now: o.now } : {}), ...(o.reject ? { reject: o.reject } : {}), ...(o.tiers ? { tiers: o.tiers } : {}) },
     ).catch((err: unknown): Outcome => {
       const code = err instanceof Error ? (err as { code?: string }).code : undefined;
@@ -274,7 +279,8 @@ export async function makeTopic(
       report.reasons[kind] = (report.reasons[kind] ?? 0) + 1;
     }
   }
-  return { questions, report };
+  // Spread the keys over A to D, the same way `make-bank --clean` does for a stored topic (D-174).
+  return { questions: balanceKeys(questions, o.topic.code), report };
 }
 
 export { markChoice };

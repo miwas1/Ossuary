@@ -3,9 +3,9 @@
     "kind": "mcq",
     "stem": "Which cell organelle is mainly responsible for the release of energy from food during respiration in a cell?",
     "options": [
-      "Ribosome",
-      "Mitochondrion",
       "Golgi apparatus",
+      "Mitochondrion",
+      "Ribosome",
       "Vacuole"
     ],
     "key": "B",
@@ -29,12 +29,12 @@
     "kind": "mcq",
     "stem": "Which of the following structures is found in plant cells but absent from animal cells, and is directly responsible for converting light energy into chemical energy?",
     "options": [
+      "Nucleus",
       "Mitochondrion",
       "Chloroplast",
-      "Nucleus",
       "Ribosome"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Chloroplasts contain chlorophyll, which absorbs light energy and uses it to drive photosynthesis, converting it into chemical energy stored in glucose. Mitochondria release energy from food by respiration, while nuclei and ribosomes are present in both plant and animal cells. Chloroplasts are therefore the correct answer.",
     "difficulty": 3,
     "id": "q-waec-biol-02-003",
@@ -49,32 +49,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T08:41:53.370Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Which cell organelle is responsible for releasing energy from food during respiration in plant and animal cells?",
-    "options": [
-      "Ribosome",
-      "Mitochondrion",
-      "Golgi body",
-      "Vacuole"
-    ],
-    "key": "B",
-    "explanation": "Mitochondria are the sites of aerobic respiration, where glucose is broken down with oxygen to release energy for the cell's activities. Ribosomes make proteins, the Golgi body packages and transports substances, and vacuoles store water and dissolved materials.",
-    "difficulty": 1,
-    "id": "q-waec-biol-02-004",
-    "topicCode": "WAEC-BIOL-02",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:00.913Z"
     }
   },
   {
@@ -106,9 +80,9 @@
     "kind": "mcq",
     "stem": "Which cell organelle is primarily responsible for the synthesis of proteins destined for secretion from the cell, and is studded with ribosomes on its outer surface?",
     "options": [
-      "Smooth endoplasmic reticulum",
-      "Rough endoplasmic reticulum",
       "Golgi apparatus",
+      "Rough endoplasmic reticulum",
+      "Smooth endoplasmic reticulum",
       "Lysosome"
     ],
     "key": "B",
@@ -132,14 +106,14 @@
     "kind": "mcq",
     "stem": "Which cell organelle is known as the powerhouse of the cell because it releases energy through respiration?",
     "options": [
-      "Nucleus",
+      "Golgi apparatus",
       "Ribosome",
-      "Mitochondrion",
-      "Golgi apparatus"
+      "Nucleus",
+      "Mitochondrion"
     ],
-    "key": "C",
+    "key": "D",
     "accepted": [],
-    "explanation": "Mitochondria are the sites of aerobic respiration, where glucose is broken down in the presence of oxygen to release energy stored as ATP. The nucleus controls cell activities, ribosomes make proteins, and the Golgi apparatus packages and transports substances, so the correct answer is C.",
+    "explanation": "Mitochondria are the sites of aerobic respiration, where glucose is broken down in the presence of oxygen to release energy stored as ATP. The nucleus controls cell activities, ribosomes make proteins, and the Golgi apparatus packages and transports substances, so the correct answer is D.",
     "difficulty": 1,
     "id": "q-waec-biol-02-007",
     "topicCode": "WAEC-BIOL-02",
@@ -159,12 +133,12 @@
     "kind": "mcq",
     "stem": "Which cell organelle is responsible for the synthesis of proteins in a plant cell?",
     "options": [
-      "Mitochondrion",
-      "Ribosome",
       "Golgi body",
-      "Chloroplast"
+      "Chloroplast",
+      "Mitochondrion",
+      "Ribosome"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Ribosomes are the sites of protein synthesis. They read messenger RNA and link amino acids together into polypeptide chains. Mitochondria release energy through respiration, the Golgi body packages and modifies proteins after they are made, and chloroplasts carry out photosynthesis.",
     "difficulty": 2,
     "id": "q-waec-biol-02-008",
@@ -185,13 +159,13 @@
     "kind": "mcq",
     "stem": "A student views a plant cell under a light microscope and notices a thick, rigid outer layer that is absent in the animal cells she examined earlier. Which structure is responsible for this layer, and what is its main function?",
     "options": [
-      "Cell membrane; it controls the entry and exit of substances",
       "Cell wall made of cellulose; it gives the cell support and protection",
+      "Cytoplasm; it is the site of protein synthesis",
       "Nuclear envelope; it separates the nucleus from the cytoplasm",
-      "Cytoplasm; it is the site of protein synthesis"
+      "Cell membrane; it controls the entry and exit of substances"
     ],
-    "key": "B",
-    "explanation": "Plant cells have a cell wall outside the cell membrane. It is made mainly of cellulose, a tough carbohydrate, and provides structural support and protection and prevents the cell from bursting when it takes in water. The cell membrane (A) is present in animal cells too and is thin and flexible, so it is not the rigid layer described. The nuclear envelope (C) lies inside the cell around the nucleus, and the cytoplasm (D) is the jelly-like content inside the membrane.",
+    "key": "A",
+    "explanation": "Plant cells have a cell wall outside the cell membrane. It is made mainly of cellulose, a tough carbohydrate, and provides structural support and protection and prevents the cell from bursting when it takes in water. The cell membrane (D) is present in animal cells too and is thin and flexible, so it is not the rigid layer described. The nuclear envelope (C) lies inside the cell around the nucleus, and the cytoplasm (B) is the jelly-like content inside the membrane.",
     "difficulty": 3,
     "id": "q-waec-biol-02-009",
     "topicCode": "WAEC-BIOL-02",
@@ -233,40 +207,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "Which cell organelle is mainly responsible for the synthesis of proteins that are to be exported from the cell?",
-    "options": [
-      "Mitochondria",
-      "Rough endoplasmic reticulum",
-      "Golgi body",
-      "Lysosome"
-    ],
-    "key": "B",
-    "explanation": "Ribosomes attached to the rough endoplasmic reticulum (RER) synthesise proteins destined for secretion or for use outside the cell. The RER folds and packages these proteins before they move to the Golgi body, which modifies, sorts and packages them into vesicles for export. Mitochondria release energy through respiration, and lysosomes digest materials within the cell, so neither is the main site of protein synthesis for export.",
-    "difficulty": 2,
-    "id": "q-waec-biol-02-011",
-    "topicCode": "WAEC-BIOL-02",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:43.649Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Which of the following cell organelles is responsible for both the synthesis of proteins destined for secretion and the modification of those proteins before they leave the cell?",
     "options": [
       "Ribosomes free in the cytoplasm",
-      "Rough endoplasmic reticulum with the Golgi apparatus",
       "Smooth endoplasmic reticulum alone",
-      "Lysosomes"
+      "Lysosomes",
+      "Rough endoplasmic reticulum with the Golgi apparatus"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Proteins for secretion are made by ribosomes attached to the rough endoplasmic reticulum (RER). They are then transported in vesicles to the Golgi apparatus, where they are modified, sorted and packaged for export. Free ribosomes make proteins used inside the cytoplasm, smooth ER is mainly for lipid synthesis and detoxification, and lysosomes digest material within the cell.",
     "difficulty": 3,
     "id": "q-waec-biol-02-012",
@@ -311,12 +259,12 @@
     "kind": "mcq",
     "stem": "Which cell organelle is primarily responsible for aerobic respiration and the release of energy in the form of ATP in a plant or animal cell?",
     "options": [
-      "Ribosome",
       "Mitochondrion",
+      "Vacuole",
       "Golgi apparatus",
-      "Vacuole"
+      "Ribosome"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Aerobic respiration takes place mainly in the mitochondria, where glucose and oxygen are used to release energy that is stored as ATP. Ribosomes make proteins, the Golgi apparatus packages and modifies proteins, and vacuoles store water and substances.",
     "difficulty": 2,
     "id": "q-waec-biol-02-017",
@@ -337,10 +285,10 @@
     "kind": "mcq",
     "stem": "A student observes a plant cell and an animal cell under a light microscope. Which structure is found in the plant cell but absent from the animal cell?",
     "options": [
-      "Cell membrane",
+      "Nucleus",
       "Mitochondrion",
       "Cell wall",
-      "Nucleus"
+      "Cell membrane"
     ],
     "key": "C",
     "explanation": "The cell wall is a rigid outer layer made of cellulose that surrounds the cell membrane in plant cells and gives them shape and support. Animal cells have no cell wall. The cell membrane, mitochondrion and nucleus are present in both plant and animal cells.",
@@ -381,6 +329,59 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:16:09.389Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about cell structures is correct?",
+    "options": [
+      "The cell wall of a plant cell is made mainly of cellulose and is freely permeable to water and dissolved substances",
+      "Lysosomes contain digestive enzymes and are most abundant in cells that carry out intense phagocytosis",
+      "The nucleolus is bounded by a double membrane and synthesises ribosomal RNA only in animal cells",
+      "Ribosomes are membrane-bound organelles that are present in both prokaryotic and eukaryotic cells"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Lysosomes contain hydrolytic digestive enzymes and are abundant in cells that engulf material by phagocytosis, such as white blood cells. Option C is wrong because the nucleolus has no membrane and occurs in plant and animal cells. Option D is wrong because ribosomes are not membrane-bound. Option A is wrong because the cell wall is freely permeable but the cell membrane, not the wall, controls what enters and leaves the cell.",
+    "difficulty": 3,
+    "id": "q-waec-biol-02-021",
+    "topicCode": "WAEC-BIOL-02",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:18.241Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student stains a leaf cell and sees a structure containing chlorophyll that is surrounded by a double membrane and contains stacks of thylakoids. A second structure in the same cell has a single membrane, contains enzymes that break down hydrogen peroxide, and is absent from the cell's chloroplasts. Which pair of organelles correctly matches these two structures?",
+    "options": [
+      "Chloroplast and peroxisome",
+      "Mitochondrion and peroxisome",
+      "Nucleus and vacuole",
+      "Chloroplast and lysosome"
+    ],
+    "key": "A",
+    "explanation": "Step 1: A chlorophyll-containing structure with a double membrane and thylakoid stacks is a chloroplast. Step 2: A single-membrane structure with enzymes that break down hydrogen peroxide is a peroxisome. So the matching pair is chloroplast and peroxisome, option A.",
+    "difficulty": 2,
+    "id": "q-waec-biol-02-023",
+    "topicCode": "WAEC-BIOL-02",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:31.906Z"
     }
   }
 ]

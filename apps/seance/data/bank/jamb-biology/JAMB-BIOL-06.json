@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "Which part of the female reproductive system is the usual site of fertilisation in humans?",
     "options": [
-      "Ovary",
-      "Uterus",
       "Fallopian tube (oviduct)",
-      "Vagina"
+      "Uterus",
+      "Vagina",
+      "Ovary"
     ],
-    "key": "C",
+    "key": "A",
     "accepted": [],
     "explanation": "After ovulation, the ovum is released from the ovary and swept into the funnel-shaped end of the Fallopian tube (oviduct). Sperm meet the ovum in the upper part of the tube, where fertilisation normally occurs. The fertilised zygote then travels down to the uterus, where it implants. The ovary produces the ova, the uterus houses the developing embryo, and the vagina receives sperm during intercourse but is not where fertilisation takes place.",
     "difficulty": 1,
@@ -30,12 +30,12 @@
     "kind": "mcq",
     "stem": "In humans, which structure is the site where fertilisation normally takes place?",
     "options": [
-      "The uterus",
-      "The cervix",
+      "The vagina",
       "The fallopian tube (oviduct)",
-      "The vagina"
+      "The cervix",
+      "The uterus"
     ],
-    "key": "C",
+    "key": "B",
     "accepted": [],
     "explanation": "After ovulation, the ovum is released from the ovary and swept into the fallopian tube (oviduct). Sperm travel up from the vagina through the cervix and uterus into the tube, where fertilisation normally occurs. The resulting zygote then moves down to the uterus for implantation. The uterus, cervix and vagina are not the usual sites of fertilisation.",
     "difficulty": 2,
@@ -57,14 +57,14 @@
     "kind": "mcq",
     "stem": "In the human female reproductive system, which structure is the usual site of fertilization, and which hormone, secreted by the corpus luteum after ovulation, maintains the thickened uterine lining needed for implantation?",
     "options": [
-      "Uterus; oestrogen",
-      "Fallopian tube (oviduct); progesterone",
       "Ovary; follicle-stimulating hormone",
-      "Vagina; luteinising hormone"
+      "Vagina; luteinising hormone",
+      "Uterus; oestrogen",
+      "Fallopian tube (oviduct); progesterone"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
-    "explanation": "Fertilization normally occurs in the upper third of the fallopian tube (oviduct), where the sperm meets the secondary oocyte. After ovulation the ruptured follicle becomes the corpus luteum, which secretes progesterone. Progesterone keeps the endometrium thick, vascular and secretory so that the fertilized egg can implant. Oestrogen (A) builds the lining earlier in the cycle, FSH (C) stimulates follicle growth, and the vagina (D) is the receiving canal, not the fertilization site.",
+    "explanation": "Fertilization normally occurs in the upper third of the fallopian tube (oviduct), where the sperm meets the secondary oocyte. After ovulation the ruptured follicle becomes the corpus luteum, which secretes progesterone. Progesterone keeps the endometrium thick, vascular and secretory so that the fertilized egg can implant. Oestrogen (C) builds the lining earlier in the cycle, FSH (A) stimulates follicle growth, and the vagina (B) is the receiving canal, not the fertilization site.",
     "difficulty": 3,
     "id": "q-jamb-biol-06-003",
     "topicCode": "JAMB-BIOL-06",
@@ -84,8 +84,8 @@
     "kind": "mcq",
     "stem": "In the human female reproductive system, the site where fertilisation normally takes place is the",
     "options": [
-      "uterus",
       "ovary",
+      "uterus",
       "oviduct (Fallopian tube)",
       "vagina"
     ],
@@ -136,13 +136,13 @@
     "kind": "mcq",
     "stem": "In the human female reproductive system, which structure is the usual site of fertilisation, and what is the normal sequence of events that follows if the ovum is fertilised?",
     "options": [
+      "Vagina; the zygote divides in the ovary before reaching the uterus",
       "Ovary; the zygote implants directly in the cervix",
       "Fallopian (oviduct) tube; the zygote divides as it moves to the uterus and implants in the endometrium",
-      "Uterus; the zygote is released through the vagina before division begins",
-      "Vagina; the zygote divides in the ovary before reaching the uterus"
+      "Uterus; the zygote is released through the vagina before division begins"
     ],
-    "key": "B",
-    "explanation": "Ovulation releases an ovum from the ovary into the fallopian (oviduct) tube, where fertilisation by sperm normally occurs. The resulting zygote undergoes cell division (cleavage) as it travels along the tube to the uterus, where it implants in the thickened endometrium. Option A is wrong because implantation occurs in the uterus, not the cervix; C and D misplace the site of fertilisation.",
+    "key": "C",
+    "explanation": "Ovulation releases an ovum from the ovary into the fallopian (oviduct) tube, where fertilisation by sperm normally occurs. The resulting zygote undergoes cell division (cleavage) as it travels along the tube to the uterus, where it implants in the thickened endometrium. Option B is wrong because implantation occurs in the uterus, not the cervix; D and A misplace the site of fertilisation.",
     "difficulty": 3,
     "id": "q-jamb-biol-06-009",
     "topicCode": "JAMB-BIOL-06",
@@ -159,66 +159,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "State two differences between the male and female reproductive systems in humans, in terms of where the gametes are produced.",
-    "key": "The male gametes (sperm) are produced in the testes, while the female gametes (ova) are produced in the ovaries.",
-    "accepted": [
-      "Sperm are made in the testes whereas ova are made in the ovaries.",
-      "Males produce sperm in the testes; females produce eggs (ova) in the ovaries.",
-      "Testes produce sperm in males; ovaries produce ova in females."
-    ],
-    "explanation": "Gamete production is the key structural difference: sperm are formed in the male testes (which also lie outside the body cavity in the scrotum), while ova are formed in the female ovaries, which lie inside the pelvic cavity. Remembering testes for sperm and ovaries for ova answers the question directly.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-06-010",
-    "topicCode": "JAMB-BIOL-06",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:14.521Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In the human female reproductive system, where does fertilisation normally take place?",
-    "options": [
-      "The uterus",
-      "The ovary",
-      "The fallopian tube (oviduct)",
-      "The vagina"
-    ],
-    "key": "C",
-    "explanation": "After ovulation, the ovum is swept into the fallopian tube (oviduct). If sperm are present, fertilisation occurs in the upper part of the tube. The resulting zygote then travels to the uterus, where implantation takes place. The uterus is where the embryo develops, the ovary produces and releases the ovum, and the vagina receives sperm during intercourse but is not the site of fertilisation.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-06-011",
-    "topicCode": "JAMB-BIOL-06",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:19.855Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In a woman with a regular 28-day menstrual cycle, which hormone surge from the anterior pituitary directly triggers ovulation, and what is the immediate effect of this surge on the ovarian follicle?",
     "options": [
-      "Follicle-stimulating hormone; the follicle is converted into the corpus luteum and secretes progesterone",
-      "Luteinising hormone; the follicle ruptures and releases the secondary oocyte",
+      "Luteinising hormone; the follicle is converted into the corpus albicans and secretes oestrogen",
       "Oxytocin; the follicle ruptures and releases the secondary oocyte",
-      "Luteinising hormone; the follicle is converted into the corpus albicans and secretes oestrogen"
+      "Follicle-stimulating hormone; the follicle is converted into the corpus luteum and secretes progesterone",
+      "Luteinising hormone; the follicle ruptures and releases the secondary oocyte"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Rising oestrogen from the maturing Graafian follicle exerts positive feedback on the anterior pituitary, producing a surge of luteinising hormone (LH). The LH surge causes the mature follicle to rupture, releasing the secondary oocyte (ovulation). The ruptured follicle wall then becomes the corpus luteum, which secretes progesterone. FSH drives follicle growth rather than ovulation, and oxytocin acts on uterine and mammary muscle rather than the ovary.",
     "difficulty": 3,
     "id": "q-jamb-biol-06-012",
@@ -236,39 +185,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why sperm must travel up the female reproductive tract to meet the ovum, and state where fertilisation normally occurs and why it occurs there rather than in the uterus.",
-    "key": "Fertilisation normally occurs in the fallopian (oviduct) tube because the ovum is released there and swept towards the uterus by cilia, so sperm must swim up to meet it; the tube provides the right site and time window before the zygote reaches the uterus for implantation.",
-    "accepted": [
-      "Fertilisation takes place in the fallopian tube, where the egg is released and sperm meet it; the zygote then moves on to the uterus for implantation.",
-      "It happens in the oviduct: the egg is discharged there and carried along by cilia, so sperm must travel up to it; implantation follows in the uterus."
-    ],
-    "explanation": "After ovulation the secondary oocyte enters the fallopian tube, where it stays viable for about 12 to 24 hours. Sperm deposited in the vagina pass through the cervix and uterus into the tube, aided by uterine contractions and flagellar movement. Fertilisation occurs in the upper part of the tube, forming a zygote that continues to the uterus, where it implants in the endometrium about a week later. Fertilisation happens in the tube, not the uterus, because that is where the egg is available and conditions suit gamete union.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-06-015",
-    "topicCode": "JAMB-BIOL-06",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:48.039Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In humans, the hormone that triggers ovulation by causing a sharp rise just before the release of the egg from the ovary is produced by the",
     "options": [
-      "anterior pituitary gland, as luteinising hormone (LH)",
-      "corpus luteum, as progesterone",
       "placenta, as human chorionic gonadotropin (hCG)",
+      "corpus luteum, as progesterone",
+      "anterior pituitary gland, as luteinising hormone (LH)",
       "posterior pituitary gland, as oxytocin"
     ],
-    "key": "A",
+    "key": "C",
     "accepted": [],
     "explanation": "Ovulation is triggered by a surge of luteinising hormone (LH) released by the anterior pituitary gland. The LH surge causes the mature Graafian follicle to rupture and release the secondary oocyte. Progesterone from the corpus luteum acts after ovulation to maintain the uterine lining, hCG is produced by the placenta and maintained in pregnancy, and oxytocin from the posterior pituitary causes uterine contractions during labour and milk ejection, so these are not the trigger for ovulation.",
     "difficulty": 3,
@@ -288,41 +213,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "Which part of the human female reproductive system is the site where fertilisation normally takes place?",
-    "options": [
-      "Vagina",
-      "Uterus",
-      "Fallopian tube (oviduct)",
-      "Ovary"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Fertilisation occurs in the upper part of the fallopian tube (oviduct), where the sperm meets the ovum released from the ovary. The resulting zygote then travels down the tube to the uterus, where implantation occurs. The vagina is the passage for sperm and birth, the uterus houses the developing embryo, and the ovary produces and releases the ovum.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-06-019",
-    "topicCode": "JAMB-BIOL-06",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:48:02.441Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "In humans, the site of fertilisation and the normal site of implantation of the zygote are, respectively, the:",
     "options": [
-      "Uterus and ovary",
       "Ovary and vagina",
       "Fallopian tube (oviduct) and uterus",
-      "Vagina and cervix"
+      "Vagina and cervix",
+      "Uterus and ovary"
     ],
-    "key": "C",
+    "key": "B",
     "explanation": "Fertilisation normally occurs in the upper third of the fallopian tube (oviduct), where the sperm meets the secondary oocyte. The developing zygote then divides as it travels down the tube and, after reaching the blastocyst stage, implants in the thick, vascular endometrium of the uterus about six to seven days after fertilisation. The ovary only releases the egg, and the vagina and cervix are the passage for sperm and the birth canal respectively.",
     "difficulty": 3,
     "id": "q-jamb-biol-06-021",
@@ -343,10 +241,10 @@
     "kind": "mcq",
     "stem": "In humans, which structure is the normal site of fertilisation, and which ovarian hormone produced after ovulation thickens the endometrium to prepare it for implantation?",
     "options": [
-      "Uterus; oestrogen only",
+      "Ovary; follicle-stimulating hormone",
       "Fallopian tube (oviduct); progesterone",
-      "Vagina; luteinising hormone",
-      "Ovary; follicle-stimulating hormone"
+      "Uterus; oestrogen only",
+      "Vagina; luteinising hormone"
     ],
     "key": "B",
     "explanation": "Fertilisation normally occurs in the upper part of the fallopian tube (oviduct), where the sperm meets the secondary oocyte. After ovulation, the corpus luteum secretes progesterone, which maintains and thickens the endometrium so the fertilised ovum can implant. Oestrogen mainly builds the endometrium in the first half of the cycle, LH triggers ovulation, and FSH stimulates follicle growth, so those options do not fit the question.",
@@ -366,16 +264,16 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "State one function of the placenta in a pregnant mammal.",
-    "key": "The placenta exchanges oxygen, nutrients and wastes between the mother's blood and the foetus's blood, and produces hormones that support pregnancy.",
-    "accepted": [
-      "The placenta supplies oxygen and food to the foetus and removes carbon dioxide and waste.",
-      "The placenta allows diffusion of oxygen and nutrients from mother to foetus without mixing the bloods.",
-      "The placenta secretes hormones such as progesterone and oestrogen to maintain pregnancy.",
-      "It links the foetus to the mother's uterus and transfers materials between them."
+    "kind": "mcq",
+    "stem": "In humans, the male gonad that produces sperm cells and the hormone testosterone is the",
+    "options": [
+      "Seminal vesicle",
+      "Epididymis",
+      "Testis",
+      "Prostate gland"
     ],
-    "explanation": "The placenta is a temporary organ formed from foetal and maternal tissue in the uterus. Through the umbilical cord, oxygen and food pass from the mother's blood to the foetus by diffusion, while carbon dioxide and urea pass back. The bloods do not mix. It also produces hormones like progesterone that keep the uterus lining in place during pregnancy.",
+    "key": "C",
+    "explanation": "The testes (testis singular) are the male gonads. They produce sperm cells through spermatogenesis and secrete testosterone from the interstitial (Leydig) cells. The epididymis stores and matures sperm, while the seminal vesicle and prostate gland produce seminal fluid but are not gonads.",
     "difficulty": 1,
     "id": "q-jamb-biol-06-025",
     "topicCode": "JAMB-BIOL-06",
@@ -388,7 +286,111 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:15:51.177Z"
+      "generatedAt": "2026-11-30T20:52:02.763Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A farmer in Kano notices that his ram has low sperm counts after a fever. Which part of the male reproductive system is most directly responsible for producing the sperm that were affected?",
+    "options": [
+      "Prostate gland",
+      "Seminal vesicle",
+      "Epididymis",
+      "Testis"
+    ],
+    "key": "D",
+    "explanation": "Sperm are produced in the seminiferous tubules within the testes (testis). The epididymis stores and matures sperm, the seminal vesicle and prostate gland secrete seminal fluid, so only the testis is the site of sperm production.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-06-026",
+    "topicCode": "JAMB-BIOL-06",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:52:07.046Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a 28-day human menstrual cycle, which of the following statements about the corpus luteum is correct?",
+    "options": [
+      "It develops from the ruptured follicle after ovulation and secretes progesterone that maintains the endometrium if fertilisation does not occur",
+      "It forms in the uterus after implantation and secretes human chorionic gonadotropin that stops menstruation",
+      "It develops from the ovary's primary follicle before ovulation and secretes oestrogen that triggers the LH surge",
+      "It is the structure in which the zygote divides, and it secretes FSH to stimulate the next follicle"
+    ],
+    "key": "A",
+    "explanation": "After ovulation, the empty follicle collapses and is transformed into the corpus luteum, which secretes progesterone (with some oestrogen). Progesterone keeps the endometrium thick and secretory. If no fertilisation occurs, the corpus luteum degenerates, progesterone falls and menstruation begins. Options C, B and D each misplace its origin, hormone or function.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-06-027",
+    "topicCode": "JAMB-BIOL-06",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:52:12.152Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A Nigerian woman has a regular 28-day cycle. Ovulation occurs on day 14. If she had unprotected intercourse on day 12 and the sperm survive about 3 days in the female tract, which day is the egg most likely to be fertilised, and which structure is the usual site of fertilisation?",
+    "options": [
+      "Day 14, in the uterus",
+      "Day 12, in the vagina",
+      "Day 28, in the ovary",
+      "Day 14, in the Fallopian (oviduct) tube"
+    ],
+    "key": "D",
+    "explanation": "Step 1: Sperm can survive about 3 days, so the window of possible fertilisation runs from day 12 to day 14 and the egg is released on day 14. Step 2: Fertilisation happens in the upper part of the Fallopian (oviduct) tube, not the uterus, vagina or ovary. Therefore the egg is most likely fertilised on day 14 in the Fallopian tube.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-06-028",
+    "topicCode": "JAMB-BIOL-06",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:52:16.958Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In humans, which part of the male reproductive system stores mature sperm cells and is the site where they gain the ability to swim and fertilise an ovum?",
+    "options": [
+      "Epididymis",
+      "Cowper's gland",
+      "Prostate gland",
+      "Seminal vesicle"
+    ],
+    "key": "A",
+    "explanation": "Sperm cells are produced in the seminiferous tubules of the testes, but they are not yet motile or fertile. They pass into the epididymis, a coiled tube on the testis, where they mature and gain motility, and where they are stored until ejaculation. The seminal vesicles and prostate gland contribute fluid to semen, and Cowper's glands secrete a lubricating fluid, but none of these is the site of sperm maturation and storage.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-06-029",
+    "topicCode": "JAMB-BIOL-06",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:52:20.856Z"
     }
   }
 ]

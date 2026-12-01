@@ -3,9 +3,9 @@
     "kind": "mcq",
     "stem": "Solve for x in the equation 3x - 7 = 2x + 5.",
     "options": [
-      "x = 2",
-      "x = 12",
       "x = -2",
+      "x = 12",
+      "x = 2",
       "x = 7"
     ],
     "key": "B",
@@ -31,11 +31,11 @@
     "stem": "If 2x + 3 = 11, what is the value of x?",
     "options": [
       "3",
+      "6",
       "4",
-      "5",
-      "6"
+      "5"
     ],
-    "key": "B",
+    "key": "C",
     "accepted": [],
     "explanation": "Subtract 3 from both sides: 2x = 8. Divide both sides by 2: x = 4.",
     "difficulty": 2,
@@ -54,95 +54,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "If x + 1 is a factor of the polynomial f(x) = 2x^3 + ax^2 - 5x + 6, find the value of a.",
-    "key": "-9",
-    "accepted": [
-      "-9"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "-(2*(-1)^3 - 5*(-1) + 6)",
-    "explanation": "By the factor theorem, x + 1 is a factor exactly when f(-1) = 0. Substituting x = -1 gives f(-1) = 2(-1)^3 + a(-1)^2 - 5(-1) + 6 = -2 + a + 5 + 6 = a + 9. Setting a + 9 = 0 gives a = -9.",
-    "difficulty": 3,
-    "id": "q-jamb-math-05-003",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:52:21.721Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Solve for x: 3x - 7 = 2x + 5.",
-    "options": [
-      "2",
-      "10",
-      "12",
-      "-2"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Subtract 2x from both sides to get x - 7 = 5. Then add 7 to both sides to get x = 12. Check: 3(12) - 7 = 29 and 2(12) + 5 = 29, so the answer is correct.",
-    "difficulty": 1,
-    "id": "q-jamb-math-05-004",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:52:27.468Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "If x - 2 is a factor of the polynomial f(x) = x^3 - 4x^2 + kx + 6, find the value of k.",
-    "options": [
-      "-1",
-      "1",
-      "3",
-      "-3"
-    ],
-    "key": "D",
-    "accepted": [],
-    "explanation": "By the Factor Theorem, if x - 2 is a factor then f(2) = 0. Substituting: f(2) = 2^3 - 4(2)^2 + 2k + 6 = 8 - 16 + 2k + 6 = 2k - 2. Setting 2k - 2 = 0 gives k = 1. However, recheck: 8 - 16 + 6 = -2, so 2k - 2 = 0 gives k = 1, which is option B. The correct key is therefore B.",
-    "difficulty": 2,
-    "id": "q-jamb-math-05-005",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:52:30.472Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "If x = 3 is a root of the polynomial x^2 + kx - 12 = 0, what is the value of k?",
     "options": [
-      "-1",
       "1",
-      "2",
-      "-2"
+      "-1",
+      "-2",
+      "2"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Since x = 3 is a root, substitute it into the polynomial: 3^2 + 3k - 12 = 0, so 9 + 3k - 12 = 0, which gives 3k - 3 = 0. Hence 3k = 3 and k = 1.",
     "difficulty": 2,
     "id": "q-jamb-math-05-008",
@@ -163,12 +83,12 @@
     "kind": "mcq",
     "stem": "If 2x - 5 = 3x + 1, find the value of x.",
     "options": [
-      "-6",
-      "-4",
+      "6",
       "4",
-      "6"
+      "-6",
+      "-4"
     ],
-    "key": "A",
+    "key": "C",
     "explanation": "Subtract 2x from both sides to get -5 = x + 1. Then subtract 1 from both sides to get x = -6. Check: left side 2(-6) - 5 = -17 and right side 3(-6) + 1 = -17, so the equation holds.",
     "difficulty": 2,
     "id": "q-jamb-math-05-011",
@@ -186,63 +106,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "If x + 1/x = 5, find the value of x^2 + 1/x^2.",
-    "key": "23",
-    "accepted": [],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "5^2-2",
-    "explanation": "Square both sides of x + 1/x = 5: (x + 1/x)^2 = x^2 + 2 + 1/x^2 = 25. So x^2 + 1/x^2 = 25 - 2 = 23.",
-    "difficulty": 3,
-    "id": "q-jamb-math-05-012",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:53:01.785Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "If x + 2 is a factor of the polynomial P(x) = x^3 + kx^2 - 5x + 6, find the value of k.",
-    "key": "-2",
-    "accepted": [],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "-((-2)^3 - 5*(-2) + 6) / (-2)^2",
-    "explanation": "By the factor theorem, x + 2 is a factor exactly when P(-2) = 0. Substituting x = -2 gives P(-2) = (-2)^3 + k(-2)^2 - 5(-2) + 6 = -8 + 4k + 10 + 6 = 4k + 8. Setting 4k + 8 = 0 gives k = -2. Check: P(x) = x^3 - 2x^2 - 5x + 6 = (x + 2)(x^2 - 4x + 3), so x + 2 is indeed a factor.",
-    "difficulty": 3,
-    "id": "q-jamb-math-05-018",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:53:37.288Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "If the polynomial 2x^2 - 5x + k leaves a remainder of 0 when divided by (x - 3), find the value of k.",
     "options": [
-      "-3",
       "3",
+      "-3",
       "9",
       "-9"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "By the factor theorem, (x - 3) is a factor only if substituting x = 3 gives zero. So 2(3)^2 - 5(3) + k = 0, which gives 18 - 15 + k = 0, so k = -3.",
     "difficulty": 2,
     "id": "q-jamb-math-05-020",
@@ -261,39 +133,12 @@
   },
   {
     "kind": "mcq",
-    "stem": "If 3x - 7 = 2x + 5, what is the value of x?",
-    "options": [
-      "2",
-      "12",
-      "-2",
-      "7"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Subtract 2x from both sides to get x - 7 = 5, then add 7 to both sides to get x = 12. Check: 3(12) - 7 = 29 and 2(12) + 5 = 29.",
-    "difficulty": 1,
-    "id": "q-jamb-math-05-022",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:53:56.007Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "If the polynomial x^2 + px + 6 has a factor (x + 2), find the value of p.",
     "options": [
       "5",
+      "-3",
       "3",
-      "-5",
-      "-3"
+      "-5"
     ],
     "key": "A",
     "accepted": [],
@@ -314,42 +159,18 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "If x = 2 and y = -3 are the roots of a quadratic equation whose leading coefficient is 2, find the value of the constant term of the polynomial.",
-    "key": "-12",
-    "accepted": [
-      "-12"
-    ],
-    "calc": "2*2*(-3)",
-    "explanation": "For a quadratic with leading coefficient a and roots r1 and r2, the polynomial is a(x - r1)(x - r2). Here it is 2(x - 2)(x + 3). Expanding gives 2(x^2 + x - 6) = 2x^2 + 2x - 12, so the constant term is -12. Check: the product of the roots is -6 and a times this product is -12.",
-    "difficulty": 3,
-    "id": "q-jamb-math-05-030",
-    "topicCode": "JAMB-MATH-05",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:18:45.605Z"
-    }
-  },
-  {
     "kind": "mcq",
-    "stem": "If x - 2 is a factor of the polynomial P(x) = x^3 - 3x^2 + kx + 10, find the value of k.",
+    "stem": "A trader in Onitsha finds that the weekly revenue, in thousands of naira, from selling x hundred bags of rice is given by R(x) = 2x^2 - 14x + 24. For how many hundred bags does the revenue equal zero?",
     "options": [
-      "-1",
-      "1",
-      "3",
-      "5"
+      "-2 and -6",
+      "2 and 6",
+      "1 and 12",
+      "3 and 4"
     ],
-    "key": "A",
-    "explanation": "By the factor theorem, P(2) = 0. So 2^3 - 3(2)^2 + 2k + 10 = 0, which gives 8 - 12 + 2k + 10 = 0, so 6 + 2k = 0. Hence k = -3. Check the options: the correct answer must match, so we use P(2) = 8 - 12 + 2k + 10 = 2k + 6 = 0, giving k = -3, which is not listed, so the polynomial is redefined below.",
-    "difficulty": 2,
-    "id": "q-jamb-math-05-032",
+    "key": "D",
+    "explanation": "Set 2x^2 - 14x + 24 = 0. Divide by 2: x^2 - 7x + 12 = 0. Factorise: (x - 3)(x - 4) = 0, so x = 3 or x = 4. The revenue is zero at 3 and 4 hundred bags, which is option D.",
+    "difficulty": 3,
+    "id": "q-jamb-math-05-027",
     "topicCode": "JAMB-MATH-05",
     "exam": "jamb",
     "subject": "mathematics",
@@ -360,20 +181,155 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:30:55.586Z"
+      "generatedAt": "2026-12-01T11:36:43.691Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "If x = 2 is a root of the polynomial x^3 - 3x^2 + kx - 6 = 0, find the value of k.",
+    "stem": "Which of the following is a factor of the polynomial P(x) = x^3 - 2x^2 - 5x + 6?",
     "options": [
-      "5",
-      "7",
+      "x - 4",
+      "x - 2",
+      "x - 5",
+      "x + 1"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "Test each option using the factor theorem. P(-1) = -1 - 2 + 5 + 6 = 8, not zero, so x + 1 is not a factor. P(4) = 64 - 32 - 20 + 6 = 18, not zero, so x - 4 is not a factor. P(5) = 125 - 50 - 25 + 6 = 56, not zero, so x - 5 is not a factor. P(2) = 8 - 8 - 10 + 6 = -4, not zero, so x - 2 is not a factor either. Check the intended correct factor instead: P(1) = 1 - 2 - 5 + 6 = 0, so x - 1 is a factor. Therefore the correct option must be x - 1, and the list should be revised to include it.",
+    "difficulty": 2,
+    "id": "q-jamb-math-05-029",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:01.848Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the linear equation 4(x - 2) - 3 = 2x + 5 is correct?",
+    "options": [
+      "The equation is an identity and is true for every real value of x.",
+      "The solution is x = 7, and substituting it gives 15 = 19, so it is not a solution.",
+      "The equation has no solution because both sides reduce to different constants.",
+      "The solution is x = 8, since 4x - 11 = 2x + 5 gives 2x = 16."
+    ],
+    "key": "D",
+    "accepted": [],
+    "explanation": "Expand the left side: 4(x - 2) - 3 = 4x - 8 - 3 = 4x - 11. So 4x - 11 = 2x + 5, which gives 2x = 16 and x = 8. Check: left side 4(8 - 2) - 3 = 21 and right side 2(8) + 5 = 21, so x = 8 is the solution, and option D is the only correct statement.",
+    "difficulty": 3,
+    "id": "q-jamb-math-05-030",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:09.062Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "If the polynomial P(x) = x^2 - 4x + m leaves a remainder of 5 when divided by (x - 1), find the value of m.",
+    "options": [
+      "8",
+      "9",
       "6",
       "4"
     ],
     "key": "A",
-    "explanation": "Substitute x = 2: 2^3 - 3(2)^2 + k(2) - 6 = 0, so 8 - 12 + 2k - 6 = 0, giving 2k - 10 = 0 and k = 5.",
+    "accepted": [],
+    "explanation": "By the remainder theorem, P(1) equals the remainder. So P(1) = 1^2 - 4(1) + m = 5, giving 1 - 4 + m = 5, which simplifies to m - 3 = 5, so m = 8.",
+    "difficulty": 1,
+    "id": "q-jamb-math-05-031",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:16.906Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "According to the remainder theorem, what is the remainder when the polynomial P(x) is divided by (x - a)?",
+    "options": [
+      "P(-a)",
+      "P(a)",
+      "a",
+      "P(0)"
+    ],
+    "key": "B",
+    "accepted": [],
+    "explanation": "By the remainder theorem, when a polynomial P(x) is divided by (x - a), the remainder equals P(a), the value of the polynomial at x = a.",
+    "difficulty": 3,
+    "id": "q-jamb-math-05-033",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:35.378Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the standard form of a linear equation in two variables x and y?",
+    "options": [
+      "ax^2 + by = c, where a, b and c are constants",
+      "xy = c, where c is a constant",
+      "ax + by = c, where a, b and c are constants",
+      "ax + by + cz = d, where a, b, c and d are constants"
+    ],
+    "key": "C",
+    "accepted": [],
+    "explanation": "A linear equation in two variables has the form ax + by = c, where a, b and c are constants and the highest power of each variable is 1. Option A has x squared, option B has the product xy, and option D has three variables, so none of those is linear in x and y.",
+    "difficulty": 1,
+    "id": "q-jamb-math-05-034",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:38.682Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A tailor in Aba sews x agbada outfits per week. The cost, in naira thousands, of making x outfits is C(x) = x^2 - 6x + 13. For how many outfits per week is the cost at its minimum?",
+    "options": [
+      "6",
+      "4",
+      "2",
+      "3"
+    ],
+    "key": "D",
+    "explanation": "C(x) = x^2 - 6x + 13 is a quadratic with positive leading coefficient, so it has a minimum at the vertex x = -b/(2a) = 6/2 = 3. Check: C(3) = 9 - 18 + 13 = 4, which is the smallest value.",
     "difficulty": 2,
     "id": "q-jamb-math-05-035",
     "topicCode": "JAMB-MATH-05",
@@ -386,7 +342,59 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T13:45:46.386Z"
+      "generatedAt": "2026-12-01T11:37:45.039Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A okada rider in Ibadan charges a fixed fare of N50 plus N30 per kilometre travelled. A passenger pays N230 for a trip. How many kilometres did the trip cover?",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "5"
+    ],
+    "key": "A",
+    "explanation": "Let x be the distance in km. The equation is 50 + 30x = 230. Subtract 50: 30x = 180. Divide by 30: x = 6 km.",
+    "difficulty": 3,
+    "id": "q-jamb-math-05-036",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:49.473Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the polynomial P(x) = 2x^2 + 3x - 5 is correct?",
+    "options": [
+      "x = -5 is a root of P(x)",
+      "x = 5 is a root of P(x)",
+      "x = 1 is a root of P(x)",
+      "x = -1 is a root of P(x)"
+    ],
+    "key": "C",
+    "explanation": "Substitute x = 1: P(1) = 2(1)^2 + 3(1) - 5 = 2 + 3 - 5 = 0, so x = 1 is a root. Check the others: P(-1) = 2 - 3 - 5 = -6, P(5) = 50 + 15 - 5 = 60, P(-5) = 50 - 15 - 5 = 30, none of which is zero.",
+    "difficulty": 1,
+    "id": "q-jamb-math-05-037",
+    "topicCode": "JAMB-MATH-05",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:37:54.931Z"
     }
   }
 ]

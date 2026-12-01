@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "Solve the quadratic equation x^2 - 5x + 6 = 0. Which of the following gives the correct roots?",
     "options": [
-      "x = 2 or x = 3",
       "x = -2 or x = -3",
       "x = 1 or x = 6",
-      "x = -1 or x = 6"
+      "x = -1 or x = 6",
+      "x = 2 or x = 3"
     ],
-    "key": "A",
+    "key": "D",
     "explanation": "Factorise x^2 - 5x + 6 = (x - 2)(x - 3) = 0, since 2 x 3 = 6 and 2 + 3 = 5. Setting each factor to zero gives x = 2 or x = 3.",
     "difficulty": 1,
     "id": "q-waec-math-06-001",
@@ -26,64 +26,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "The roots of the quadratic equation x^2 - 5x + 6 = 0 are p and q, where p > q. Find the value of p - q.",
-    "key": "1",
-    "accepted": [],
-    "calc": "(5+1)/2-(5-1)/2",
-    "explanation": "Factorise x^2 - 5x + 6 = (x - 2)(x - 3) = 0, so the roots are x = 2 and x = 3. With p = 3 and q = 2, p - q = 1. Alternatively, the difference of roots is sqrt(b^2 - 4ac)/a = sqrt(25 - 24) = 1.",
-    "difficulty": 3,
-    "id": "q-waec-math-06-003",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:10.140Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Which of the following is a root of the quadratic equation x^2 - 5x + 6 = 0?",
-    "options": [
-      "-2",
-      "1",
-      "2",
-      "5"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Factorise the quadratic: x^2 - 5x + 6 = (x - 2)(x - 3) = 0. So x = 2 or x = 3. Of the options given, only 2 is a root, so the answer is C.",
-    "difficulty": 1,
-    "id": "q-waec-math-06-004",
-    "topicCode": "WAEC-MATH-06",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:13.295Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "The sum of two numbers is 11 and their product is 24. Find the larger of the two numbers.",
     "options": [
-      "3",
-      "6",
       "8",
-      "12"
+      "12",
+      "3",
+      "6"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "Let the numbers be x and 11 - x. Then x(11 - x) = 24, so x^2 - 11x + 24 = 0. Factorising gives (x - 3)(x - 8) = 0, so x = 3 or x = 8. The two numbers are 3 and 8, and the larger is 8.",
     "difficulty": 2,
     "id": "q-waec-math-06-005",
@@ -131,12 +82,12 @@
     "kind": "mcq",
     "stem": "The product of two consecutive positive integers is 210. Which of the following equations represents this situation if x is the smaller integer?",
     "options": [
-      "x^2 + x - 210 = 0",
       "x^2 - x - 210 = 0",
       "x^2 + 2x - 210 = 0",
+      "x^2 + x - 210 = 0",
       "2x^2 + x - 210 = 0"
     ],
-    "key": "A",
+    "key": "C",
     "explanation": "Consecutive integers are x and x + 1. Their product is x(x + 1) = 210, which expands to x^2 + x = 210, so x^2 + x - 210 = 0. Factorising gives (x + 15)(x - 14) = 0, so x = 14 (the positive root), and the integers are 14 and 15, whose product is 210.",
     "difficulty": 2,
     "id": "q-waec-math-06-008",
@@ -157,10 +108,10 @@
     "kind": "mcq",
     "stem": "The sum of two positive integers is 14 and their product is 45. Which of the following quadratic equations has these two numbers as its roots?",
     "options": [
-      "x^2 + 14x + 45 = 0",
-      "x^2 - 14x + 45 = 0",
       "x^2 - 14x - 45 = 0",
-      "x^2 + 45x + 14 = 0"
+      "x^2 - 14x + 45 = 0",
+      "x^2 + 45x + 14 = 0",
+      "x^2 + 14x + 45 = 0"
     ],
     "key": "B",
     "accepted": [],
@@ -184,13 +135,13 @@
     "kind": "mcq",
     "stem": "The product of two consecutive positive integers is 110. Find the larger integer.",
     "options": [
-      "10",
-      "11",
+      "13",
       "12",
-      "13"
+      "10",
+      "11"
     ],
-    "key": "B",
-    "explanation": "Let the integers be x and x+1. Then x(x+1)=110, so x^2+x-110=0. Factorising gives (x+11)(x-10)=0, so x=10 (x=-11 is rejected since the integers are positive). The larger integer is x+1=11, which is option B.",
+    "key": "D",
+    "explanation": "Let the integers be x and x+1. Then x(x+1)=110, so x^2+x-110=0. Factorising gives (x+11)(x-10)=0, so x=10 (x=-11 is rejected since the integers are positive). The larger integer is x+1=11, which is option D.",
     "difficulty": 2,
     "id": "q-waec-math-06-014",
     "topicCode": "WAEC-MATH-06",
@@ -234,10 +185,10 @@
     "kind": "mcq",
     "stem": "A quantity P varies directly as the square of Q. When Q = 3, P = 36. Find the value of P when Q = 5.",
     "options": [
-      "60",
-      "100",
       "120",
-      "180"
+      "100",
+      "180",
+      "60"
     ],
     "key": "B",
     "accepted": [],
@@ -285,12 +236,12 @@
     "kind": "mcq",
     "stem": "A rectangular garden has a length that is 3 metres more than its width. If its area is 40 square metres, which of the following is the width of the garden?",
     "options": [
-      "4 m",
       "5 m",
+      "4 m",
       "8 m",
       "10 m"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Let the width be w, so the length is w + 3. Then w(w + 3) = 40, giving w^2 + 3w - 40 = 0. Factorising gives (w + 8)(w - 5) = 0, so w = 5 or w = -8. Since a width cannot be negative, w = 5 m.",
     "difficulty": 2,
     "id": "q-waec-math-06-026",
@@ -335,13 +286,13 @@
     "kind": "mcq",
     "stem": "A variable y varies directly as the square of x and inversely as z. When x = 3 and z = 2, y = 9. Find the value of y when x = 2 and z = 4.",
     "options": [
-      "2",
-      "3",
       "4",
-      "6"
+      "6",
+      "2",
+      "3"
     ],
-    "key": "A",
-    "explanation": "Write y = kx^2/z. Substituting x = 3, z = 2, y = 9 gives 9 = k(9)/2, so k = 2. For x = 2, z = 4: y = 2(4)/4 = 2. The value is 2, which is option A.",
+    "key": "C",
+    "explanation": "Write y = kx^2/z. Substituting x = 3, z = 2, y = 9 gives 9 = k(9)/2, so k = 2. For x = 2, z = 4: y = 2(4)/4 = 2. The value is 2, which is option C.",
     "difficulty": 2,
     "id": "q-waec-math-06-029",
     "topicCode": "WAEC-MATH-06",
@@ -361,13 +312,13 @@
     "kind": "mcq",
     "stem": "The sum of a number and its reciprocal is 5/2. Which of the following quadratic equations gives the possible values of the number?",
     "options": [
-      "2x^2 - 5x + 2 = 0",
-      "2x^2 + 5x + 2 = 0",
       "x^2 - 5x + 2 = 0",
-      "2x^2 - 5x - 2 = 0"
+      "2x^2 - 5x - 2 = 0",
+      "2x^2 + 5x + 2 = 0",
+      "2x^2 - 5x + 2 = 0"
     ],
-    "key": "A",
-    "explanation": "Let the number be x. Then x + 1/x = 5/2. Multiply through by 2x to get 2x^2 + 2 = 5x, which rearranges to 2x^2 - 5x + 2 = 0. This is option A.",
+    "key": "D",
+    "explanation": "Let the number be x. Then x + 1/x = 5/2. Multiply through by 2x to get 2x^2 + 2 = 5x, which rearranges to 2x^2 - 5x + 2 = 0. This is option D.",
     "difficulty": 2,
     "id": "q-waec-math-06-035",
     "topicCode": "WAEC-MATH-06",
@@ -381,6 +332,59 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T13:46:16.739Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A trader in Onitsha finds that the profit P naira from selling x bags of rice varies directly as the square of x. When x = 4, the profit is N720. Find the profit, in naira, when x = 10.",
+    "key": "4500",
+    "accepted": [
+      "4500",
+      "N4500"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "720/4^2*10^2",
+    "explanation": "P varies directly as x^2, so P = kx^2. From x = 4, P = 720: k = 720/16 = 45. When x = 10, P = 45 x 100 = 4500 naira.",
+    "difficulty": 3,
+    "id": "q-waec-math-06-036",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:50:29.920Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the quadratic equation x^2 + 4x - 12 = 0 is correct?",
+    "options": [
+      "Its roots are x = 2 and x = -6",
+      "Its roots are x = -2 and x = -6",
+      "Its roots are x = 2 and x = 6",
+      "Its roots are x = -2 and x = 6"
+    ],
+    "key": "A",
+    "explanation": "Factorise: x^2 + 4x - 12 = (x + 6)(x - 2) = 0, so x = -6 or x = 2. Check: for x = 2, 4 + 8 - 12 = 0 ✓; for x = -6, 36 - 24 - 12 = 0 ✓. Option A matches.",
+    "difficulty": 1,
+    "id": "q-waec-math-06-037",
+    "topicCode": "WAEC-MATH-06",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:50:36.667Z"
     }
   }
 ]

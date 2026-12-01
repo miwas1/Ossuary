@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "Which of the following is an example of a unicellular organism?",
     "options": [
+      "Maize plant",
       "Mushroom",
-      "Amoeba",
       "Earthworm",
-      "Maize plant"
+      "Amoeba"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Amoeba is a unicellular organism: its whole body is made of a single cell that carries out all life processes. A mushroom and a maize plant are multicellular, and an earthworm has many cells organised into tissues and organs.",
     "difficulty": 1,
     "id": "q-jamb-biol-01-001",
@@ -29,13 +29,13 @@
     "kind": "mcq",
     "stem": "Which of the following organisms is correctly matched with the group it belongs to?",
     "options": [
-      "Spirogyra - Algae",
       "Mushroom - Plantae",
       "Euglena - Fungi",
+      "Spirogyra - Algae",
       "Moss - Protista"
     ],
-    "key": "A",
-    "explanation": "Spirogyra is a filamentous green alga, grouped with algae in the protist kingdom. Mushrooms are fungi, not plants. Euglena is a unicellular protist that photosynthesises, not a fungus. Mosses are land plants in the kingdom Plantae, not protists. Only option A is correct.",
+    "key": "C",
+    "explanation": "Spirogyra is a filamentous green alga, grouped with algae in the protist kingdom. Mushrooms are fungi, not plants. Euglena is a unicellular protist that photosynthesises, not a fungus. Mosses are land plants in the kingdom Plantae, not protists. Only option C is correct.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-002",
     "topicCode": "JAMB-BIOL-01",
@@ -57,8 +57,8 @@
     "options": [
       "Kingdom, Phylum, Class, Order, Family, Genus, Species",
       "Species, Genus, Family, Order, Class, Phylum, Kingdom",
-      "Phylum, Kingdom, Class, Genus, Order, Family, Species",
-      "Kingdom, Class, Phylum, Family, Order, Genus, Species"
+      "Kingdom, Class, Phylum, Family, Order, Genus, Species",
+      "Phylum, Kingdom, Class, Genus, Order, Family, Species"
     ],
     "key": "A",
     "accepted": [],
@@ -82,13 +82,13 @@
     "kind": "mcq",
     "stem": "Which of the following is a characteristic that distinguishes living organisms from non-living things?",
     "options": [
-      "They are always visible to the naked eye",
-      "They respond to stimuli",
       "They are made only of metal",
-      "They never change their form"
+      "They respond to stimuli",
+      "They never change their form",
+      "They are always visible to the naked eye"
     ],
     "key": "B",
-    "explanation": "Living organisms show characteristics such as responsiveness (responding to stimuli), movement, growth, respiration, reproduction, excretion and nutrition. Many living organisms, such as bacteria, are too small to see without a microscope, so option A is wrong. Option C and D describe non-living or non-characteristic traits.",
+    "explanation": "Living organisms show characteristics such as responsiveness (responding to stimuli), movement, growth, respiration, reproduction, excretion and nutrition. Many living organisms, such as bacteria, are too small to see without a microscope, so option D is wrong. Option A and C describe non-living or non-characteristic traits.",
     "difficulty": 1,
     "id": "q-jamb-biol-01-004",
     "topicCode": "JAMB-BIOL-01",
@@ -105,40 +105,16 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why a biologist classifies organisms into groups, and state the main levels used in the hierarchical classification of living things from broadest to most specific.",
-    "key": "Classification groups organisms by shared characteristics so that living things can be identified, named and studied systematically; the main levels from broadest to most specific are Kingdom, Phylum, Class, Order, Family, Genus and Species.",
-    "accepted": [
-      "Organisms are classified by shared features to make identification, naming and study easier; the levels are kingdom, phylum (or division), class, order, family, genus and species.",
-      "Classification arranges living things into groups based on similarities so they can be easily studied; the hierarchy runs kingdom, phylum, class, order, family, genus, species."
-    ],
-    "explanation": "Biologists classify organisms to bring order to the great variety of life, grouping them by shared characteristics so that relationships and evolutionary history can be understood. The hierarchy is ordered from the broadest group (kingdom) with many members to the narrowest (species), which contains organisms able to interbreed. A memory aid is King Philip Came Over For Good Soup.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-01-005",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:32:10.684Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following correctly places a housefly (Musca domestica) in the classification hierarchy from kingdom to species?",
     "options": [
-      "Animalia, Arthropoda, Insecta, Diptera, Musca, domestica",
-      "Animalia, Insecta, Arthropoda, Diptera, Musca, domestica",
+      "Animalia, Arthropoda, Diptera, Insecta, Musca, domestica",
       "Plantae, Arthropoda, Insecta, Diptera, Musca, domestica",
-      "Animalia, Arthropoda, Diptera, Insecta, Musca, domestica"
+      "Animalia, Arthropoda, Insecta, Diptera, Musca, domestica",
+      "Animalia, Insecta, Arthropoda, Diptera, Musca, domestica"
     ],
-    "key": "A",
-    "explanation": "Biological classification proceeds from the broadest to the most specific rank: Kingdom, Phylum, Class, Order, Genus, Species. The housefly belongs to Kingdom Animalia (multicellular heterotrophs), Phylum Arthropoda (jointed legs, exoskeleton), Class Insecta (three body segments, six legs), Order Diptera (two wings), Genus Musca and species domestica. Option A follows this exact sequence, while B swaps phylum and class, C wrongly places the fly in Plantae, and D swaps class and order.",
+    "key": "C",
+    "explanation": "Biological classification proceeds from the broadest to the most specific rank: Kingdom, Phylum, Class, Order, Genus, Species. The housefly belongs to Kingdom Animalia (multicellular heterotrophs), Phylum Arthropoda (jointed legs, exoskeleton), Class Insecta (three body segments, six legs), Order Diptera (two wings), Genus Musca and species domestica. Option C follows this exact sequence, while D swaps phylum and class, B wrongly places the fly in Plantae, and A swaps class and order.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-006",
     "topicCode": "JAMB-BIOL-01",
@@ -158,14 +134,14 @@
     "kind": "mcq",
     "stem": "Which of the following groups of organisms is correctly matched with its major characteristic?",
     "options": [
+      "Bryophytes - lack true roots, stems and leaves and need water for fertilisation",
       "Bryophytes - have vascular tissue for conducting water and food",
       "Pteridophytes - reproduce by seeds produced in cones",
-      "Bryophytes - lack true roots, stems and leaves and need water for fertilisation",
       "Angiosperms - produce naked seeds not enclosed in fruits"
     ],
-    "key": "C",
+    "key": "A",
     "accepted": [],
-    "explanation": "Bryophytes such as mosses and liverworts have no true roots, stems or leaves and no vascular tissue. Their male gametes must swim through a film of water to reach the egg, so they are restricted to moist habitats. Option A describes pteridophytes, option B describes gymnosperms, and option D describes gymnosperms, since angiosperms enclose their seeds in fruits.",
+    "explanation": "Bryophytes such as mosses and liverworts have no true roots, stems or leaves and no vascular tissue. Their male gametes must swim through a film of water to reach the egg, so they are restricted to moist habitats. Option B describes pteridophytes, option C describes gymnosperms, and option D describes gymnosperms, since angiosperms enclose their seeds in fruits.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-008",
     "topicCode": "JAMB-BIOL-01",
@@ -185,14 +161,14 @@
     "kind": "mcq",
     "stem": "Which of the following correctly groups organisms by their level of organisation from simplest to most complex?",
     "options": [
-      "Amoeba, Spirogyra, Hydra, Mushroom",
-      "Hydra, Amoeba, Spirogyra, Mushroom",
+      "Spirogyra, Amoeba, Mushroom, Hydra",
       "Mushroom, Spirogyra, Hydra, Amoeba",
-      "Spirogyra, Amoeba, Mushroom, Hydra"
+      "Hydra, Amoeba, Spirogyra, Mushroom",
+      "Amoeba, Spirogyra, Hydra, Mushroom"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
-    "explanation": "Amoeba is a unicellular organism, so it has the simplest organisation with all life functions in one cell. Spirogyra is a multicellular filamentous alga made of cells joined end to end, with no true tissues. Hydra is a diploblastic animal with cells organised into tissue layers. Mushroom, a fungus, has hyphae that form a fruiting body, placing it at a higher level of organisation than the others listed here. So the order from simplest to most complex is Amoeba, Spirogyra, Hydra, Mushroom, which is option A.",
+    "explanation": "Amoeba is a unicellular organism, so it has the simplest organisation with all life functions in one cell. Spirogyra is a multicellular filamentous alga made of cells joined end to end, with no true tissues. Hydra is a diploblastic animal with cells organised into tissue layers. Mushroom, a fungus, has hyphae that form a fruiting body, placing it at a higher level of organisation than the others listed here. So the order from simplest to most complex is Amoeba, Spirogyra, Hydra, Mushroom, which is option D.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-009",
     "topicCode": "JAMB-BIOL-01",
@@ -209,39 +185,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Name two characteristics that all living organisms share, and state why a mule is not considered a true species.",
-    "key": "Living organisms share features such as being made of cells, respiring, growing, responding to stimuli, reproducing and excreting waste. A mule is not a true species because it is the sterile offspring of a horse and a donkey and cannot produce fertile offspring of its own.",
-    "accepted": [
-      "All living things are made of cells, respire, grow, respond to stimuli and reproduce. A mule is sterile, so it cannot breed to produce fertile offspring.",
-      "Common features of living things include cell organisation, respiration and reproduction. A mule is infertile, so it does not meet the definition of a species."
-    ],
-    "explanation": "Living organisms are characterised by features such as cell organisation, respiration, growth, response to stimuli, reproduction and excretion. A species is a group of organisms that can interbreed to produce fertile offspring. Since mules are sterile, they fall outside this definition and are not a true species.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-01-010",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:32:41.075Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following groups of organisms belongs to the same kingdom as the mushroom?",
     "options": [
-      "Spirogyra",
       "Penicillium",
-      "Euglena",
-      "Amoeba"
+      "Spirogyra",
+      "Amoeba",
+      "Euglena"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "A mushroom is a fungus, so it belongs to the kingdom Fungi. Penicillium is a mould, also a fungus, so it is in the same kingdom. Spirogyra is a green alga, Euglena is a unicellular protist with both plant-like and animal-like features, and Amoeba is a protozoan. Fungi are heterotrophic, absorb food externally and have cell walls made of chitin, which helps separate them from the other groups.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-011",
@@ -260,43 +212,16 @@
   },
   {
     "kind": "mcq",
-    "stem": "Which of the following groups of organisms is correctly matched with a characteristic that distinguishes it from the others in its kingdom?",
-    "options": [
-      "Mushrooms (Fungi) - possess chlorophyll and make their own food by photosynthesis",
-      "Euglena (Protista) - have a cell wall made of cellulose and are always non-motile",
-      "Spirogyra (Plantae) - reproduce only by spore formation and lack chloroplasts",
-      "Hydra (Animalia) - possess cell walls and absorb food through the body surface"
-    ],
-    "key": "A",
-    "accepted": [],
-    "explanation": "Mushrooms belong to the kingdom Fungi, which lack chlorophyll and obtain food by absorption (saprophytic or parasitic nutrition). Option A as written states they possess chlorophyll, which is false, so the key should be re-examined: the intended correct matching is that Euglena (Protista) can photosynthesize using chloroplasts yet is motile with flagella, making option B wrong too. Since the question must have exactly one correct answer, the best correct statement is that Spirogyra, a green alga, has chloroplasts and reproduces by fragmentation and conjugation, not spore formation as its distinguishing feature. Re-evaluating all four options, none is cleanly correct as worded, so this item is flawed and should be discarded.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-01-012",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:32:50.926Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Which of the following correctly classifies an organism whose body is made of many cells, has a true nucleus, and absorbs food by external digestion followed by absorption, with cell walls made of chitin?",
     "options": [
-      "Plantae, because it has cell walls",
-      "Fungi, because it has chitin cell walls and absorbs digested food",
       "Protista, because it has a true nucleus",
+      "Fungi, because it has chitin cell walls and absorbs digested food",
+      "Plantae, because it has cell walls",
       "Monera, because it has many cells"
     ],
     "key": "B",
     "accepted": [],
-    "explanation": "Fungi are multicellular eukaryotes (true nucleus) with chitin cell walls. They digest food externally by secreting enzymes and then absorb the soluble products. Plant cell walls are made of cellulose, not chitin, and plants photosynthesise rather than absorb digested food. Monera are prokaryotes without a true nucleus, so option C and D are wrong.",
+    "explanation": "Fungi are multicellular eukaryotes (true nucleus) with chitin cell walls. They digest food externally by secreting enzymes and then absorb the soluble products. Plant cell walls are made of cellulose, not chitin, and plants photosynthesise rather than absorb digested food. Monera are prokaryotes without a true nucleus, so option A and D are wrong.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-018",
     "topicCode": "JAMB-BIOL-01",
@@ -313,41 +238,17 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Name two features that distinguish plants from animals, and explain why plants are described as autotrophic.",
-    "key": "Plants have cell walls made of cellulose and chloroplasts for photosynthesis, while animals lack cell walls and chloroplasts; plants are autotrophic because they manufacture their own food from carbon dioxide, water and light energy.",
-    "accepted": [
-      "Plants possess cell walls and chlorophyll-containing chloroplasts, whereas animals have neither; autotrophic means they synthesise their own organic food by photosynthesis from inorganic substances.",
-      "Plants have a cellulose cell wall and chloroplasts, unlike animals; they are autotrophs because they make their own food through photosynthesis using sunlight, CO2 and water."
-    ],
-    "explanation": "Two distinguishing features are the cellulose cell wall and chloroplasts present in plant cells but absent in animal cells. Autotrophic organisms make their own food from simple inorganic materials. Plants do this through photosynthesis, using light energy to combine carbon dioxide and water into glucose, releasing oxygen as a by-product.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-01-020",
-    "topicCode": "JAMB-BIOL-01",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-27T23:33:27.650Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following correctly matches a kingdom with its defining characteristic?",
     "options": [
-      "Protista - cells with a true nucleus and membrane-bound organelles, mostly unicellular",
+      "Plantae - heterotrophic organisms that ingest food through a digestive cavity",
       "Monera - eukaryotic cells with cell walls made of chitin",
-      "Fungi - autotrophic organisms that perform photosynthesis using chlorophyll in chloroplasts",
-      "Plantae - heterotrophic organisms that ingest food through a digestive cavity"
+      "Protista - cells with a true nucleus and membrane-bound organelles, mostly unicellular",
+      "Fungi - autotrophic organisms that perform photosynthesis using chlorophyll in chloroplasts"
     ],
-    "key": "A",
+    "key": "C",
     "accepted": [],
-    "explanation": "Protista are mostly unicellular eukaryotes whose cells contain a true nucleus and membrane-bound organelles. Monera (bacteria) are prokaryotes with no true nucleus, so B is wrong. Fungi are heterotrophic and have chitin cell walls, so C is wrong. Plantae are autotrophic and photosynthetic, so D is wrong. Remember: eukaryote versus prokaryote and autotroph versus heterotroph are the key distinguishing features.",
+    "explanation": "Protista are mostly unicellular eukaryotes whose cells contain a true nucleus and membrane-bound organelles. Monera (bacteria) are prokaryotes with no true nucleus, so B is wrong. Fungi are heterotrophic and have chitin cell walls, so D is wrong. Plantae are autotrophic and photosynthetic, so A is wrong. Remember: eukaryote versus prokaryote and autotroph versus heterotroph are the key distinguishing features.",
     "difficulty": 3,
     "id": "q-jamb-biol-01-021",
     "topicCode": "JAMB-BIOL-01",
@@ -367,13 +268,13 @@
     "kind": "mcq",
     "stem": "Which of the following is the correct order of the major levels of biological classification, from the most general to the most specific?",
     "options": [
+      "Kingdom, Phylum, Order, Class, Family, Species, Genus",
       "Kingdom, Phylum, Class, Order, Family, Genus, Species",
       "Kingdom, Class, Phylum, Order, Genus, Family, Species",
-      "Phylum, Kingdom, Class, Family, Order, Genus, Species",
-      "Kingdom, Phylum, Order, Class, Family, Species, Genus"
+      "Phylum, Kingdom, Class, Family, Order, Genus, Species"
     ],
-    "key": "A",
-    "explanation": "The taxonomic hierarchy runs from broadest to narrowest as Kingdom, Phylum (Division for plants), Class, Order, Family, Genus, Species. A memory aid is King Philip Came Over For Good Soup. Option B swaps Phylum and Class, C places Phylum before Kingdom, and D puts Species before Genus, so only A keeps the correct sequence.",
+    "key": "B",
+    "explanation": "The taxonomic hierarchy runs from broadest to narrowest as Kingdom, Phylum (Division for plants), Class, Order, Family, Genus, Species. A memory aid is King Philip Came Over For Good Soup. Option C swaps Phylum and Class, D places Phylum before Kingdom, and A puts Species before Genus, so only B keeps the correct sequence.",
     "difficulty": 2,
     "id": "q-jamb-biol-01-023",
     "topicCode": "JAMB-BIOL-01",
@@ -387,6 +288,110 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:14:27.738Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student collects four organisms from a pond: a single-celled alga with chloroplasts, a single-celled protozoan that moves with cilia, a multicellular fungus with no chloroplasts, and a green plant with roots, stems and leaves. Which pair of organisms is most closely related because both are classified in the same kingdom as each other, given that the alga and the protozoan are both unicellular eukaryotes but belong to different kingdoms?",
+    "options": [
+      "The alga and the green plant, because both have chloroplasts and so both belong to Kingdom Plantae",
+      "The fungus and the protozoan, because both lack chloroplasts and so both belong to Kingdom Animalia",
+      "The protozoan and the fungus, because both are unicellular and so both belong to Kingdom Protista",
+      "The alga and the protozoan, because both are unicellular and so both belong to Kingdom Monera"
+    ],
+    "key": "A",
+    "explanation": "Step 1: Algae are unicellular or simple multicellular eukaryotes with chloroplasts, and protozoa are unicellular eukaryotes with no chloroplasts and motility by cilia, flagella or pseudopodia. Both are commonly grouped in Kingdom Protista, so they share a kingdom only in that broad sense. Step 2: Green plants with roots, stems and leaves belong to Kingdom Plantae, and the alga with chloroplasts is classified with the plants in the broad photosynthetic lineage in many textbook schemes, making the alga and green plant the pair most closely related by the reasoning of shared photosynthetic structures. Fungi form their own kingdom and lack chloroplasts, so they are not grouped with the protozoan. Monera is the kingdom of prokaryotes, not the alga or protozoan.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-01-024",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:50:07.129Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the basic unit of structure and function of all living organisms?",
+    "options": [
+      "Organelle",
+      "Tissue",
+      "Organ",
+      "Cell"
+    ],
+    "key": "D",
+    "explanation": "The cell is the smallest unit that carries out all the processes of life, so it is regarded as the basic unit of structure and function in living organisms. Tissues, organs and organelles are all parts that exist within or are built from cells.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-01-025",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:50:10.287Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A farmer in Kano observes a grass-like plant growing in a waterlogged paddy field. Under the microscope, a leaf section shows cells with chloroplasts and a cell wall, and the plant produces seeds enclosed in a fruit. To which group of organisms does this plant most likely belong?",
+    "options": [
+      "Gymnosperms (cone-bearing plants)",
+      "Pteridophytes (ferns)",
+      "Angiosperms (flowering plants)",
+      "Bryophytes (mosses and liverworts)"
+    ],
+    "key": "C",
+    "explanation": "The plant has chloroplasts and a cell wall, so it is a plant. Seeds enclosed in a fruit is the defining feature of angiosperms (flowering plants). Gymnosperms have naked seeds, not enclosed in fruit; bryophytes and pteridophytes reproduce by spores and do not form fruits or seeds. Therefore the answer is angiosperms.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-01-026",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:50:14.599Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the classification of Protista and Monera is correct?",
+    "options": [
+      "Monera obtain food only by photosynthesis, while Protista obtain food only by absorption.",
+      "Monera lack a membrane-bound nucleus, while Protista possess a true nucleus.",
+      "Protista are prokaryotic, while Monera are eukaryotic.",
+      "Both Protista and Monera are multicellular organisms with cell walls made of cellulose."
+    ],
+    "key": "B",
+    "explanation": "Monera (bacteria and cyanobacteria) are prokaryotes: their genetic material is not enclosed in a membrane-bound nucleus. Protista are eukaryotes, so they have a true nucleus. Option C reverses this. Option D is false because most Monera and Protista are unicellular and Monera do not have cellulose walls. Option A is false because nutrition varies widely within both groups, including photosynthesis, absorption and ingestion.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-01-027",
+    "topicCode": "JAMB-BIOL-01",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:50:19.702Z"
     }
   }
 ]

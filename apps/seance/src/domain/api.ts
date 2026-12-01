@@ -76,7 +76,7 @@ export function createApi(server: AppServer, o: ApiOptions = {}) {
       return acc;
     }, {});
     const seeded = (await listWorkspaceScorecards(db, ws)).find((c) => c.seeded);
-    return { demo: d.demo, cap, sessionsLeft: d.demo ? left : null, sessionSeconds: d.demo ? DEMO_SESSION_MS / 1000 : null, placeholder: bank.mode === "fake", exams: Object.values(exams), seededScorecard: seeded?.taskId ?? null };
+    return { demo: d.demo, cap, sessionsLeft: d.demo ? left : null, sessionSeconds: d.demo ? DEMO_SESSION_MS / 1000 : null, placeholder: bank.placeholder, exams: Object.values(exams), seededScorecard: seeded?.taskId ?? null };
   }
 
   async function start(req: Request, ws: string): Promise<Response> {

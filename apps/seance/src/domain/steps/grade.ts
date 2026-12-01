@@ -4,6 +4,7 @@
 // only that caller can read it back (get_scorecard). No model writes advice here, and nothing leaves the app (R2).
 import { redact, type Step } from "@ossuary/skeleton";
 import { z } from "zod";
+import { servesPlaceholders } from "../bank.ts";
 import { detectCrisis, guidance } from "../crisis.ts";
 import { deps } from "../deps.ts";
 import { mark } from "../marking.ts";
@@ -66,7 +67,7 @@ export const grade: Step<unknown, GradeOutput> = {
       results.push({ questionId: q.id, result: correct === null ? "not_marked" : correct ? "correct" : "wrong" });
     }
     if (attempts.length === 0) return { scorecard: null, results };
-    const card = buildScorecard({ attempts, question: (id) => bank.get(id), syllabi: syllabi(), mastery, topics: [...new Set(attempts.map((x) => x.topicCode))], placeholder: bank.mode === "fake" });
+    const card = buildScorecard({ attempts, question: (id) => bank.get(id), syllabi: syllabi(), mastery, topics: [...new Set(attempts.map((x) => x.topicCode))], placeholder: servesPlaceholders(bank, { ids: attempts.map((x) => x.questionId) }) });
     await saveScorecard(db, { taskId: ctx.taskId, workspaceId: ctx.workspaceId, body: card, writtenBy: [], turnModels: [] });
     return { scorecard: card, results };
   },

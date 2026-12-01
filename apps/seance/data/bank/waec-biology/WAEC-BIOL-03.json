@@ -3,13 +3,13 @@
     "kind": "mcq",
     "stem": "Which of the following is the main product of photosynthesis that is stored by green plants as starch?",
     "options": [
-      "Carbon dioxide",
-      "Glucose",
+      "Nitrogen",
       "Oxygen",
-      "Nitrogen"
+      "Glucose",
+      "Carbon dioxide"
     ],
-    "key": "B",
-    "explanation": "In photosynthesis, carbon dioxide and water are combined in the presence of sunlight and chlorophyll to make glucose and release oxygen. Plants convert excess glucose into starch for storage. Carbon dioxide is a reactant, oxygen is a by-product, and nitrogen is not a product of photosynthesis, so glucose (B) is correct.",
+    "key": "C",
+    "explanation": "In photosynthesis, carbon dioxide and water are combined in the presence of sunlight and chlorophyll to make glucose and release oxygen. Plants convert excess glucose into starch for storage. Carbon dioxide is a reactant, oxygen is a by-product, and nitrogen is not a product of photosynthesis, so glucose (C) is correct.",
     "difficulty": 1,
     "id": "q-waec-biol-03-001",
     "topicCode": "WAEC-BIOL-03",
@@ -29,14 +29,14 @@
     "kind": "mcq",
     "stem": "Which of the following is the correct sequence of events in holozoic nutrition in humans?",
     "options": [
-      "Ingestion, digestion, absorption, assimilation, egestion",
-      "Digestion, ingestion, egestion, absorption, assimilation",
       "Ingestion, absorption, digestion, assimilation, egestion",
-      "Absorption, ingestion, digestion, egestion, assimilation"
+      "Ingestion, digestion, absorption, assimilation, egestion",
+      "Absorption, ingestion, digestion, egestion, assimilation",
+      "Digestion, ingestion, egestion, absorption, assimilation"
     ],
-    "key": "A",
+    "key": "B",
     "accepted": [],
-    "explanation": "Holozoic nutrition involves taking in whole food (ingestion), breaking it into smaller soluble molecules (digestion), passing these into the blood (absorption), using them in cells (assimilation), and removing undigested waste (egestion). Ingestion must come first and absorption must follow digestion, so option A is correct.",
+    "explanation": "Holozoic nutrition involves taking in whole food (ingestion), breaking it into smaller soluble molecules (digestion), passing these into the blood (absorption), using them in cells (assimilation), and removing undigested waste (egestion). Ingestion must come first and absorption must follow digestion, so option B is correct.",
     "difficulty": 2,
     "id": "q-waec-biol-03-002",
     "topicCode": "WAEC-BIOL-03",
@@ -57,11 +57,11 @@
     "stem": "In the digestive system of a mammal, which enzyme, secreted by the pancreas, is responsible for breaking down starch into maltose in the small intestine?",
     "options": [
       "Pepsin",
-      "Pancreatic amylase",
       "Lipase",
-      "Trypsin"
+      "Trypsin",
+      "Pancreatic amylase"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Pancreatic amylase is secreted by the pancreas into the duodenum, where it hydrolyses starch (a polysaccharide) into maltose, a disaccharide. Pepsin acts on proteins in the stomach, lipase breaks down fats into fatty acids and glycerol, and trypsin is a protease that acts on proteins in the small intestine.",
     "difficulty": 3,
     "id": "q-waec-biol-03-003",
@@ -107,11 +107,11 @@
     "stem": "In a healthy adult, which of the following correctly pairs a digestive enzyme with the substrate it acts upon and the product formed?",
     "options": [
       "Pepsin acts on starch and produces maltose",
-      "Lipase acts on fats and produces fatty acids and glycerol",
       "Trypsin acts on maltose and produces glucose",
-      "Amylase acts on proteins and produces amino acids"
+      "Amylase acts on proteins and produces amino acids",
+      "Lipase acts on fats and produces fatty acids and glycerol"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "Lipase breaks down emulsified fats (triglycerides) into fatty acids and glycerol. Pepsin acts on proteins, not starch, and produces peptides. Trypsin acts on proteins/peptides, not maltose. Amylase acts on starch, not proteins, producing maltose.",
     "difficulty": 3,
@@ -135,8 +135,8 @@
     "options": [
       "Ingestion, digestion, absorption, assimilation, egestion",
       "Digestion, ingestion, egestion, absorption, assimilation",
-      "Ingestion, absorption, digestion, egestion, assimilation",
-      "Absorption, ingestion, assimilation, digestion, egestion"
+      "Absorption, ingestion, assimilation, digestion, egestion",
+      "Ingestion, absorption, digestion, egestion, assimilation"
     ],
     "key": "A",
     "accepted": [],
@@ -160,12 +160,12 @@
     "kind": "mcq",
     "stem": "A Nigerian farmer notices that cassava leaves on a particular plot are turning yellow between the veins while older leaves remain green. Which mineral deficiency is most likely responsible, and why does it affect the younger leaves less severely than the older ones?",
     "options": [
-      "Magnesium, because it is immobile and cannot be moved from older leaves to younger ones",
       "Nitrogen, because it is mobile and is translocated from older leaves to developing younger leaves",
       "Calcium, because it is mobile and is translocated from older leaves to developing younger leaves",
+      "Magnesium, because it is immobile and cannot be moved from older leaves to younger ones",
       "Potassium, because it is immobile and accumulates in the youngest leaves"
     ],
-    "key": "A",
+    "key": "C",
     "explanation": "Interveinal yellowing (chlorosis) of older leaves while veins stay green is the classic sign of magnesium deficiency, since magnesium is a central atom in chlorophyll. Magnesium is mobile in the phloem, so when supply runs short the plant moves it out of older leaves to support new growth, which is why the older leaves show symptoms first. Nitrogen deficiency also yellows older leaves but gives a uniform pale colour rather than the vein-patterned chlorosis described. Calcium is immobile, so deficiency shows first in young tissues, not old ones. Potassium deficiency appears as marginal scorching of older leaves, not interveinal chlorosis.",
     "difficulty": 3,
     "id": "q-waec-biol-03-009",
@@ -211,12 +211,12 @@
     "kind": "mcq",
     "stem": "Which of the following is the correct sequence of events in the digestion and absorption of starch in the human alimentary canal?",
     "options": [
-      "Salivary amylase in the mouth hydrolyses starch to maltose; pancreatic amylase in the small intestine completes hydrolysis to glucose, which is absorbed into the blood capillaries of the villi",
       "Pepsin in the stomach hydrolyses starch to glucose, which is absorbed in the stomach wall",
+      "Salivary amylase in the mouth hydrolyses starch to maltose; pancreatic amylase in the small intestine completes hydrolysis to glucose, which is absorbed into the blood capillaries of the villi",
       "Bile in the duodenum hydrolyses starch directly to fatty acids, which are absorbed into the lacteals",
       "Starch is absorbed unchanged into the blood and broken down in the liver to glucose"
     ],
-    "key": "A",
+    "key": "B",
     "accepted": [],
     "explanation": "Starch digestion begins in the mouth, where salivary amylase converts starch into maltose. Little digestion occurs in the stomach because pepsin acts on proteins, not starch. In the small intestine, pancreatic amylase and intestinal enzymes such as maltase convert the remaining products into glucose. Glucose is then absorbed by the villi into the blood capillaries. Bile emulsifies fats and does not digest starch, and starch is not absorbed unchanged.",
     "difficulty": 2,
@@ -238,12 +238,12 @@
     "kind": "mcq",
     "stem": "A student set up two test tubes containing equal volumes of starch suspension. Tube X was given a few drops of saliva and kept at 37 °C for 10 minutes; Tube Y was given a few drops of distilled water and kept at the same temperature. Iodine solution was then added to both tubes. Which result would be observed, and what does it show?",
     "options": [
+      "Both tubes remain yellow-brown; iodine digests starch in the presence of saliva.",
       "Both tubes turn blue-black; saliva has no effect on starch.",
-      "Tube X remains yellow-brown and Tube Y turns blue-black; saliva digests starch to a sugar that does not react with iodine.",
       "Tube X turns blue-black and Tube Y remains yellow-brown; saliva digests starch into iodine.",
-      "Both tubes remain yellow-brown; iodine digests starch in the presence of saliva."
+      "Tube X remains yellow-brown and Tube Y turns blue-black; saliva digests starch to a sugar that does not react with iodine."
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "Starch gives a blue-black colour with iodine. Saliva contains amylase, which breaks starch down into maltose (a sugar), which does not give that colour. So Tube X, containing saliva, stays yellow-brown, while Tube Y, with only water, still contains starch and turns blue-black. This shows salivary amylase digests starch, a carbohydrate-digestion step in human nutrition.",
     "difficulty": 3,
@@ -265,9 +265,9 @@
     "kind": "mcq",
     "stem": "Which of the following correctly describes the role of bile in the digestion of fats in humans?",
     "options": [
-      "Bile contains enzymes that break fats into fatty acids and glycerol",
-      "Bile emulsifies large fat globules into smaller droplets, increasing the surface area for lipase action",
       "Bile converts fats directly into glucose in the small intestine",
+      "Bile emulsifies large fat globules into smaller droplets, increasing the surface area for lipase action",
+      "Bile contains enzymes that break fats into fatty acids and glycerol",
       "Bile is secreted by the pancreas and digests proteins in the stomach"
     ],
     "key": "B",
@@ -317,8 +317,8 @@
     "options": [
       "Absorption of light by chlorophyll, photolysis of water, then fixation of carbon dioxide in the Calvin cycle",
       "Fixation of carbon dioxide, then absorption of light, then photolysis of water",
-      "Photolysis of water, then fixation of carbon dioxide, then absorption of light",
-      "Absorption of carbon dioxide by the stomata, then formation of glucose, then release of oxygen only"
+      "Absorption of carbon dioxide by the stomata, then formation of glucose, then release of oxygen only",
+      "Photolysis of water, then fixation of carbon dioxide, then absorption of light"
     ],
     "key": "A",
     "explanation": "Photosynthesis begins when chlorophyll absorbs light energy. This energy splits water molecules (photolysis), releasing oxygen and producing ATP and reduced NADP. In the light-independent Calvin cycle, carbon dioxide is fixed into organic compounds that are eventually converted into glucose. So the correct order is absorption of light, photolysis of water, then carbon dioxide fixation.",
@@ -342,9 +342,9 @@
     "stem": "A student places a green leaf in boiling water for two minutes, then in warm ethanol until it turns colourless, and finally rinses it and adds iodine solution. The leaf turns blue-black. Which conclusion is correctly supported by this observation, and what does the ethanol step achieve?",
     "options": [
       "The leaf stored starch; ethanol removes chlorophyll so the iodine colour change is clearly visible",
-      "The leaf stored protein; ethanol converts protein into starch so iodine can detect it",
       "The leaf stored glucose; boiling water releases the glucose so iodine can react with it",
-      "The leaf stored fat; ethanol dissolves the fat so iodine can stain it"
+      "The leaf stored fat; ethanol dissolves the fat so iodine can stain it",
+      "The leaf stored protein; ethanol converts protein into starch so iodine can detect it"
     ],
     "key": "A",
     "explanation": "Iodine solution turns blue-black in the presence of starch. Boiling kills the leaf and stops metabolism, and warm ethanol dissolves chlorophyll, leaving a colourless leaf so the blue-black colour can be seen clearly. Protein, glucose and fat do not give this reaction with iodine, so the leaf must have stored starch made by photosynthesis.",
@@ -364,16 +364,18 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain the role of bile in the digestion of fats in humans, stating where it is produced and where it acts.",
-    "key": "Bile is produced by the liver and stored in the gall bladder; it emulsifies large fat globules into smaller droplets in the small intestine (duodenum), increasing the surface area for the action of lipase.",
-    "accepted": [
-      "Bile, made in the liver and stored in the gall bladder, breaks large fat globules into tiny droplets in the duodenum so lipase can act faster.",
-      "Produced by the liver, bile emulsifies fats in the small intestine, increasing surface area for lipase enzymes."
+    "kind": "mcq",
+    "stem": "A farmer in Kaduna notices that his maize plants have pale green leaves with yellowing between the veins, starting on the older leaves at the bottom of the plant. Which mineral is most likely lacking in the soil?",
+    "options": [
+      "Calcium",
+      "Phosphorus",
+      "Nitrogen",
+      "Iron"
     ],
-    "explanation": "Bile contains bile salts but no digestive enzymes. Its job is physical: emulsification. By breaking fat into small droplets it greatly increases the surface area available to lipase, which then breaks fats into fatty acids and glycerol. Remember: liver makes it, gall bladder stores it, small intestine uses it.",
-    "difficulty": 2,
-    "id": "q-waec-biol-03-020",
+    "key": "C",
+    "explanation": "Nitrogen is needed to make chlorophyll and proteins. When nitrogen is deficient, the plant moves it from older leaves to younger growth, so older leaves yellow first. Iron deficiency instead causes yellowing of young leaves, and phosphorus deficiency usually produces dark or purplish leaves.",
+    "difficulty": 1,
+    "id": "q-waec-biol-03-019",
     "topicCode": "WAEC-BIOL-03",
     "exam": "waec",
     "subject": "biology",
@@ -384,7 +386,7 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:16:32.288Z"
+      "generatedAt": "2026-12-01T11:41:37.659Z"
     }
   }
 ]

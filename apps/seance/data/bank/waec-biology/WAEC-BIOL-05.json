@@ -4,11 +4,11 @@
     "stem": "Which of the following gases is produced during anaerobic respiration in yeast?",
     "options": [
       "Oxygen",
-      "Carbon dioxide",
       "Nitrogen",
-      "Hydrogen sulphide"
+      "Hydrogen sulphide",
+      "Carbon dioxide"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Yeast respires anaerobically (fermentation), breaking down glucose into ethanol and carbon dioxide. The carbon dioxide is what makes bread dough rise and gives fermenting drinks their fizz. Oxygen is consumed, not produced, in respiration, and nitrogen and hydrogen sulphide are not products of yeast fermentation.",
     "difficulty": 1,
     "id": "q-waec-biol-05-001",
@@ -29,13 +29,13 @@
     "kind": "mcq",
     "stem": "During anaerobic respiration in yeast, glucose is broken down into which two products?",
     "options": [
-      "Carbon dioxide and water",
       "Lactic acid and energy",
+      "Oxygen and glucose",
       "Ethanol and carbon dioxide",
-      "Oxygen and glucose"
+      "Carbon dioxide and water"
     ],
     "key": "C",
-    "explanation": "In yeast, anaerobic respiration (alcoholic fermentation) converts glucose into ethanol and carbon dioxide, releasing a small amount of energy. Option A describes aerobic respiration, B describes lactic acid fermentation in muscle cells, and D is not a product of respiration.",
+    "explanation": "In yeast, anaerobic respiration (alcoholic fermentation) converts glucose into ethanol and carbon dioxide, releasing a small amount of energy. Option D describes aerobic respiration, A describes lactic acid fermentation in muscle cells, and B is not a product of respiration.",
     "difficulty": 2,
     "id": "q-waec-biol-05-002",
     "topicCode": "WAEC-BIOL-05",
@@ -55,10 +55,10 @@
     "kind": "mcq",
     "stem": "During anaerobic respiration in yeast, glucose is broken down to produce ethanol and carbon dioxide. Which of the following correctly describes the net yield of ATP per molecule of glucose, and the reason it is lower than in aerobic respiration?",
     "options": [
-      "36 ATP; because oxygen is needed to accept electrons at the end of the electron transport chain",
+      "18 ATP; because fermentation regenerates NAD+ from NADH in the mitochondrial matrix",
       "2 ATP; because only glycolysis occurs and the pyruvate is not fully oxidised to carbon dioxide and water",
-      "4 ATP; because the Krebs cycle is fully active but the electron transport chain is blocked",
-      "18 ATP; because fermentation regenerates NAD+ from NADH in the mitochondrial matrix"
+      "36 ATP; because oxygen is needed to accept electrons at the end of the electron transport chain",
+      "4 ATP; because the Krebs cycle is fully active but the electron transport chain is blocked"
     ],
     "key": "B",
     "explanation": "Anaerobic respiration (fermentation) involves only glycolysis, which yields a net of 2 ATP per glucose. Pyruvate is converted to ethanol and CO2 to regenerate NAD+, so the Krebs cycle and electron transport chain do not operate. Aerobic respiration yields about 36 to 38 ATP because pyruvate is fully oxidised and oxygen accepts electrons at the end of the electron transport chain.",
@@ -81,12 +81,12 @@
     "kind": "mcq",
     "stem": "Which of the following gases is produced in the greatest amount as a waste product of aerobic respiration in humans?",
     "options": [
-      "Oxygen",
-      "Carbon dioxide",
+      "Hydrogen",
       "Nitrogen",
-      "Hydrogen"
+      "Carbon dioxide",
+      "Oxygen"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Aerobic respiration breaks down glucose using oxygen to release energy, water and carbon dioxide. Carbon dioxide is the gaseous waste that is carried in the blood to the lungs and breathed out. Oxygen is consumed, not produced, nitrogen is inert and not made by respiration, and hydrogen is not a respiratory product.",
     "difficulty": 1,
     "id": "q-waec-biol-05-004",
@@ -155,42 +155,16 @@
   },
   {
     "kind": "mcq",
-    "stem": "Which of the following gases is produced by yeast during anaerobic respiration and causes bread dough to rise?",
-    "options": [
-      "Oxygen",
-      "Carbon dioxide",
-      "Nitrogen",
-      "Hydrogen"
-    ],
-    "key": "B",
-    "explanation": "Yeast carries out anaerobic respiration (fermentation), breaking down glucose to ethanol and carbon dioxide. The carbon dioxide gas gets trapped in the dough, making it rise. Oxygen is used up in aerobic respiration, not produced; nitrogen and hydrogen are not products of yeast fermentation.",
-    "difficulty": 1,
-    "id": "q-waec-biol-05-007",
-    "topicCode": "WAEC-BIOL-05",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:30.453Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "During strenuous exercise, a muscle cell that runs short of oxygen produces lactic acid by anaerobic respiration. Which of the following correctly describes the immediate products of this process from one molecule of glucose?",
     "options": [
       "Two molecules of ethanol and two molecules of carbon dioxide",
-      "Two molecules of lactic acid and a net gain of two molecules of ATP",
       "Six molecules of carbon dioxide and thirty-six molecules of ATP",
-      "Two molecules of pyruvate and a net loss of two molecules of ATP"
+      "Two molecules of pyruvate and a net loss of two molecules of ATP",
+      "Two molecules of lactic acid and a net gain of two molecules of ATP"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
-    "explanation": "In anaerobic respiration in muscle, glycolysis splits one glucose into two pyruvate molecules, which are reduced by NADH to two lactic acid molecules. Glycolysis yields 4 ATP but uses 2, giving a net gain of 2 ATP. Option A describes yeast fermentation, C describes aerobic respiration, and D wrongly states a net loss of ATP and omits lactic acid as the product.",
+    "explanation": "In anaerobic respiration in muscle, glycolysis splits one glucose into two pyruvate molecules, which are reduced by NADH to two lactic acid molecules. Glycolysis yields 4 ATP but uses 2, giving a net gain of 2 ATP. Option A describes yeast fermentation, B describes aerobic respiration, and C wrongly states a net loss of ATP and omits lactic acid as the product.",
     "difficulty": 3,
     "id": "q-waec-biol-05-009",
     "topicCode": "WAEC-BIOL-05",
@@ -234,12 +208,12 @@
     "kind": "mcq",
     "stem": "During strenuous exercise, the lactic acid produced in human muscle cells is later converted back to glucose in the liver. Which process describes this conversion, and why is it important after exercise?",
     "options": [
-      "Glycolysis, which releases energy to restore ATP in the liver immediately",
       "Gluconeogenesis, which removes lactic acid and replenishes glucose stores, and it requires oxygen to be repaid as an oxygen debt",
+      "Glycolysis, which releases energy to restore ATP in the liver immediately",
       "Fermentation, which converts lactic acid into ethanol and carbon dioxide to be exhaled",
       "Photosynthesis, which uses carbon dioxide from the blood to rebuild glucose"
     ],
-    "key": "B",
+    "key": "A",
     "accepted": [],
     "explanation": "Lactic acid from anaerobic respiration in muscles is transported to the liver, where gluconeogenesis converts it back to glucose. This process needs ATP, supplied by aerobic respiration during recovery, which is why extra oxygen (oxygen debt) is required. Restoring glucose and clearing lactate helps the body recover after exercise.",
     "difficulty": 3,
@@ -285,12 +259,12 @@
     "kind": "mcq",
     "stem": "During aerobic respiration in a mammal, which of the following is the final acceptor of electrons in the electron transport chain?",
     "options": [
-      "Carbon dioxide",
       "Oxygen",
       "Pyruvate",
-      "Water"
+      "Water",
+      "Carbon dioxide"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "In aerobic respiration, electrons passed along the electron transport chain in the inner mitochondrial membrane are finally accepted by oxygen, which combines with hydrogen ions to form water. Carbon dioxide is released earlier in the Krebs cycle, pyruvate is an intermediate of glycolysis, and water is the product, not the acceptor.",
     "difficulty": 2,
     "id": "q-waec-biol-05-017",
@@ -311,13 +285,13 @@
     "kind": "mcq",
     "stem": "During strenuous exercise, human muscle cells respire anaerobically and produce lactic acid. Which of the following correctly describes the main reason the body continues to breathe heavily after the exercise has stopped?",
     "options": [
-      "To remove carbon dioxide that accumulated in the blood during exercise",
-      "To replenish the oxygen debt by oxidising the lactic acid that was formed",
       "To cool the body by evaporation of water from the lungs",
-      "To increase the rate of anaerobic respiration in the muscles"
+      "To increase the rate of anaerobic respiration in the muscles",
+      "To replenish the oxygen debt by oxidising the lactic acid that was formed",
+      "To remove carbon dioxide that accumulated in the blood during exercise"
     ],
-    "key": "B",
-    "explanation": "Anaerobic respiration in muscles produces lactic acid and creates an oxygen debt. After exercise, extra oxygen is needed to oxidise the accumulated lactic acid (converting it to carbon dioxide and water, and regenerating glycogen in the liver), so breathing stays elevated. Option A is partly true for CO2 but is not the main reason for the extended heavy breathing; C and D are incorrect.",
+    "key": "C",
+    "explanation": "Anaerobic respiration in muscles produces lactic acid and creates an oxygen debt. After exercise, extra oxygen is needed to oxidise the accumulated lactic acid (converting it to carbon dioxide and water, and regenerating glycogen in the liver), so breathing stays elevated. Option D is partly true for CO2 but is not the main reason for the extended heavy breathing; A and B are incorrect.",
     "difficulty": 3,
     "id": "q-waec-biol-05-018",
     "topicCode": "WAEC-BIOL-05",
@@ -337,12 +311,12 @@
     "kind": "mcq",
     "stem": "In the human lungs, which structure provides the largest surface area for gaseous exchange between the alveolar air and the blood?",
     "options": [
-      "Bronchioles",
-      "Alveoli",
       "Trachea",
-      "Bronchi"
+      "Bronchioles",
+      "Bronchi",
+      "Alveoli"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Gaseous exchange occurs across the thin walls of the alveoli, which are millions of tiny air sacs with a very large combined surface area. Their walls are one cell thick and are surrounded by a dense network of capillaries, allowing oxygen to diffuse into the blood and carbon dioxide to diffuse out. The trachea and bronchi only conduct air, and bronchioles lead air toward the alveoli but are not themselves the main site of exchange.",
     "difficulty": 3,
     "id": "q-waec-biol-05-021",
@@ -363,10 +337,10 @@
     "kind": "mcq",
     "stem": "Which of the following is the main product of anaerobic respiration in yeast?",
     "options": [
-      "Lactic acid",
-      "Ethanol and carbon dioxide",
       "Water and carbon dioxide",
-      "Oxygen and glucose"
+      "Ethanol and carbon dioxide",
+      "Oxygen and glucose",
+      "Lactic acid"
     ],
     "key": "B",
     "explanation": "In yeast, anaerobic respiration (fermentation) breaks glucose down into ethanol and carbon dioxide. Lactic acid is produced in muscle cells in humans under oxygen shortage, while aerobic respiration produces water and carbon dioxide.",
@@ -383,6 +357,33 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:16:59.832Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student sets up two boiling tubes: tube X contains 10 g of germinating peas kept in a thermos flask, and tube Y contains 10 g of boiled peas in a second flask. Both flasks are sealed and left for 24 hours. A lighted splint lowered into flask X goes out, while the same splint in flask Y burns normally. What is the most likely explanation for the difference?",
+    "options": [
+      "Germinating peas respire aerobically and use up the oxygen in flask X, while boiled peas are dead and do not respire",
+      "Flask X contains more oxygen because germinating seeds release it during photosynthesis",
+      "Boiled peas produce more heat, which keeps the splint burning in flask Y",
+      "Flask Y contains carbon dioxide which relights the splint, while flask X has none"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Germinating seeds are alive and respire aerobically, consuming oxygen and releasing carbon dioxide and heat. The oxygen in flask X is depleted, so the splint is extinguished. Boiled peas are dead and do not respire, so the oxygen in flask Y remains and the splint keeps burning. Two steps: living seeds respire, and respiration removes oxygen.",
+    "difficulty": 2,
+    "id": "q-waec-biol-05-023",
+    "topicCode": "WAEC-BIOL-05",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:41:49.771Z"
     }
   }
 ]

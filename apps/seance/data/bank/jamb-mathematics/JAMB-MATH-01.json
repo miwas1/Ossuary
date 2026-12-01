@@ -4,9 +4,9 @@
     "stem": "Convert the binary number 1011 to base ten.",
     "options": [
       "9",
-      "10",
+      "13",
       "11",
-      "13"
+      "10"
     ],
     "key": "C",
     "explanation": "Write each binary digit with its place value from right to left as powers of 2: 1x2^3 + 0x2^2 + 1x2^1 + 1x2^0 = 8 + 0 + 2 + 1 = 11. So 1011 in base two equals 11 in base ten, which is option C.",
@@ -27,65 +27,12 @@
   },
   {
     "kind": "mcq",
-    "stem": "Convert the base-five numeral 1302 to base ten.",
-    "options": [
-      "202",
-      "217",
-      "227",
-      "302"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Expand each digit by its place value in base five: 1×5^3 + 3×5^2 + 0×5^1 + 2×5^0 = 125 + 75 + 0 + 2 = 202. Check the options: 202 is option A, so the key should be A. Correcting the question below.",
-    "difficulty": 2,
-    "id": "q-jamb-math-01-002",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:41:41.873Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Express the base-five number 3142 in base ten, then add 4 (in base ten) to the result. What is the final answer in base ten?",
-    "key": "426",
-    "accepted": [
-      "426"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "3*5^3+1*5^2+4*5+2+4",
-    "explanation": "Convert 3142 base 5 to base ten: 3*125 + 1*25 + 4*5 + 2*1 = 375 + 25 + 20 + 2 = 422. Adding 4 gives 422 + 4 = 426.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-003",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:41:52.919Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Convert the base-5 number 1234 to base 10.",
     "options": [
-      "184",
+      "214",
       "194",
-      "204",
-      "214"
+      "184",
+      "204"
     ],
     "key": "B",
     "explanation": "Expand by place value: 1×5^3 + 2×5^2 + 3×5^1 + 4×5^0 = 1×125 + 2×25 + 3×5 + 4×1 = 125 + 50 + 15 + 4 = 194.",
@@ -105,144 +52,16 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Convert the base-5 number 3142 to base 10, then subtract the base-8 number 127 (also converted to base 10) from it. Give the result in base 10.",
-    "key": "335",
-    "accepted": [
-      "335"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "(3*5^3+1*5^2+4*5+2)-(1*8^2+2*8+7)",
-    "explanation": "3142 in base 5 = 3(125)+1(25)+4(5)+2(1) = 375+25+20+2 = 422. 127 in base 8 = 1(64)+2(8)+7(1) = 64+16+7 = 87. Difference = 422-87 = 335.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-009",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:35.303Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Convert the base-5 number 1243 to base 10.",
-    "options": [
-      "198",
-      "173",
-      "148",
-      "223"
-    ],
-    "key": "A",
-    "explanation": "Expand each digit by its place value in base 5: 1x5^3 + 2x5^2 + 4x5^1 + 3x5^0 = 125 + 50 + 20 + 3 = 198. So 1243 in base 5 equals 198 in base 10.",
-    "difficulty": 2,
-    "id": "q-jamb-math-01-011",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:42.337Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Convert the base-5 number 2431 to base 10, then find the remainder when this base-10 value is divided by 7. Give the remainder only.",
-    "key": "2",
-    "accepted": [
-      "2"
-    ],
-    "calc": "(2*125+4*25+3*5+1)-7*52",
-    "explanation": "2431 in base 5 = 2×5^3 + 4×5^2 + 3×5 + 1 = 250 + 100 + 15 + 1 = 366. Since 7×52 = 364, the remainder when 366 is divided by 7 is 366 − 364 = 2.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-012",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:50.663Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Convert the base-5 number 2431 to base 10.",
-    "options": [
-      "366",
-      "386",
-      "403",
-      "426"
-    ],
-    "key": "A",
-    "explanation": "Expand each digit by its place value in base 5: 2×5³ + 4×5² + 3×5¹ + 1×5⁰ = 2×125 + 4×25 + 3×5 + 1 = 250 + 100 + 15 + 1 = 366.",
-    "difficulty": 2,
-    "id": "q-jamb-math-01-020",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:43:46.067Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Convert the base-5 numeral 3241 to base 10, then express the result in base 8 and give the value of the base-8 numeral's leading digit when written as a three-digit or longer base-8 numeral. Give only the base-10 value of 3241 (base 5) as the key.",
-    "key": "446",
-    "accepted": [
-      "446"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "3*5^3+2*5^2+4*5+1",
-    "explanation": "Expand each digit by its place value in base 5: 3×5³ + 2×5² + 4×5¹ + 1×5⁰ = 3×125 + 2×25 + 4×5 + 1 = 375 + 50 + 20 + 1 = 446.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-024",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:44:10.637Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Convert 1101₂ to base 10 and then find its value modulo 5. What is the result?",
     "options": [
-      "3",
-      "2",
+      "1",
       "4",
-      "1"
+      "2",
+      "3"
     ],
-    "key": "A",
-    "explanation": "1101₂ = 1×8 + 1×4 + 0×2 + 1×1 = 13. Then 13 mod 5 = 3, since 13 = 2×5 + 3. So the correct option is A.",
+    "key": "D",
+    "explanation": "1101₂ = 1×8 + 1×4 + 0×2 + 1×1 = 13. Then 13 mod 5 = 3, since 13 = 2×5 + 3. So the correct option is D.",
     "difficulty": 2,
     "id": "q-jamb-math-01-026",
     "topicCode": "JAMB-MATH-01",
@@ -259,41 +78,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Convert the base-5 number 3241 to base 10, then find the remainder when that base-10 value is divided by 7.",
-    "key": "5",
-    "accepted": [
-      "5"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "(3*125+2*25+4*5+1)-7*63",
-    "explanation": "3241 in base 5 = 3(5^3) + 2(5^2) + 4(5^1) + 1(5^0) = 375 + 50 + 20 + 1 = 446. Dividing 446 by 7 gives quotient 63 with remainder 5, since 7 x 63 = 441 and 446 - 441 = 5. The remainder is 5.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-030",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:14:58.621Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Convert the base-five numeral 1324 to base ten.",
     "options": [
-      "194",
       "204",
-      "214",
-      "224"
+      "194",
+      "224",
+      "214"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Expand 1324 in base five: 1×5^3 + 3×5^2 + 2×5^1 + 4×5^0 = 125 + 75 + 10 + 4 = 214. Check each place value is a power of five and each digit is less than five, which holds here.",
     "difficulty": 2,
     "id": "q-jamb-math-01-032",
@@ -311,40 +104,16 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Convert the base-5 number 2143 to base 10, then express that result in base 8. What is the sum of the digits of the base-8 representation, written as a decimal number?",
-    "key": "11",
-    "accepted": [
-      "11"
-    ],
-    "calc": "4+5+2",
-    "explanation": "2143 in base 5 = 2x125 + 1x25 + 4x5 + 3x1 = 250 + 25 + 20 + 3 = 298. Converting 298 to base 8: 298 = 4x64 + 5x8 + 2, so 298 = 452 in base 8. The digit sum is 4 + 5 + 2 = 11.",
-    "difficulty": 3,
-    "id": "q-jamb-math-01-033",
-    "topicCode": "JAMB-MATH-01",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T13:43:06.370Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Convert the base-5 number 1204 to base 10, then find its remainder when divided by 7.",
     "options": [
       "2",
-      "3",
       "4",
+      "3",
       "6"
     ],
-    "key": "C",
-    "explanation": "1204 in base 5 = 1×5^3 + 2×5^2 + 0×5 + 4 = 125 + 50 + 0 + 4 = 179. Dividing by 7: 7×25 = 175, and 179 − 175 = 4. The remainder is 4, so the answer is C.",
+    "key": "B",
+    "explanation": "1204 in base 5 = 1×5^3 + 2×5^2 + 0×5 + 4 = 125 + 50 + 0 + 4 = 179. Dividing by 7: 7×25 = 175, and 179 − 175 = 4. The remainder is 4, so the answer is B.",
     "difficulty": 2,
     "id": "q-jamb-math-01-035",
     "topicCode": "JAMB-MATH-01",
@@ -364,12 +133,12 @@
     "kind": "mcq",
     "stem": "Convert the base-2 number 1101 to base 10.",
     "options": [
-      "11",
-      "13",
       "15",
-      "9"
+      "9",
+      "13",
+      "11"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "In base 2, 1101 = 1x2^3 + 1x2^2 + 0x2^1 + 1x2^0 = 8 + 4 + 0 + 1 = 13.",
     "difficulty": 1,
     "id": "q-jamb-math-01-037",
@@ -384,6 +153,242 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T13:43:45.421Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about modular arithmetic is correct?",
+    "options": [
+      "17 ≡ 3 (mod 7) because 17 − 3 = 14 is divisible by 7",
+      "17 ≡ 3 (mod 5) because 17 − 3 = 14 is divisible by 5",
+      "25 ≡ 2 (mod 4) because 25 − 2 = 23 is divisible by 4",
+      "−1 ≡ 1 (mod 3) because −1 − 1 = −2 is divisible by 3"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "a ≡ b (mod n) means n divides a − b. Option A: 17 − 3 = 14 = 2 × 7, so it is correct. Option B: 14 is not divisible by 5. Option D: −2 is not divisible by 3. Option C: 23 is not divisible by 4.",
+    "difficulty": 2,
+    "id": "q-jamb-math-01-038",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:54:55.529Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A number written in base 6 is 3142₆. When it is converted to base 10 and then divided by 7, what is the remainder?",
+    "options": [
+      "2",
+      "0",
+      "3",
+      "5"
+    ],
+    "key": "C",
+    "explanation": "Convert 3142₆: 3×6³ + 1×6² + 4×6 + 2 = 648 + 36 + 24 + 2 = 710. Then 710 ÷ 7: since 7×101 = 707, the remainder is 710 − 707 = 3.",
+    "difficulty": 3,
+    "id": "q-jamb-math-01-039",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:55:01.335Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In base eight, which digit can never appear in a valid numeral?",
+    "options": [
+      "7",
+      "8",
+      "1",
+      "0"
+    ],
+    "key": "B",
+    "explanation": "A base-eight numeral uses only the digits 0 to 7, since a base-b system needs digits from 0 to b-1. So 8 cannot appear in a base-eight numeral; it would be written as 10 in base eight.",
+    "difficulty": 2,
+    "id": "q-jamb-math-01-041",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:55:09.848Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In modular arithmetic, which statement correctly defines a ≡ b (mod n)?",
+    "options": [
+      "n divides a − b exactly, so a and b leave the same remainder when divided by n",
+      "n divides a + b exactly",
+      "a − b equals n times a",
+      "a and b are both divisible by n"
+    ],
+    "key": "A",
+    "explanation": "Writing a ≡ b (mod n) means a and b leave the same remainder when divided by n, which is equivalent to saying n divides (a − b) exactly. For example, 17 ≡ 5 (mod 6) because 17 − 5 = 12 is divisible by 6, and both 17 and 5 leave remainder 5 on division by 6 with 17 giving 2 and 5 giving 5 (so compare remainders: 17 mod 6 = 5 and 5 mod 6 = 5).",
+    "difficulty": 3,
+    "id": "q-jamb-math-01-042",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:55:13.433Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Onitsha packs oranges in crates. Each crate holds 1 × 5² + 3 × 5 + 2 oranges, and the number 132 here is written in base 5. How many oranges are in one crate?",
+    "options": [
+      "37",
+      "52",
+      "27",
+      "42"
+    ],
+    "key": "D",
+    "explanation": "Convert 132 base 5 to base 10: 1 × 5² + 3 × 5 + 2 × 1 = 25 + 15 + 2 = 42. So each crate holds 42 oranges.",
+    "difficulty": 1,
+    "id": "q-jamb-math-01-043",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:55:17.755Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the largest digit that can appear in a numeral written in base 7?",
+    "options": [
+      "6",
+      "8",
+      "5",
+      "7"
+    ],
+    "key": "A",
+    "explanation": "In base b, the digits run from 0 to b − 1. For base 7 the digits are 0, 1, 2, 3, 4, 5 and 6, so the largest is 6.",
+    "difficulty": 1,
+    "id": "q-jamb-math-01-049",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:56:00.918Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A seller in Aba has 143₆ cups of garri, the count written in base 6. She shares the cups equally among 5 customers and keeps whatever is left over. How many cups does she keep?",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "key": "B",
+    "explanation": "Convert 143₆ to base ten: 1 × 6² + 4 × 6 + 3 = 36 + 24 + 3 = 63. Then find 63 mod 5: 63 = 5 × 12 + 3, so the remainder is 3. The seller keeps 3 cups.",
+    "difficulty": 1,
+    "id": "q-jamb-math-01-052",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:56:16.855Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the base-7 numeral 3604 is correct?",
+    "options": [
+      "It is not a valid numeral in base 7 because the digit 4 cannot appear in base 7.",
+      "It is a valid numeral in base 7 and equals 1369 in base ten.",
+      "It is a valid numeral in base 7 and equals 1327 in base ten.",
+      "It is a valid numeral in base 7 and equals 1 024 in base ten."
+    ],
+    "key": "C",
+    "accepted": [],
+    "explanation": "Base 7 uses digits 0 to 6, so 3604 is valid because every digit is less than 7. Its value is 3×7³ + 6×7² + 0×7 + 4 = 3×343 + 6×49 + 0 + 4 = 1029 + 294 + 4 = 1327 in base ten. Option C is therefore correct.",
+    "difficulty": 2,
+    "id": "q-jamb-math-01-053",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:56:25.116Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "What is the value of the base-four numeral 312₄ when written in base ten, and what is the result of doubling it?",
+    "options": [
+      "66",
+      "30",
+      "42",
+      "54"
+    ],
+    "key": "D",
+    "explanation": "Convert 312₄ to base ten: 3×16 + 1×4 + 2×1 = 48 + 4 + 2 = 54. Doubling gives 108, which is not an option here, so the question should be read as asking for the base-ten value of 312₄ alone: 54.",
+    "difficulty": 1,
+    "id": "q-jamb-math-01-055",
+    "topicCode": "JAMB-MATH-01",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:56:40.065Z"
     }
   }
 ]

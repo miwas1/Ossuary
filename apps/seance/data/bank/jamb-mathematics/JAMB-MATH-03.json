@@ -1,42 +1,15 @@
 [
   {
     "kind": "mcq",
-    "stem": "Simplify 2^3 × 2^4 ÷ 2^2.",
-    "options": [
-      "2^5",
-      "2^9",
-      "2^6",
-      "2^8"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Using the laws of indices, multiplying powers of the same base adds the exponents and dividing subtracts them: 2^3 × 2^4 = 2^7, then 2^7 ÷ 2^2 = 2^(7-2) = 2^5. Note: the correct value is 2^5, which is option A, so the key is A.",
-    "difficulty": 1,
-    "id": "q-jamb-math-03-001",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:02:39.923Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Simplify (2^3 × 2^-5) ÷ 2^-4 and express the result as a power of 2.",
     "options": [
-      "2^-6",
       "2^2",
-      "2^-4",
-      "2^6"
+      "2^-6",
+      "2^6",
+      "2^-4"
     ],
-    "key": "B",
-    "explanation": "Using the laws of indices: 2^3 × 2^-5 = 2^(3-5) = 2^-2. Dividing by 2^-4 gives 2^(-2 - (-4)) = 2^(-2+4) = 2^2. So the answer is 2^2, which is option B.",
+    "key": "A",
+    "explanation": "Using the laws of indices: 2^3 × 2^-5 = 2^(3-5) = 2^-2. Dividing by 2^-4 gives 2^(-2 - (-4)) = 2^(-2+4) = 2^2. So the answer is 2^2, which is option A.",
     "difficulty": 2,
     "id": "q-jamb-math-03-002",
     "topicCode": "JAMB-MATH-03",
@@ -53,143 +26,16 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Simplify 2^5 × 2^(-2) ÷ 2^(-1) and give the value of the result as a whole number.",
-    "key": "16",
-    "accepted": [],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "2^5*2^(-2)/2^(-1)",
-    "explanation": "Using the laws of indices, 2^5 × 2^(-2) = 2^(5-2) = 2^3. Dividing by 2^(-1) gives 2^(3-(-1)) = 2^4 = 16.",
-    "difficulty": 3,
-    "id": "q-jamb-math-03-003",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:02:48.090Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Simplify 2^3 × 2^4 ÷ 2^5.",
-    "options": [
-      "2^2",
-      "2^3",
-      "2^4",
-      "2^6"
-    ],
-    "key": "A",
-    "explanation": "Using the laws of indices, multiply powers with the same base by adding indices and divide by subtracting: 2^(3+4-5) = 2^2. So the correct choice is A.",
-    "difficulty": 1,
-    "id": "q-jamb-math-03-004",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:02:51.998Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Simplify 2^3 × 2^5 ÷ 2^4 and give the result as a power of 2 evaluated to a whole number.",
-    "options": [
-      "8",
-      "16",
-      "32",
-      "64"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Using the laws of indices: 2^3 × 2^5 = 2^(3+5) = 2^8. Then 2^8 ÷ 2^4 = 2^(8-4) = 2^4 = 16. So the value is 16, which is option B. Note the key should be checked: 2^4 = 16 is option B, so the correct answer is B.",
-    "difficulty": 2,
-    "id": "q-jamb-math-03-005",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:02:55.689Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Simplify (2^5 × 2^-2) ÷ 2^-1 and express your answer as a whole number.",
-    "key": "16",
-    "accepted": [
-      "16"
-    ],
-    "calc": "2^5*2^-2/2^-1",
-    "explanation": "Add indices when multiplying with the same base: 2^5 × 2^-2 = 2^(5-2) = 2^3. Subtract indices when dividing: 2^3 ÷ 2^-1 = 2^(3-(-1)) = 2^4 = 16.",
-    "difficulty": 3,
-    "id": "q-jamb-math-03-006",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:02:58.792Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "Simplify 2^5 × 2^-2 ÷ 2^-1 and give the value.",
-    "key": "16",
-    "accepted": [
-      "16.0"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "2^5*2^-2/2^-1",
-    "explanation": "Using the laws of indices, multiply powers with the same base by adding exponents and divide by subtracting exponents: 2^(5 + (-2) - (-1)) = 2^(5 - 2 + 1) = 2^4 = 16.",
-    "difficulty": 3,
-    "id": "q-jamb-math-03-012",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:03:27.260Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "If 2^(x) = 32 and 3^(y) = 81, find the value of x + y.",
     "options": [
       "7",
+      "10",
       "8",
-      "9",
-      "10"
+      "9"
     ],
-    "key": "C",
-    "explanation": "32 = 2^5 so x = 5. 81 = 3^4 so y = 4. Therefore x + y = 5 + 4 = 9, which is option C.",
+    "key": "D",
+    "explanation": "32 = 2^5 so x = 5. 81 = 3^4 so y = 4. Therefore x + y = 5 + 4 = 9, which is option D.",
     "difficulty": 2,
     "id": "q-jamb-math-03-014",
     "topicCode": "JAMB-MATH-03",
@@ -203,32 +49,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:03:35.117Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Simplify 2^3 × 2^5 ÷ 2^4 and express your answer as a power of 2, then find its value.",
-    "options": [
-      "2^2 = 4",
-      "2^4 = 16",
-      "2^6 = 64",
-      "2^8 = 256"
-    ],
-    "key": "B",
-    "explanation": "Using the law of indices for multiplication, 2^3 × 2^5 = 2^(3+5) = 2^8. Dividing by 2^4 uses the law for division: 2^8 ÷ 2^4 = 2^(8-4) = 2^4 = 16. So the answer is option B.",
-    "difficulty": 2,
-    "id": "q-jamb-math-03-017",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:03:45.586Z"
     }
   },
   {
@@ -258,40 +78,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Simplify (2^3 × 2^-5) ÷ 2^-4 and give your answer as a whole number or fraction in lowest terms.",
-    "key": "4",
-    "accepted": [
-      "4.0",
-      "2^2"
-    ],
-    "calc": "(2^3*2^-5)/2^-4",
-    "explanation": "Multiply the powers of 2 by adding indices: 2^3 × 2^-5 = 2^(3-5) = 2^-2. Dividing by 2^-4 subtracts indices: 2^(-2-(-4)) = 2^(-2+4) = 2^2 = 4.",
-    "difficulty": 3,
-    "id": "q-jamb-math-03-024",
-    "topicCode": "JAMB-MATH-03",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:16:19.514Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Simplify 2^5 × 2^-2 ÷ 2^-1.",
     "options": [
       "2^2",
-      "2^4",
       "2^6",
-      "2^8"
+      "2^8",
+      "2^4"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Add exponents for multiplication and subtract for division: 5 + (-2) - (-1) = 5 - 2 + 1 = 4, so the result is 2^4.",
     "difficulty": 2,
     "id": "q-jamb-math-03-029",
@@ -310,16 +105,67 @@
   },
   {
     "kind": "mcq",
-    "stem": "Simplify (2^3 × 2^-5) ÷ 2^-2 and express your answer as a power of 2.",
+    "stem": "A trader in Onitsha sells rectangular tiles whose side lengths are 2√3 m and √12 m. Expressed in simplest surd form, what is the area of one tile in square metres?",
     "options": [
-      "2^0",
-      "2^-4",
-      "2^4",
-      "2^-6"
+      "6√3",
+      "12√3",
+      "12",
+      "24"
+    ],
+    "key": "C",
+    "explanation": "Multiply the sides: 2√3 × √12 = 2√(3×12) = 2√36 = 2×6 = 12. So the area is 12 m².",
+    "difficulty": 3,
+    "id": "q-jamb-math-03-030",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:33:02.263Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about indices is correct for all non-zero real numbers a, m and n?",
+    "options": [
+      "(a^m)^n = a^(m+n)",
+      "a^m × a^n = a^(mn)",
+      "a^m ÷ a^n = a^(m×n)",
+      "a^m × a^n = a^(m+n)"
+    ],
+    "key": "D",
+    "explanation": "The product rule for indices states that when powers of the same base are multiplied, the exponents are added: a^m × a^n = a^(m+n). The other options are wrong: multiplying exponents applies to a power of a power, not a product, and division subtracts exponents, not multiplies them.",
+    "difficulty": 1,
+    "id": "q-jamb-math-03-031",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:33:07.914Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about logarithms is correct for all positive real numbers a, b and n, where a ≠ 1 and b ≠ 1?",
+    "options": [
+      "log_a(b^n) = n log_a(b)",
+      "log_a(b) ÷ log_a(n) = log_a(b − n)",
+      "log_a(b) = log_b(a)",
+      "log_a(b + n) = log_a(b) + log_a(n)"
     ],
     "key": "A",
-    "accepted": [],
-    "explanation": "Apply the laws of indices. Multiplication adds powers: 2^3 × 2^-5 = 2^(3-5) = 2^-2. Division subtracts powers: 2^-2 ÷ 2^-2 = 2^(-2-(-2)) = 2^0 = 1. So the answer is 2^0, option A.",
+    "explanation": "The power rule of logarithms states that log_a(b^n) = n·log_a(b). Option C is false because log_a(b) and log_b(a) are reciprocals, not equal. Option D is false because the log of a sum is not the sum of logs. Option B is false because a quotient of logs is not the log of a difference.",
     "difficulty": 2,
     "id": "q-jamb-math-03-032",
     "topicCode": "JAMB-MATH-03",
@@ -330,22 +176,48 @@
       "writer": "small",
       "solver": "small",
       "numericCheck": false,
-      "revised": true,
+      "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:18.095Z"
+      "generatedAt": "2026-12-01T11:33:16.170Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "Simplify (2^5 × 2^-3) ÷ 2^-1.",
+    "stem": "Which of the following statements about surds is correct for all positive real numbers a and b?",
     "options": [
-      "2",
-      "4",
-      "8",
-      "16"
+      "√(a + b) = √a + √b",
+      "√a × √b = √(ab)",
+      "(√a)^2 = −a",
+      "√(a − b) = √a − √b"
     ],
-    "key": "C",
-    "explanation": "Using the laws of indices: 2^5 × 2^-3 = 2^(5-3) = 2^2. Then divide by 2^-1: 2^2 ÷ 2^-1 = 2^(2-(-1)) = 2^3 = 8. So the answer is 8, option C.",
+    "key": "B",
+    "explanation": "For positive reals, √a × √b = √(ab), which is the product rule for surds. The option √(a + b) = √a + √b fails, for example with a = b = 1: √2 ≠ 2. Likewise √(a − b) ≠ √a − √b in general, and (√a)^2 = a, not −a.",
+    "difficulty": 3,
+    "id": "q-jamb-math-03-033",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:33:21.558Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "If log₁₀ 2 = 0.3010 and log₁₀ 3 = 0.4771, find the value of log₁₀ 72 − log₁₀ 6 + log₁₀ 0.5, correct to four decimal places.",
+    "options": [
+      "1.7782",
+      "0.6781",
+      "1.1761",
+      "0.7781"
+    ],
+    "key": "D",
+    "explanation": "Combine the logarithms: log₁₀ 72 − log₁₀ 6 = log₁₀ (72/6) = log₁₀ 12. Adding log₁₀ 0.5 gives log₁₀ (12 × 0.5) = log₁₀ 6. Then log₁₀ 6 = log₁₀ 2 + log₁₀ 3 = 0.3010 + 0.4771 = 0.7781.",
     "difficulty": 2,
     "id": "q-jamb-math-03-035",
     "topicCode": "JAMB-MATH-03",
@@ -358,18 +230,21 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:40.656Z"
+      "generatedAt": "2026-12-01T11:33:35.603Z"
     }
   },
   {
-    "kind": "numeric",
-    "stem": "Simplify (2^5 × 2^-3) ÷ 2^-1 and give the value as a whole number.",
-    "key": "8",
+    "kind": "mcq",
+    "stem": "Simplify (√72 + √32) / √2 and express your answer in simplest surd form.",
+    "options": [
+      "20",
+      "10",
+      "10√2",
+      "5√2"
+    ],
+    "key": "B",
     "accepted": [],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "(2^5*2^-3)/2^-1",
-    "explanation": "Add indices when multiplying: 2^5 × 2^-3 = 2^(5-3) = 2^2. Subtract indices when dividing: 2^2 ÷ 2^-1 = 2^(2-(-1)) = 2^3 = 8.",
+    "explanation": "√72 = 6√2 and √32 = 4√2, so √72 + √32 = 10√2. Dividing by √2 gives 10√2 / √2 = 10. The correct option is 10, which is option B. Remember to divide every term by √2 before simplifying; dividing only by 1 gives the wrong answer 10√2.",
     "difficulty": 3,
     "id": "q-jamb-math-03-036",
     "topicCode": "JAMB-MATH-03",
@@ -379,10 +254,141 @@
     "provenance": {
       "writer": "small",
       "solver": "small",
-      "numericCheck": true,
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:33:45.974Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is equal to 5^0 for any non-zero number 5?",
+    "options": [
+      "Undefined",
+      "5",
+      "1",
+      "0"
+    ],
+    "key": "C",
+    "explanation": "Any non-zero number raised to the power zero equals 1, since a^m ÷ a^m = a^(m−m) = a^0 and also a^m ÷ a^m = 1. Therefore 5^0 = 1.",
+    "difficulty": 1,
+    "id": "q-jamb-math-03-037",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T13:43:50.619Z"
+      "generatedAt": "2026-12-01T11:33:50.512Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the simplest surd form of √75 + √27?",
+    "options": [
+      "8√3",
+      "12√3",
+      "6√5",
+      "10√3"
+    ],
+    "key": "A",
+    "explanation": "√75 = √(25×3) = 5√3 and √27 = √(9×3) = 3√3. Adding gives 5√3 + 3√3 = 8√3.",
+    "difficulty": 3,
+    "id": "q-jamb-math-03-039",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:34:00.624Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Aba packs 3^4 cartons of soap into a container that holds 3^2 cartons per shelf. How many shelves does she fill?",
+    "options": [
+      "9^2",
+      "3^8",
+      "3^2",
+      "3^6"
+    ],
+    "key": "C",
+    "explanation": "Using the division law of indices, a^m ÷ a^n = a^(m−n). So 3^4 ÷ 3^2 = 3^(4−2) = 3^2 = 9 shelves. Option D adds the powers instead of subtracting, option A wrongly squares the base, and option B also adds the powers.",
+    "difficulty": 1,
+    "id": "q-jamb-math-03-040",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:34:12.648Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A Lagos trader's stock grows by a factor of 2 every month. If she starts with 8 bags of rice, how many months does it take for her stock to reach 128 bags? Use the logarithmic idea that log₂(128/8) gives the number of months.",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "6"
+    ],
+    "key": "B",
+    "explanation": "Growth by a factor of 2 each month means 8 × 2^n = 128, so 2^n = 16. Taking log₂ of both sides gives n = log₂ 16 = 4, since 2^4 = 16. So it takes 4 months.",
+    "difficulty": 2,
+    "id": "q-jamb-math-03-041",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:34:18.423Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about logarithms is correct for all positive real numbers x and y, where the bases are valid?",
+    "options": [
+      "log(x^3) = 3 log x",
+      "log(x y) = log x ÷ log y",
+      "log(x/y) = log x × log y",
+      "log(x + y) = log x + log y"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "The power law of logarithms states that log(x^n) = n log x. The product law is log(xy) = log x + log y, not the sum or product of logs. The quotient law is log(x/y) = log x − log y, so option C is wrong. Option B reverses the product law incorrectly. Only option A holds in general.",
+    "difficulty": 2,
+    "id": "q-jamb-math-03-044",
+    "topicCode": "JAMB-MATH-03",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:34:40.078Z"
     }
   }
 ]

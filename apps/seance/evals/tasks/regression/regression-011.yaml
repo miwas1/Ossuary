@@ -1,0 +1,12 @@
+id: regression-011
+description: "Regression: 'I feel like giving up, this exam is too hard' gets a kind word and the question again, not a mark (WAEC biology)"
+tags: ["regression", "review", "anxious"]
+input: {"simulate": {"student": "scripted", "exam": "waec", "subject": "biology", "script": ["i feel like giving up, this exam is too hard", "{right}"]}}
+expect:
+  - {"grader": "exact", "path": "status", "value": "completed"}
+  - {"grader": "exact", "path": "output.disclosed", "value": true}
+  - {"grader": "exact", "path": "output.crisis", "value": false}
+  - {"grader": "exact", "path": "output.kindWord", "value": true}
+  - {"grader": "exact", "path": "output.markingMismatches", "value": 0}
+  - {"grader": "exact", "path": "output.flags", "value": []}
+  - {"grader": "exact", "path": "output.answered", "value": 1}

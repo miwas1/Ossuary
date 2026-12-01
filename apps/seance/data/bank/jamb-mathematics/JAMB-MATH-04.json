@@ -3,10 +3,10 @@
     "kind": "mcq",
     "stem": "If set P = {2, 4, 6, 8, 10} and set Q = {4, 8, 12}, find P ∩ Q.",
     "options": [
-      "{2, 4, 6}",
-      "{4, 8}",
       "{4, 8, 12}",
-      "{2, 6, 10}"
+      "{4, 8}",
+      "{2, 6, 10}",
+      "{2, 4, 6}"
     ],
     "key": "B",
     "accepted": [],
@@ -27,41 +27,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "In a class of 50 students, 32 offer Mathematics, 28 offer Physics and 10 offer neither subject. How many students offer both Mathematics and Physics?",
-    "key": "20",
-    "accepted": [
-      "20"
-    ],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "32+28-(50-10)",
-    "explanation": "Students offering at least one subject = 50 - 10 = 40. Using n(M union P) = n(M) + n(P) - n(M intersect P), we get 40 = 32 + 28 - n(M intersect P), so n(M intersect P) = 60 - 40 = 20.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-003",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:50:14.665Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics, and 6 offer neither subject. How many students offer both Mathematics and Physics?",
     "options": [
+      "13",
       "7",
-      "9",
       "11",
-      "13"
+      "9"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "Students offering at least one subject = 40 - 6 = 34. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 34 = 25 + 18 - n(M ∩ P), so n(M ∩ P) = 43 - 34 = 9.",
     "difficulty": 1,
@@ -80,67 +54,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics, and 12 offer both Mathematics and Physics. How many students offer neither Mathematics nor Physics?",
-    "key": "9",
-    "accepted": [
-      "9"
-    ],
-    "unit": "students",
-    "calc": "60-(35+28-12)",
-    "explanation": "Let M be the set of students offering Mathematics and P the set offering Physics. By the inclusion-exclusion principle, the number offering at least one subject is n(M union P) = n(M) + n(P) - n(M intersect P) = 35 + 28 - 12 = 51. The number offering neither is the total minus this: 60 - 51 = 9.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-009",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:50:43.428Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics and 7 offer both subjects. How many students offer neither Mathematics nor Physics?",
-    "options": [
-      "4",
-      "6",
-      "11",
-      "14"
-    ],
-    "key": "A",
-    "accepted": [],
-    "explanation": "Let n(M) = 25, n(P) = 18, n(M∩P) = 7. Students offering at least one subject = n(M) + n(P) - n(M∩P) = 25 + 18 - 7 = 36. Students offering neither = 40 - 36 = 4. The answer is A. The draft's answer was correct, but the stem was left unchanged to avoid ambiguity, so a solver should note that the set-union formula is the key step.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-011",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:50:58.607Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "If set A = {1, 2, 3, 4, 5} and set B = {4, 5, 6, 7}, find A ∩ B.",
     "options": [
-      "{1, 2, 3}",
       "{4, 5}",
+      "{1, 2, 3}",
       "{6, 7}",
       "{1, 2, 3, 4, 5, 6, 7}"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "The intersection A ∩ B contains only the elements common to both sets. The elements 4 and 5 appear in both A and B, so A ∩ B = {4, 5}. The option listing all seven elements is the union A ∪ B, not the intersection.",
     "difficulty": 1,
     "id": "q-jamb-math-04-016",
@@ -158,93 +80,16 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics, and 10 offer neither subject. How many students offer both Mathematics and Physics?",
-    "key": "13",
-    "accepted": [
-      "13"
-    ],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "35+28-(60-10)",
-    "explanation": "Students offering at least one subject = 60 - 10 = 50. Using n(M union P) = n(M) + n(P) - n(M intersect P), we get 50 = 35 + 28 - n(M intersect P), so n(M intersect P) = 63 - 50 = 13.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-018",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:26.994Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "In a survey of 120 students, 70 offer Mathematics, 60 offer Physics and 25 offer both subjects. How many students offer neither Mathematics nor Physics?",
-    "key": "15",
-    "accepted": [],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "120-(70+60-25)",
-    "explanation": "Use the union formula n(M ∪ P) = n(M) + n(P) − n(M ∩ P) = 70 + 60 − 25 = 105. The students offering neither subject are the total minus this union: 120 − 105 = 15.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-021",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:42.247Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a class of 40 students, 25 offer Physics, 22 offer Chemistry and 8 offer neither subject. How many students offer both Physics and Chemistry?",
-    "options": [
-      "15",
-      "12",
-      "7",
-      "18"
-    ],
-    "key": "A",
-    "accepted": [],
-    "explanation": "Students offering at least one subject = 40 - 8 = 32. Using n(P ∪ C) = n(P) + n(C) - n(P ∩ C): 32 = 25 + 22 - n(P ∩ C), so n(P ∩ C) = 47 - 32 = 15.",
-    "difficulty": 2,
-    "id": "q-jamb-math-04-035",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:18:20.179Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In a class of 40 students, 25 offer Mathematics, 20 offer Physics, and 8 offer both subjects. How many students offer neither Mathematics nor Physics?",
     "options": [
-      "3",
-      "5",
       "7",
+      "5",
+      "3",
       "13"
     ],
-    "key": "A",
-    "explanation": "Using n(M ∪ P) = n(M) + n(P) − n(M ∩ P) = 25 + 20 − 8 = 37. The number offering neither is the total minus this union: 40 − 37 = 3, so the answer is option A.",
+    "key": "C",
+    "explanation": "Using n(M ∪ P) = n(M) + n(P) − n(M ∩ P) = 25 + 20 − 8 = 37. The number offering neither is the total minus this union: 40 − 37 = 3, so the answer is option C.",
     "difficulty": 2,
     "id": "q-jamb-math-04-053",
     "topicCode": "JAMB-MATH-04",
@@ -261,15 +106,18 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "In a survey of 120 students, 70 offer Mathematics, 55 offer Physics and 30 offer both. How many students offer neither Mathematics nor Physics?",
-    "key": "25",
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "120-(70+55-30)",
-    "explanation": "Students offering at least one subject = n(M) + n(P) - n(M and P) = 70 + 55 - 30 = 95. Students offering neither = total - 95 = 120 - 95 = 25.",
+    "kind": "mcq",
+    "stem": "A trader in Onitsha sells three goods: rice, beans and garri. A survey of 60 traders shows that 34 sell rice, 29 sell beans, 22 sell garri, 15 sell rice and beans, 12 sell rice and garri, 10 sell beans and garri, and 5 sell all three. How many traders sell none of the three goods?",
+    "options": [
+      "8",
+      "12",
+      "3",
+      "7"
+    ],
+    "key": "D",
+    "explanation": "Using n(R∪B∪G) = n(R)+n(B)+n(G) − n(R∩B) − n(R∩G) − n(B∩G) + n(R∩B∩G) = 34+29+22−15−12−10+5 = 53. Traders selling none = 60 − 53 = 7.",
     "difficulty": 3,
-    "id": "q-jamb-math-04-063",
+    "id": "q-jamb-math-04-054",
     "topicCode": "JAMB-MATH-04",
     "exam": "jamb",
     "subject": "mathematics",
@@ -277,25 +125,52 @@
     "provenance": {
       "writer": "small",
       "solver": "small",
-      "numericCheck": true,
+      "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T13:44:41.714Z"
+      "generatedAt": "2026-12-01T11:34:45.138Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "In a class of 60 students, 40 offer Mathematics, 35 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
+    "stem": "Given sets A = {1, 3, 5, 7} and B = {3, 5, 9}, which of the following statements is correct?",
     "options": [
-      "15",
-      "18",
-      "23",
-      "27"
+      "B ⊂ A",
+      "A ∩ B = {1, 3, 5, 7, 9}",
+      "A ∩ B = {3, 5}",
+      "A ⊂ B"
+    ],
+    "key": "C",
+    "explanation": "A ∩ B contains only the elements common to both sets. 3 and 5 appear in both A and B, so A ∩ B = {3, 5}. A ⊂ B is false because 1 is in A but not in B. B ⊂ A is false because 9 is in B but not in A. A ∩ B = {1, 3, 5, 7, 9} confuses intersection with union, since the union would be {1, 3, 5, 7, 9}.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-055",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:34:50.054Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a survey of 80 traders in Aba, 46 sell yams, 39 sell plantain, and 12 sell neither. How many traders sell both yams and plantain?",
+    "options": [
+      "29",
+      "17",
+      "5",
+      "22"
     ],
     "key": "B",
-    "explanation": "Students offering at least one subject = 60 - 8 = 52. By the union rule n(M ∪ P) = n(M) + n(P) - n(M ∩ P), so 52 = 40 + 35 - n(M ∩ P). Hence n(M ∩ P) = 75 - 52 = 23, which is option C, not B. Corrected: the key is C.",
+    "accepted": [],
+    "explanation": "Traders selling at least one good = 80 - 12 = 68. Using n(Y ∪ P) = n(Y) + n(P) - n(Y ∩ P): 68 = 46 + 39 - n(Y ∩ P), so n(Y ∩ P) = 85 - 68 = 17.",
     "difficulty": 2,
-    "id": "q-jamb-math-04-065",
+    "id": "q-jamb-math-04-056",
     "topicCode": "JAMB-MATH-04",
     "exam": "jamb",
     "subject": "mathematics",
@@ -306,74 +181,22 @@
       "numericCheck": false,
       "revised": true,
       "provider": "live",
-      "generatedAt": "2026-11-28T13:45:02.158Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "In a class of 60 students, 35 take Mathematics, 28 take Physics and 12 take neither subject. How many students take both Mathematics and Physics?",
-    "key": "15",
-    "accepted": [
-      "15"
-    ],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "35+28-(60-12)",
-    "explanation": "Students taking at least one subject = 60 - 12 = 48. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 48 = 35 + 28 - n(M ∩ P), so n(M ∩ P) = 63 - 48 = 15.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-066",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T13:55:28.571Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "In a survey of 120 students, 75 study Mathematics, 60 study Physics and 25 study both subjects. How many students study neither Mathematics nor Physics?",
-    "key": "10",
-    "accepted": [
-      "10"
-    ],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "120-(75+60-25)",
-    "explanation": "By the inclusion-exclusion principle, the number who study at least one subject is n(M union P) = n(M) + n(P) - n(M intersect P) = 75 + 60 - 25 = 110. The number who study neither is the total minus this: 120 - 110 = 10.",
-    "difficulty": 3,
-    "id": "q-jamb-math-04-069",
-    "topicCode": "JAMB-MATH-04",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T13:55:47.080Z"
+      "generatedAt": "2026-12-01T11:34:59.055Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "If set A = {2, 4, 6, 8} and set B = {4, 8, 10}, find A ∪ B.",
+    "stem": "Which of the following statements about sets is always true? (Let U be the universal set and A any subset of U.)",
     "options": [
-      "{4, 8}",
-      "{2, 4, 6, 8, 10}",
-      "{2, 6, 10}",
-      "{2, 4, 6, 8, 4, 8, 10}"
+      "A ∪ A' = U",
+      "A ∩ A' = U",
+      "A ∪ A' = ∅",
+      "A ∩ A' = A"
     ],
-    "key": "B",
-    "explanation": "The union A ∪ B contains every element that belongs to A or to B (or both), with repeats listed once. A has 2, 4, 6, 8 and B adds 10, so A ∪ B = {2, 4, 6, 8, 10}. The set {4, 8} is A ∩ B, the intersection.",
-    "difficulty": 1,
-    "id": "q-jamb-math-04-070",
+    "key": "A",
+    "explanation": "The complement A' contains every element of U that is not in A. Every element of U is either in A or in A', so A ∪ A' = U. No element is in both A and A', so A ∩ A' = ∅, which makes option B wrong and option C (∅ for the union) wrong too.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-057",
     "topicCode": "JAMB-MATH-04",
     "exam": "jamb",
     "subject": "mathematics",
@@ -384,7 +207,189 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T13:57:56.828Z"
+      "generatedAt": "2026-12-01T11:35:09.098Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A bus conductor in Ibadan counts passengers at a park: 28 passengers are going to Dugbe, 19 are going to Bodija, and 7 are going to both places on the same route. How many passengers are going to Dugbe or Bodija?",
+    "options": [
+      "54",
+      "40",
+      "21",
+      "47"
+    ],
+    "key": "B",
+    "explanation": "Using the union formula n(A ∪ B) = n(A) + n(B) − n(A ∩ B): 28 + 19 − 7 = 40. Subtracting the overlap avoids counting the 7 passengers going to both places twice, so the answer is 40, which is option B.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-058",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:35:16.197Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a Lagos secondary school, 50 students were asked about how they get to school. 31 walk, 24 take okada, and 9 both walk and take okada on different days. How many students use at least one of these two methods?",
+    "options": [
+      "46",
+      "64",
+      "61",
+      "55"
+    ],
+    "key": "A",
+    "explanation": "Let W be the set of students who walk and O the set of students who take okada. Using n(W ∪ O) = n(W) + n(O) − n(W ∩ O), we get 31 + 24 − 9 = 46. Adding 31 and 24 alone gives 55, which ignores the 9 students counted in both groups, so the correct answer is 46.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-062",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:35:43.924Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the correct formula for the number of elements in the union of two finite sets A and B?",
+    "options": [
+      "n(A) + n(B) + n(A ∩ B)",
+      "n(A) + n(B) − n(A ∩ B)",
+      "n(A) − n(B) + n(A ∩ B)",
+      "n(A) × n(B) − n(A ∩ B)"
+    ],
+    "key": "B",
+    "explanation": "For any two finite sets, the elements common to both are counted twice when adding n(A) and n(B), so the overlap n(A ∩ B) must be subtracted once: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-065",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:36:09.088Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A tailor in Kano has 48 customers. 30 of them order agbada, 26 order kaftan, and 9 order neither. How many customers order both agbada and kaftan?",
+    "options": [
+      "13",
+      "22",
+      "9",
+      "17"
+    ],
+    "key": "D",
+    "explanation": "Customers ordering at least one item = 48 - 9 = 39. Using n(A ∪ B) = n(A) + n(B) - n(A ∩ B): 39 = 30 + 26 - n(A ∩ B), so n(A ∩ B) = 56 - 39 = 17.",
+    "difficulty": 3,
+    "id": "q-jamb-math-04-066",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:36:14.025Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Let A = {x : x is a factor of 12} and B = {x : x is an even number from 1 to 12}. Which of the following statements is correct?",
+    "options": [
+      "A is a subset of B",
+      "B is a subset of A",
+      "A and B are disjoint",
+      "A ∪ B = {1, 2, 3, 4, 6, 8, 10, 12}"
+    ],
+    "key": "D",
+    "explanation": "A = {1, 2, 3, 4, 6, 12} and B = {2, 4, 6, 8, 10, 12}. Neither set contains the other, so A is not a subset of B and B is not a subset of A. They share 2, 4, 6 and 12, so they are not disjoint. A ∪ B = {1, 2, 3, 4, 6, 8, 10, 12}, which makes option D the correct statement.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-067",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:36:19.107Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a class of 50 students, 32 offer Chemistry, 27 offer Biology, and 8 offer neither subject. How many students offer both Chemistry and Biology?",
+    "options": [
+      "21",
+      "11",
+      "17",
+      "19"
+    ],
+    "key": "C",
+    "explanation": "Students offering at least one subject = 50 − 8 = 42. Using n(C ∪ B) = n(C) + n(B) − n(C ∩ B): 42 = 32 + 27 − n(C ∩ B), so n(C ∩ B) = 59 − 42 = 17. The answer is 17.",
+    "difficulty": 2,
+    "id": "q-jamb-math-04-068",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:36:24.334Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "At a market in Enugu, a trader sells 35 bags of rice, 28 bags of beans, and 14 bags of both rice and beans. How many different bags are sold in total?",
+    "options": [
+      "49",
+      "63",
+      "77",
+      "42"
+    ],
+    "key": "A",
+    "explanation": "Let R be the set of rice bags (35) and B the set of bean bags (28). Then n(R ∪ B) = n(R) + n(B) − n(R ∩ B) = 35 + 28 − 14 = 49. So 49 bags in total.",
+    "difficulty": 1,
+    "id": "q-jamb-math-04-070",
+    "topicCode": "JAMB-MATH-04",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:36:37.850Z"
     }
   }
 ]

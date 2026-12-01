@@ -2,16 +2,16 @@
   "exam": "waec",
   "subject": "biology",
   "syllabusVersion": "WASSCE Biology, last known edition",
-  "sourceUrl": "https://waecnigeria.org/",
-  "accessedOn": "2026-11-27",
+  "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html",
+  "accessedOn": "2026-11-30",
   "topics": [
-    { "code": "WAEC-BIOL-01", "name": "Variety of living organisms and their classification", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-02", "name": "Cell structure and organisation", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-03", "name": "Nutrition in plants and animals", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-04", "name": "Transport in plants and animals", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-05", "name": "Respiration and gaseous exchange", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-06", "name": "Reproduction", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-07", "name": "Heredity and variation", "sourceUrl": "https://waecnigeria.org/" },
-    { "code": "WAEC-BIOL-08", "name": "Ecology", "sourceUrl": "https://waecnigeria.org/" }
+    { "code": "WAEC-BIOL-01", "name": "Variety of living organisms and their classification", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-02", "name": "Cell structure and organisation", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-03", "name": "Nutrition in plants and animals", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-04", "name": "Transport in plants and animals", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-05", "name": "Respiration and gaseous exchange", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-06", "name": "Reproduction", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-07", "name": "Heredity and variation", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" },
+    { "code": "WAEC-BIOL-08", "name": "Ecology", "sourceUrl": "https://www.waeconline.org.ng/e-learning/Biology/Biomain.html" }
   ]
 }

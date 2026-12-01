@@ -1,4 +1,4 @@
-import { BonesDashboard, estimateCalibration } from "@ossuary/skeleton";
+import { appControls, BonesDashboard, estimateCalibration } from "@ossuary/skeleton";
 import { deps } from "../../domain/deps.ts";
 import { percentile } from "../../domain/stats.ts";
 import { flagCounts, latencies, listFlags, listReports, turnTotals } from "../../domain/store/index.ts";
@@ -9,6 +9,7 @@ export const metadata = { title: "Bones · Séance" };
 
 export default async function BonesPage() {
   const view = await server.dashboard().catch(() => null);
+  const controls = appControls(server.app);
   const safety = await (async () => {
     try {
       const db = await (await deps()).db();
@@ -25,7 +26,7 @@ export default async function BonesPage() {
         Code {server.app.policy.code} · provider={server.mode}
         {server.mode === "fake" ? " (scripted fake model; figures don't count toward release)" : ""}
       </p>
-      {view ? <BonesDashboard data={view.data} calibration={view.calibration} /> : <BonesDashboard data={null} calibration={estimateCalibration(server.app.models)} state="error" />}
+      {view ? <BonesDashboard data={view.data} calibration={view.calibration} controls={controls} /> : <BonesDashboard data={null} calibration={estimateCalibration(server.app.models)} controls={controls} state="error" />}
 
       <section className="bone-card" aria-labelledby="latency">
         <h2 id="latency">Turn latency</h2>

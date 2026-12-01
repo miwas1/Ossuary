@@ -3,6 +3,7 @@
 // `buildBank` is pure; `loadBank` reads data/bank/**.
 import path from "node:path";
 import { appProviderMode, files, filterOutput } from "@ossuary/skeleton";
+import { kindAllowed } from "./bank-quality.ts";
 import { dataDir } from "./paths.ts";
 import { asksForPersonalDetails } from "./personal.ts";
 import { QuestionSchema, questionText, StoredQuestionSchema, type Exam, type Question, type Subject } from "./schemas.ts";
@@ -27,6 +28,12 @@ export interface Rejected {
 
 export interface Bank {
   readonly mode: BankMode;
+  /**
+   * True when the bank serves placeholder questions (the fake provider's simple sums, provider "fake"). A bank in fake
+   * mode that holds only real, live-generated questions serves those, so this is false for it: the screens' placeholder
+   * notice follows what is served, not the provider mode.
+   */
+  readonly placeholder: boolean;
   readonly questions: readonly Question[];
   readonly rejected: readonly Rejected[];
   /** The one servable question with this ID; throws QuestionBankError if there isn't one. */
@@ -89,6 +96,11 @@ export function buildBank(files: readonly { file: string; data: unknown }[], mod
         rejected.push({ file, id, reason: "placeholder question in live mode" });
         continue;
       }
+      // JAMB's UTME is all multiple choice: a short or numeric question is never served for it (D-174).
+      if (!kindAllowed(q.data.exam, q.data.kind)) {
+        rejected.push({ file, id, reason: `${q.data.exam.toUpperCase()} does not ask ${q.data.kind} questions` });
+        continue;
+      }
       if (seen.has(q.data.id)) {
         rejected.push({ file, id, reason: "duplicate id" });
         continue;
@@ -105,6 +117,7 @@ export function buildBank(files: readonly { file: string; data: unknown }[], mod
   const byId = new Map(questions.map((q) => [q.id, q]));
   return {
     mode,
+    placeholder: questions.some(isPlaceholder),
     questions,
     rejected,
     get(id) {
@@ -116,6 +129,19 @@ export function buildBank(files: readonly { file: string; data: unknown }[], mod
     forTopic: (code) => questions.filter((q) => q.topicCode === code),
     topicsWithQuestions: (exam, subject) => [...new Set(questions.filter((q) => q.exam === exam && q.subject === subject).map((q) => q.topicCode))].sort(),
   };
+}
+
+/** A placeholder question: written on the fake provider. */
+export const isPlaceholder = (q: Pick<Question, "provenance">): boolean => q.provenance.provider === "fake";
+
+/**
+ * Whether what a session or a quiz serves is placeholders: any of the given questions (by ID), or any question of the
+ * given topics when no IDs are given. IDs not in the bank are ignored.
+ */
+export function servesPlaceholders(bank: Pick<Bank, "placeholder" | "forTopic" | "has" | "get">, o: { ids?: readonly string[]; topics?: readonly string[] }): boolean {
+  if (!bank.placeholder) return false;
+  if (o.ids) return o.ids.some((id) => bank.has(id) && isPlaceholder(bank.get(id)));
+  return (o.topics ?? []).some((t) => bank.forTopic(t).some(isPlaceholder));
 }
 
 function readFiles(dir: string): { file: string; data: unknown }[] {

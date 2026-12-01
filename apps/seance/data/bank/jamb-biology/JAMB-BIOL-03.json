@@ -3,9 +3,9 @@
     "kind": "mcq",
     "stem": "Which of the following food substances is the main source of energy for the human body?",
     "options": [
-      "Vitamins",
-      "Carbohydrates",
       "Mineral salts",
+      "Carbohydrates",
+      "Vitamins",
       "Water"
     ],
     "key": "B",
@@ -31,13 +31,13 @@
     "stem": "Which of the following is the correct sequence of events in the digestion of starch in the human alimentary canal?",
     "options": [
       "Starch is hydrolysed to maltose by salivary amylase in the mouth, then maltose is hydrolysed to glucose by maltase in the small intestine",
-      "Starch is hydrolysed to glucose by pepsin in the stomach, then glucose is absorbed directly in the mouth",
+      "Starch is hydrolysed to amino acids by trypsin in the pancreas, then amino acids are absorbed in the colon",
       "Starch is hydrolysed to fatty acids by lipase in the duodenum, then fatty acids are absorbed in the ileum",
-      "Starch is hydrolysed to amino acids by trypsin in the pancreas, then amino acids are absorbed in the colon"
+      "Starch is hydrolysed to glucose by pepsin in the stomach, then glucose is absorbed directly in the mouth"
     ],
     "key": "A",
     "accepted": [],
-    "explanation": "Starch digestion begins in the mouth, where salivary amylase breaks starch into maltose. In the small intestine, pancreatic amylase continues the process, and maltase (from the intestinal wall) hydrolyses maltose into two glucose molecules, which are then absorbed. Pepsin acts on proteins, lipase on fats, and trypsin on proteins, so options B, C and D are incorrect.",
+    "explanation": "Starch digestion begins in the mouth, where salivary amylase breaks starch into maltose. In the small intestine, pancreatic amylase continues the process, and maltase (from the intestinal wall) hydrolyses maltose into two glucose molecules, which are then absorbed. Pepsin acts on proteins, lipase on fats, and trypsin on proteins, so options D, C and B are incorrect.",
     "difficulty": 2,
     "id": "q-jamb-biol-03-002",
     "topicCode": "JAMB-BIOL-03",
@@ -57,12 +57,12 @@
     "kind": "mcq",
     "stem": "In a Nigerian village, a farmer notices that children who eat mainly garri and water-leaf soup without any palm oil or fish develop swollen bellies and thin, pale limbs. Which deficiency disease best explains these signs, and which nutrient is mainly lacking?",
     "options": [
-      "Kwashiorkor, due to inadequate protein",
+      "Beriberi, due to inadequate fat",
       "Marasmus, due to inadequate vitamin C",
       "Rickets, due to inadequate calcium only",
-      "Beriberi, due to inadequate fat"
+      "Kwashiorkor, due to inadequate protein"
     ],
-    "key": "A",
+    "key": "D",
     "explanation": "Swollen belly (oedema) with thin limbs in children on a starchy diet lacking protein points to kwashiorkor, caused by protein deficiency. Marasmus shows severe wasting without oedema, while rickets relates to vitamin D and calcium, and beriberi to thiamine (vitamin B1).",
     "difficulty": 3,
     "id": "q-jamb-biol-03-003",
@@ -83,13 +83,13 @@
     "kind": "mcq",
     "stem": "Which of the following is the main function of proteins in the human diet?",
     "options": [
-      "Providing the body with its main source of quick energy",
       "Building and repairing body tissues",
+      "Providing the body with its main source of quick energy",
       "Regulating body temperature through insulation",
       "Storing energy in the liver and muscles"
     ],
-    "key": "B",
-    "explanation": "Proteins are made of amino acids and are needed mainly for growth, building new tissues, and repairing damaged ones. Carbohydrates are the main quick energy source (A), fats provide insulation and stored energy (C and D), so B is correct.",
+    "key": "A",
+    "explanation": "Proteins are made of amino acids and are needed mainly for growth, building new tissues, and repairing damaged ones. Carbohydrates are the main quick energy source (B), fats provide insulation and stored energy (C and D), so A is correct.",
     "difficulty": 1,
     "id": "q-jamb-biol-03-004",
     "topicCode": "JAMB-BIOL-03",
@@ -106,39 +106,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why the villi of the small intestine increase the efficiency of nutrient absorption in humans.",
-    "key": "The villi greatly increase the surface area of the small intestine, and their thin walls and rich blood and lymph supply shorten the diffusion distance, so nutrients such as glucose and amino acids are absorbed faster and in larger amounts.",
-    "accepted": [
-      "Villi increase surface area for absorption and have thin walls with a good blood supply, which speeds up diffusion of digested food into the blood.",
-      "Because villi provide a large surface area and a short diffusion path with dense capillaries and lacteals, more digested nutrients pass into the bloodstream efficiently."
-    ],
-    "explanation": "Absorption depends on surface area, diffusion distance and transport into blood or lymph. Villi are finger-like projections that enlarge the inner surface of the small intestine. Each villus has a single layer of epithelial cells, so the distance nutrients must diffuse is short. Capillaries carry glucose and amino acids away, while lacteals take up fatty acids and glycerol. Together these features make absorption efficient.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-03-005",
-    "topicCode": "JAMB-BIOL-03",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:06.091Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "A student fed a group of rats a diet containing adequate protein, carbohydrate and fat but no vitamin C. Which of the following symptoms would most likely appear first in these rats?",
     "options": [
-      "Night blindness due to failure of rhodopsin synthesis",
-      "Impaired collagen formation leading to weak blood vessels and bleeding gums",
       "Rickets caused by poor calcium absorption",
-      "Anaemia resulting from reduced iron uptake"
+      "Night blindness due to failure of rhodopsin synthesis",
+      "Anaemia resulting from reduced iron uptake",
+      "Impaired collagen formation leading to weak blood vessels and bleeding gums"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "Vitamin C (ascorbic acid) is required as a cofactor for enzymes that hydroxylate proline and lysine during collagen synthesis. Without it, collagen is structurally weak, causing fragile capillaries, gum bleeding and poor wound healing (scurvy). Night blindness is a vitamin A deficiency, rickets is linked to vitamin D, and anaemia relates to iron, so those options are incorrect for a vitamin C-only deficiency.",
     "difficulty": 3,
@@ -160,12 +136,12 @@
     "kind": "mcq",
     "stem": "A student wants to test a food sample for the presence of starch. Which reagent should she use, and what colour change confirms starch?",
     "options": [
-      "Benedict's solution; brick-red precipitate",
       "Iodine solution; blue-black colouration",
-      "Biuret reagent; violet colouration",
-      "Millon's reagent; brick-red colouration"
+      "Benedict's solution; brick-red precipitate",
+      "Millon's reagent; brick-red colouration",
+      "Biuret reagent; violet colouration"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Starch is detected with iodine solution (iodine in potassium iodide), which turns blue-black in the presence of starch. Benedict's solution detects reducing sugars (brick-red precipitate), Biuret detects proteins (violet), and Millon's detects tyrosine-containing proteins (brick-red). So the correct choice is iodine giving a blue-black colour.",
     "difficulty": 2,
     "id": "q-jamb-biol-03-008",
@@ -187,11 +163,11 @@
     "stem": "A student mixed a sample of food with Benedict's solution and heated it, and a brick-red precipitate formed. Which food substance was most likely present, and what does this test indicate?",
     "options": [
       "Starch, because the solution turns blue-black",
-      "Reducing sugar such as glucose, because a brick-red precipitate forms on heating with Benedict's solution",
+      "Fat, because the sample forms a translucent patch on filter paper",
       "Protein, because the solution turns violet in the presence of peptide bonds",
-      "Fat, because the sample forms a translucent patch on filter paper"
+      "Reducing sugar such as glucose, because a brick-red precipitate forms on heating with Benedict's solution"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
     "explanation": "Benedict's test detects reducing sugars (monosaccharides like glucose and fructose, and some disaccharides like maltose). On heating, the copper(II) ions in Benedict's solution are reduced to copper(I) oxide, which forms a brick-red precipitate. Starch gives a blue-black colour with iodine, not with Benedict's solution, protein gives a violet colour with the biuret test, and fat gives a translucent patch on filter paper.",
     "difficulty": 3,
@@ -210,40 +186,16 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Name the process by which green plants manufacture their own food using carbon dioxide, water and light energy, and state the main gas released during this process.",
-    "key": "The process is photosynthesis, and the main gas released is oxygen.",
-    "accepted": [
-      "Photosynthesis; oxygen is released.",
-      "It is photosynthesis, releasing oxygen as a by-product."
-    ],
-    "explanation": "Green plants use chlorophyll to trap light energy, which drives the reaction 6CO2 + 6H2O → C6H12O6 + 6O2. Glucose is the food made, and oxygen is released as a by-product.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-03-010",
-    "topicCode": "JAMB-BIOL-03",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:39.806Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following is the main function of bile in the digestion of food in humans?",
     "options": [
-      "It breaks down starch into maltose",
+      "It digests proteins into amino acids",
       "It emulsifies fats into smaller droplets",
-      "It converts pepsinogen into pepsin",
-      "It digests proteins into amino acids"
+      "It breaks down starch into maltose",
+      "It converts pepsinogen into pepsin"
     ],
     "key": "B",
-    "explanation": "Bile is produced by the liver and stored in the gall bladder. It contains bile salts that emulsify large fat globules into smaller droplets, increasing the surface area for lipase to act on. Bile contains no digestive enzymes, so it does not break down starch (A) or proteins (D). Pepsinogen is converted to pepsin by hydrochloric acid in the stomach (C), not by bile.",
+    "explanation": "Bile is produced by the liver and stored in the gall bladder. It contains bile salts that emulsify large fat globules into smaller droplets, increasing the surface area for lipase to act on. Bile contains no digestive enzymes, so it does not break down starch (C) or proteins (A). Pepsinogen is converted to pepsin by hydrochloric acid in the stomach (D), not by bile.",
     "difficulty": 2,
     "id": "q-jamb-biol-03-011",
     "topicCode": "JAMB-BIOL-03",
@@ -263,12 +215,12 @@
     "kind": "mcq",
     "stem": "In a Nigerian cassava farm, a student sets up an experiment with two groups of healthy rats. Group X is fed a diet with adequate protein but no vitamin A. Group Y is fed the same diet with added vitamin A. After several weeks, Group X shows poor night vision and dry, keratinised eye tissue. Which statement best explains the result?",
     "options": [
-      "Vitamin A is needed to form the visual pigment rhodopsin, and its deficiency impairs night vision and causes xerophthalmia",
-      "Protein deficiency causes night blindness, so vitamin A has no role in the rats' eyes",
       "Vitamin A is a mineral that strengthens the cornea, and its absence only affects colour vision",
+      "Protein deficiency causes night blindness, so vitamin A has no role in the rats' eyes",
+      "Vitamin A is needed to form the visual pigment rhodopsin, and its deficiency impairs night vision and causes xerophthalmia",
       "Vitamin A is synthesised in the eye from fats, so a dietary source is never required"
     ],
-    "key": "A",
+    "key": "C",
     "accepted": [],
     "explanation": "Vitamin A (retinol) combines with the protein opsin to form rhodopsin, the pigment in rod cells that works in dim light. Lack of vitamin A causes night blindness first, and continued deficiency leads to xerophthalmia, drying and keratinisation of the conjunctiva and cornea. Since adequate protein was supplied, protein cannot be the cause. Vitamin A is an organic fat-soluble vitamin, not a mineral, and the body cannot make it, so it must come from the diet (e.g. palm oil, yellow vegetables, liver).",
     "difficulty": 3,
@@ -290,12 +242,12 @@
     "kind": "mcq",
     "stem": "Which of the following is the main function of carbohydrates in the human body?",
     "options": [
-      "Building and repairing body tissues",
-      "Providing energy for body activities",
       "Regulating body temperature and water balance",
-      "Transporting oxygen in the blood"
+      "Transporting oxygen in the blood",
+      "Providing energy for body activities",
+      "Building and repairing body tissues"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Carbohydrates are the body's main and quickest source of energy, which is released during respiration. Proteins mainly build and repair tissues, water and minerals help regulate temperature and water balance, and haemoglobin in red blood cells transports oxygen.",
     "difficulty": 1,
     "id": "q-jamb-biol-03-016",
@@ -316,13 +268,13 @@
     "kind": "mcq",
     "stem": "A student mixes 2 cm³ of Benedict's solution with 2 cm³ of a food extract and heats the mixture in a water bath. The solution turns from blue to brick-red. Which food substance is most likely present, and what does the brick-red colour indicate?",
     "options": [
-      "A reducing sugar; the reduction of copper(II) ions to copper(I) oxide",
-      "A non-reducing sugar; the reduction of copper(II) ions to copper(I) oxide",
       "Protein; the presence of peptide bonds",
-      "Fat; the formation of an emulsion"
+      "Fat; the formation of an emulsion",
+      "A reducing sugar; the reduction of copper(II) ions to copper(I) oxide",
+      "A non-reducing sugar; the reduction of copper(II) ions to copper(I) oxide"
     ],
-    "key": "A",
-    "explanation": "Benedict's test detects reducing sugars such as glucose, maltose and fructose. On heating, the blue copper(II) ions are reduced to copper(I) oxide, which forms a brick-red precipitate. Option B is wrong because non-reducing sugars such as sucrose do not give this result with Benedict's test. Option C is wrong because the Biuret test, not Benedict's, detects proteins. Option D is wrong because the emulsion test, not Benedict's, detects fats.",
+    "key": "C",
+    "explanation": "Benedict's test detects reducing sugars such as glucose, maltose and fructose. On heating, the blue copper(II) ions are reduced to copper(I) oxide, which forms a brick-red precipitate. Option D is wrong because non-reducing sugars such as sucrose do not give this result with Benedict's test. Option A is wrong because the Biuret test, not Benedict's, detects proteins. Option B is wrong because the emulsion test, not Benedict's, detects fats.",
     "difficulty": 3,
     "id": "q-jamb-biol-03-018",
     "topicCode": "JAMB-BIOL-03",
@@ -339,37 +291,13 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why the villi in the small intestine increase the rate of absorption of digested food, giving two structural features that contribute to this.",
-    "key": "Villi increase the surface area for absorption, and their thin walls (one cell thick) with rich capillary and lacteal networks shorten the diffusion distance and carry absorbed food away quickly.",
-    "accepted": [
-      "The villi give a large surface area for absorption, and the thin epithelium with a good blood and lymph supply shortens diffusion distance and removes absorbed nutrients quickly.",
-      "Large surface area from villi and a thin one-cell-thick lining with capillaries and lacteals speed up absorption by shortening the diffusion path and keeping a steep concentration gradient."
-    ],
-    "explanation": "Absorption is faster when surface area is large and the distance nutrients must diffuse is short. Villi are finger-like projections that greatly increase surface area. Each villus has a wall only one cell thick, so nutrients cross quickly. Dense capillaries take up sugars and amino acids, while lacteals take up fatty acids and glycerol. Removing absorbed molecules keeps the concentration gradient steep, so diffusion continues efficiently.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-03-020",
-    "topicCode": "JAMB-BIOL-03",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:15:04.458Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "In the human digestive system, which enzyme is secreted by the pancreas and hydrolyses starch into maltose?",
     "options": [
       "Pepsin",
       "Pancreatic amylase",
-      "Lipase",
-      "Trypsin"
+      "Trypsin",
+      "Lipase"
     ],
     "key": "B",
     "explanation": "Pancreatic amylase, secreted into the small intestine, breaks starch down into maltose (a disaccharide). Pepsin acts on proteins in the stomach, lipase digests fats, and trypsin is a protease that acts on proteins, so only pancreatic amylase fits the description.",
@@ -386,6 +314,85 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:15:10.012Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Onitsha sells palm oil in 5-litre cans. A student notes that palm oil is a rich source of energy and is mostly made of which class of food substance?",
+    "options": [
+      "Proteins",
+      "Carbohydrates",
+      "Vitamins",
+      "Lipids (fats and oils)"
+    ],
+    "key": "D",
+    "accepted": [],
+    "explanation": "Palm oil is a vegetable oil, and oils and fats belong to the lipid group. Lipids are the most energy-dense food class, providing about 37 kJ per gram, which is why palm oil is valued as an energy source in the diet.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-03-022",
+    "topicCode": "JAMB-BIOL-03",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:49:09.692Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the digestion of proteins in the human alimentary canal is correct?",
+    "options": [
+      "Bile salts break proteins down into amino acids in the duodenum",
+      "Pepsin in the stomach hydrolyses proteins into amino acids completely",
+      "Trypsin, secreted by the pancreas, acts in the small intestine and converts proteins into polypeptides",
+      "Proteins are first digested in the small intestine by ptyalin from the salivary glands"
+    ],
+    "key": "C",
+    "explanation": "Pepsin in the stomach begins protein digestion by breaking proteins into shorter polypeptides, not complete amino acids. Trypsin from the pancreas, acting in the small intestine, continues this breakdown into smaller peptides. Ptyalin (salivary amylase) digests starch, not proteins. Bile emulsifies fats and does not digest proteins. Full breakdown to amino acids is completed by peptidases on the intestinal lining.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-03-023",
+    "topicCode": "JAMB-BIOL-03",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:49:18.709Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student fed two groups of rats for six weeks. Group P received a diet containing all nutrients in adequate amounts except that its protein came only from maize, which is low in the amino acid lysine. Group Q received the same diet but with the protein supplemented by adding a small amount of dried fish. Group P grew noticeably slower than Group Q. Which statement best explains the difference?",
+    "options": [
+      "Dried fish supplied lysine, an essential amino acid the rats could not make, so Group Q had complete protein for growth",
+      "Dried fish supplied glucose, which increased energy so the rats could use protein for growth instead of respiration",
+      "Maize contains too much fat, which prevented the rats from absorbing amino acids from the protein",
+      "Dried fish supplied vitamin C, which maize lacks, so Group Q could synthesise its own protein"
+    ],
+    "key": "A",
+    "explanation": "Step 1: Maize protein is deficient in lysine, an essential amino acid that animals cannot synthesise. Step 2: Adding dried fish, a good source of complete protein, supplies the missing lysine, so the rats can build body proteins for growth. Vitamin C, glucose and fat are not the cause of the growth difference here.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-03-024",
+    "topicCode": "JAMB-BIOL-03",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:49:24.224Z"
     }
   }
 ]

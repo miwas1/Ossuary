@@ -5,6 +5,7 @@
 // here, and no tool sends a scorecard to anyone else (R2, D-144).
 import { McpToolError, type McpAppTool } from "@ossuary/skeleton";
 import { z } from "zod";
+import { isPlaceholder } from "./bank.ts";
 import { candidates } from "./choose.ts";
 import { deps } from "./deps.ts";
 import { ExamSchema, publicView, questionText, SubjectSchema, type Exam, type Subject } from "./schemas.ts";
@@ -59,7 +60,7 @@ export function seanceTools(): Record<string, McpAppTool> {
           e.subjects.push({ subject: s.subject, name: SUBJECT_NAMES[s.subject], topics: n });
           exams.set(s.exam, e);
         }
-        return { exams: [...exams.values()], placeholder: bank.mode === "fake" };
+        return { exams: [...exams.values()], placeholder: bank.placeholder };
       },
     } as McpAppTool,
     get_topics: {
@@ -91,15 +92,16 @@ export function seanceTools(): Record<string, McpAppTool> {
         const topics = input.topics ?? s.topics.map((t) => t.code).filter((c) => have.has(c));
         const unknown = topics.filter((c) => !known.has(c));
         if (unknown.length) throw new McpToolError(`not topics of this syllabus: ${unknown.join(", ")}. Use get_topics for the codes.`);
-        const picked = candidates(bank, {}, input.exclude ?? [], topics.filter((c) => have.has(c)), input.count, Math.max(1, Math.ceil(input.count / Math.max(1, topics.length))));
+        const picked = candidates(bank, {}, input.exclude ?? [], topics.filter((c) => have.has(c)), input.count, Math.max(1, Math.ceil(input.count / Math.max(1, topics.length))), { spread: true });
+        const placeholder = picked.some(isPlaceholder);
         return {
           questions: picked.map((q) => {
             const t = topicByCode(syllabi(), q.topicCode);
             const v = publicView(q);
             return { questionId: q.id, topic: { code: q.topicCode, name: t?.name ?? q.topicCode, sourceUrl: t?.sourceUrl ?? "" }, kind: q.kind, text: questionText(q), ...(v.options ? { options: v.options } : {}), ...(v.unit ? { unit: v.unit } : {}) };
           }),
-          placeholder: bank.mode === "fake",
-          note: `${picked.length < input.count ? "There are no more unseen questions for these topics. " : ""}Practice only: nothing is shared.${bank.mode === "fake" ? ` ${PLACEHOLDER_NOTE}` : ""}`,
+          placeholder,
+          note: `${picked.length < input.count ? "There are no more unseen questions for these topics. " : ""}Practice only: nothing is shared.${placeholder ? ` ${PLACEHOLDER_NOTE}` : ""}`,
         };
       },
     } as McpAppTool,

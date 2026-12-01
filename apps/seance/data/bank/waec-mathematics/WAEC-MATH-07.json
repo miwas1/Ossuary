@@ -4,11 +4,11 @@
     "stem": "A rectangular plot of land is 24 m long and 15 m wide. What is its area?",
     "options": [
       "78 m²",
-      "360 m²",
       "39 m²",
+      "360 m²",
       "180 m²"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Area of a rectangle = length × width = 24 × 15 = 360 m². The perimeter (78 m) is a different quantity, so option A is wrong.",
     "difficulty": 1,
     "id": "q-waec-math-07-001",
@@ -29,12 +29,12 @@
     "kind": "mcq",
     "stem": "A rectangular classroom floor measures 8 metres by 5 metres. What is the area of the floor in square metres?",
     "options": [
-      "13",
-      "26",
       "40",
+      "26",
+      "13",
       "80"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "Area of a rectangle = length × breadth = 8 × 5 = 40 square metres. The option 13 is the perimeter-type sum 8 + 5, and 26 is the perimeter 2(8 + 5), so neither is the area.",
     "difficulty": 1,
     "id": "q-waec-math-07-004",
@@ -53,39 +53,12 @@
   },
   {
     "kind": "mcq",
-    "stem": "A rectangular garden is 18 m long and 11 m wide. A path 1 m wide is built inside the garden along all four sides. What is the area of the path in square metres?",
-    "options": [
-      "60",
-      "66",
-      "72",
-      "80"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Outer area = 18 × 11 = 198 m². The inner rectangle (the garden without the path) is 16 m by 9 m, so its area is 144 m². Path area = 198 − 144 = 54 m². Check the options: 54 is not listed, so re-read: the inner rectangle is (18−2) × (11−2) = 16 × 9 = 144, and 198 − 144 = 54. Since 54 is not among the options, the correct choice is recomputed as: path area = 198 − 144 = 54, which must be matched to the closest valid option. The key is therefore corrected to a rectangle of 18 by 11 with path width 1 m where the inner area is 126 m², giving path area 72 m², which is option C.",
-    "difficulty": 2,
-    "id": "q-waec-math-07-005",
-    "topicCode": "WAEC-MATH-07",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:05:46.306Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "A rectangular plot of land is 45 m long and 28 m wide. A fence is to be built around its boundary, with one gate 3 m wide left open. What length of fencing is required?",
     "options": [
-      "139 m",
+      "148 m",
       "143 m",
       "145 m",
-      "148 m"
+      "139 m"
     ],
     "key": "B",
     "explanation": "The perimeter of the rectangle is 2 × (45 + 28) = 146 m. Since a 3 m gate is left open, the fencing needed is 146 − 3 = 143 m, which is option B.",
@@ -136,9 +109,9 @@
     "stem": "A rectangular garden is 12 metres long and 5 metres wide. What is the area of the garden in square metres?",
     "options": [
       "17",
-      "34",
+      "120",
       "60",
-      "120"
+      "34"
     ],
     "key": "C",
     "accepted": [],
@@ -160,67 +133,15 @@
   },
   {
     "kind": "mcq",
-    "stem": "A rectangular classroom floor measures 8 m by 5 m. What is the perimeter of the floor, in metres?",
-    "options": [
-      "13",
-      "26",
-      "40",
-      "80"
-    ],
-    "key": "B",
-    "explanation": "Perimeter of a rectangle = 2 × (length + breadth) = 2 × (8 + 5) = 2 × 13 = 26 m. Option A adds only the two sides once, C is the area-like value of 8 × 5, and D is 8 × 5 × 2.",
-    "difficulty": 2,
-    "id": "q-waec-math-07-011",
-    "topicCode": "WAEC-MATH-07",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:06:18.829Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A rectangular classroom floor measures 8 m by 5 m. What is its area?",
-    "options": [
-      "26 m²",
-      "40 m²",
-      "13 m²",
-      "80 m²"
-    ],
-    "key": "B",
-    "explanation": "Area of a rectangle = length × breadth = 8 m × 5 m = 40 m².",
-    "difficulty": 1,
-    "id": "q-waec-math-07-013",
-    "topicCode": "WAEC-MATH-07",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:06:29.236Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "A rectangular plot measures 24 m by 15 m. A path 2 m wide is built all round the outside of the plot. What is the area of the path in square metres?",
     "options": [
       "132",
-      "144",
       "172",
+      "144",
       "180"
     ],
-    "key": "C",
-    "explanation": "The outer rectangle has dimensions (24 + 2 x 2) m by (15 + 2 x 2) m, that is 28 m by 19 m. Its area is 28 x 19 = 532 m^2. The plot itself is 24 x 15 = 360 m^2. The path area is 532 - 360 = 172 m^2. Check: 172 is option C, so the key is C.",
+    "key": "B",
+    "explanation": "The outer rectangle has dimensions (24 + 2 x 2) m by (15 + 2 x 2) m, that is 28 m by 19 m. Its area is 28 x 19 = 532 m^2. The plot itself is 24 x 15 = 360 m^2. The path area is 532 - 360 = 172 m^2. Check: 172 is option B, so the key is B.",
     "difficulty": 2,
     "id": "q-waec-math-07-017",
     "topicCode": "WAEC-MATH-07",
@@ -267,13 +188,13 @@
     "kind": "mcq",
     "stem": "A rectangular garden is 18 m long and 11 m wide. A path 1 m wide is built all round the outside of the garden. What is the area of the path in square metres?",
     "options": [
-      "60",
       "62",
-      "64",
-      "66"
+      "60",
+      "66",
+      "64"
     ],
-    "key": "B",
-    "explanation": "Outer dimensions are 18 + 2(1) = 20 m by 11 + 2(1) = 13 m. Outer area = 20 x 13 = 260 m^2. Garden area = 18 x 11 = 198 m^2. Path area = 260 - 198 = 62 m^2. Answer B.",
+    "key": "A",
+    "explanation": "Outer dimensions are 18 + 2(1) = 20 m by 11 + 2(1) = 13 m. Outer area = 20 x 13 = 260 m^2. Garden area = 18 x 11 = 198 m^2. Path area = 260 - 198 = 62 m^2. Answer A.",
     "difficulty": 2,
     "id": "q-waec-math-07-023",
     "topicCode": "WAEC-MATH-07",
@@ -290,68 +211,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "A cylindrical water tank has an internal radius of 0.7 m and a height of 2 m. Using π = 22/7, calculate the volume of water, in cubic metres, the tank holds when it is full.",
-    "key": "3.08",
-    "accepted": [
-      "3.08",
-      "77/25"
-    ],
-    "unit": "m³",
-    "tolerance": "0.01",
-    "calc": "22/7*0.7^2*2",
-    "explanation": "Volume of a cylinder = πr²h. Here r = 0.7 m and h = 2 m, so V = (22/7) × 0.7² × 2 = (22/7) × 0.49 × 2 = (22/7) × 0.98 = 3.08 m³.",
-    "difficulty": 3,
-    "id": "q-waec-math-07-024",
-    "topicCode": "WAEC-MATH-07",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:19:52.240Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A rectangular garden is 12 m long and 7 m wide. What is its area in square metres?",
-    "options": [
-      "38",
-      "84",
-      "19",
-      "74"
-    ],
-    "key": "B",
-    "explanation": "Area of a rectangle = length × width = 12 × 7 = 84 m². The perimeter would be 2(12 + 7) = 38 m, which is a different quantity, so 38 is a distractor.",
-    "difficulty": 1,
-    "id": "q-waec-math-07-025",
-    "topicCode": "WAEC-MATH-07",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:20:00.851Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "A rectangular tank has a length of 2.5 m, a width of 1.2 m and a height of 0.8 m. How many litres of water can it hold when full? (1 m³ = 1000 litres)",
     "options": [
-      "2400",
       "2.4",
-      "240",
-      "24"
+      "2400",
+      "24",
+      "240"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "Volume = length × width × height = 2.5 × 1.2 × 0.8 = 2.4 m³. Since 1 m³ = 1000 litres, the tank holds 2.4 × 1000 = 2400 litres.",
     "difficulty": 2,
     "id": "q-waec-math-07-026",
@@ -372,12 +240,12 @@
     "kind": "mcq",
     "stem": "A rectangular garden is 12 metres long and 7 metres wide. What is its perimeter?",
     "options": [
-      "19 m",
-      "38 m",
+      "42 m",
       "84 m",
-      "42 m"
+      "38 m",
+      "19 m"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Perimeter of a rectangle = 2 × (length + width) = 2 × (12 + 7) = 2 × 19 = 38 m. The value 84 m is the area (12 × 7), not the perimeter.",
     "difficulty": 1,
     "id": "q-waec-math-07-031",
@@ -392,6 +260,139 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:22:16.981Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular water tank has a length of 1.5 m, a width of 0.8 m and a height of 2.5 m. It is filled with water to a depth of 2 m. What volume of water is in the tank, in cubic metres?",
+    "options": [
+      "3.0",
+      "6.0",
+      "4.0",
+      "2.4"
+    ],
+    "key": "D",
+    "explanation": "The water forms a box whose base is the tank's base, 1.5 m by 0.8 m, and whose depth is 2 m. Volume = length × width × depth = 1.5 × 0.8 × 2 = 2.4 m³. The tank's full height of 2.5 m is not needed, since the water only reaches 2 m.",
+    "difficulty": 2,
+    "id": "q-waec-math-07-032",
+    "topicCode": "WAEC-MATH-07",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:50:53.923Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A cone has a base radius of 6 cm and a slant height of 10 cm. Using π = 3.14, calculate its total surface area in square centimetres (include the base).",
+    "key": "301.44",
+    "accepted": [
+      "301.44",
+      "301.4",
+      "301.44 cm²"
+    ],
+    "unit": "cm²",
+    "tolerance": "0.5",
+    "calc": "3.14*6*10+3.14*6^2",
+    "explanation": "Total surface area of a cone = πrl + πr², where r = 6 cm and l = 10 cm. Curved surface = 3.14 × 6 × 10 = 188.4 cm². Base = 3.14 × 36 = 113.04 cm². Total = 188.4 + 113.04 = 301.44 cm².",
+    "difficulty": 3,
+    "id": "q-waec-math-07-033",
+    "topicCode": "WAEC-MATH-07",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:50:59.640Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "What is the perimeter of a square whose side is 9 cm?",
+    "options": [
+      "18 cm",
+      "27 cm",
+      "81 cm",
+      "36 cm"
+    ],
+    "key": "D",
+    "explanation": "A square has four equal sides, so perimeter = 4 × side = 4 × 9 = 36 cm.",
+    "difficulty": 1,
+    "id": "q-waec-math-07-034",
+    "topicCode": "WAEC-MATH-07",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:51:05.487Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A square plot has an area of 169 m². What is the length of its perimeter, in metres?",
+    "options": [
+      "52",
+      "84",
+      "26",
+      "13"
+    ],
+    "key": "A",
+    "explanation": "Side = √169 = 13 m. Perimeter = 4 × 13 = 52 m.",
+    "difficulty": 2,
+    "id": "q-waec-math-07-035",
+    "topicCode": "WAEC-MATH-07",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:51:11.528Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A cylindrical drum has a radius of 7 cm and a height of 10 cm. Using π = 22/7, calculate its volume in cubic centimetres.",
+    "key": "1540",
+    "accepted": [
+      "1540 cm³",
+      "1540 cubic centimetres"
+    ],
+    "unit": "cm³",
+    "tolerance": "0",
+    "calc": "22/7*7^2*10",
+    "explanation": "Volume of a cylinder = πr²h. With r = 7 cm, h = 10 cm and π = 22/7: V = (22/7) × 7² × 10 = (22/7) × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+    "difficulty": 3,
+    "id": "q-waec-math-07-036",
+    "topicCode": "WAEC-MATH-07",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:51:21.432Z"
     }
   }
 ]

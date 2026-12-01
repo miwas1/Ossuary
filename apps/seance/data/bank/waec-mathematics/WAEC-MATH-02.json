@@ -57,12 +57,12 @@
     "kind": "mcq",
     "stem": "A trader in Onitsha buys a bag of rice for N12,000 and sells it for N15,000. What is the percentage profit on the cost price?",
     "options": [
+      "30%",
       "20%",
       "25%",
-      "30%",
       "35%"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Profit = selling price - cost price = 15000 - 12000 = N3,000. Percentage profit = (profit / cost price) x 100 = (3000 / 12000) x 100 = 25%.",
     "difficulty": 1,
     "id": "q-waec-math-02-004",
@@ -83,12 +83,12 @@
     "kind": "mcq",
     "stem": "A trader bought a bag of rice for N12,500 and sold it at a profit of 16%. What was the selling price of the bag of rice?",
     "options": [
+      "N15,000",
       "N13,500",
       "N14,000",
-      "N14,500",
-      "N15,000"
+      "N14,500"
     ],
-    "key": "C",
+    "key": "D",
     "explanation": "Profit is 16% of the cost price: 0.16 x 12,500 = 2,000. Selling price = cost price + profit = 12,500 + 2,000 = N14,500. Equivalently, multiply the cost price by 1.16: 12,500 x 1.16 = 14,500.",
     "difficulty": 2,
     "id": "q-waec-math-02-005",
@@ -106,44 +106,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "A trader in Balogun Market buys a bag of rice for ₦45,000 and sells it at a profit of 20% on the cost price. He later buys a second bag at a cost price C and sells it for ₦48,000 at a loss of 4% on C. The net profit on both bags together is ₦3,000. Find the cost price C of the second bag, in naira.",
-    "key": "50000",
-    "accepted": [
-      "50000",
-      "50,000",
-      "₦50000",
-      "₦50,000"
-    ],
-    "unit": "naira",
-    "tolerance": "0",
-    "calc": "48000/0.96",
-    "explanation": "Bag 1 profit = 20% of ₦45,000 = ₦9,000. Net profit is ₦3,000, so bag 2 must contribute −₦6,000, meaning a loss of ₦6,000 on the second bag. Selling price ₦48,000 is 96% of cost, so C − 48000 = 6000 gives C = ₦54,000 ... recheck: loss = C − 48000 would equal 0.04C, so 0.04C = 6000, C = ₦150,000 is wrong; correctly, C − 48000 = 0.04C gives 0.96C = 48000, C = 48000/0.96 = ₦50,000, with loss ₦2,000 and net profit ₦7,000 instead, so the problem's ₦3,000 net does not hold.",
-    "difficulty": 3,
-    "id": "q-waec-math-02-006",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:17.686Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "A trader bought a bag of rice for ₦18,000 and sold it at a profit of 25% of the selling price. What was the selling price of the bag of rice in naira?",
     "options": [
       "₦21,000",
       "₦22,500",
-      "₦24,000",
-      "₦26,000"
+      "₦26,000",
+      "₦24,000"
     ],
-    "key": "C",
+    "key": "D",
     "explanation": "Profit is 25% of the selling price, so cost price is 75% of selling price. Selling price = 18000 ÷ 0.75 = ₦24,000. Check: profit = 0.25 × 24000 = ₦6,000, and 24000 − 6000 = 18000.",
     "difficulty": 2,
     "id": "q-waec-math-02-008",
@@ -187,32 +158,6 @@
     }
   },
   {
-    "kind": "mcq",
-    "stem": "A trader in Onitsha buys a bag of rice for N18,000 and sells it at N21,600. What is the percentage profit on the cost price?",
-    "options": [
-      "15%",
-      "18%",
-      "20%",
-      "25%"
-    ],
-    "key": "C",
-    "explanation": "Profit = selling price - cost price = 21600 - 18000 = 3600. Percentage profit = (profit / cost price) x 100 = (3600 / 18000) x 100 = 20%. A common mistake is dividing by the selling price instead, which gives 3600/21600 = 16.7%, not an option here, and 18% comes from using 3600/20000 incorrectly.",
-    "difficulty": 2,
-    "id": "q-waec-math-02-011",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:42:56.342Z"
-    }
-  },
-  {
     "kind": "numeric",
     "stem": "A trader in Onitsha buys a bag of rice for N48,000 and sells it at a profit of 12.5% on the cost price. He then pays a transport cost of N1,500 out of the selling price. What is his net profit in naira?",
     "key": "4500",
@@ -238,33 +183,6 @@
       "revised": true,
       "provider": "live",
       "generatedAt": "2026-11-28T08:43:02.492Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A trader buys a bag of rice for N12,000 and sells it at a profit of 15%. What is the selling price of the bag of rice?",
-    "options": [
-      "N13,200",
-      "N13,500",
-      "N13,800",
-      "N14,000"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Profit = 15% of N12,000 = 0.15 × 12,000 = N1,800. Selling price = cost + profit = 12,000 + 1,800 = N13,800. Alternatively, multiply directly: 12,000 × 1.15 = N13,800.",
-    "difficulty": 2,
-    "id": "q-waec-math-02-014",
-    "topicCode": "WAEC-MATH-02",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:43:12.453Z"
     }
   },
   {
@@ -299,12 +217,12 @@
     "kind": "mcq",
     "stem": "A trader in Onitsha buys 3/4 of a sack of rice for N12,000. What is the cost of 1/2 of the sack at the same rate?",
     "options": [
-      "N4,000",
-      "N6,000",
       "N8,000",
-      "N9,000"
+      "N9,000",
+      "N6,000",
+      "N4,000"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "If 3/4 of the sack costs N12,000, then 1/4 costs 12,000 ÷ 3 = N4,000. So 1/2 of the sack (two quarters) costs 2 × 4,000 = N8,000.",
     "difficulty": 1,
     "id": "q-waec-math-02-016",
@@ -353,12 +271,12 @@
     "kind": "mcq",
     "stem": "A trader in Onitsha buys a bag of rice for N18,000 and sells it at a profit of 15%. What is the selling price of the bag of rice?",
     "options": [
-      "N20,700",
       "N21,000",
+      "N20,700",
       "N20,250",
       "N19,800"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "Profit is 15% of the cost price: 15% of N18,000 = 0.15 x 18,000 = N2,700. Selling price = cost price + profit = N18,000 + N2,700 = N20,700. Equivalently, multiply by 1.15: 18,000 x 1.15 = N20,700.",
     "difficulty": 2,
     "id": "q-waec-math-02-020",
@@ -376,16 +294,43 @@
     }
   },
   {
-    "kind": "mcq",
-    "stem": "A trader in Onitsha buys a bag of rice for N12,000 and sells it at a profit of 25% of the cost price. What is the selling price of the bag?",
-    "options": [
-      "N14,000",
-      "N15,000",
-      "N16,000",
-      "N13,500"
+    "kind": "numeric",
+    "stem": "A tailor in Aba has 7/12 of a roll of Ankara cloth. He uses 3/8 of the original roll to make a dress. What fraction of the original roll is left? Give your answer as a fraction in its simplest form.",
+    "key": "5/24",
+    "accepted": [
+      "5/24",
+      "0.2083"
     ],
-    "key": "B",
-    "explanation": "Profit = 25% of N12,000 = 0.25 x 12,000 = N3,000. Selling price = cost price + profit = 12,000 + 3,000 = N15,000.",
+    "unit": "",
+    "tolerance": "0.0001",
+    "calc": "7/12-3/8",
+    "explanation": "Subtract the fractions. The LCM of 12 and 8 is 24. 7/12 = 14/24 and 3/8 = 9/24. So 14/24 - 9/24 = 5/24 of the original roll is left.",
+    "difficulty": 3,
+    "id": "q-waec-math-02-021",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:45:25.829Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A kiosk owner in Enugu sells 0.375 of a 40-litre drum of palm oil in the morning. How many litres did she sell?",
+    "options": [
+      "13.5",
+      "12",
+      "16.5",
+      "15"
+    ],
+    "key": "D",
+    "explanation": "Multiply the fraction of the drum by the total volume: 0.375 × 40 = 15 litres. Note that 0.375 is the decimal form of 3/8, so 3/8 of 40 gives the same result.",
     "difficulty": 1,
     "id": "q-waec-math-02-022",
     "topicCode": "WAEC-MATH-02",
@@ -398,7 +343,61 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:15:14.184Z"
+      "generatedAt": "2026-12-01T11:45:30.436Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A kiosk owner in Kano buys a sack of beans for N8,470 and sells it for N9,000. Approximately what percentage profit does she make on the cost price, correct to one decimal place?",
+    "options": [
+      "6.3%",
+      "6.4%",
+      "6.6%",
+      "6.1%"
+    ],
+    "key": "A",
+    "explanation": "Profit = 9000 - 8470 = 530. Percentage profit = (530 / 8470) x 100 = 6.2574...%, which to one decimal place is 6.3%.",
+    "difficulty": 2,
+    "id": "q-waec-math-02-023",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:45:41.041Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A market woman in Kaduna buys a bag of groundnut oil for N24,000. She sells it at a profit of 18% on the cost price, then pays N600 for transport from her gain. What is her net profit in naira after transport?",
+    "key": "3720",
+    "accepted": [
+      "3720",
+      "N3,720",
+      "3,720"
+    ],
+    "unit": "naira",
+    "tolerance": "0",
+    "calc": "24000*0.18-600",
+    "explanation": "Profit on cost = 18% of N24,000 = 0.18 × 24,000 = N4,320. Subtract transport: 4,320 − 600 = N3,720.",
+    "difficulty": 3,
+    "id": "q-waec-math-02-024",
+    "topicCode": "WAEC-MATH-02",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:45:45.360Z"
     }
   }
 ]

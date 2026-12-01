@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { question, numeric, PROVENANCE } from "./__tests__/helpers.ts";
-import { bankMode, buildBank, loadBank, QuestionBankError, unservable } from "./bank.ts";
+import { bankMode, buildBank, loadBank, QuestionBankError, servesPlaceholders, unservable } from "./bank.ts";
 import { sampleWrong } from "./seed.ts";
 import { loadSyllabi, SyllabusError, syllabusFor, topicByCode } from "./syllabus.ts";
 import { publicView, questionText, QuestionDraftSchema } from "./schemas.ts";
@@ -52,6 +52,33 @@ describe("the bank loader", () => {
     const fake = question({ provenance: { ...PROVENANCE, provider: "fake" } });
     expect(buildBank([{ file: "a.json", data: [fake] }], "live").rejected[0]?.reason).toMatch(/placeholder/);
     expect(buildBank([{ file: "a.json", data: [fake] }], "fake").questions).toHaveLength(1);
+  });
+
+  it("never serves a JAMB short or numeric question, since the UTME is all multiple choice, and serves WAEC's (D-174)", () => {
+    const jamb = { exam: "jamb" as const, topicCode: "JAMB-MATH-01" };
+    const bank = buildBank(
+      [{ file: "a.json", data: [question({ ...jamb, id: "q-jamb-math-01-001" }), numeric({ ...jamb, id: "q-jamb-math-01-002" }), numeric({ id: "q-waec-math-01-002" }), question({ ...jamb, id: "q-jamb-math-01-003", kind: "short", options: undefined, key: "eleven" })] }],
+      "live",
+    );
+    expect(bank.questions.map((q) => q.id)).toEqual(["q-jamb-math-01-001", "q-waec-math-01-002"]);
+    expect(bank.rejected.map((r) => r.reason)).toEqual(["JAMB does not ask numeric questions", "JAMB does not ask short questions"]);
+  });
+
+  it("says it serves placeholders only when the questions it serves are placeholders, not because the provider is fake", () => {
+    const real = question({ id: "q-waec-math-01-001" });
+    const fake = question({ id: "q-waec-math-02-001", topicCode: "WAEC-MATH-02", provenance: { ...PROVENANCE, provider: "fake" } });
+    // Fake mode with only real questions in the bank: the real questions are served, with no placeholder notice.
+    const realOnly = buildBank([{ file: "a.json", data: [real] }], "fake");
+    expect(realOnly.placeholder).toBe(false);
+    expect(servesPlaceholders(realOnly, { topics: ["WAEC-MATH-01"] })).toBe(false);
+    const mixed = buildBank([{ file: "a.json", data: [real, fake] }], "fake");
+    expect(mixed.placeholder).toBe(true);
+    expect(servesPlaceholders(mixed, { topics: ["WAEC-MATH-01"] })).toBe(false);
+    expect(servesPlaceholders(mixed, { topics: ["WAEC-MATH-01", "WAEC-MATH-02"] })).toBe(true);
+    expect(servesPlaceholders(mixed, { ids: [real.id] })).toBe(false);
+    expect(servesPlaceholders(mixed, { ids: [real.id, fake.id, "q-missing-0001"] })).toBe(true);
+    // Live mode never serves a placeholder at all.
+    expect(buildBank([{ file: "a.json", data: [real, fake] }], "live").placeholder).toBe(false);
   });
 
   it("refuses an invalid question, a duplicate ID, and a key that is not one of the options", () => {

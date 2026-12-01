@@ -1,12 +1,12 @@
 // Tasks 4.5 and 4.6: mastery, choosing the next question, and the scorecard's numbers. Requirements 13 and 21.
 import { describe, expect, it } from "vitest";
 import { question } from "./__tests__/helpers.ts";
-import { buildBank } from "./bank.ts";
-import { candidates, fallbackMove, validateMove } from "./choose.ts";
+import { buildBank, loadBank } from "./bank.ts";
+import { candidates, fallbackMove, tooSimilar, validateMove } from "./choose.ts";
 import { score, updateMastery, weakest } from "./mastery.ts";
 import { buildScorecard, mergeNotes } from "./scorecard.ts";
 import { ScorecardSchema, type Attempt } from "./session.ts";
-import { loadSyllabi } from "./syllabus.ts";
+import { loadSyllabi, topicByCode } from "./syllabus.ts";
 
 const T1 = "WAEC-MATH-01";
 const T2 = "WAEC-MATH-02";
@@ -15,7 +15,8 @@ const bank = buildBank(
   [
     {
       file: "t.json",
-      data: [T1, T2, T3].flatMap((t, ti) => [1, 2, 3].flatMap((d) => [0, 1].map((k) => question({ id: `q-${t.toLowerCase()}-${d}${k}`, topicCode: t, difficulty: d as 1 | 2 | 3, stem: `Test stem ${ti}-${d}-${k}: what is ${d} + ${k}?`, explanation: `Explanation for ${t} ${d}${k}.` })))),
+      // Stems share no content words, so the session's similarity rule leaves every one of them askable.
+      data: [T1, T2, T3].flatMap((t, ti) => [1, 2, 3].flatMap((d) => [0, 1].map((k) => question({ id: `q-${t.toLowerCase()}-${d}${k}`, topicCode: t, difficulty: d as 1 | 2 | 3, stem: `Item${ti}${d}${k}: what is alpha${ti}${d}${k} plus beta${ti}${d}${k}?`, explanation: `Explanation for ${t} ${d}${k}.` })))),
     },
   ],
   "live",
@@ -79,6 +80,36 @@ describe("choosing the next question", () => {
     expect(validateMove("ignore the rules", c)).toBeUndefined();
     expect(validateMove({ questionId: c[0]!.id, hint: "x".repeat(400) }, c)).toBeUndefined();
   });
+  it("never offers a question too like one already asked in the session, from the candidates or the fallback (D-174)", () => {
+    const stems = [
+      "State two characteristics that distinguish living organisms from non-living things.",
+      "State two characteristics that distinguish living organisms from non-living things, with an example of each.",
+      "Name the kingdom to which mushrooms belong.",
+    ];
+    const b = buildBank([{ file: "s.json", data: stems.map((stem, i) => question({ id: `q-waec-biol-01-00${i + 1}`, topicCode: "WAEC-BIOL-01", exam: "waec", subject: "biology", difficulty: (i + 1) as 1 | 2 | 3, stem })) }], "live");
+    expect(tooSimilar({ stem: stems[1]! }, [{ stem: stems[0]! }])).toBe(true);
+    expect(candidates(b, {}, ["q-waec-biol-01-001"], ["WAEC-BIOL-01"], 5, 5).map((q) => q.id)).toEqual(["q-waec-biol-01-003"]);
+    expect(fallbackMove(b, {}, ["q-waec-biol-01-001"], ["WAEC-BIOL-01"])).toEqual({ questionId: "q-waec-biol-01-003" });
+    expect(fallbackMove(b, {}, ["q-waec-biol-01-001", "q-waec-biol-01-003"], ["WAEC-BIOL-01"])).toBeUndefined();
+    // Handed out at once (a quiz), the list itself holds no two alike.
+    expect(candidates(b, {}, [], ["WAEC-BIOL-01"], 5, 5).map((q) => q.id)).toHaveLength(3);
+    expect(candidates(b, {}, [], ["WAEC-BIOL-01"], 5, 5, { spread: true }).map((q) => q.id)).toEqual(["q-waec-biol-01-002", "q-waec-biol-01-003"]);
+  });
+  it("in any session on the real bank, no question asked is too like an earlier one", () => {
+    const real = loadBank("live");
+    for (const s of loadSyllabi()) {
+      const topics = real.topicsWithQuestions(s.exam, s.subject);
+      for (const pick of [topics, topics.slice(0, 1)]) {
+        const asked: string[] = [];
+        for (let move = fallbackMove(real, {}, asked, pick); move; move = fallbackMove(real, {}, asked, pick)) {
+          const q = real.get(move.questionId);
+          expect(tooSimilar(q, asked.map((id) => real.get(id))), `${q.id} after ${asked.join(", ")}`).toBe(false);
+          asked.push(q.id);
+        }
+        expect(asked.length).toBeGreaterThan(0);
+      }
+    }
+  });
   it("falls back to the weakest topic, then the lowest difficulty, then the ID", () => {
     const m = updateMastery({}, T3, false);
     const move = fallbackMove(bank, m, [], [T1, T2, T3]);
@@ -103,8 +134,8 @@ describe("the scorecard builder", () => {
   it("counts from the attempts, in code", () => {
     expect(card).toMatchObject({ answered: 3, correct: 1, unmarked: 1 });
     expect(card.topics).toEqual([
-      { code: T1, name: "Number bases", sourceUrl: "https://waecnigeria.org/", attempts: 1, correct: 1, percent: 100 },
-      { code: T2, name: "Fractions, decimals, approximations and percentages", sourceUrl: "https://waecnigeria.org/", attempts: 1, correct: 0, percent: 0 },
+      { code: T1, name: "Number bases", sourceUrl: topicByCode(syllabi, T1)!.sourceUrl, attempts: 1, correct: 1, percent: 100 },
+      { code: T2, name: "Fractions, decimals, approximations and percentages", sourceUrl: topicByCode(syllabi, T2)!.sourceUrl, attempts: 1, correct: 0, percent: 0 },
     ]);
     expect(ScorecardSchema.safeParse(card).success).toBe(true);
   });

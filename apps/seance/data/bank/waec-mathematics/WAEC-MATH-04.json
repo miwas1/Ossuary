@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer Physics, and 6 offer both. How many students offer neither Mathematics nor Physics?",
     "options": [
-      "3",
-      "6",
+      "12",
       "9",
-      "12"
+      "6",
+      "3"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
     "explanation": "Students offering Mathematics or Physics = 18 + 15 - 6 = 27. Students offering neither = 30 - 27 = 3.",
     "difficulty": 1,
@@ -52,42 +52,15 @@
   },
   {
     "kind": "mcq",
-    "stem": "In a class of 40 students, 25 offer Mathematics, 18 offer Physics and 6 offer neither subject. How many students offer both Mathematics and Physics?",
-    "options": [
-      "5",
-      "9",
-      "11",
-      "13"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Students offering at least one subject = 40 - 6 = 34. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 34 = 25 + 18 - n(M ∩ P), so n(M ∩ P) = 43 - 34 = 9.",
-    "difficulty": 2,
-    "id": "q-waec-math-04-005",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:04.942Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "If U = {1, 2, 3, 4, 5, 6, 7, 8}, P = {2, 4, 6, 8} and Q = {1, 2, 3, 4}, find P ∪ Q.",
     "options": [
-      "{2, 4}",
-      "{1, 2, 3, 4, 6, 8}",
       "{1, 3, 5, 7}",
-      "{1, 2, 3, 4, 5, 6, 7, 8}"
+      "{1, 2, 3, 4, 6, 8}",
+      "{1, 2, 3, 4, 5, 6, 7, 8}",
+      "{2, 4}"
     ],
     "key": "B",
-    "explanation": "The union P ∪ Q contains every element that is in P or in Q (or both). P = {2, 4, 6, 8} and Q = {1, 2, 3, 4}. Combining them and listing each element once gives {1, 2, 3, 4, 6, 8}. Option A is the intersection, option C is the complement of P, and option D is the universal set.",
+    "explanation": "The union P ∪ Q contains every element that is in P or in Q (or both). P = {2, 4, 6, 8} and Q = {1, 2, 3, 4}. Combining them and listing each element once gives {1, 2, 3, 4, 6, 8}. Option D is the intersection, option A is the complement of P, and option C is the universal set.",
     "difficulty": 1,
     "id": "q-waec-math-04-007",
     "topicCode": "WAEC-MATH-04",
@@ -107,13 +80,13 @@
     "kind": "mcq",
     "stem": "If set A = {1, 2, 3, 4, 5} and set B = {2, 4, 6, 8}, find A ∩ B.",
     "options": [
-      "{2, 4}",
-      "{1, 3, 5}",
       "{2, 4, 6, 8}",
-      "{1, 2, 3, 4, 5, 6, 8}"
+      "{2, 4}",
+      "{1, 2, 3, 4, 5, 6, 8}",
+      "{1, 3, 5}"
     ],
-    "key": "A",
-    "explanation": "A ∩ B contains only the elements common to both sets. The elements 2 and 4 appear in both A and B, so A ∩ B = {2, 4}. Option B lists elements found only in A, option C is B alone, and option D is A ∪ B.",
+    "key": "B",
+    "explanation": "A ∩ B contains only the elements common to both sets. The elements 2 and 4 appear in both A and B, so A ∩ B = {2, 4}. Option D lists elements found only in A, option A is B alone, and option C is A ∪ B.",
     "difficulty": 1,
     "id": "q-waec-math-04-010",
     "topicCode": "WAEC-MATH-04",
@@ -133,12 +106,12 @@
     "kind": "mcq",
     "stem": "In a class of 40 students, 25 offer Mathematics, 22 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
     "options": [
-      "5",
-      "10",
       "15",
-      "17"
+      "17",
+      "10",
+      "5"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "Students offering at least one subject = 40 - 8 = 32. Using n(M ∪ P) = n(M) + n(P) - n(M ∩ P): 32 = 25 + 22 - n(M ∩ P), so n(M ∩ P) = 47 - 32 = 15.",
     "difficulty": 2,
     "id": "q-waec-math-04-011",
@@ -156,65 +129,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "In a class of 60 students, 35 offer Mathematics, 28 offer Physics and 12 offer neither subject. Find the number of students who offer both Mathematics and Physics.",
-    "key": "15",
-    "accepted": [],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "35+28-(60-12)",
-    "explanation": "Students offering at least one subject = 60 - 12 = 48. By the union formula n(M ∪ P) = n(M) + n(P) - n(M ∩ P), so n(M ∩ P) = 35 + 28 - 48 = 15.",
-    "difficulty": 3,
-    "id": "q-waec-math-04-012",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:38.012Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "If U = {1, 2, 3, 4, 5, 6, 7, 8} and A = {2, 4, 6, 8}, find the complement of A, written A′.",
-    "options": [
-      "{1, 3, 5, 7}",
-      "{2, 4, 6, 8}",
-      "{1, 2, 3, 4}",
-      "{5, 6, 7, 8}"
-    ],
-    "key": "A",
-    "explanation": "The complement of A contains all elements of the universal set U that are not in A. U = {1, 2, 3, 4, 5, 6, 7, 8} and A = {2, 4, 6, 8}. Removing the elements of A from U leaves {1, 3, 5, 7}.",
-    "difficulty": 1,
-    "id": "q-waec-math-04-013",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:47:42.842Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "If set P = {2, 4, 6, 8, 10} and set Q = {4, 8, 12}, find P ∩ Q.",
     "options": [
+      "{2, 6, 10}",
       "{2, 4, 6}",
       "{4, 8}",
-      "{4, 8, 12}",
-      "{2, 6, 10}"
+      "{4, 8, 12}"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "The intersection P ∩ Q contains only the elements that belong to both sets. Checking each element of Q: 4 is in P, 8 is in P, but 12 is not in P. So P ∩ Q = {4, 8}.",
     "difficulty": 1,
     "id": "q-waec-math-04-016",
@@ -257,87 +180,11 @@
   },
   {
     "kind": "mcq",
-    "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer Physics and 8 offer both. How many students offer neither subject?",
-    "options": [
-      "7",
-      "5",
-      "3",
-      "12"
-    ],
-    "key": "B",
-    "explanation": "Students offering at least one subject = n(M) + n(P) - n(M and P) = 18 + 15 - 8 = 25. Students offering neither = 30 - 25 = 5. The answer is option B.",
-    "difficulty": 1,
-    "id": "q-waec-math-04-019",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:17:05.463Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a class of 30 students, 18 offer Mathematics, 15 offer English, and 5 offer neither subject. How many students offer both Mathematics and English?",
-    "options": [
-      "3",
-      "8",
-      "10",
-      "13"
-    ],
-    "key": "B",
-    "explanation": "Students offering at least one subject = 30 - 5 = 25. Using n(M ∪ E) = n(M) + n(E) - n(M ∩ E): 25 = 18 + 15 - n(M ∩ E), so n(M ∩ E) = 33 - 25 = 8.",
-    "difficulty": 1,
-    "id": "q-waec-math-04-022",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:17:19.556Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "In a class of 50 students, 32 offer Mathematics, 27 offer Physics and 8 offer neither subject. How many students offer both Mathematics and Physics?",
-    "key": "17",
-    "accepted": [],
-    "unit": "students",
-    "tolerance": "0",
-    "calc": "32+27-(50-8)",
-    "explanation": "Students offering at least one subject = 50 - 8 = 42. Using n(M∪P) = n(M) + n(P) - n(M∩P): 42 = 32 + 27 - n(M∩P), so n(M∩P) = 59 - 42 = 17.",
-    "difficulty": 3,
-    "id": "q-waec-math-04-027",
-    "topicCode": "WAEC-MATH-04",
-    "exam": "waec",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:17:46.594Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "In a survey of 60 traders in a Lagos market, 34 sell rice, 29 sell beans and 9 sell neither. How many traders sell both rice and beans?",
     "options": [
-      "2",
-      "12",
       "14",
+      "12",
+      "2",
       "22"
     ],
     "key": "B",
@@ -355,6 +202,190 @@
       "revised": true,
       "provider": "live",
       "generatedAt": "2026-11-28T13:44:55.882Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A school in Kano has 120 students. 74 students take Biology, 65 take Chemistry and 28 take both subjects. How many students take neither Biology nor Chemistry?",
+    "key": "9",
+    "accepted": [
+      "9 students"
+    ],
+    "unit": "students",
+    "tolerance": "0",
+    "calc": "120-(74+65-28)",
+    "explanation": "Students taking at least one subject = 74 + 65 - 28 = 111, since the 28 who take both are counted twice. Students taking neither = 120 - 111 = 9.",
+    "difficulty": 3,
+    "id": "q-waec-math-04-030",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:47:45.300Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a survey of 50 households in Enugu, 31 use gas for cooking, 27 use firewood, and 12 use both. Every household uses at least one of the two fuels except those counted separately. How many households use only firewood?",
+    "options": [
+      "23",
+      "8",
+      "19",
+      "15"
+    ],
+    "key": "D",
+    "accepted": [],
+    "explanation": "Households using only firewood = n(firewood) - n(both) = 27 - 12 = 15. Check: only gas is 31 - 12 = 19, so 19 + 15 + 12 = 46 households use at least one fuel, leaving 4 households that use neither.",
+    "difficulty": 2,
+    "id": "q-waec-math-04-032",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:48:07.542Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Given sets A = {x : x is a factor of 12} and B = {x : x is a factor of 18}, which of the following statements is correct?",
+    "options": [
+      "A ∩ B = {1, 2, 3, 6, 9}",
+      "A ∪ B = {1, 2, 3, 6, 12, 18}",
+      "A ∩ B = {1, 2, 3, 6}",
+      "n(A ∪ B) = 6"
+    ],
+    "key": "C",
+    "explanation": "Factors of 12 are {1, 2, 3, 4, 6, 12} and factors of 18 are {1, 2, 3, 6, 9, 18}. The intersection, the factors common to both, is {1, 2, 3, 6}, so option C is correct. Option A wrongly includes 9, which is not a factor of 12. Option B omits 4 and 9 from the union. Option D is wrong because the union has 8 elements: {1, 2, 3, 4, 6, 9, 12, 18}.",
+    "difficulty": 2,
+    "id": "q-waec-math-04-035",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:48:38.176Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following best describes the complement of a set A, written A′, relative to a universal set U?",
+    "options": [
+      "The set of all elements in U that are not in A",
+      "The set of all elements in A that are not in U",
+      "The set of all elements common to A and U",
+      "The set of all elements in A that are also in U"
+    ],
+    "key": "A",
+    "explanation": "The complement A′ of a set A, relative to a universal set U, contains exactly those elements of U that do not belong to A. For example, if U = {1, 2, 3, 4} and A = {1, 3}, then A′ = {2, 4}.",
+    "difficulty": 1,
+    "id": "q-waec-math-04-037",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:48:50.270Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A bakery in Ibadan packs bread into two kinds of bags: small loaves (set S) and sliced loaves (set L). In a day's sales of 50 customers, 30 bought small loaves, 26 bought sliced loaves, and 4 bought neither. How many customers bought both small and sliced loaves?",
+    "options": [
+      "8",
+      "14",
+      "10",
+      "12"
+    ],
+    "key": "C",
+    "accepted": [],
+    "explanation": "Customers who bought at least one kind = 50 − 4 = 46. Using n(S ∪ L) = n(S) + n(L) − n(S ∩ L): 46 = 30 + 26 − n(S ∩ L), so n(S ∩ L) = 56 − 46 = 10. Hence the answer is 10, which is option C.",
+    "difficulty": 2,
+    "id": "q-waec-math-04-038",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:48:55.954Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about sets is always true?",
+    "options": [
+      "A set and its complement have a non-empty intersection",
+      "The empty set has one element",
+      "The union of a set with its complement is the empty set",
+      "The empty set is a subset of every set"
+    ],
+    "key": "D",
+    "explanation": "The empty set, written ∅ or {}, contains no elements, so every element of it (there are none) is also an element of any set. This makes ∅ a subset of every set. The empty set has zero elements, not one. A set and its complement have an empty intersection, since they share no elements. The union of a set and its complement is the universal set U, not the empty set.",
+    "difficulty": 2,
+    "id": "q-waec-math-04-041",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:49:17.360Z"
+    }
+  },
+  {
+    "kind": "numeric",
+    "stem": "A market in Onitsha has 80 traders. 52 of them sell yams, 41 sell plantain, and 19 sell both. How many traders sell neither yams nor plantain?",
+    "key": "6",
+    "accepted": [
+      "6"
+    ],
+    "unit": "traders",
+    "tolerance": "0",
+    "calc": "80-(52+41-19)",
+    "explanation": "Use n(Y ∪ P) = n(Y) + n(P) − n(Y ∩ P) = 52 + 41 − 19 = 74. Traders selling neither = total − n(Y ∪ P) = 80 − 74 = 6.",
+    "difficulty": 3,
+    "id": "q-waec-math-04-042",
+    "topicCode": "WAEC-MATH-04",
+    "exam": "waec",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": true,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:49:22.476Z"
     }
   }
 ]

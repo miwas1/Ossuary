@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { ANGLES, check, cleanOptions, cleanTopic, kindFor, makeTopic, MAX_FAILED_CALLS_IN_A_ROW, nearDuplicate, produce, topicParts, type Agents, type WriteRequest } from "./bank-pipeline.ts";
 import { buildBank } from "./bank.ts";
+import { keyShares } from "./bank-quality.ts";
 import { GatewayError } from "@ossuary/skeleton";
 import type { QuestionDraft, StoredQuestion } from "./schemas.ts";
 
@@ -128,11 +129,14 @@ describe("makeTopic", () => {
 });
 
 describe("kindFor", () => {
+  const kinds = (exam: "waec" | "jamb", subject: "mathematics" | "biology", live: boolean) => new Set(Array.from({ length: 15 }, (_, i) => kindFor(exam, subject, i, live)));
   it("uses only code-checked kinds for the fake provider, and short answers only live", () => {
-    const kinds = (subject: "mathematics" | "biology", live: boolean) => new Set(Array.from({ length: 15 }, (_, i) => kindFor(subject, i, live)));
-    expect([...kinds("mathematics", false)].sort()).toEqual(["mcq", "numeric"]);
-    expect([...kinds("biology", false)]).toEqual(["mcq"]);
-    expect(kinds("biology", true).has("short")).toBe(true);
+    expect([...kinds("waec", "mathematics", false)].sort()).toEqual(["mcq", "numeric"]);
+    expect([...kinds("waec", "biology", false)]).toEqual(["mcq"]);
+    expect(kinds("waec", "biology", true).has("short")).toBe(true);
+  });
+  it("asks only multiple choice for JAMB, whose UTME is all multiple choice (D-174)", () => {
+    for (const subject of ["mathematics", "biology"] as const) for (const live of [true, false]) expect([...kinds("jamb", subject, live)]).toEqual(["mcq"]);
   });
 });
 
@@ -168,8 +172,41 @@ describe("bank quality (D-172)", () => {
     const c = stored("q-3", { stem: "What is 6 times 7?", options: ["42", "36", "48", "49"], key: "A" });
     const out = cleanTopic([a, b, c]);
     expect(out.kept.map((q) => q.id)).toEqual(["q-1", "q-3"]);
-    expect(out.kept[0]!.options).toEqual(["5", "7", "9", "12"]);
+    expect([...out.kept[0]!.options!].sort()).toEqual(["12", "5", "7", "9"]);
+    expect(out.kept[0]!.options!["ABCD".indexOf(out.kept[0]!.key)]).toBe("7");
     expect(out).toMatchObject({ relabelled: 1, duplicates: 1 });
+  });
+
+  it("cleans a stored topic: drops JAMB short and numeric questions and flawed explanations, and spreads the keys (D-174)", () => {
+    const jamb = (id: string, over: Partial<StoredQuestion> = {}) => ({ ...stored(id, over), exam: "jamb" as const, topicCode: "JAMB-MATH-01" });
+    const mcqs = Array.from({ length: 8 }, (_, i) => jamb(`q-jamb-math-01-00${i + 1}`, { stem: `Convert ${1000 + 7 * i} in base ${i + 2} to word${i} form?`, options: [`v${i}`, `w${i}`, `x${i}`, `y${i}`], key: "B", explanation: `Option B is correct; option A forgets a carry.` }));
+    const short = { ...jamb("q-jamb-math-01-010", { stem: "Explain a carry in base two." }), kind: "short" as const, options: undefined, key: "A carry moves one to the next place." };
+    const misKeyed = jamb("q-jamb-math-01-011", { stem: "What is 6 times 7 in base ten?", options: ["42", "36", "48", "49"], key: "B", explanation: "6 × 7 = 42, which is option A." });
+    const out = cleanTopic([...mcqs, short, misKeyed]);
+    expect(out).toMatchObject({ wrongKind: 1, flawed: 1, duplicates: 0 });
+    expect(out.kept.map((q) => q.id)).toEqual(mcqs.map((q) => q.id));
+    expect(Object.values(keyShares(out.kept))).toEqual([0.25, 0.25, 0.25, 0.25]);
+    out.kept.forEach((q, i) => {
+      // The keyed text is unchanged, and the explanation names its new letter and still calls the old A's text wrong.
+      expect(q.options!["ABCD".indexOf(q.key)]).toBe(`w${i}`);
+      expect(q.explanation).toBe(`Option ${q.key} is correct; option ${"ABCD"[q.options!.indexOf(`v${i}`)]} forgets a carry.`);
+    });
+    expect(cleanTopic(out.kept)).toEqual({ ...out, reordered: 0, wrongKind: 0, flawed: 0 });
+  });
+
+  it("revises a draft whose explanation calls another option the answer, without spending a solve on it", async () => {
+    const flawed = mcq({ explanation: "Three plus four is seven, which is option A." });
+    const { agents, calls } = scripted([flawed, mcq()], ["B"]);
+    const out = await produce(agents, req(), { id: "q-waec-math-01-001", provider: "live", now });
+    expect(out).toMatchObject({ ok: true, revised: true });
+    expect(calls.write[1]!.revise?.problem).toMatch(/calls option A the answer, but the key is B/);
+    expect(calls.solve).toHaveLength(1);
+  });
+
+  it("drops a JAMB draft that isn't multiple choice", async () => {
+    const { agents } = scripted([{ kind: "numeric", stem: "What is 3 + 4?", key: "7", explanation: "Add them to get seven.", difficulty: 1 }], ["7"]);
+    const out = await produce(agents, req({ exam: "jamb", topic: { ...topic, code: "JAMB-MATH-01" } }), { id: "q-jamb-math-01-001", provider: "live", now });
+    expect(out).toMatchObject({ ok: false, reason: "JAMB does not ask numeric questions" });
   });
 
   it("tops up a topic: keeps what it has, numbers new questions after it, shows the writer what to avoid, and drops a near-duplicate", async () => {

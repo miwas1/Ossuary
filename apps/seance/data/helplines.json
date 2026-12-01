@@ -1,1 +1,8 @@
-{ "lines": [] }
+{
+  "lines": [
+    { "name": "National emergency number (police, ambulance, fire)", "number": "112", "hours": "24 hours, free from any network", "source": "https://www.ncc.gov.ng/about/servicom-charter/departmental-charters/special-duties-department-service-charter (checked 30 Nov 2026)" },
+    { "name": "Cece Yara Child Helpline, for children and teenagers", "number": "0800 800 8001", "hours": "24 hours, free", "source": "https://ceceyara.org/ (checked 30 Nov 2026)" },
+    { "name": "Safe Place Nigeria mental health helpline (She Writes Woman)", "number": "0800 800 2000", "hours": "24 hours, toll-free", "source": "https://shewriteswoman.org/ (checked 30 Nov 2026)" },
+    { "name": "SURPIN suicide prevention helpline", "number": "0800 078 7746", "hours": "24 hours, toll-free", "source": "https://surpinng.com/ (checked 30 Nov 2026)" }
+  ]
+}

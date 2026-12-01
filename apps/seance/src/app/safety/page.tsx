@@ -12,7 +12,7 @@ export default async function SafetyPage() {
 
       <section className="bone-card" aria-labelledby="ai">
         <h2 id="ai">You are talking to an AI</h2>
-        <p>The Spectral Examiner is an AI, not a person. It says so in its first line, in text and in voice, and every examiner message carries an "AI" label. It can make mistakes, so every question has been checked by a second model and by code before you see it, and you can report anything that looks wrong.</p>
+        <p>The Spectral Examiner is an AI, not a person. It says so in its first line, in text and in voice, and every examiner message carries an "AI" label. It can make mistakes. Every question was answered a second time by the AI without seeing the answer, and checked by code, before it reached the bank. If anything still looks wrong, you can report it.</p>
       </section>
 
       <section className="bone-card" aria-labelledby="data">

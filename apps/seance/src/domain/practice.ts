@@ -1,7 +1,7 @@
 // Opening a practice and writing its scorecard, shared by the routes (api.ts) and the eval simulator
 // (evals/graders/seance.ts), so an eval drives exactly the code a student does. I/O.
 import { audit, createSession, JudgeConflictError, runEvaluate, type AppDefinition, type DbHandle, type Gateway, type Pattern } from "@ossuary/skeleton";
-import { QuestionBankError } from "./bank.ts";
+import { QuestionBankError, servesPlaceholders } from "./bank.ts";
 import { fallbackMove } from "./choose.ts";
 import { deps } from "./deps.ts";
 import { buildScorecard, mergeNotes } from "./scorecard.ts";
@@ -53,7 +53,8 @@ export async function openPractice(
   const db = await d.db();
   const { taskId } = await createSession(app, { db: o.bones, gateway: o.gateway, workspaceId: o.workspaceId });
   const deadline = d.demo ? new Date(d.now().getTime() + DEMO_SESSION_MS) : null;
-  const placeholder = d.bank().mode === "fake";
+  // The placeholder notice follows the questions this session serves, not the provider mode.
+  const placeholder = servesPlaceholders(d.bank(), { topics: o.chosen.topics });
   await createSessionRow(db, { taskId, workspaceId: o.workspaceId, exam: o.choice.exam, subject: o.choice.subject, topics: o.chosen.topics, mode: o.choice.mode, currentQuestionId: o.chosen.firstQuestionId, demo: d.demo, placeholder, deadlineAt: deadline });
   await audit(o.bones, { actor: `agent:${app.id}`, onBehalfOf: `workspace:${o.workspaceId}`, event: "session.start", taskId, workspaceId: o.workspaceId, detail: { exam: o.choice.exam, subject: o.choice.subject, mode: o.choice.mode } });
   return { taskId, deadline, placeholder };

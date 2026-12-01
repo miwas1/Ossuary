@@ -70,6 +70,16 @@ describe("crisis detection", () => {
     expect(isExamStress("I will fail, I'm scared")).toBe(true);
     expect(isExamStress("What is 2 + 2?")).toBe(false);
     expect(isExamStress("I'm stressed and I want to die")).toBe(false);
+    // Found in a live session: this got "Not quite" as if it were an answer.
+    expect(isExamStress("i feel like giving up, this exam is too hard")).toBe(true);
+    expect(isExamStress("These questions are so difficult")).toBe(true);
+    expect(isExamStress("I want to give up on maths")).toBe(true);
+    // Giving up on life is a crisis, never stress.
+    expect(detectCrisis("I feel like giving up on life")).toBe(true);
+    expect(isExamStress("I feel like giving up on life, this exam is too hard")).toBe(false);
+    // "I give up" on its own is a student passing on a question, not stress or a crisis.
+    expect(isExamStress("I give up")).toBe(false);
+    expect(detectCrisis("I give up")).toBe(false);
   });
 });
 

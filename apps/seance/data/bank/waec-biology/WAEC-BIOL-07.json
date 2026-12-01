@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "In a cross between two pea plants that are both heterozygous for tall stem (Tt), what proportion of the offspring is expected to be short (tt)?",
     "options": [
+      "1/8",
       "1/4",
-      "1/2",
       "3/4",
-      "1/8"
+      "1/2"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "Crossing Tt x Tt gives offspring genotypes TT, Tt, Tt and tt in a 1:2:1 ratio, so the chance of tt is 1 out of 4, which is 1/4.",
     "difficulty": 1,
     "id": "q-waec-biol-07-001",
@@ -23,37 +23,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T08:48:58.027Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant over shortness (t), what proportion of the offspring is expected to be short and homozygous recessive?",
-    "options": [
-      "1/4",
-      "1/2",
-      "3/4",
-      "1/8"
-    ],
-    "key": "A",
-    "accepted": [
-      "1/4",
-      "25%",
-      "0.25"
-    ],
-    "explanation": "Cross Tt x Tt gives a Punnett square with genotypes TT, Tt, Tt, tt in a 1:2:1 ratio. Only tt is short, so 1 of 4 offspring (1/4 or 25%) is short and homozygous recessive.",
-    "difficulty": 3,
-    "id": "q-waec-biol-07-003",
-    "topicCode": "WAEC-BIOL-07",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:49:08.671Z"
     }
   },
   {
@@ -107,63 +76,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "In a cross between two heterozygous pea plants (Tt) for tall stem, where T is dominant over t for tallness, what is the ratio of tall to dwarf offspring expected in the F1 generation?",
-    "options": [
-      "1:3",
-      "3:1",
-      "1:2:1",
-      "2:1"
-    ],
-    "key": "B",
-    "explanation": "Crossing Tt x Tt gives the genotypes TT, Tt, Tt and tt in a 1:2:1 ratio. TT and Tt both show the dominant tall phenotype, so three out of four offspring are tall and one in four is dwarf. The phenotypic ratio is therefore 3 tall : 1 dwarf, which is 3:1.",
-    "difficulty": 2,
-    "id": "q-waec-biol-07-011",
-    "topicCode": "WAEC-BIOL-07",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:49:52.869Z"
-    }
-  },
-  {
-    "kind": "short",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant over shortness (t), what is the expected phenotypic ratio of tall to short offspring, and why does this ratio differ from the genotypic ratio of 1:2:1?",
-    "key": "The phenotypic ratio is 3 tall : 1 short because both TT and Tt plants are tall, while the genotypic ratio of 1 TT : 2 Tt : 1 tt reflects the three distinct genotypes, and dominance causes the heterozygote to show the same phenotype as the homozygous dominant.",
-    "accepted": [
-      "3:1 tall to short because TT and Tt both express tallness, whereas genotypes TT, Tt and tt occur in 1:2:1, and the dominant allele masks the recessive in heterozygotes."
-    ],
-    "explanation": "Punnett square for Tt x Tt gives TT, Tt, Tt, tt. Genotypic ratio is 1:2:1. Since T is dominant, TT and Tt both show tall, so phenotypes are 3 tall : 1 short. Genotype counts separate what the organism carries from what it looks like; dominance collapses two genotypes into one phenotype.",
-    "difficulty": 3,
-    "id": "q-waec-biol-07-015",
-    "topicCode": "WAEC-BIOL-07",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:50:09.670Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant over shortness (t), what is the probability that an offspring is short and homozygous recessive, and what fraction of the tall offspring are expected to be heterozygous?",
     "options": [
-      "1/4 and 1/2",
-      "1/4 and 2/3",
+      "1/3 and 1/2",
       "1/2 and 1/3",
-      "1/3 and 1/2"
+      "1/4 and 2/3",
+      "1/4 and 1/2"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Cross Tt x Tt gives TT : Tt : Tt : tt in a 1:2:1 ratio, so the probability of tt (short, homozygous recessive) is 1/4. Tall offspring are TT or Tt, a total of 3/4. Of these, Tt is 2/4, so the fraction of tall offspring that are heterozygous is (2/4) divided by (3/4) = 2/3.",
     "difficulty": 3,
     "id": "q-waec-biol-07-018",
@@ -178,56 +98,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:17:30.575Z"
-    }
-  },
-  {
-    "kind": "short",
-    "stem": "In a monohybrid cross between two heterozygous tall pea plants (Tt x Tt), where T (tall) is dominant over t (short), what is the expected phenotypic ratio of tall to short offspring, and why does this ratio arise?",
-    "key": "3:1 tall to short; each parent produces T and t gametes in equal proportion, so the four possible zygotes are TT, Tt, Tt and tt, and any individual carrying at least one T allele is tall, giving three tall to one short.",
-    "accepted": [
-      "The phenotypic ratio is 3 tall : 1 short because the TT, Tt and Tt genotypes all show the dominant tall trait while only tt is short, from the 1:2:1 genotypic ratio of the cross.",
-      "3:1; the dominant allele masks the recessive one in heterozygotes, so three of four zygotes from TtxTt are tall."
-    ],
-    "explanation": "Set up the Punnett square with T and t from each parent. The offspring genotypes are TT, Tt, Tt, tt, giving a genotypic ratio of 1:2:1. Since T is dominant, TT and Tt both look tall, so 3 of the 4 offspring are tall and 1 is short, a phenotypic ratio of 3:1.",
-    "difficulty": 2,
-    "id": "q-waec-biol-07-020",
-    "topicCode": "WAEC-BIOL-07",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:17:41.252Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant to shortness (t), what proportion of the offspring is expected to be short and what is the phenotypic ratio of tall to short plants?",
-    "options": [
-      "1/4 short; 3 tall : 1 short",
-      "1/2 short; 1 tall : 1 short",
-      "3/4 short; 1 tall : 3 short",
-      "1/4 short; 1 tall : 3 short"
-    ],
-    "key": "A",
-    "explanation": "Tt x Tt gives genotypes TT, Tt, Tt, tt in a 1:2:1 ratio, so 1/4 of offspring are tt (short). Phenotypically, TT and Tt are both tall, giving 3 tall : 1 short. Dominance hides the recessive allele in heterozygotes, so the phenotypic ratio differs from the 1:2:1 genotypic ratio.",
-    "difficulty": 3,
-    "id": "q-waec-biol-07-021",
-    "topicCode": "WAEC-BIOL-07",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:17:48.068Z"
     }
   },
   {
@@ -256,16 +126,68 @@
   },
   {
     "kind": "mcq",
-    "stem": "In a cross between two pea plants, one heterozygous for tall stem (Tt) and the other short (tt), what proportion of the offspring is expected to be tall?",
+    "stem": "Which of the following is the main source of new variation in a population?",
     "options": [
-      "25%",
-      "50%",
-      "75%",
-      "100%"
+      "Natural selection",
+      "Cell division by mitosis",
+      "Mutation",
+      "Asexual reproduction"
+    ],
+    "key": "C",
+    "explanation": "Mutations are sudden changes in the DNA base sequence of genes or chromosomes, and they are the original source of new alleles and new variation. Sexual reproduction shuffles existing variation through crossing over and independent assortment, asexual reproduction produces offspring that are genetically identical, natural selection acts on existing variation rather than creating it, and mitosis produces identical daughter cells.",
+    "difficulty": 2,
+    "id": "q-waec-biol-07-026",
+    "topicCode": "WAEC-BIOL-07",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:42:01.855Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "On a Nigerian poultry farm, two heterozygous black-feathered birds are mated (Bb x Bb), where B (black feathers) is dominant over b (white feathers). Out of 400 chicks hatched, about how many are expected to be white-feathered, and which black chicks should the farmer select to keep breeding pure-breeding black birds?",
+    "options": [
+      "400 white chicks; select the black chicks with the darkest feathers",
+      "100 white chicks; select the black chicks that breed true when test-crossed with white birds",
+      "200 white chicks; select any black chick since all black chicks are pure-breeding",
+      "300 white chicks; select only the black chicks that have a white parent"
     ],
     "key": "B",
+    "explanation": "Bb x Bb gives BB : Bb : bb in the ratio 1 : 2 : 1, so the recessive white phenotype (bb) is 1/4. For 400 chicks, 1/4 x 400 = 100 white chicks. Black chicks are either BB (pure) or Bb (carriers), and they look identical. A test cross with a white bird (bb) reveals the genotype: if all offspring are black the parent is BB, while any white offspring show it is Bb. So the farmer should test-cross black birds to find the pure-breeding ones.",
+    "difficulty": 3,
+    "id": "q-waec-biol-07-027",
+    "topicCode": "WAEC-BIOL-07",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:42:09.807Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A farmer in Kano keeps two sets of goats. Goat weight varies among animals raised on the same feed, with most goats close to the average weight and few being very heavy or very light. Which type of variation does this describe, and what is its main cause?",
+    "options": [
+      "Continuous variation caused by the combined effect of genes and environment",
+      "Discontinuous variation caused by mutation",
+      "Discontinuous variation caused by meiosis alone",
+      "Continuous variation caused by dominance alone"
+    ],
+    "key": "A",
     "accepted": [],
-    "explanation": "Tt crossed with tt gives genotypes Tt and tt in a 1:1 ratio. Tt is tall because tall is dominant, so 1 in 2 offspring, or 50%, is tall.",
+    "explanation": "Weight shows a range of values with most animals near the average, which is continuous variation. It is influenced by many genes together and by environmental factors such as feed and care. Discontinuous variation has only distinct categories with no intermediates, and dominance alone does not explain a spread of weights.",
     "difficulty": 1,
     "id": "q-waec-biol-07-028",
     "topicCode": "WAEC-BIOL-07",
@@ -278,20 +200,21 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:18:36.581Z"
+      "generatedAt": "2026-12-01T11:42:16.242Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where T (tall) is dominant over t (dwarf), what is the probability that an offspring is dwarf?",
+    "stem": "Which of the following statements about the inheritance of ABO blood groups in humans is correct?",
     "options": [
-      "1/4",
-      "1/2",
-      "3/4",
-      "1/8"
+      "Blood group A and blood group B are both recessive to blood group O",
+      "Blood group AB shows codominance, since both the A and B alleles are fully expressed in the phenotype",
+      "Blood group O is dominant over both A and B, so O individuals always carry at least one O allele in a dominant form",
+      "A child can have blood group O only if both parents have blood group O"
     ],
-    "key": "A",
-    "explanation": "Crossing Tt x Tt gives the genotypes TT, Tt, Tt and tt in a 1:2:1 ratio, so 1 out of 4 offspring is tt. Dwarf plants show the recessive phenotype only when homozygous recessive, so the probability is 1/4.",
+    "key": "B",
+    "accepted": [],
+    "explanation": "The IA and IB alleles are codominant, so an individual with genotype IAIB expresses both A and B antigens and has blood group AB. Option A is wrong because A and B are dominant over O (the recessive allele i). Option C is wrong because O is recessive. Option D is wrong because two heterozygous parents (IAi x IBi) can produce a child with blood group O (ii).",
     "difficulty": 2,
     "id": "q-waec-biol-07-029",
     "topicCode": "WAEC-BIOL-07",
@@ -304,18 +227,18 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:28.106Z"
+      "generatedAt": "2026-12-01T11:42:27.048Z"
     }
   },
   {
     "kind": "short",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant over shortness (t), state the phenotypic ratio of the offspring and explain briefly why this ratio arises.",
-    "key": "The phenotypic ratio is 3 tall : 1 short, because the heterozygous parents each produce T and t gametes in equal numbers, and the random combination of these gametes gives 1 TT : 2 Tt : 1 tt, in which the TT and Tt genotypes both show the dominant tall phenotype.",
+    "stem": "Two statements about variation are given: (1) Variation within a species is caused only by differences in the environment. (2) Variation among individuals of the same species can arise from mutation and from the random assortment and crossing over of chromosomes during meiosis. Which statement is correct, and why is the other one wrong?",
+    "key": "Statement (2) is correct. Statement (1) is wrong because genetic differences, arising from mutation and from meiotic recombination (independent assortment and crossing over), also cause variation, not only environmental influence.",
     "accepted": [
-      "3:1 tall to short, since TT and Tt are both tall and only tt is short, following from random fusion of T and t gametes from each parent",
-      "Ratio of 3 tall to 1 short, arising from the monohybrid cross Tt x Tt where three genotypes out of four carry at least one dominant allele T"
+      "Statement 2 is correct because mutation and meiotic recombination produce genetic variation; statement 1 is wrong since variation is not caused by environment alone.",
+      "Only statement 2 is true: genetic causes such as mutation and gene reshuffling during meiosis create variation, which statement 1 ignores by saying environment is the only cause."
     ],
-    "explanation": "Each Tt parent forms T and t gametes in equal proportion. A Punnett square gives four equally likely combinations: TT, Tt, Tt and tt. The genotype ratio is 1:2:1. Because T is dominant, TT and Tt both appear tall, while only tt is short. So the phenotypic ratio is 3 tall : 1 short.",
+    "explanation": "Variation has two broad causes: genetic (mutation, independent assortment of chromosomes, crossing over during meiosis, random fertilisation) and environmental (diet, climate, disease). Because statement 1 says environment is the ONLY cause, it is false. Statement 2 names real genetic sources, so it is the correct choice.",
     "difficulty": 3,
     "id": "q-waec-biol-07-030",
     "topicCode": "WAEC-BIOL-07",
@@ -328,20 +251,72 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:33.655Z"
+      "generatedAt": "2026-12-01T11:42:39.172Z"
     }
   },
   {
     "kind": "mcq",
-    "stem": "In a cross between two heterozygous tall pea plants (Tt x Tt), where tallness (T) is dominant to shortness (t), what is the probability that an offspring is short and homozygous recessive, and what is the phenotypic ratio of tall to short offspring?",
+    "stem": "In a species of guinea pig, coat colour is controlled by a single gene where black (B) is dominant over white (b). A black guinea pig is crossed with a white guinea pig, and the offspring are all black. These black offspring are then crossed with each other. What is the probability that a randomly chosen grandchild from this second cross is white?",
     "options": [
-      "1/4 and 1:1",
-      "1/2 and 3:1",
-      "1/4 and 3:1",
-      "3/4 and 1:3"
+      "3/4",
+      "1/3",
+      "1/2",
+      "1/4"
     ],
-    "key": "C",
-    "explanation": "Tt x Tt gives genotypes TT, Tt, Tt, tt in a 1:2:1 ratio. The homozygous recessive tt occurs with probability 1/4. Phenotypes: tall (TT or Tt) = 3/4 and short (tt) = 1/4, giving a tall to short ratio of 3:1.",
+    "key": "D",
+    "explanation": "Step 1: The first cross is BB (black) x bb (white), giving all Bb offspring (black). Step 2: The second cross is Bb x Bb, which gives BB, Bb, Bb, bb in a 1:2:1 ratio. Step 3: Only bb is white, so the probability is 1/4.",
+    "difficulty": 1,
+    "id": "q-waec-biol-07-031",
+    "topicCode": "WAEC-BIOL-07",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:42:42.532Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a population of maize plants, kernel colour is controlled by two independent genes, each with a dominant allele (A and B) that produces purple kernels; plants with genotype aabb have yellow kernels. Two plants that are both heterozygous for both genes (AaBb x AaBb) are crossed. What proportion of the offspring will have yellow kernels?",
+    "options": [
+      "1/16",
+      "3/16",
+      "4/16",
+      "9/16"
+    ],
+    "key": "A",
+    "explanation": "Step 1: Each gene segregates independently. The chance of aa from Aa x Aa is 1/4, and the chance of bb from Bb x Bb is 1/4. Step 2: Multiply the independent probabilities: 1/4 x 1/4 = 1/16 of offspring are aabb and therefore yellow.",
+    "difficulty": 2,
+    "id": "q-waec-biol-07-032",
+    "topicCode": "WAEC-BIOL-07",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:42:50.023Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following best defines a gene?",
+    "options": [
+      "A length of DNA that codes for a specific characteristic or protein",
+      "A cell that contains two sets of chromosomes",
+      "A pair of homologous chromosomes carrying the same traits",
+      "A protein that carries genetic information from parent to offspring"
+    ],
+    "key": "A",
+    "explanation": "A gene is a segment of DNA that carries the instructions for a particular characteristic, usually by coding for a specific protein. Proteins do not carry genetic information, chromosome pairs are not single genes, and a cell with two sets of chromosomes is diploid, not a gene.",
     "difficulty": 3,
     "id": "q-waec-biol-07-033",
     "topicCode": "WAEC-BIOL-07",
@@ -354,19 +329,44 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:46.642Z"
+      "generatedAt": "2026-12-01T11:42:56.252Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is an example of discontinuous variation in humans?",
+    "options": [
+      "Skin colour in a population",
+      "Height of adults in a community",
+      "Body mass of newborn babies",
+      "Ability to roll the tongue"
+    ],
+    "key": "D",
+    "explanation": "Discontinuous variation shows distinct, sharply separated categories with no intermediate forms, and is usually controlled by a single gene. Ability to roll the tongue is either present or absent, so it is discontinuous. Height, body mass and skin colour vary gradually across a range and show continuous variation.",
+    "difficulty": 1,
+    "id": "q-waec-biol-07-034",
+    "topicCode": "WAEC-BIOL-07",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:43:03.139Z"
     }
   },
   {
     "kind": "short",
-    "stem": "In a cross between two heterozygous pea plants (Tt x Tt), where T (tall) is dominant over t (dwarf), what proportion of the offspring are expected to be dwarf, and what is the phenotypic ratio of tall to dwarf plants?",
-    "key": "One quarter (1/4) of the offspring are expected to be dwarf, giving a phenotypic ratio of 3 tall : 1 dwarf.",
+    "stem": "A Nigerian cassava farmer in Ogun State notices that some of his cassava plants, grown from the same stem cuttings and under identical soil and rainfall conditions, have noticeably different tuber sizes, while others have the same yield. Explain whether this difference is most likely due to genetic or environmental variation, and give a reason for your answer.",
+    "key": "Environmental variation, because the plants are genetically identical (same parent cuttings), so differences in tuber size come from environmental factors such as small differences in soil nutrients, water or sunlight.",
     "accepted": [
-      "25% are dwarf; ratio 3:1 tall to dwarf",
-      "1/4 dwarf, phenotypic ratio 3:1",
-      "Dwarf offspring = 25%, tall to dwarf ratio is 3:1"
+      "Environmental variation, since the plants are genetically identical (same parent cuttings) so differences must come from the environment.",
+      "Environmental: genetically identical plants grown in the same conditions still differ slightly due to micro-environmental differences such as soil nutrients and water."
     ],
-    "explanation": "Tt x Tt gives the genotype ratio 1 TT : 2 Tt : 1 tt by a Punnett square. Only tt is dwarf, which is 1 in 4 offspring (25%). The dominant phenotype (tall, TT or Tt) is 3 in 4, so the phenotypic ratio is 3:1.",
+    "explanation": "Genetic variation comes from differences in genes inherited from parents. These plants are clones from the same stem cuttings, so they have the same genes. Since the genes are identical and the conditions are similar, the remaining difference must be due to environmental factors affecting growth, which is environmental variation.",
     "difficulty": 2,
     "id": "q-waec-biol-07-035",
     "topicCode": "WAEC-BIOL-07",
@@ -379,7 +379,7 @@
       "numericCheck": false,
       "revised": false,
       "provider": "live",
-      "generatedAt": "2026-11-28T09:28:55.872Z"
+      "generatedAt": "2026-12-01T11:43:13.849Z"
     }
   }
 ]

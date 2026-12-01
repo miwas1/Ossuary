@@ -1,7 +1,7 @@
 // The seeded demo scorecard (Requirement 10): every new workspace gets one finished practice to look at, built
 // from bank questions in code with no model call and no student text. It is labelled as a sample on screen.
 import { sql } from "@ossuary/skeleton";
-import type { Bank } from "./bank.ts";
+import { servesPlaceholders, type Bank } from "./bank.ts";
 import { updateMastery } from "./mastery.ts";
 import { add, parseRational, rat, show } from "./rational.ts";
 import type { Question } from "./schemas.ts";
@@ -35,13 +35,14 @@ export async function ensureSeedScorecard(db: Db, ws: string, bank: Bank): Promi
       mastery = updateMastery(mastery, code, correct);
     });
   });
-  const card = buildScorecard({ attempts, question: (qid) => bank.get(qid), syllabi: syllabi(), mastery, topics, placeholder: bank.mode === "fake" });
+  const placeholder = servesPlaceholders(bank, { ids: attempts.map((a) => a.questionId) });
+  const card = buildScorecard({ attempts, question: (qid) => bank.get(qid), syllabi: syllabi(), mastery, topics, placeholder });
   const merged = mergeNotes(card, {
     missed: Object.fromEntries(card.missed.map((m) => [m.questionId, `Go back over ${m.topicName} and work the explanation through once more.`])),
     next: Object.fromEntries(card.studyNext.map((t) => [t.code, `Do a short quiz on ${t.name}, then check it against the explanations.`])),
   });
   await db.execute(sql`insert into seance.sessions (task_id, workspace_id, exam, subject, topics, mode, ended_at, end_reason, mastery, turn_count, demo, placeholder, seeded, purge_at)
-    values (${id}, ${ws}, 'waec', 'mathematics', ${JSON.stringify(topics)}::jsonb, 'text', now(), 'done', ${JSON.stringify(mastery)}::jsonb, ${attempts.length}, true, ${bank.mode === "fake"}, true, now() + interval '7 days')
+    values (${id}, ${ws}, 'waec', 'mathematics', ${JSON.stringify(topics)}::jsonb, 'text', now(), 'done', ${JSON.stringify(mastery)}::jsonb, ${attempts.length}, true, ${placeholder}, true, now() + interval '7 days')
     on conflict (task_id) do nothing`);
   await saveScorecard(db, { taskId: id, workspaceId: ws, body: merged, writtenBy: [], turnModels: [] });
 }

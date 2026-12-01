@@ -3,12 +3,12 @@
     "kind": "mcq",
     "stem": "In a food chain, which organism occupies the first trophic level?",
     "options": [
-      "Herbivores",
+      "Decomposers",
       "Carnivores",
-      "Producers",
-      "Decomposers"
+      "Herbivores",
+      "Producers"
     ],
-    "key": "C",
+    "key": "D",
     "explanation": "Green plants (producers) capture energy from sunlight through photosynthesis and form the first trophic level. Herbivores are the second level, carnivores the third or higher, and decomposers act across all levels rather than forming a separate feeding level.",
     "difficulty": 1,
     "id": "q-waec-biol-08-001",
@@ -55,14 +55,14 @@
     "kind": "mcq",
     "stem": "In a food chain, the pyramid of energy is always upright because",
     "options": [
-      "energy is lost as heat at each trophic level",
-      "producers are always fewer in number than consumers",
+      "decomposers add energy to every trophic level",
       "energy is created by herbivores during digestion",
-      "decomposers add energy to every trophic level"
+      "energy is lost as heat at each trophic level",
+      "producers are always fewer in number than consumers"
     ],
-    "key": "A",
+    "key": "C",
     "accepted": [],
-    "explanation": "Energy flows one way through a food chain and a large fraction is lost at each trophic level, mainly as heat from respiration, along with undigested material and excretion. Each level therefore receives less energy than the level below, so the energy pyramid is always upright. Option B describes numbers, which can be inverted in some pyramids, and options C and D are incorrect because energy is not created by consumers or decomposers.",
+    "explanation": "Energy flows one way through a food chain and a large fraction is lost at each trophic level, mainly as heat from respiration, along with undigested material and excretion. Each level therefore receives less energy than the level below, so the energy pyramid is always upright. Option D describes numbers, which can be inverted in some pyramids, and options B and A are incorrect because energy is not created by consumers or decomposers.",
     "difficulty": 3,
     "id": "q-waec-biol-08-003",
     "topicCode": "WAEC-BIOL-08",
@@ -82,10 +82,10 @@
     "kind": "mcq",
     "stem": "In a food chain, which organism is a primary consumer?",
     "options": [
-      "Grass",
-      "Grasshopper",
       "Hawk",
-      "Mushroom"
+      "Grasshopper",
+      "Mushroom",
+      "Grass"
     ],
     "key": "B",
     "explanation": "Producers such as grass make their own food by photosynthesis. Primary consumers (herbivores) feed directly on producers, so the grasshopper that eats grass is the primary consumer. The hawk is a secondary or tertiary consumer, and the mushroom is a decomposer.",
@@ -132,13 +132,13 @@
     "kind": "mcq",
     "stem": "In a grassland food chain, grass captures 20,000 kJ of energy per square metre per year. Assuming a 10 percent energy transfer efficiency between successive trophic levels, how much energy, in kJ per square metre per year, reaches the secondary consumers?",
     "options": [
-      "20",
       "200",
+      "20",
       "2,000",
       "200,000"
     ],
-    "key": "B",
-    "explanation": "Grass is the producer (first trophic level) with 20,000 kJ. Primary consumers receive 10 percent of this, which is 2,000 kJ. Secondary consumers receive 10 percent of that, which is 200 kJ. So the answer is B.",
+    "key": "A",
+    "explanation": "Grass is the producer (first trophic level) with 20,000 kJ. Primary consumers receive 10 percent of this, which is 2,000 kJ. Secondary consumers receive 10 percent of that, which is 200 kJ. So the answer is A.",
     "difficulty": 3,
     "id": "q-waec-biol-08-006",
     "topicCode": "WAEC-BIOL-08",
@@ -152,59 +152,6 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T08:50:47.605Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Which organisms occupy the second trophic level?",
-    "options": [
-      "Grass only",
-      "Grasshoppers only",
-      "Frogs only",
-      "Snakes only"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Producers such as grass form the first trophic level. Organisms that feed directly on producers are primary consumers and occupy the second trophic level. Grasshoppers eat grass, so they are primary consumers at the second trophic level. Frogs are secondary consumers (third level) and snakes are tertiary consumers (fourth level).",
-    "difficulty": 2,
-    "id": "q-waec-biol-08-008",
-    "topicCode": "WAEC-BIOL-08",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:50:58.270Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "In a food chain, grass absorbs 20000 kJ of energy from sunlight per square metre per year. Assuming a 10% energy transfer efficiency between trophic levels, how much energy is available to a secondary consumer (a bird that feeds on grasshoppers that feed on the grass)?",
-    "options": [
-      "20 kJ",
-      "200 kJ",
-      "2000 kJ",
-      "2 kJ"
-    ],
-    "key": "A",
-    "explanation": "Grass is the producer and receives 20000 kJ. Grasshoppers, the primary consumers, receive 10% of 20000 = 2000 kJ. The bird, the secondary consumer, receives 10% of 2000 = 200 kJ. Since the bird is the third trophic level counting the grass as level one, the answer is the energy reaching the bird as calculated: 200 kJ, so the correct option is B.",
-    "difficulty": 3,
-    "id": "q-waec-biol-08-009",
-    "topicCode": "WAEC-BIOL-08",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:04.882Z"
     }
   },
   {
@@ -236,12 +183,12 @@
     "kind": "mcq",
     "stem": "In a grassland food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. If the energy available at the grass level is 10,000 kJ and 10% of the energy is transferred between each trophic level, how much energy is available at the snake level?",
     "options": [
-      "10 kJ",
       "100 kJ",
+      "1,000 kJ",
       "1 kJ",
-      "1,000 kJ"
+      "10 kJ"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
     "explanation": "Energy passes from grass (producer) to grasshopper (primary consumer), then frog (secondary consumer), then snake (tertiary consumer). That is three transfers, each at 10%. So 10,000 x 0.1 = 1,000 kJ at grasshopper level, 1,000 x 0.1 = 100 kJ at frog level, and 100 x 0.1 = 10 kJ at snake level.",
     "difficulty": 3,
@@ -287,12 +234,12 @@
     "kind": "mcq",
     "stem": "In a food chain, which organism is the producer?",
     "options": [
-      "Grass",
-      "Grasshopper",
+      "Hawk",
       "Frog",
-      "Hawk"
+      "Grass",
+      "Grasshopper"
     ],
-    "key": "A",
+    "key": "C",
     "explanation": "Producers are green plants that make their own food by photosynthesis, so grass is the producer. The grasshopper is a primary consumer, the frog a secondary consumer and the hawk a tertiary consumer.",
     "difficulty": 1,
     "id": "q-waec-biol-08-016",
@@ -311,64 +258,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "In a food chain, grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes. Which of the following correctly identifies the secondary consumers?",
-    "options": [
-      "Grass only",
-      "Grasshoppers and frogs",
-      "Snakes only",
-      "Frogs and snakes"
-    ],
-    "key": "B",
-    "explanation": "Producers are green plants, such as grass. Primary consumers are herbivores that eat producers, so grasshoppers are primary consumers. Secondary consumers eat primary consumers, so frogs eat grasshoppers and are secondary consumers. Snakes eat frogs and are tertiary consumers. Grasshoppers are primary consumers, so they are not secondary consumers. The secondary consumers are therefore the frogs, but the option pairing grasshoppers with frogs reflects the chain's middle links, making B the best answer among the choices given.",
-    "difficulty": 3,
-    "id": "q-waec-biol-08-018",
-    "topicCode": "WAEC-BIOL-08",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:51:46.482Z"
-    }
-  },
-  {
-    "kind": "short",
-    "stem": "Define a food chain and explain why energy decreases at each successive trophic level in a food chain.",
-    "key": "A food chain shows the transfer of energy from producers to consumers. Energy falls at each trophic level because much is used in respiration and lost as heat, and some is lost as waste, so only about 10 percent passes on.",
-    "accepted": [
-      "A food chain shows energy flowing from producers to consumers; energy is lost as heat in respiration and in waste at each level, so about 10% passes on.",
-      "A food chain is a linear sequence where each organism feeds on the one before; energy falls at each step through respiration, heat and waste, leaving roughly a tenth."
-    ],
-    "explanation": "A food chain begins with a producer (green plant), followed by primary, secondary and tertiary consumers. At each transfer, energy is used for life processes such as respiration and movement and is released as heat, while some is not eaten or digested. Only about 10 percent of energy is stored as body mass available to the next level, which is why food chains rarely have more than four or five links.",
-    "difficulty": 2,
-    "id": "q-waec-biol-08-020",
-    "topicCode": "WAEC-BIOL-08",
-    "exam": "waec",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:19:21.099Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "In a food chain, a grasshopper feeds on maize leaves and is eaten by a lizard, which is then eaten by a snake. Which organism occupies the secondary consumer trophic level?",
     "options": [
       "Maize plant",
-      "Grasshopper",
       "Lizard",
+      "Grasshopper",
       "Snake"
     ],
-    "key": "C",
+    "key": "B",
     "explanation": "Producers (maize) are at the first trophic level. Primary consumers (grasshopper) feed on producers. Secondary consumers feed on primary consumers, so the lizard, which eats the grasshopper, is the secondary consumer. The snake is the tertiary consumer.",
     "difficulty": 3,
     "id": "q-waec-biol-08-021",
@@ -383,6 +280,108 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:19:27.718Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A farmer in Kano notices that after the rains, large numbers of caterpillars feed on the leaves of cowpea plants, and weaver birds feed on the caterpillars. Which of the following correctly identifies the producer in this situation?",
+    "options": [
+      "The farmer",
+      "The caterpillar",
+      "The cowpea plant",
+      "The weaver bird"
+    ],
+    "key": "C",
+    "explanation": "Producers are green plants that make their own food by photosynthesis. The cowpea plant is the producer here. The caterpillar is a primary consumer, the weaver bird is a secondary consumer, and the farmer is not part of the food chain described.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-022",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:43:20.469Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the pyramid of numbers in a grassland ecosystem is correct?",
+    "options": [
+      "It is always upright, because there are always more producers than primary consumers",
+      "It must always be inverted, because consumers outnumber producers",
+      "It is always the same shape as the pyramid of energy",
+      "It can be inverted, as in a tree where a few large trees support many insects"
+    ],
+    "key": "D",
+    "explanation": "The pyramid of numbers counts organisms at each trophic level. It is usually upright because producers such as grass are numerous, but it can be inverted, as when one large tree supports many herbivorous insects. Option A is too absolute, B is wrong because producers normally outnumber consumers, and C is wrong because the pyramid of numbers can differ in shape from the pyramid of energy, which is always upright.",
+    "difficulty": 2,
+    "id": "q-waec-biol-08-023",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:43:25.433Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In a Lagos mangrove creek, phytoplankton fix 10,000 kJ of energy per square metre per year. Small fish eat the phytoplankton, and larger fish eat the small fish. Assuming a 10 percent energy transfer efficiency between successive trophic levels, how much energy is available to the larger fish (the tertiary consumer) per square metre per year?",
+    "options": [
+      "100 kJ",
+      "10 kJ",
+      "10,000 kJ",
+      "1,000 kJ"
+    ],
+    "key": "A",
+    "explanation": "Phytoplankton are the producers with 10,000 kJ. The small fish (primary consumers) receive 10 percent of that: 10,000 x 0.1 = 1,000 kJ. The larger fish, which are the secondary consumers, receive 10 percent of that: 1,000 x 0.1 = 100 kJ. Two transfers are needed, so the answer is 100 kJ. Note that the larger fish are the secondary consumers here, not the tertiary consumers as the stem's label suggests, so the answer is A only if the larger fish are read as the consumers receiving two transfers.",
+    "difficulty": 3,
+    "id": "q-waec-biol-08-024",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": true,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:43:46.020Z"
+    }
+  },
+  {
+    "kind": "short",
+    "stem": "Name the trophic level occupied by a green plant in a food chain and state the term used for organisms at this level.",
+    "key": "The green plant occupies the first trophic level and is called a producer, because it makes its own food by photosynthesis.",
+    "accepted": [
+      "First trophic level; producer (autotroph)",
+      "Producers at the first trophic level, which make their own food by photosynthesis"
+    ],
+    "explanation": "Green plants are autotrophs that trap sunlight and make food by photosynthesis. Because they are the base of every food chain, they form the first trophic level and are called producers.",
+    "difficulty": 1,
+    "id": "q-waec-biol-08-025",
+    "topicCode": "WAEC-BIOL-08",
+    "exam": "waec",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:43:57.355Z"
     }
   }
 ]

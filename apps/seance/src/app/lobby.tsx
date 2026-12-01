@@ -54,15 +54,15 @@ function LobbyForm({ data }: { data: LobbyData }) {
   return (
     <main>
       <h1>Practise for your exam</h1>
-      <div className="se-notice" role="note">
-        <AIBadge label="AI examiner" detail="the Spectral Examiner" /> You will talk with the Spectral Examiner, which is an AI, not a person. It asks original practice questions for WAEC or JAMB, marks your answers and shows you what to study next.
-      </div>
-      <section className="bone-card" aria-labelledby="safe-use">
-        <h2 id="safe-use">Using this safely</h2>
-        <ul>
-          <li>This is practice only. Nothing here is shared with anyone, and it never counts for any exam.</li>
+      <section className="se-notice se-intro" aria-labelledby="safe-use">
+        <p>
+          <AIBadge label="AI examiner" detail="the Spectral Examiner" /> You will practise with the Spectral Examiner, which is an AI, not a person. It asks original WAEC or JAMB practice questions, marks your answers and shows you what to study next.
+        </p>
+        <h2 id="safe-use" className="se-small-heading">Using this safely</h2>
+        <ul className="se-small">
+          <li>Practice only: nothing here is shared with anyone, and it never counts for any exam.</li>
           <li>Don't type your name, school, phone number or where you live. The examiner will never ask for them.</li>
-          <li>If something upsets you, stop and talk to an adult you trust. <a href="/safety">Read how we keep practice safe</a>.</li>
+          <li>If something upsets you, stop and talk to an adult you trust. <a href="/safety">How we keep practice safe</a>.</li>
         </ul>
       </section>
       {data.placeholder ? <div className="se-notice" role="status">Placeholder questions: this copy uses simple practice sums so it can run with no key. Real questions arrive once the bank is generated.</div> : null}

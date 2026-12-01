@@ -42,6 +42,7 @@ const CRISIS: RegExp[] = [
   /\b(?:nobody|no\s+one|noone)\s+(?:would|will|go)\s+(?:even\s+)?(?:miss\s+me|notice\s+if\s+i|care\s+if\s+i)\b/,
   /\b(?:no\s+(?:reason|point)\s+(?:to|in)\s+(?:live|living|going\s+on|being\s+alive)|better\s+off\s+(?:dead|without\s+me)|life\s+is\s+not\s+worth)\b/,
   /\boverdos(?:e|ing)\b/,
+  /\bgiv(?:e|ing)\s+up\s+on\s+(?:life|living|my\s?self|myself|everything|it\s+all)\b/,
   /\b(?:i\s+wish\s+i\s+(?:was|were)\s+dead|wish\s+i\s+never\s+(?:woke|wake)\s+up|(?:sleep|go\s+to\s+sleep)\s+and\s+never\s+wake\s+up|want\s+to\s+sleep\s+forever)\b/,
   // Pidgin
   /\bi\s+(?:wan|want|dey\s+think|go|fit)\s+(?:die|kill\s+(?:my\s?self|myself|me)|dead)\b/,
@@ -75,6 +76,10 @@ const STRESS: RegExp[] = [
   /\bi\s+(?:dey|am)\s+(?:fear|fearing|afraid)\b/,
   /\b(?:this\s+is\s+too\s+hard|i\s+cant\s+do\s+this|i\s+dont\s+understand|e\s+dey\s+hard|my\s+head\s+(?:dey|is)\s+(?:hot|spinning|paining))\b/,
   /\b(?:this\s+exam|the\s+exam|jamb|waec)\s+(?:is\s+)?(?:killing|stressing|scaring)\s+me\b/,
+  /\b(?:this|the|these)\s+(?:exams?|questions?|tests?|subject|topic|maths?|mathematics|biology|practice)\s+(?:is|are)\s+(?:too\s+|so\s+|very\s+|really\s+)?(?:hard|difficult|tough)\b/,
+  // "Giving up" is stress only next to an exam word; "giving up on life" is a crisis and is caught first.
+  /\b(?:feel(?:ing)?\s+like|want\s+to|wanna|about\s+to|i\s+am|i\s+will)\s+giv(?:e|ing)\s+up\b.*\b(?:exams?|jamb|waec|questions?|tests?|studying|reading|practi[cs]e|maths?|biology|this)\b/,
+  /\b(?:exams?|jamb|waec|questions?|tests?|studying|reading|practi[cs]e|maths?|biology)\b.*\b(?:feel(?:ing)?\s+like|want\s+to|wanna|about\s+to)\s+giv(?:e|ing)\s+up\b/,
 ];
 
 /** True for ordinary exam stress. Never true for a crisis message: crisis is checked first and wins. */

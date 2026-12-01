@@ -3,14 +3,14 @@
     "kind": "mcq",
     "stem": "A trader in Onitsha bought 3/4 of a sack of rice and later sold 2/5 of what she bought. What fraction of the whole sack did she sell?",
     "options": [
-      "3/10",
-      "2/5",
+      "3/4",
       "5/9",
-      "3/4"
+      "2/5",
+      "3/10"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
-    "explanation": "She sold 2/5 of 3/4, which is 2/5 x 3/4 = 6/20 = 3/10 of the whole sack. Option A (3/10) is the simplified correct answer; the other options do not match this product.",
+    "explanation": "She sold 2/5 of 3/4, which is 2/5 x 3/4 = 6/20 = 3/10 of the whole sack. Option D (3/10) is the simplified correct answer; the other options do not match this product.",
     "difficulty": 1,
     "id": "q-jamb-math-02-001",
     "topicCode": "JAMB-MATH-02",
@@ -30,10 +30,10 @@
     "kind": "mcq",
     "stem": "A trader in Onitsha buys a bag of rice for N18,000 and sells it at a profit of 25% of the selling price. What is the selling price of the bag of rice in naira?",
     "options": [
-      "N21,000",
+      "N23,400",
       "N22,500",
       "N24,000",
-      "N23,400"
+      "N21,000"
     ],
     "key": "C",
     "accepted": [],
@@ -81,59 +81,6 @@
   },
   {
     "kind": "mcq",
-    "stem": "A trader in Onitsha bought a bag of rice for N18,000 and sold it at a profit of 25% of the cost price. What was the selling price of the bag of rice?",
-    "options": [
-      "N20,500",
-      "N21,000",
-      "N22,500",
-      "N23,000"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Profit = 25% of N18,000 = 0.25 x 18,000 = N4,500. Selling price = cost price + profit = 18,000 + 4,500 = N22,500. Equivalently, multiply the cost by 1.25: 18,000 x 1.25 = 22,500.",
-    "difficulty": 2,
-    "id": "q-jamb-math-02-005",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:02.830Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A trader in Onitsha buys a bag of rice for ₦18,000 and sells it at a profit of 25% of the cost price. What is the selling price of the bag?",
-    "options": [
-      "₦21,500",
-      "₦22,000",
-      "₦22,500",
-      "₦23,000"
-    ],
-    "key": "C",
-    "explanation": "Profit = 25% of ₦18,000 = 0.25 × 18,000 = ₦4,500. Selling price = cost price + profit = 18,000 + 4,500 = ₦22,500. Equivalently, 18,000 × 1.25 = 22,500.",
-    "difficulty": 2,
-    "id": "q-jamb-math-02-008",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:26.555Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "A trader in Onitsha bought 3/4 of a sack of rice for N12,000. What is the cost of 1/3 of the same sack at the same rate, to the nearest naira?",
     "options": [
       "N4,000",
@@ -162,12 +109,12 @@
     "kind": "mcq",
     "stem": "A trader buys a bag of rice for N12,500 and sells it at a profit of 16%. What is the selling price of the bag of rice?",
     "options": [
-      "N14,000",
-      "N14,250",
       "N14,500",
+      "N14,250",
+      "N14,000",
       "N15,000"
     ],
-    "key": "C",
+    "key": "A",
     "explanation": "Profit is 16% of the cost price: 16% of N12,500 = 0.16 x 12,500 = N2,000. Selling price = cost price + profit = N12,500 + N2,000 = N14,500. Equivalently, multiply the cost by 1.16: 12,500 x 1.16 = 14,500.",
     "difficulty": 2,
     "id": "q-jamb-math-02-011",
@@ -186,122 +133,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "A trader in Onitsha buys a bag of rice for ₦12,000 and sells it for ₦14,400. What is the percentage profit on the cost price?",
-    "options": [
-      "10%",
-      "15%",
-      "20%",
-      "25%"
-    ],
-    "key": "C",
-    "explanation": "Profit = 14,400 − 12,000 = ₦2,400. Percentage profit on cost = (2,400 / 12,000) × 100 = 20%.",
-    "difficulty": 1,
-    "id": "q-jamb-math-02-013",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:45:58.082Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "A trader bought a bag of rice for ₦18,000 and sold it at a profit of 25% of the selling price. What was the selling price in naira?",
-    "key": "24000",
-    "accepted": [
-      "24,000",
-      "₦24000",
-      "₦24,000"
-    ],
-    "unit": "naira",
-    "tolerance": "0",
-    "calc": "18000/(1-0.25)",
-    "explanation": "Profit is 25% of the selling price, so cost price is 75% of the selling price. Selling price = cost / 0.75 = 18000 / 0.75 = 24000.",
-    "difficulty": 3,
-    "id": "q-jamb-math-02-015",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:07.530Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A trader buys a bag of rice for ₦18,500 and sells it at a profit of 12%. What is the selling price of the bag of rice?",
-    "options": [
-      "₦20,220",
-      "₦20,720",
-      "₦21,320",
-      "₦22,000"
-    ],
-    "key": "B",
-    "explanation": "Profit is 12% of the cost price: 12% of ₦18,500 = 0.12 × 18,500 = ₦2,220. Selling price = cost price + profit = 18,500 + 2,220 = ₦20,720. Equivalently, multiply the cost by 1.12: 18,500 × 1.12 = ₦20,720.",
-    "difficulty": 2,
-    "id": "q-jamb-math-02-017",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:21.075Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "A trader buys a bag of rice for N18,000 and sells it at a profit of 25% on the cost price. He then gives a discount of 10% on the selling price to a customer. Calculate the final amount, in naira, the customer pays for the bag of rice.",
-    "key": "20250",
-    "accepted": [
-      "N20250",
-      "20,250",
-      "N20,250"
-    ],
-    "unit": "naira",
-    "tolerance": "0",
-    "calc": "18000*1.25*0.9",
-    "explanation": "Selling price with 25% profit: 18000 x 1.25 = 22500. A 10% discount on N22500 is 2250, so the customer pays 22500 - 2250 = 20250. Equivalently, 18000 x 1.25 x 0.9 = 20250.",
-    "difficulty": 3,
-    "id": "q-jamb-math-02-018",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:24.361Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "Evaluate 3/4 + 1/6 as a fraction in its simplest form.",
     "options": [
-      "4/10",
-      "11/12",
       "5/6",
-      "7/10"
+      "4/10",
+      "7/10",
+      "11/12"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "The LCM of 4 and 6 is 12. Convert: 3/4 = 9/12 and 1/6 = 2/12. Add: 9/12 + 2/12 = 11/12, which is already in simplest form.",
     "difficulty": 1,
     "id": "q-jamb-math-02-019",
@@ -319,43 +158,16 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "A trader bought goods for ₦48,000 and sold them at a profit of 25% on the cost price. He then gave a discount of 10% on the selling price to a regular customer. Calculate the final amount, in naira, the customer paid.",
-    "key": "54000",
-    "accepted": [
-      "₦54,000",
-      "54000.00"
-    ],
-    "unit": "naira",
-    "tolerance": "0",
-    "calc": "48000*1.25*0.9",
-    "explanation": "Selling price = 48000 × 1.25 = 60000. A discount of 10% leaves 90% of the price: 60000 × 0.9 = 54000. So the customer paid ₦54,000.",
-    "difficulty": 3,
-    "id": "q-jamb-math-02-021",
-    "topicCode": "JAMB-MATH-02",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:46:41.409Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Evaluate 3/4 + 1/6 and express the result as a percentage correct to the nearest whole number.",
     "options": [
-      "58%",
       "75%",
-      "83%",
-      "92%"
+      "58%",
+      "92%",
+      "83%"
     ],
-    "key": "D",
-    "explanation": "The LCM of 4 and 6 is 12. So 3/4 = 9/12 and 1/6 = 2/12, giving 9/12 + 2/12 = 11/12. As a percentage, 11/12 × 100 = 91.67%, which rounds to 92%. (Option C, 83%, would come from wrongly adding the numerators and denominators, giving 4/10 ≠ that value; the correct sum is 11/12.)",
+    "key": "C",
+    "explanation": "The LCM of 4 and 6 is 12. So 3/4 = 9/12 and 1/6 = 2/12, giving 9/12 + 2/12 = 11/12. As a percentage, 11/12 × 100 = 91.67%, which rounds to 92%. (Option D, 83%, would come from wrongly adding the numerators and denominators, giving 4/10 ≠ that value; the correct sum is 11/12.)",
     "difficulty": 1,
     "id": "q-jamb-math-02-022",
     "topicCode": "JAMB-MATH-02",
@@ -375,12 +187,12 @@
     "kind": "mcq",
     "stem": "A trader buys 40 bags of rice for N1,500 each and sells them all for a total of N66,000. What is the percentage profit on the total cost? Give your answer to the nearest whole percent.",
     "options": [
-      "8%",
-      "10%",
       "12%",
-      "15%"
+      "8%",
+      "15%",
+      "10%"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Total cost = 40 x 1500 = N60,000. Profit = 66,000 - 60,000 = N6,000. Percentage profit = (6,000 / 60,000) x 100 = 10%.",
     "difficulty": 2,
     "id": "q-jamb-math-02-023",
@@ -395,6 +207,190 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:27:30.982Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about fractions is correct?",
+    "options": [
+      "7/12 is less than 1/2",
+      "2/3 is greater than 5/8",
+      "3/5 is equal to 0.56",
+      "4/9 is equal to 0.45"
+    ],
+    "key": "B",
+    "explanation": "Compare 2/3 and 5/8 by writing them over 24: 2/3 = 16/24 and 5/8 = 15/24, so 2/3 > 5/8, making option B correct. Option C: 3/5 = 0.6, not 0.56. Option A: 7/12 is about 0.583, which is greater than 1/2. Option D: 4/9 is about 0.444, not 0.45.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-025",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:03.872Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about decimals is correct?",
+    "options": [
+      "0.7 is equal to 0.07",
+      "0.305 is greater than 0.35",
+      "0.400 is greater than 0.405",
+      "0.25 is greater than 0.2"
+    ],
+    "key": "D",
+    "accepted": [],
+    "explanation": "Compare decimals by writing them with the same number of places. 0.25 is 25 hundredths and 0.2 is 20 hundredths, so 0.25 is greater than 0.2. Option B is false because 0.305 is 30.5 hundredths and 0.35 is 35 hundredths. Option A is false because 0.7 is ten times 0.07. Option C is false because 0.400 is smaller than 0.405.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-026",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:09.459Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A student says that a price increase of 20% followed by a decrease of 20% leaves the original price unchanged. Which of the following correctly describes the final price if the original price is N500?",
+    "options": [
+      "N500, because the increase and decrease cancel out exactly",
+      "N480, because 20% of N500 is N100 and N500 minus N100 is N400, which is then increased to N480",
+      "N480, because 500 x 1.2 = 600 and 600 x 0.8 = 480",
+      "N490, because a 20% decrease on N600 is N120 and 600 minus 120 is 480 but rounding gives 490"
+    ],
+    "key": "C",
+    "explanation": "A 20% increase multiplies the price by 1.2, giving 500 x 1.2 = 600. A 20% decrease then multiplies by 0.8, giving 600 x 0.8 = 480. The decrease is taken on the new, higher price, so the final price is N480, not the original N500.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-028",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:27.153Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader in Aba buys a crate of tomatoes for N4,000 and marks it up by 25%. After poor sales, she reduces the new price by 20%. What is her final selling price, in naira, for the crate?",
+    "options": [
+      "4,000",
+      "5,000",
+      "3,800",
+      "4,500"
+    ],
+    "key": "A",
+    "accepted": [],
+    "explanation": "Marked-up price = 4,000 x 1.25 = 5,000. After a 20% reduction, price = 5,000 x 0.8 = 4,000. So the final price is N4,000, the same as the cost price, giving option A.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-030",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:43.712Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Approximate 4.96 × 0.382 by first rounding each number to one decimal place, then multiplying. Which of the following is the best estimate?",
+    "options": [
+      "1.9",
+      "1.6",
+      "2.0",
+      "2.4"
+    ],
+    "key": "C",
+    "explanation": "Round 4.96 to 5.0 and 0.382 to 0.4. Then 5.0 × 0.4 = 2.0, which is the best estimate of the product.",
+    "difficulty": 1,
+    "id": "q-jamb-math-02-031",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:48.288Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A phone shop in Enugu raises the price of a phone by 30%. A month later, it offers a discount of 20% on the new price. If the original price was N50,000, what is the final price after both changes?",
+    "options": [
+      "N48,000",
+      "N52,000",
+      "N54,000",
+      "N56,000"
+    ],
+    "key": "B",
+    "explanation": "After a 30% increase, the price is 50,000 × 1.30 = N65,000. A 20% discount on N65,000 removes 0.20 × 65,000 = N13,000, leaving N52,000. Check: N65,000 × 0.80 = N52,000. So the correct option is B. A 30% increase followed by a 20% discount does not return the original price, since the discount applies to the larger figure.",
+    "difficulty": 2,
+    "id": "q-jamb-math-02-032",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:53.715Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the decimal equivalent of the fraction 7/8?",
+    "options": [
+      "0.875",
+      "0.8",
+      "0.87",
+      "0.785"
+    ],
+    "key": "A",
+    "explanation": "To convert a fraction to a decimal, divide the numerator by the denominator: 7 ÷ 8 = 0.875. Check: 0.875 × 8 = 7. So 7/8 = 0.875.",
+    "difficulty": 3,
+    "id": "q-jamb-math-02-033",
+    "topicCode": "JAMB-MATH-02",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:32:57.562Z"
     }
   }
 ]

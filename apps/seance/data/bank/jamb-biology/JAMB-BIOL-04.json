@@ -4,11 +4,11 @@
     "stem": "Which process is mainly responsible for the movement of water from the roots of a plant to its leaves?",
     "options": [
       "Osmosis",
-      "Transpiration pull",
       "Diffusion of gases",
+      "Transpiration pull",
       "Active transport"
     ],
-    "key": "B",
+    "key": "C",
     "explanation": "Water moves up the xylem mainly because of the transpiration pull: water evaporates from the leaves through the stomata, creating a suction force that pulls a continuous column of water up from the roots. Osmosis helps water enter the root, but it is not the main force moving water to the leaves. Gas diffusion and active transport play smaller roles in this movement.",
     "difficulty": 1,
     "id": "q-jamb-biol-04-001",
@@ -29,14 +29,14 @@
     "kind": "mcq",
     "stem": "A plant cell is placed in a concentrated sucrose solution and its cytoplasm shrinks away from the cell wall. Which term best describes this condition, and which process caused it?",
     "options": [
+      "Turgid, active transport out of the cell",
       "Turgid, osmosis into the cell",
-      "Plasmolysed, osmosis out of the cell",
       "Flaccid, diffusion into the cell",
-      "Turgid, active transport out of the cell"
+      "Plasmolysed, osmosis out of the cell"
     ],
-    "key": "B",
+    "key": "D",
     "accepted": [],
-    "explanation": "When a plant cell is placed in a hypertonic solution (higher solute concentration outside), water leaves the cell by osmosis through the partially permeable membrane. The protoplast loses volume and pulls away from the rigid cell wall, a condition called plasmolysis. A turgid cell is one that has taken in water and is pressed firmly against the wall, so options A and D are wrong. Flaccid describes a cell that has lost some turgor but is not yet plasmolysed, and diffusion into the cell would not be the cause here, so C is wrong.",
+    "explanation": "When a plant cell is placed in a hypertonic solution (higher solute concentration outside), water leaves the cell by osmosis through the partially permeable membrane. The protoplast loses volume and pulls away from the rigid cell wall, a condition called plasmolysis. A turgid cell is one that has taken in water and is pressed firmly against the wall, so options B and A are wrong. Flaccid describes a cell that has lost some turgor but is not yet plasmolysed, and diffusion into the cell would not be the cause here, so C is wrong.",
     "difficulty": 2,
     "id": "q-jamb-biol-04-002",
     "topicCode": "JAMB-BIOL-04",
@@ -56,12 +56,12 @@
     "kind": "mcq",
     "stem": "A plant cell is placed in a concentrated sucrose solution. Which of the following best describes the movement of water and the resulting state of the cell?",
     "options": [
-      "Water moves into the cell by osmosis and the cell becomes turgid",
       "Water moves out of the cell by osmosis and the cell becomes plasmolysed",
-      "Sucrose moves into the cell by diffusion and the cell bursts",
-      "Water moves into the cell by active transport and the cell becomes flaccid"
+      "Water moves into the cell by active transport and the cell becomes flaccid",
+      "Water moves into the cell by osmosis and the cell becomes turgid",
+      "Sucrose moves into the cell by diffusion and the cell bursts"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "The sucrose solution is hypertonic to the cell sap, so its water potential is lower. Water leaves the cell by osmosis through the partially permeable membrane. As the protoplast shrinks away from the cell wall, the cell is said to be plasmolysed. Water movement by osmosis is passive, not active transport, and plant cells with a strong wall do not burst in this situation.",
     "difficulty": 3,
     "id": "q-jamb-biol-04-003",
@@ -105,94 +105,17 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why a plant cell placed in a concentrated sugar solution loses water and shrinks, and state the name of this process.",
-    "key": "The sugar solution is hypertonic to the cell sap, so water moves out of the cell by osmosis across the partially permeable cell membrane; the protoplast shrinks away from the cell wall, a process called plasmolysis.",
-    "accepted": [
-      "Water leaves the cell by osmosis because the external solution has a higher solute concentration than the cell sap; the cytoplasm pulls away from the wall, which is plasmolysis.",
-      "Osmosis moves water out into the more concentrated sugar solution, so the protoplast shrinks and separates from the wall: plasmolysis."
-    ],
-    "explanation": "Osmosis is the movement of water across a partially permeable membrane from a region of higher water potential (dilute solution) to lower water potential (concentrated solution). A concentrated sugar solution is hypertonic to the cell sap, so water leaves the vacuole and cytoplasm. Because the rigid cell wall prevents the cell from shrinking as a whole, the protoplast pulls away from the wall. This loss of water and shrinkage of the protoplast is called plasmolysis.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-04-005",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:43:48.372Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A plant cell is placed in a concentrated sucrose solution. Which of the following best describes the state of the cell and the movement of water that causes it?",
-    "options": [
-      "Turgid; water moves into the cell by osmosis",
-      "Plasmolysed; water moves out of the cell by osmosis",
-      "Turgid; sucrose moves out of the cell by diffusion",
-      "Flaccid; water moves out of the cell by active transport"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "The sucrose solution is hypertonic to the cell sap, so its water potential is lower. Water therefore leaves the vacuole and cytoplasm by osmosis. As the protoplast shrinks away from the cell wall, the cell becomes plasmolysed. Option A describes a cell in pure water, option C wrongly treats sucrose as moving freely through the membrane, and option D wrongly names active transport as the mechanism for water.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-04-006",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:43:53.510Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "Which process is mainly responsible for pulling water upward from the roots to the leaves through the xylem vessels?",
-    "options": [
-      "Osmosis",
-      "Transpiration pull",
-      "Diffusion",
-      "Active transport"
-    ],
-    "key": "B",
-    "explanation": "Water is pulled up the xylem mainly by transpiration pull: water evaporates from the leaves through the stomata, creating suction that draws a continuous column of water upward from the roots. Osmosis moves water into root hair cells, diffusion moves gases, and active transport moves mineral ions, so none of those is the main mechanism for long-distance water movement up the xylem.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-04-007",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:43:58.137Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following best explains why a red blood cell placed in a hypertonic solution shrinks?",
     "options": [
-      "Water moves out of the cell by osmosis into the surrounding solution",
-      "Solute moves into the cell by active transport",
       "Water moves into the cell by diffusion through the cell membrane",
-      "The cell membrane is destroyed by the high concentration of salt"
+      "The cell membrane is destroyed by the high concentration of salt",
+      "Solute moves into the cell by active transport",
+      "Water moves out of the cell by osmosis into the surrounding solution"
     ],
-    "key": "A",
+    "key": "D",
     "accepted": [],
-    "explanation": "A hypertonic solution has a higher solute concentration than the cell's cytoplasm, so its water potential is lower. Water therefore leaves the red blood cell by osmosis, through the partially permeable membrane, causing the cell to shrink (crenation). Option B is wrong because solutes are not actively pumped in to cause shrinking, C reverses the direction of water movement, and D is not the normal mechanism.",
+    "explanation": "A hypertonic solution has a higher solute concentration than the cell's cytoplasm, so its water potential is lower. Water therefore leaves the red blood cell by osmosis, through the partially permeable membrane, causing the cell to shrink (crenation). Option C is wrong because solutes are not actively pumped in to cause shrinking, A reverses the direction of water movement, and B is not the normal mechanism.",
     "difficulty": 2,
     "id": "q-jamb-biol-04-008",
     "topicCode": "JAMB-BIOL-04",
@@ -212,12 +135,12 @@
     "kind": "mcq",
     "stem": "A plant cell is placed in a hypotonic solution. Which of the following best describes the state of the cell and the main process responsible for the change in its volume?",
     "options": [
-      "Plasmolysis, caused by water leaving the cell by osmosis",
       "Turgidity, caused by water entering the cell by osmosis",
-      "Turgidity, caused by solutes entering the cell by diffusion",
-      "Plasmolysis, caused by solutes leaving the cell by active transport"
+      "Plasmolysis, caused by solutes leaving the cell by active transport",
+      "Plasmolysis, caused by water leaving the cell by osmosis",
+      "Turgidity, caused by solutes entering the cell by diffusion"
     ],
-    "key": "B",
+    "key": "A",
     "accepted": [],
     "explanation": "A hypotonic solution has a lower solute concentration than the cell sap, so water moves into the cell by osmosis. The cell wall prevents bursting, so the cell becomes turgid (firm). Plasmolysis occurs in hypertonic solutions where water leaves the cell.",
     "difficulty": 3,
@@ -236,65 +159,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Define osmosis and state the direction in which water moves across a partially permeable membrane.",
-    "key": "Osmosis is the net movement of water molecules across a partially permeable membrane from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution).",
-    "accepted": [
-      "Osmosis is the diffusion of water through a partially permeable membrane from a dilute solution to a concentrated solution.",
-      "Water moves by osmosis from the region of higher water concentration to the region of lower water concentration across a selectively permeable membrane."
-    ],
-    "explanation": "Osmosis is a special case of diffusion involving only water. Water always moves down its water potential gradient, that is, from the more dilute solution (more free water molecules) towards the more concentrated solution (fewer free water molecules), through a membrane that lets water pass but restricts solute particles.",
-    "difficulty": 1,
-    "id": "q-jamb-biol-04-010",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:44:09.635Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A plant cell is placed in a concentrated sucrose solution. Which of the following best describes what happens to the cell and the direction of net water movement?",
-    "options": [
-      "The cell swells because water moves from the solution into the cell by osmosis",
-      "The cell shrinks (plasmolysis) because water moves out of the cell into the solution by osmosis",
-      "The cell is unchanged because sucrose cannot move across the cell membrane",
-      "The cell bursts because sucrose is actively pumped into the cytoplasm"
-    ],
-    "key": "B",
-    "explanation": "Osmosis moves water from a region of higher water potential (dilute solution, inside the cell) to lower water potential (concentrated sucrose solution outside). The cytoplasm loses water, the protoplast pulls away from the cell wall, and the cell undergoes plasmolysis. Sucrose does not enter freely and is not actively pumped in to cause bursting; the cell is not unchanged because water is lost.",
-    "difficulty": 2,
-    "id": "q-jamb-biol-04-011",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:44:15.062Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "A plant cell is placed in a hypertonic sucrose solution. Which of the following changes occurs first as the cell loses water?",
     "options": [
-      "The cell wall collapses inward and the protoplast shrinks away from it",
       "The cell membrane ruptures and the cytoplasm leaks out",
-      "The vacuole swells and pushes the nucleus against the cell wall",
-      "The chloroplasts move into the cell wall spaces"
+      "The cell wall collapses inward and the protoplast shrinks away from it",
+      "The chloroplasts move into the cell wall spaces",
+      "The vacuole swells and pushes the nucleus against the cell wall"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "In a hypertonic solution water moves out of the cell by osmosis. The protoplast, which is the living content including the plasma membrane, loses volume and pulls away from the rigid cell wall, a process called plasmolysis. The cell wall is rigid and does not collapse, the membrane does not rupture at this stage, the vacuole shrinks rather than swells, and chloroplasts stay within the cytoplasm.",
     "difficulty": 3,
     "id": "q-jamb-biol-04-012",
@@ -315,12 +188,12 @@
     "kind": "mcq",
     "stem": "Which process involves the movement of water molecules from a region of higher water potential to a region of lower water potential across a partially permeable membrane?",
     "options": [
-      "Diffusion",
       "Osmosis",
       "Active transport",
+      "Diffusion",
       "Facilitated diffusion"
     ],
-    "key": "B",
+    "key": "A",
     "explanation": "Osmosis is the net movement of water molecules across a partially permeable membrane from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution). Diffusion refers to the movement of any particles, not specifically water across a membrane. Active transport requires energy (ATP) and can move substances against a concentration gradient. Facilitated diffusion uses carrier or channel proteins but still moves substances down their concentration gradient, and it is not specific to water.",
     "difficulty": 1,
     "id": "q-jamb-biol-04-013",
@@ -338,39 +211,15 @@
     }
   },
   {
-    "kind": "short",
-    "stem": "Explain why the rate of diffusion of oxygen across the alveolar membrane increases when the concentration gradient between the alveolar air and the blood capillaries becomes steeper, and name one other factor that increases the rate of diffusion across this membrane.",
-    "key": "A steeper gradient gives a larger concentration difference, so more oxygen moves down the gradient per unit time. Another factor is a larger surface area of the membrane.",
-    "accepted": [
-      "A steeper gradient means a greater concentration difference, so more oxygen diffuses per unit time; a larger surface area also increases the rate.",
-      "Steeper gradient increases net movement of oxygen down the gradient; a thinner membrane or greater surface area also speeds up diffusion."
-    ],
-    "explanation": "Rate of diffusion is directly proportional to the concentration gradient (Fick's law), so a steeper gradient speeds up oxygen movement. The alveoli provide a large surface area and a thin, moist membrane, which also increase diffusion rate. A longer diffusion distance would decrease it.",
-    "difficulty": 3,
-    "id": "q-jamb-biol-04-015",
-    "topicCode": "JAMB-BIOL-04",
-    "exam": "jamb",
-    "subject": "biology",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T08:44:36.218Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "Which of the following is the main process by which water moves up the stem of a plant from the roots to the leaves?",
     "options": [
-      "Osmosis",
-      "Transpiration pull",
       "Diffusion",
-      "Active transport"
+      "Osmosis",
+      "Active transport",
+      "Transpiration pull"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Water moves up the xylem mainly because of transpiration pull. Water evaporates from the leaves through the stomata, creating a suction force that pulls a continuous column of water up from the roots. Osmosis moves water into root cells, diffusion moves gases, and active transport needs energy to move solutes, so none of these is the main upward mechanism.",
     "difficulty": 1,
     "id": "q-jamb-biol-04-016",
@@ -385,6 +234,162 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T09:15:13.790Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which structure in a dicotyledonous leaf is mainly responsible for the exchange of gases and the loss of water vapour through transpiration?",
+    "options": [
+      "Xylem vessels",
+      "Palisade mesophyll",
+      "Guard cells and stomata",
+      "Epidermis without stomata"
+    ],
+    "key": "C",
+    "explanation": "Stomata are pores in the leaf epidermis, each bordered by two guard cells. Their opening and closing controls the entry of carbon dioxide and the exit of oxygen and water vapour, so guard cells and stomata are the main structures for gas exchange and transpiration. Palisade mesophyll carries out photosynthesis, xylem transports water, and the epidermis without stomata is a protective layer.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-017",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:50:56.148Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A cassava farmer in Ogun State places a fresh cassava root slice in a strong salt solution. After one hour the slice feels limp and has lost mass. A second identical slice is placed in distilled water and becomes firmer. Which statement best explains the observations, and what is the water potential of the salt solution relative to the cassava cell sap?",
+    "options": [
+      "Salt ions enter the cassava cells by active transport, drawing water in by diffusion and making the slice swell",
+      "The salt solution has a lower water potential than the cell sap, so water moves out of the cells by osmosis, causing plasmolysis and loss of turgor",
+      "The salt solution is hypotonic, so water enters the cassava cells by osmosis and the slice becomes turgid",
+      "The salt solution has a higher water potential than the cell sap, so water moves into the salt solution by osmosis and the cells become flaccid"
+    ],
+    "key": "B",
+    "explanation": "Water moves by osmosis from a region of higher water potential to lower water potential across a partially permeable membrane. In concentrated salt solution the external water potential is lower than the cell sap, so water leaves the cells, the protoplast shrinks, and the cells lose turgor, making the slice limp. In distilled water the water potential is higher, so water enters, cells become turgid and the slice firms.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-018",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:00.279Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about diffusion and osmosis is correct?",
+    "options": [
+      "Osmosis is the diffusion of water across a partially permeable membrane from a region of higher water potential to a region of lower water potential",
+      "Osmosis moves solutes from a dilute solution to a concentrated solution",
+      "Diffusion of solutes only occurs across partially permeable membranes",
+      "Osmosis requires energy from respiration, while diffusion does not"
+    ],
+    "key": "A",
+    "explanation": "Osmosis is a special case of diffusion: it is the net movement of water molecules across a partially permeable membrane from a region of higher water potential (dilute solution) to lower water potential (concentrated solution). It is passive, so it needs no energy from respiration. Diffusion of solutes happens freely through any medium, not only across membranes, and it moves solutes down their concentration gradient, not from dilute to concentrated.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-019",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:04.058Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A Nigerian student places two identical potato cylinders, one in pure water and one in a 20% sugar solution. After one hour the cylinder in pure water gains mass and the cylinder in sugar solution loses mass. The student then examines a cell from the sugar-solution cylinder under a microscope and sees its cell membrane pulling away from the cell wall. Which combination correctly describes the solution outside the cell and the state of the cell?",
+    "options": [
+      "The solution is hypotonic and the cell is turgid",
+      "The solution is hypotonic and the cell is plasmolysed",
+      "The solution is hypertonic and the cell is plasmolysed",
+      "The solution is isotonic and the cell is flaccid"
+    ],
+    "key": "C",
+    "explanation": "Pure water is hypotonic to the potato, so the potato gains water. The 20% sugar solution is hypertonic, so the potato loses water. When the protoplast pulls away from the cell wall because water has left the vacuole, the cell is plasmolysed. Option C combines the hypertonic solution with the plasmolysed cell.",
+    "difficulty": 2,
+    "id": "q-jamb-biol-04-020",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:12.011Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "In the xylem of a flowering plant, water is conducted upward mainly as a continuous column. Which property of water molecules is most directly responsible for holding this column together so that it does not break under tension?",
+    "options": [
+      "High specific heat capacity of water",
+      "Solvent action of water on mineral salts",
+      "Low viscosity of water",
+      "Cohesion between water molecules"
+    ],
+    "key": "D",
+    "explanation": "Water molecules are polar and form hydrogen bonds with one another, giving cohesion. This cohesion allows the water column in the xylem to withstand the tension created by transpiration pull, so it moves upward continuously. Adhesion to xylem walls also helps, but cohesion is the property that keeps the column intact. Specific heat, viscosity and solvent action do not explain the unbroken column.",
+    "difficulty": 3,
+    "id": "q-jamb-biol-04-021",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:17.331Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader at a market in Kano sells garri in open sacks. Over several days the garri absorbs moisture from the humid air and becomes damp. Which process explains the movement of water vapour from the air into the garri?",
+    "options": [
+      "Translocation of water through phloem sieve tubes into the garri",
+      "Diffusion of water molecules from a region of higher concentration in the air to a region of lower concentration in the garri",
+      "Osmosis of water through a partially permeable membrane surrounding each garri granule",
+      "Active transport of water molecules against a concentration gradient into the garri"
+    ],
+    "key": "B",
+    "explanation": "Water vapour moves passively from the moist air, where its concentration is higher, to the drier garri, where its concentration is lower. This is diffusion, which needs no energy and no membrane. Osmosis requires a partially permeable membrane, active transport needs energy, and translocation is the movement of sugars and food in phloem, not water entering a sack of garri.",
+    "difficulty": 1,
+    "id": "q-jamb-biol-04-022",
+    "topicCode": "JAMB-BIOL-04",
+    "exam": "jamb",
+    "subject": "biology",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-11-30T20:51:21.940Z"
     }
   }
 ]

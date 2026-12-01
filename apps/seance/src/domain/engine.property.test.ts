@@ -39,7 +39,8 @@ describe("P5-1 the first turn discloses (engine)", () => {
 
 describe("P5-2 only verified questions are served (engine)", () => {
   // Feature: 05-seance, Property P5-2: for any session, every question the examiner asks is a verified bank question, said verbatim from the bank.
-  const verified = [1, 2, 3].flatMap((t) => [1, 2, 3, 4, 5].map((k) => question({ id: `q-ver-${t}-${k}-0001`, topicCode: `WAEC-MATH-0${t}`, difficulty: ((k % 3) + 1) as 1 | 2 | 3 })));
+  // Stems share no content words, so the session's similarity rule (D-174) leaves every one askable.
+  const verified = [1, 2, 3].flatMap((t) => [1, 2, 3, 4, 5].map((k) => question({ id: `q-ver-${t}-${k}-0001`, topicCode: `WAEC-MATH-0${t}`, difficulty: ((k % 3) + 1) as 1 | 2 | 3, stem: `Item${t}${k}: what is alpha${t}${k} plus beta${t}${k}?` })));
   const unverified = [1, 2, 3].flatMap((t) => [1, 2, 3].map((k) => question({ id: `q-bad-${t}-${k}-0001`, topicCode: `WAEC-MATH-0${t}`, verified: false, stem: `UNVERIFIED stem ${t}-${k}: what is 9 + 9?` })));
   const eng = makeEngine({ demo: false, bank: buildBank([{ file: "mix.json", data: [...verified, ...unverified] }], "fake") });
   afterAll(async () => {

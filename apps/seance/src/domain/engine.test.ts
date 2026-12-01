@@ -102,7 +102,8 @@ describe("a text-mode session end to end (task 5.5)", () => {
 
     const card = await v.json<{ card: { answered: number; correct: number; topics: unknown[]; missed: { topicCode: string; topicName: string; sourceUrl: string; correctAnswer: string; explanation: string; note?: string }[]; studyNext: unknown[]; advice: boolean; placeholder: boolean } }>("GET", `/api/seance/scorecard/${session}`);
     expect(card.status).toBe(200);
-    expect(card.body.card).toMatchObject({ answered: 10, correct: 5, advice: true, placeholder: true });
+    // The bank serves real (live-generated) questions even on the fake provider, so no placeholder notice (D-174).
+    expect(card.body.card).toMatchObject({ answered: 10, correct: 5, advice: true, placeholder: (await deps()).bank().placeholder });
     expect(card.body.card.missed).toHaveLength(5);
     for (const m of card.body.card.missed) {
       expect(m.topicCode).toMatch(/^WAEC-MATH-0\d$/);
@@ -317,7 +318,9 @@ describe("the session routes", () => {
     // Exactly the topics the bank has questions for, however much of the syllabus it covers.
     const served = (await deps()).bank();
     for (const ex of lobby.body.exams) for (const s of ex.subjects) expect(s.topics).toHaveLength(served.topicsWithQuestions(ex.exam as "waec", s.subject as "mathematics").length);
-    expect(lobby.body.placeholder).toBe(true);
+    // The real bank on the fake provider: real questions are served, so the lobby shows no placeholder notice.
+    expect(served.placeholder).toBe(false);
+    expect(lobby.body.placeholder).toBe(false);
     const seeded = await v.json<{ card: { answered: number; missed: { sourceUrl: string }[] } }>("GET", `/api/seance/scorecard/${lobby.body.seededScorecard}`);
     expect(seeded.status).toBe(200);
     expect(seeded.body.card.answered).toBe(9);

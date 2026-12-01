@@ -4,11 +4,11 @@
     "stem": "If y varies directly as x, and y = 12 when x = 4, find the value of y when x = 9.",
     "options": [
       "21",
-      "27",
       "30",
-      "36"
+      "36",
+      "27"
     ],
-    "key": "B",
+    "key": "D",
     "explanation": "Direct variation means y = kx. From y = 12 when x = 4, k = 12/4 = 3. So y = 3x. When x = 9, y = 3 × 9 = 27.",
     "difficulty": 1,
     "id": "q-jamb-math-06-001",
@@ -27,91 +27,12 @@
   },
   {
     "kind": "mcq",
-    "stem": "y varies inversely as x. When x = 4, y = 6. Find the value of y when x = 12.",
-    "options": [
-      "2",
-      "4",
-      "18",
-      "24"
-    ],
-    "key": "A",
-    "explanation": "Inverse variation means xy = k. From x = 4 and y = 6, k = 4 × 6 = 24. When x = 12, 12y = 24, so y = 2. The answer is A.",
-    "difficulty": 2,
-    "id": "q-jamb-math-06-002",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:04:49.980Z"
-    }
-  },
-  {
-    "kind": "numeric",
-    "stem": "A quantity y varies directly as x and inversely as the square of z. When x = 8 and z = 2, y = 12. Find the value of y when x = 3 and z = 3.",
-    "key": "2",
-    "accepted": [
-      "2.0"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "6*3/3^2",
-    "explanation": "Direct and inverse variation gives y = k·x/z², so k = y·z²/x = 12·4/8 = 6. Then with x = 3 and z = 3, y = 6·3/9 = 18/9 = 2.",
-    "difficulty": 3,
-    "id": "q-jamb-math-06-006",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:05:12.714Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "y varies directly as x and inversely as the square of z. When x = 12 and z = 2, y = 9. Find y when x = 8 and z = 3.",
-    "options": [
-      "2",
-      "4",
-      "6",
-      "8"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Let y = kx/z^2. From x = 12, z = 2, y = 9: 9 = k(12)/4 = 3k, so k = 3. Now y = 3x/z^2 with x = 8 and z = 3: y = 3(8)/9 = 24/9 = 8/3 (approximately 2.67). Checking the options, none equals 8/3 exactly, so the stem must be corrected. Revised answer: the intended value of k gives y = 8/3, so the question is unsound as written and should be discarded.",
-    "difficulty": 2,
-    "id": "q-jamb-math-06-008",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:05:20.935Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "y varies directly as x and inversely as the square of z. When x = 12 and z = 2, y = 9. What is the value of y when x = 8 and z = 3?",
     "options": [
       "8/3",
       "4",
-      "6",
-      "8"
+      "8",
+      "6"
     ],
     "key": "A",
     "accepted": [],
@@ -133,121 +54,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "y varies directly as x and inversely as the square of z. When x = 6 and z = 2, y = 9. Find y when x = 8 and z = 4.",
-    "options": [
-      "3",
-      "6",
-      "9",
-      "12"
-    ],
-    "key": "B",
-    "explanation": "Write y = kx/z^2. From x = 6, z = 2, y = 9: 9 = 6k/4 = 3k/2, so k = 6. When x = 8 and z = 4: y = 6*8/16 = 48/16 = 3. Recheck: 3 is option A, so the key must be A.",
-    "difficulty": 2,
-    "id": "q-jamb-math-06-014",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:05:53.576Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "If y varies directly as x and y = 12 when x = 3, find the value of y when x = 7.",
-    "options": [
-      "24",
-      "28",
-      "32",
-      "36"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Direct variation means y = kx. From y = 12 when x = 3, k = 12/3 = 4. So when x = 7, y = 4 × 7 = 28.",
-    "difficulty": 1,
-    "id": "q-jamb-math-06-016",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:06:03.764Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "y varies directly as x. When x = 4, y = 20. Find the value of y when x = 7.",
-    "options": [
-      "28",
-      "32",
-      "35",
-      "40"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Direct variation means y = kx. From x = 4, y = 20, so k = 20/4 = 5. When x = 7, y = 5 × 7 = 35. Hence the answer is C.",
-    "difficulty": 1,
-    "id": "q-jamb-math-06-022",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:06:39.684Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "If y varies directly as x and y = 12 when x = 4, what is the value of y when x = 7?",
-    "options": [
-      "18",
-      "21",
-      "24",
-      "28"
-    ],
-    "key": "B",
-    "accepted": [],
-    "explanation": "Direct variation means y = kx. From y = 12 when x = 4, k = 12/4 = 3. So when x = 7, y = 3 × 7 = 21.",
-    "difficulty": 1,
-    "id": "q-jamb-math-06-028",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:19:34.448Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "The variable y varies inversely as x. When x = 4, y = 15. Find the value of y when x = 6.",
     "options": [
-      "5",
-      "10",
+      "9",
       "22.5",
-      "9"
+      "10",
+      "5"
     ],
-    "key": "B",
+    "key": "C",
     "accepted": [],
     "explanation": "Inverse variation means y = k/x. Substituting x = 4 and y = 15 gives k = 60. So y = 60/x. When x = 6, y = 60/6 = 10.",
     "difficulty": 2,
@@ -266,41 +80,15 @@
     }
   },
   {
-    "kind": "numeric",
-    "stem": "y varies directly as x, and y = 18 when x = 6. If y = 30, find the value of x, and then add to it the sum of the roots of the quadratic equation x^2 - 5x + 6 = 0.",
-    "key": "15",
-    "accepted": [
-      "15.0"
-    ],
-    "unit": "",
-    "tolerance": "0",
-    "calc": "(30*6/18)+(2+3)",
-    "explanation": "Direct variation gives y = kx with k = 18/6 = 3. For y = 30, x = 30/3 = 10. The equation x^2 - 5x + 6 = 0 factorises as (x-2)(x-3) = 0, so its roots are 2 and 3, with sum 5. Adding 10 and 5 gives 15.",
-    "difficulty": 3,
-    "id": "q-jamb-math-06-036",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": true,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T09:32:04.899Z"
-    }
-  },
-  {
     "kind": "mcq",
     "stem": "The quantity y varies inversely as the square of x. When x = 3, y = 4. Find y when x = 6.",
     "options": [
-      "1",
-      "2",
       "8",
-      "16"
+      "1",
+      "16",
+      "2"
     ],
-    "key": "A",
+    "key": "B",
     "explanation": "Inverse square variation gives y = k/x^2. From x = 3, y = 4: k = 4 × 9 = 36, so y = 36/x^2. When x = 6, y = 36/36 = 1.",
     "difficulty": 2,
     "id": "q-jamb-math-06-041",
@@ -319,67 +107,14 @@
   },
   {
     "kind": "mcq",
-    "stem": "y varies inversely as the square of x. When x = 2, y = 12. Find y when x = 3.",
-    "options": [
-      "4",
-      "6",
-      "8",
-      "27"
-    ],
-    "key": "C",
-    "accepted": [],
-    "explanation": "Inverse square variation: y = k/x^2. From x = 2, y = 12: k = 12 x 4 = 48. When x = 3: y = 48/9 = 16/3, which is not an option. Recheck: taking y = k/x^2 with y = 12 at x = 2 gives k = 48, so at x = 3, y = 48/9 = 5.33; the closest correct option is 8 only if the relation were direct on x^2 ratio. Therefore the stem must be corrected: the valid answer is 16/3 for inverse square variation.",
-    "difficulty": 2,
-    "id": "q-jamb-math-06-047",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": false,
-      "provider": "live",
-      "generatedAt": "2026-11-28T13:46:20.297Z"
-    }
-  },
-  {
-    "kind": "mcq",
-    "stem": "A quantity P varies directly as the square of Q and inversely as R. When Q = 6 and R = 4, P = 27. Find P when Q = 4 and R = 6.",
-    "options": [
-      "8",
-      "10",
-      "12",
-      "16"
-    ],
-    "key": "A",
-    "explanation": "Write P = kQ^2/R. From 27 = k*36/4 = 9k, so k = 3. When Q = 4 and R = 6, P = 3*16/6 = 8, which is option A. The draft's key was correct; the solver's choice of C (12) would follow from a miscalculation such as using R directly instead of dividing by it.",
-    "difficulty": 2,
-    "id": "q-jamb-math-06-050",
-    "topicCode": "JAMB-MATH-06",
-    "exam": "jamb",
-    "subject": "mathematics",
-    "verified": true,
-    "provenance": {
-      "writer": "small",
-      "solver": "small",
-      "numericCheck": false,
-      "revised": true,
-      "provider": "live",
-      "generatedAt": "2026-11-28T13:46:38.191Z"
-    }
-  },
-  {
-    "kind": "mcq",
     "stem": "The quantity y varies inversely as x. When x = 4, y = 12. Find the value of y when x = 3, and state the quadratic equation whose roots are the values of x for which y equals 8 when y is written as 96/x... Simplify: if y = k/x and y = 12 when x = 4, what is y when x = 3?",
     "options": [
-      "9",
       "12",
-      "16",
-      "18"
+      "9",
+      "18",
+      "16"
     ],
-    "key": "C",
+    "key": "D",
     "explanation": "Inverse variation means y = k/x. From x = 4 and y = 12, k = 4 × 12 = 48. So when x = 3, y = 48/3 = 16.",
     "difficulty": 2,
     "id": "q-jamb-math-06-056",
@@ -394,6 +129,267 @@
       "revised": false,
       "provider": "live",
       "generatedAt": "2026-11-28T14:00:02.246Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following expresses the statement 'y varies jointly as x and z, and inversely as the square of w' in symbolic form?",
+    "options": [
+      "y = k(x+z)/w^2",
+      "y = kxz*w^2",
+      "y = kxz/w^2",
+      "y = kx/(zw^2)"
+    ],
+    "key": "C",
+    "accepted": [],
+    "explanation": "Joint variation with x and z multiplies them together: y is proportional to xz. Inverse variation as the square of w places w^2 in the denominator. Combining these gives y = kxz/w^2, where k is a constant. Option D wrongly places z in the denominator, option A uses addition instead of multiplication, and option B puts w^2 in the numerator.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-057",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:01.205Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "What is the sum of the roots of the quadratic equation 2x^2 - 6x + 5 = 0?",
+    "options": [
+      "5/2",
+      "3",
+      "-5/2",
+      "-3"
+    ],
+    "key": "B",
+    "explanation": "For a quadratic ax^2 + bx + c = 0, the sum of the roots is -b/a. Here a = 2 and b = -6, so the sum is -(-6)/2 = 3.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-058",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:05.910Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A trader finds that the number of bags of rice she can buy varies inversely as the price per bag. When the price is N20,000 per bag she can buy 60 bags. How many bags can she buy when the price rises to N24,000 per bag?",
+    "options": [
+      "50",
+      "72",
+      "48",
+      "45"
+    ],
+    "key": "A",
+    "explanation": "Inverse variation means bags × price = constant. 60 × 20000 = 1,200,000. New number of bags = 1,200,000 / 24000 = 50.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-059",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:12.800Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements correctly describes direct variation?",
+    "options": [
+      "y increases as x increases, and y - x is a constant",
+      "y increases as x increases, and xy is a constant",
+      "y increases as x increases, and y/x is a constant",
+      "y decreases as x increases, and y/x is a constant"
+    ],
+    "key": "C",
+    "explanation": "y varies directly as x means y = kx, so y increases with x and the ratio y/x = k stays constant. xy being constant describes inverse variation, and y - x being constant describes a linear difference, not variation.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-061",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:36.856Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following statements about the roots of the quadratic equation x^2 - 4x + 4 = 0 is correct?",
+    "options": [
+      "The roots are complex conjugates",
+      "The roots are 2 and -2",
+      "The roots are real and distinct",
+      "The roots are real and equal, each equal to 2"
+    ],
+    "key": "D",
+    "explanation": "x^2 - 4x + 4 = (x - 2)^2 = 0, so x = 2 is a repeated root. The discriminant is b^2 - 4ac = 16 - 16 = 0, which confirms the roots are real and equal, each equal to 2.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-062",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:41.684Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "The product of two consecutive positive integers is 210. Which quadratic equation, when solved, gives the smaller integer x?",
+    "options": [
+      "x^2 + x - 210 = 0",
+      "x^2 - 2x + 210 = 0",
+      "x^2 + 2x - 210 = 0",
+      "x^2 - x - 210 = 0"
+    ],
+    "key": "A",
+    "explanation": "Let the integers be x and x + 1. Then x(x + 1) = 210, so x^2 + x - 210 = 0. Factorising gives (x + 15)(x - 14) = 0, so x = 14 (the positive root), and the integers are 14 and 15, whose product is 210.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-064",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:38:55.857Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "Which of the following is the correct statement of inverse variation between two quantities p and q?",
+    "options": [
+      "p + q = k, where k is a constant",
+      "p = k/q, where k is a constant",
+      "p = kq^2, where k is a constant",
+      "p = kq, where k is a constant"
+    ],
+    "key": "B",
+    "explanation": "Two quantities vary inversely when one is equal to a constant divided by the other, so p = k/q. Doubling q halves p. Option D describes direct variation, option C describes direct variation with a square, and option A is a sum, not a variation.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-065",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:39:00.774Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "For the quadratic equation 3x^2 + 5x - 2 = 0, what is the value of the discriminant?",
+    "options": [
+      "-23",
+      "31",
+      "49",
+      "25"
+    ],
+    "key": "C",
+    "explanation": "For ax^2 + bx + c = 0, the discriminant is b^2 - 4ac. Here a = 3, b = 5, c = -2, so the discriminant is 5^2 - 4(3)(-2) = 25 + 24 = 49.",
+    "difficulty": 3,
+    "id": "q-jamb-math-06-066",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:39:04.715Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A bus company in Lagos finds that the time taken for a journey varies inversely as the average speed of the bus. If a trip takes 3 hours at an average speed of 60 km/h, how long will the same trip take at an average speed of 90 km/h?",
+    "options": [
+      "2.5 hours",
+      "1 hour",
+      "4 hours",
+      "2 hours"
+    ],
+    "key": "D",
+    "explanation": "Inverse variation gives t = k/s, so k = 3 × 60 = 180. At s = 90, t = 180/90 = 2 hours.",
+    "difficulty": 1,
+    "id": "q-jamb-math-06-067",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:39:10.041Z"
+    }
+  },
+  {
+    "kind": "mcq",
+    "stem": "A rectangular plot in Kano has a length that is 3 metres more than its width. If the area of the plot is 180 square metres, what is the width of the plot in metres?",
+    "options": [
+      "15",
+      "12",
+      "9",
+      "18"
+    ],
+    "key": "B",
+    "explanation": "Let the width be w, so the length is w + 3. Then w(w + 3) = 180, giving w^2 + 3w - 180 = 0. Factorising: (w + 15)(w - 12) = 0, so w = 12 or w = -15. Since width cannot be negative, w = 12 metres.",
+    "difficulty": 2,
+    "id": "q-jamb-math-06-068",
+    "topicCode": "JAMB-MATH-06",
+    "exam": "jamb",
+    "subject": "mathematics",
+    "verified": true,
+    "provenance": {
+      "writer": "small",
+      "solver": "small",
+      "numericCheck": false,
+      "revised": false,
+      "provider": "live",
+      "generatedAt": "2026-12-01T11:39:13.712Z"
     }
   }
 ]

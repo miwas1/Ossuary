@@ -7,9 +7,12 @@
 //   --budget-usd    spend cap for a live run (default 5)
 //   --skip-done     leave a topic alone when its file already has --n live questions
 //   --top-up        keep a topic's live questions and write only the ones it is short of
-//   --clean         no model calls: remove letter labels from options and drop near-duplicates in place (D-172)
-// Without --fake or --clean it needs ANTHROPIC_API_KEY (Prompt E, docs/open-questions.md). The bank folder is
-// rewritten topic by topic; dropped questions are counted in the log, with why, and never stored.
+//   --clean         no model calls: drop kinds the exam doesn't ask (JAMB is multiple choice only), explanations that
+//                   fail their check and near-duplicates, remove letter labels, and spread the keys over A to D by
+//                   reordering options (D-172, D-174); then check the whole bank and exit 1 if it fails
+// Without --fake or --clean it needs ANTHROPIC_API_KEY, from the environment or the repository's .env (Prompt E,
+// docs/open-questions.md). The bank folder is rewritten topic by topic; dropped questions are counted in the log,
+// with why, and never stored.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +20,7 @@ import { z } from "zod";
 import { Budget, createDb, createGateway, fakeModelRegister, loadProduct, type ScopedGateway } from "@ossuary/skeleton";
 import { unservable } from "../src/domain/bank.ts";
 import { cleanTopic, makeTopic, type Agents } from "../src/domain/bank-pipeline.ts";
+import { bankProblems } from "../src/domain/bank-quality.ts";
 import { dataDir } from "../src/domain/paths.ts";
 import { GRADE_SYSTEM, SOLVE_SYSTEM, WRITE_SYSTEM } from "../src/domain/prompts.ts";
 import { QuestionDraftSchema, StoredQuestionSchema, SUBJECTS, EXAMS, type Exam, type StoredQuestion, type Subject } from "../src/domain/schemas.ts";
@@ -24,6 +28,9 @@ import { loadSyllabi, syllabusFor } from "../src/domain/syllabus.ts";
 import { fakeProvider } from "../src/fake.ts";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ENV_FILE = path.resolve(APP, "../../.env");
+// The key lives in the repository's .env; a variable already set in the shell wins.
+if (!process.env.ANTHROPIC_API_KEY && fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 
 function args(argv: string[]) {
   const out: Record<string, string | true> = {};
@@ -67,10 +74,21 @@ async function main() {
     // No model calls: tidy what is stored. Marking is by position, so removing labels changes no answer.
     const outDir = path.join(dataDir(), "bank", `${exam}-${subject}`);
     for (const file of fs.existsSync(outDir) ? fs.readdirSync(outDir).filter((f) => f.endsWith(".json")).sort() : []) {
-      const { kept, relabelled, duplicates } = cleanTopic(readTopic(path.join(outDir, file)));
-      write(path.join(outDir, file), kept);
-      console.log(`${file.replace(/\.json$/, "")}: ${kept.length} kept, ${relabelled} relabelled, ${duplicates} near-duplicates dropped`);
+      const r = cleanTopic(readTopic(path.join(outDir, file)), file.replace(/\.json$/, ""));
+      write(path.join(outDir, file), r.kept);
+      console.log(
+        `${file.replace(/\.json$/, "")}: ${r.kept.length} kept; dropped ${r.wrongKind} of a kind ${exam.toUpperCase()} doesn't ask, ${r.flawed} with a flawed explanation, ${r.duplicates} near-duplicates; ${r.relabelled} relabelled, ${r.reordered} reordered`,
+      );
     }
+    // The whole stored bank, every exam and subject: explanations, kinds, near-duplicates and the spread of keys.
+    const all = fs.readdirSync(path.join(dataDir(), "bank")).flatMap((d) => {
+      const dir = path.join(dataDir(), "bank", d);
+      return fs.statSync(dir).isDirectory() ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => readTopic(path.join(dir, f))) : [];
+    });
+    const problems = bankProblems(all);
+    for (const p of problems) console.error(`  ${p}`);
+    if (problems.length) process.exitCode = 1;
+    else console.log(`bank check passed: ${all.length} questions`);
     return;
   }
   if (!fake && !process.env.ANTHROPIC_API_KEY) throw new Error("no ANTHROPIC_API_KEY: set it, or pass --fake for a placeholder bank on the fake provider");
@@ -87,21 +105,38 @@ async function main() {
   const env = process.env;
   const gateway = fake ? createGateway({ models: loaded.models, db, providers: [fakeProvider()], vendorAdapters: false, env }) : createGateway({ models: loaded.models, db, env });
   const budgetUsd = Number(a["budget-usd"] ?? 5);
-  const scopeFor = (stepName: "bank_write" | "bank_solve"): ScopedGateway =>
-    gateway.scope({
+  const budgets: Budget[] = [];
+  const scopeFor = (stepName: "bank_write" | "bank_solve"): ScopedGateway => {
+    const budget = new Budget({ steps: 1_000_000, tokens: 1_000_000_000, activeMs: 6 * 3600_000, spendMicros: Math.round(budgetUsd * 1_000_000) });
+    budgets.push(budget);
+    return gateway.scope({
       appId: loaded.product.id,
       workspaceId: "bank-cli",
       workspaceCapUsd: budgetUsd,
       routing: loaded.routing,
       stepName,
       ...(loaded.product.models ? { allow: loaded.product.models } : {}),
-      budget: new Budget({ steps: 1_000_000, tokens: 1_000_000_000, activeMs: 6 * 3600_000, spendMicros: Math.round(budgetUsd * 1_000_000) }),
+      budget,
     });
+  };
+  const spentUsd = () => budgets.reduce((t, b) => t + b.snapshot().spendMicros, 0) / 1_000_000;
   const writer = scopeFor("bank_write");
   const solver = scopeFor("bank_solve");
   const agents: Agents = {
     async write(req) {
-      const turn = JSON.stringify({ exam: req.exam, subject: req.subject, topic: req.topic, kind: req.kind, difficulty: req.difficulty, slot: req.slot, ...(req.revise ? { revise: req.revise } : {}) });
+      // The topic's kept stems, the part of the topic and the kind of question go to the writer too (D-172).
+      const turn = JSON.stringify({
+        exam: req.exam,
+        subject: req.subject,
+        topic: req.topic,
+        kind: req.kind,
+        difficulty: req.difficulty,
+        slot: req.slot,
+        ...(req.focus ? { focus: req.focus } : {}),
+        ...(req.angle ? { angle: req.angle } : {}),
+        ...(req.avoid ? { avoid: req.avoid } : {}),
+        ...(req.revise ? { revise: req.revise } : {}),
+      });
       return (await writer.call({ system: WRITE_SYSTEM, turn: [{ role: "user", content: turn }], schema: QuestionDraftSchema })).value;
     },
     async solve(view) {
@@ -149,6 +184,7 @@ async function main() {
     console.log(`${topic.code}: ${report.verified} verified, ${report.dropped} dropped${why ? ` (${why})` : ""}, ${report.revised} revised${fake ? " (placeholder, provider=fake)" : ""}`);
     if (questions.length < n) console.warn(`  ${topic.code} has only ${questions.length} of ${n} wanted questions`);
   }
+  if (!fake) console.log(`spent about US$${spentUsd().toFixed(4)} (writer and solver)`);
 }
 
 main().catch((err: unknown) => {
