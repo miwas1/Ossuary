@@ -1,19 +1,26 @@
 # Ossuary
 
-Ossuary is a lean TypeScript skeleton for production AI apps. Declare a three-part governance code (`<Archetype>-<Autonomy>-<Risk>`) in `product.yaml`, import `@ossuary/skeleton`, and every app inherits the same model gateway, prompt-cache prefix ordering, hard token/time/spend budgets, untrusted-input quarantine, approval & undo gates, append-only evals, OpenTelemetry GenAI traces, stateless MCP server, and accessible UI kit.
+**AI apps fail in the same few ways: a model gets swapped or goes down, a document smuggles in instructions, a bill runs away, quality drifts unnoticed.** Ossuary is a lean TypeScript skeleton that puts the guards in first. An app declares a short code in `product.yaml` (archetype, autonomy, risk; for example `EXT-A2-R2`) and imports `@ossuary/skeleton`. It then gets the same model gateway with fallback, hard token, time and spend budgets, quarantine for untrusted input, approval and undo gates, append-only evals, traces, an MCP server and an accessible UI kit, switched on to match its code.
 
-Built for **Kiroween 2026 (Skeleton Crew category)**.
+Built with Kiro for **Kiroween 2026, Skeleton Crew**. How Kiro was used: [docs/KIRO.md](docs/KIRO.md).
 
-## Two structurally distinct apps on one skeleton
+## Two apps on one skeleton
 
-Exhume and Séance are not two prompts on the same chatbot—they prove the skeleton across opposite execution topologies, autonomy tiers, and safety regimes:
+| App | Who it's for | What it does | Live |
+| --- | --- | --- | --- |
+| **[Exhume](apps/exhume/README.md)** `EXT-A2-R2` | Nigerian importers and procurement officers | Reads 2 to 6 messy supplier quotes (PDF, email, spreadsheet, CSV) and gives one landed-cost comparison in naira, with the source of every figure one click away. Shortlists the winner with undo, and drafts a clarification email that goes nowhere until a person approves it. | Exhume URL (after deploy) |
+| **[Séance](apps/seance/README.md)** `CNV-A0-R2` | WAEC and JAMB candidates, many under 18 | A practice examiner for Mathematics and Biology, typed or spoken. Asks original questions on official syllabus topics, marks letters and numbers in code, adapts to weak topics, and ends with a scorecard that cites the syllabus for every question. No accounts, nothing shared. | Séance URL (after deploy) |
 
-| App | Code | Harness pattern | What it does | Controls switched on by the skeleton | Live URL |
-| --- | --- | --- | --- | --- | --- |
-| **[Exhume](apps/exhume/README.md)** | `EXT-A2-R2` | `pipeline` (batch async + actions) | Compares messy supplier quotes (PDF, `.eml`, `.xlsx`, `.csv`) into one landed-cost table in naira, with a source citation on every figure. Auto-shortlists with one-click undo; drafts clarification emails to a demo outbox only after human approval. | Quarantine + taint hiding privileged tools, code-only kobo arithmetic & numeric ranking, cross-model judge verification, reversible undo, external-action approval gate, `crypt` costume. | Pending deploy: Cloudflare Workers (`wrangler.jsonc`) or Render (`render.yaml`) |
-| **[Séance](apps/seance/README.md)** | `CNV-A0-R2` | `realtimeSplit` (streaming turn + background planner) | WAEC (SSCE) and JAMB (UTME) Mathematics and Biology practice examiner, aloud (ElevenLabs Custom LLM) or typed. Asks original dual-verified syllabus questions, adapts to weak topics, and writes a syllabus-cited scorecard. | Mandatory AI disclosure on turn 1, sentence-buffered output filtering, crisis & personal-detail protection for minors (`/safety`), cross-model scorecard judge, A0 action prohibition, `seance` costume. | Pending deploy: Cloudflare Workers (`wrangler.jsonc`) or Render (`render.yaml`) |
+They differ in structure, not just prompts:
 
-Changing `code` in `product.yaml` (for example `EXT-A2-R2` → `EXT-A2-R3`) changes runtime enforcement, `/bones` compliance status, and `pnpm verify` gates without touching app code.
+| | Exhume | Séance |
+| --- | --- | --- |
+| Harness pattern | `pipeline`: batch steps, then actions | `realtimeSplit`: a streamed turn plus a background planner |
+| Autonomy | A2: reversible actions run with undo; outside actions wait for approval | A0: no actions at all |
+| What the skeleton switches on | Quarantine and taint (a suspicious quote hides privileged tools), arithmetic and ranking in code, a second model checks figures, the approval gate | AI disclosure on the first turn, every sentence filtered before it is spoken, crisis and personal-detail protection, a second model judges the scorecard |
+| Costume | `crypt` | `seance` |
+
+Change the code and the skeleton follows. For example, `EXT-A2-R2` → `EXT-A2-R3` makes `/bones` list the controls the higher risk tier requires (expert-labelled evals, a fairness set) in red on the next server start, and makes `pnpm verify` fail until they exist, without touching app code.
 
 ## Bone count
 
@@ -22,11 +29,11 @@ How much of each app is its own code next to the shared skeleton (`pnpm bones` r
 <!-- bones:start -->
 | Package | Bone lines | App-specific share |
 | --- | ---: | ---: |
-| @ossuary/skeleton | 8833 | — |
-| echo | 302 | 3% |
-| epitaph | 136 | 2% |
-| exhume | 4684 | 35% |
-| seance | 3684 | 29% |
+| @ossuary/skeleton | 9056 | — |
+| echo | 303 | 3% |
+| epitaph | 137 | 1% |
+| exhume | 4901 | 35% |
+| seance | 4053 | 31% |
 <!-- bones:end -->
 
 > `apps/echo` (302 lines) and `examples/epitaph` (136 lines) show minimal apps raised straight from the skeleton; Exhume and Séance add full domain logic (FX/incoterm landed-cost math, document parsers, WAEC/JAMB marking & syllabus engines, and synthetic eval generators) on top of the same thin skeleton wiring.

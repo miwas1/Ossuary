@@ -8,9 +8,9 @@
       "matcher": "apps/.*/(prompts|skills)/|routing\\.yaml$|models\\.yaml$",
       "action": {
         "type": "command",
-        "command": "pnpm eval --changed --sets regression,safety",
-        "timeout": 300
-      }
+        "command": "pnpm eval --changed --sets regression,safety"
+      },
+      "timeout": 300
     }
   ]
 }

@@ -8,9 +8,9 @@
       "matcher": "\\.(ts|tsx)$",
       "action": {
         "type": "command",
-        "command": "pnpm bones",
-        "timeout": 60
-      }
+        "command": "pnpm bones"
+      },
+      "timeout": 60
     }
   ]
 }

@@ -3,12 +3,12 @@
     "exhume": {
       "url": "http://localhost:3001/api/mcp",
       "headers": { "Authorization": "Bearer ${OSSUARY_MCP_KEY}" },
-      "disabled": true
+      "disabled": false
     },
     "seance": {
       "url": "http://localhost:3002/api/mcp",
       "headers": { "Authorization": "Bearer ${OSSUARY_MCP_KEY}" },
-      "disabled": true
+      "disabled": false
     }
   }
 }

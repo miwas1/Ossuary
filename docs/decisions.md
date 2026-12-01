@@ -758,6 +758,43 @@ All approved under the autonomy rule in `product.md`.
 - Platform context: the Worker entry (`@ossuary/skeleton/workers`, `createWorkerEntry`) wraps each request and cron run in `withPlatform({ waitUntil, bindings, trigger })` (AsyncLocalStorage on `globalThis`, so the entry's and the server's copies of the module share it). Blobs use `BLOB_DRIVER=r2` with the `BLOBS` binding; images are resized with the Images binding where `sharp` can't load, and an image that needs resizing without one is refused with a clear message.
 - Configuration: `wrangler.jsonc` per app mirrors `render.yaml` (Exhume on the fake provider; Séance live on Claude now that the bank is generated, capped by `DAILY_SPEND_CAP_USD`). Setup and secrets: `docs/deploy-cloudflare.md`. Checked locally in `wrangler dev` against Postgres: health, lobby, a three-turn practice with its planner jobs, a retry left to and run by the cron drain, MCP (tools, calls and the Skill resource), the voice webhook's stream, and Exhume's sample comparison through R2 and parsing.
 
+### D-174 Séance's bank spreads its keys over A to D, asks JAMB only multiple choice, and keeps near-duplicates out of the bank and the session
+- Status: approved (review fixes, 30 Nov 2026).
+- Options are reordered in an order seeded by question ID so each topic's keys are spread evenly over A to D (the first bank had 52% B and 1.5% D, so always answering B scored about half). Every letter an explanation uses for an option is remapped with it. A question whose options name other options keeps its order, and "All of the above" stays in place. The pipeline does this for new questions and `make-bank --clean` for stored ones.
+- The clean also drops explanations that name a non-key option as the answer or keep the writer's notes: 21 found, 13 of them mis-keyed, so students had been marked against a wrong key.
+- JAMB's UTME is all multiple choice: the pipeline writes only multiple choice for JAMB, and the loader refuses JAMB short and numeric questions. WAEC keeps them for its theory paper.
+- Near-duplicates are measured on content words: 0.6 overlap, or 0.45 with the same answer, drops one from a topic (D-172's 0.85 let four "state two characteristics of living things" through in one topic), and a session never asks a question with 0.5 overlap with one it has already asked. The writer now receives the avoid, focus and angle hints D-172 describes.
+- Result: 180 stored questions removed (63 JAMB short or numeric, 21 flawed, 96 near-duplicates) and 183 written on Haiku for about US$0.12. All 32 topics hold 15 (480 questions; keys 25% each), and `make-bank --clean` and a test over the bank files enforce it. The placeholder notice follows what is served, not the provider mode.
+
+### D-175 Exhume runs live; the home page leads with named demos; the comparison opens with a headline from code
+- Status: approved (review fixes, 30 Nov 2026).
+- Exhume is meant to deploy with `OSSUARY_PROVIDER=live`, capped by `DAILY_SPEND_CAP_USD` and its per-workspace daily limits, and needs `ANTHROPIC_API_KEY` as a secret. On the fake provider it can only read the sample quotes, and the upload screen says which mode it is in. Live checks on 30 Nov 2026: three sampled core tasks passed, the sample set ranked as its gold labels to the kobo, and two hand-written CSV quotes (USD FOB, EUR CIF with a comma decimal) matched a hand calculation, about US$0.12 in all.
+- The home page leads with the three seeded comparisons, named for what each shows (a clean ranking, a missing freight charge, a quote that tries to rig the ranking), then "Try a sample", then the upload.
+- The Comparison screen opens with a summary computed only from the ranking and totals: an incomplete quote is never called cheapest. Quoted prices show their ISO currency in one number style while citations keep the source text, workspace rates read as percentages and naira, and review fields have plain names. Both apps have an icon.
+- Model-facing schemas avoid `oneOf` and define a repeated object once (D-178).
+
+### D-176 Risk-tier controls are checked by `pnpm verify` and shown on `/bones`
+- Status: approved (the README promised that a risk-tier change shows on `/bones` and in `pnpm verify`, and R2 to R3 changed nothing, 30 Nov 2026).
+- Decision: `requiredControls(policy, facts)` works out what the code's risk tier requires: a threat model (`THREATS.md`), an attack set in `evals/tasks/safety/`, expert labels (`labelled_by` on tasks tagged `critical` at R2, on every task at R3) and an `evals/tasks/fairness/` set at R3. `/bones` shows each as in place, missing or not checked, and `pnpm controls:check`, now part of `pnpm verify`, fails on a missing one. Scaffolded apps get the panel too.
+- The privacy note and the transcript review sample are a person's duty, so they are shown but not checked. Deployed builds leave `evals/` out, so `/bones` there leaves the eval controls to `pnpm verify`.
+- Tasks are append-only, so existing tasks can't gain `labelled_by`. An app with tasks reaches R3 only once a way to record labels outside the task files is decided.
+
+### D-177 Submission review fixes: captions, stress, safety wording, helplines, citations, hooks and MCP
+- Status: approved (the owner asked for the review findings to be fixed, 30 Nov 2026).
+- Captions keep the newest line in view as lines arrive or stream in (a line taller than the box shows from its start), unless the reader has scrolled up; the box is keyboard-focusable. Before this, a phone showed the first question cut off and later replies out of view.
+- Exam stress: "this exam is too hard", "these questions are so difficult" and "giving up" next to an exam word are stress; "giving up on life" is a crisis and is checked first. A stressed message on a short-answer question is comforted and re-asked, never sent to the grader and marked wrong (regression task `regression-011`).
+- `/safety` no longer says a second model checked each question: the bank is written and solved blind on the same tier (D-172), so it says the AI answered each question again without seeing the answer and code checked it.
+- The Lobby's AI notice and safe-use note are one compact card, so Start practice sits higher on a phone. Séance has its own icon.
+- `data/helplines.json` holds four lines checked on 30 Nov 2026 against each organisation's own site (the NCC for 112). Syllabus citations point at the JAMB e-syllabus and WAEC's subject pages instead of the two home pages.
+- Hooks: each command hook's `timeout` moves from `action` to the hook, where Kiro's v1 schema reads it (`eval-on-save` was getting the 60-second default). Both MCP servers are switched on (ends D-10); the repo test checks both.
+- `LICENSE` names its holder, and the repo test rejects a `<placeholder>`.
+
+### D-178 Structured output survives vendor schema limits, and a refused request says why
+- Status: approved (found when the first live Exhume eval failed every task, 30 Nov 2026).
+- Cause: Anthropic structured outputs refuse `oneOf` (zod's output for a discriminated union) and a schema with more than 24 optional properties. Exhume's citation and charge unions were `oneOf`, and its `Field` object was inlined about 20 times, so every extraction call got HTTP 400 and nothing was charged. The error only said `client`.
+- The Anthropic sanitiser (D-129) now sends `oneOf` as `anyOf`; the gateway re-validates every reply with zod, so exclusivity still holds. The gateway emits a sub-schema used more than once under `$defs` (`z.toJSONSchema(..., { reused: "ref" })`). Exhume's unions are `z.union` and `Field` has an id, so its schema is valid on its own too.
+- A refused request (a 4xx other than rate limits) keeps the vendor's own message, cut to 300 characters, in `ProviderError.detail`, and `GatewayError` prints it beside the attempt (`model: client [reason]`). The request and reply text are never copied.
+
 ## Forward notes for later phases
 
 - Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).

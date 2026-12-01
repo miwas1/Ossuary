@@ -8,9 +8,9 @@
       "matcher": "\\.(ts|tsx)$",
       "action": {
         "type": "command",
-        "command": "pnpm lint:boundaries",
-        "timeout": 60
-      }
+        "command": "pnpm lint:boundaries"
+      },
+      "timeout": 60
     }
   ]
 }
