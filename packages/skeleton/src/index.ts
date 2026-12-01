@@ -4,6 +4,7 @@
 export { loadProduct, type LoadedProduct } from "./manifest/load.ts";
 export { resolvePolicy, type Policy, type Archetype, type Autonomy, type Risk, type Approval, type Measure } from "./manifest/policy.ts";
 export type { Product, Routing, Models, Price, Tier, Effort } from "./manifest/schemas.ts";
+export { appControls, requiredControls, type ControlsReport, type Control, type ControlStatus } from "./manifest/controls.ts";
 
 // gateway
 export { createGateway, type Gateway, type GatewayOptions, type ScopedGateway, type CallResult, type StreamItem } from "./gateway/gateway.ts";

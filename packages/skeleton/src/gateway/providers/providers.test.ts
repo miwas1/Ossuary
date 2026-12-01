@@ -64,6 +64,16 @@ describe("classify (Requirement 9.1, D-70)", () => {
     expect(toProviderError("openai", { name: "APIConnectionTimeoutError" }).failureClass).toBe("timeout");
     expect(toProviderError("openai", new TypeError("fetch failed")).failureClass).toBe("server");
   });
+
+  it("keeps the vendor's own reason for a refused request, and only for a refused request", () => {
+    const body = { error: { type: "invalid_request_error", message: "output_config.format.schema: Schema type 'oneOf' is not supported" } };
+    const refused = toProviderError("anthropic", { status: 400, error: body, message: "secret prompt text" });
+    expect(refused).toMatchObject({ failureClass: "client", status: 400 });
+    expect(refused.detail).toContain("'oneOf' is not supported");
+    expect(refused.message).not.toContain("secret prompt text");
+    expect(toProviderError("anthropic", { status: 400, error: { error: { message: "x".repeat(1000) } } }).detail).toHaveLength(300);
+    expect(toProviderError("anthropic", { status: 500, error: body }).detail).toBeUndefined();
+  });
 });
 
 describe("Anthropic adapter (Requirement 9, D-65)", () => {
@@ -105,6 +115,11 @@ describe("Anthropic adapter (Requirement 9, D-65)", () => {
     expect(anthropicSchema(schema)).toEqual(trimmed);
     expect(buildAnthropicRequest(req({ jsonSchema: schema })).output_config.format?.schema).toEqual(trimmed);
     expect(schema.properties.score.minimum).toBe(0); // the caller's schema is left as it was
+  });
+
+  it("sends a discriminated union as anyOf, which structured outputs accept, and leaves a field named oneOf alone", () => {
+    const schema = { type: "object", properties: { ref: { oneOf: [{ type: "string" }, { type: "number" }] }, oneOf: { type: "string" } } };
+    expect(anthropicSchema(schema)).toEqual({ type: "object", properties: { ref: { anyOf: [{ type: "string" }, { type: "number" }] }, oneOf: { type: "string" } } });
   });
 
   it("returns thinking blocks for replay and sends a replayed turn exactly as it came (D-127)", () => {

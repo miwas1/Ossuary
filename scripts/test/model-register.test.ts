@@ -9,7 +9,9 @@ import { walkFiles } from "../lib/walk.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const THIS_FILE = "scripts/test/model-register.test.ts";
-const ALLOWED = (f: string) => f === "models.yaml" || f.startsWith("docs/") || f === THIS_FILE || f === "pnpm-lock.yaml";
+// A live eval run's results file records the models that actually served it, which is a fact about that run.
+const ALLOWED = (f: string) =>
+  f === "models.yaml" || f.startsWith("docs/") || f === THIS_FILE || f === "pnpm-lock.yaml" || /(^|\/)evals\/results\/[^/]+\.json$/.test(f);
 
 const MODEL_ID = /\b(?:claude|gpt|gemini|deepseek|mistral|llama|grok|command-r|qwen)-[a-z0-9.-]*\d/i;
 const MODEL_NAME = /\b(?:haiku|sonnet|opus|fable|mythos|astra|hydrogen|argon|carbon)\s+\d+(?:\.\d+)?\b/i;

@@ -22,7 +22,7 @@ describe("repo layout", () => {
   it("has the MIT licence with the right holder", () => {
     const licence = read("LICENSE");
     expect(licence).toMatch(/^MIT License/);
-    expect(licence).toMatch(/^Copyright \(c\) 2026 \S.*$/m);
+    expect(licence).toMatch(/^Copyright \(c\) 2026 [^<\s][^<>]*$/m);
   });
 
   it("has each bones marker exactly once, start first", () => {
@@ -106,9 +106,12 @@ describe("Kiro layer", () => {
       "guard-thresholds": "node scripts/guard-thresholds.mjs",
     };
     for (const [name, command] of Object.entries(expected)) {
-      const hook = JSON.parse(read(`.kiro/hooks/${name}.json`)) as { version: string; hooks: { action: { command?: string } }[] };
+      const hook = JSON.parse(read(`.kiro/hooks/${name}.json`)) as { version: string; hooks: { action: { command?: string; timeout?: number }; timeout?: number }[] };
       expect(hook.version, name).toBe("v1");
       expect(hook.hooks[0]?.action.command, name).toBe(command);
+      // Kiro reads a command's timeout from the hook, not from its action.
+      expect(hook.hooks[0]?.action.timeout, name).toBeUndefined();
+      expect(hook.hooks[0]?.timeout, name).toBeGreaterThan(0);
     }
     const stop = JSON.parse(read(".kiro/hooks/record-on-stop.json")) as { version: string; hooks: { trigger: string; action: { type: string } }[] };
     expect(stop.version).toBe("v1");
@@ -125,14 +128,15 @@ describe("Kiro layer", () => {
     expect(judge.tools).not.toContain("write");
   });
 
-  it("MCP settings point at both apps, read the key from the environment, and start disabled", () => {
+  it("MCP settings point at both apps, read the key from the environment, and are switched on (D-10 ended)", () => {
     const cfg = JSON.parse(read(".kiro/settings/mcp.json")) as { mcpServers: Record<string, { url: string; headers: Record<string, string>; disabled?: boolean }> };
     expect(Object.keys(cfg.mcpServers).sort()).toEqual(["exhume", "seance"]);
     expect(cfg.mcpServers.exhume?.url).toBe("http://localhost:3001/api/mcp");
     expect(cfg.mcpServers.seance?.url).toBe("http://localhost:3002/api/mcp");
     for (const s of Object.values(cfg.mcpServers)) {
       expect(s.headers.Authorization).toBe("Bearer ${OSSUARY_MCP_KEY}");
-      expect(s.disabled).toBe(true);
+      // Both are on: Kiro connects back to the running apps (start them with `pnpm --filter <app> dev`).
+      expect(s.disabled).toBe(false);
     }
   });
 

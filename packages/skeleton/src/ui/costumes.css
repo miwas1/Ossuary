@@ -173,3 +173,7 @@
 
 /* Text for screen readers only. */
 .bone-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* The Policy and controls panel on /bones: one row per control the code's risk tier requires. */
+.bone-controls { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.3rem; }
+.bone-controls li[data-status="missing"] { border-left: 3px solid var(--bone-danger); padding-left: 0.5rem; }

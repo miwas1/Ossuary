@@ -47,13 +47,15 @@ export type SkipReason = "killed" | "prompt_too_long" | "no_image_allowance" | "
 export interface AttemptRecord {
   model: string;
   outcome: FailureClass | SkipReason;
+  /** The vendor's own reason for a refused request (a 4xx), so a bad request can be diagnosed from the error alone. */
+  detail?: string;
 }
 
 export class GatewayError extends OssuaryError {
   override name = "GatewayError";
   readonly attempts: readonly AttemptRecord[];
   constructor(message: string, attempts: readonly AttemptRecord[] = [], code = "gateway") {
-    const detail = attempts.length ? ` (${attempts.map((a) => `${a.model}: ${a.outcome}`).join("; ")})` : "";
+    const detail = attempts.length ? ` (${attempts.map((a) => `${a.model}: ${a.outcome}${a.detail ? ` [${a.detail}]` : ""}`).join("; ")})` : "";
     super(code, `${message}${detail}`);
     this.attempts = attempts;
   }
@@ -244,12 +246,15 @@ export class ProviderError extends OssuaryError {
   readonly status: number | undefined;
   readonly retryAfterMs: number | undefined;
   readonly partialText: string | undefined;
-  constructor(failureClass: FailureClass, message: string, opts: { status?: number; retryAfterMs?: number; partialText?: string } = {}) {
+  /** The vendor's own message for a refused request, cut short; never the request or the response text. */
+  readonly detail: string | undefined;
+  constructor(failureClass: FailureClass, message: string, opts: { status?: number; retryAfterMs?: number; partialText?: string; detail?: string } = {}) {
     super(`provider_${failureClass}`, message);
     this.failureClass = failureClass;
     this.status = opts.status;
     this.retryAfterMs = opts.retryAfterMs;
     this.partialText = opts.partialText;
+    this.detail = opts.detail;
   }
 }
 

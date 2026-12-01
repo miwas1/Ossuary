@@ -72,7 +72,9 @@ export function anthropicSchema(node: unknown, names = false): unknown {
   for (const [key, value] of Object.entries(node)) {
     // Under `properties` the keys are field names, not keywords, so none is dropped.
     if (!names && (UNSUPPORTED.has(key) || (key === "minItems" && typeof value === "number" && value > 1))) continue;
-    out[key] = anthropicSchema(value, !names && NAME_MAPS.has(key));
+    // Structured outputs reject `oneOf` (a zod discriminated union); `anyOf` accepts the same values here, and the
+    // gateway re-validates every reply with zod, so the exclusivity is still enforced.
+    out[!names && key === "oneOf" ? "anyOf" : key] = anthropicSchema(value, !names && NAME_MAPS.has(key));
   }
   return out;
 }

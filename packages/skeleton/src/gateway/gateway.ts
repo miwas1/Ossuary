@@ -483,7 +483,7 @@ export function createGateway(opts: GatewayOptions): Gateway {
             throw new JudgeConflictError([...exclude], log);
           }
           if (!(err instanceof ProviderError)) throw err;
-          log.push({ model: current.id, outcome: err.failureClass });
+          log.push({ model: current.id, outcome: err.failureClass, ...(err.failureClass === "client" && err.detail ? { detail: err.detail } : {}) });
           const move = nextMove({
             failure: err.failureClass,
             slot: current.slot,
@@ -549,7 +549,9 @@ export function createGateway(opts: GatewayOptions): Gateway {
         if (offered.length > 0) throw new GuardError(`the task is tainted, so privileged tools can't be offered to a model: ${offered.join(", ")} (SEC-02)`);
       }
       if (step === GUARD_STEP && (req.tools ?? []).length > 0) throw new GuardError("guard-classifier calls never offer tools (D-115)");
-      const jsonSchema = req.schema ? (z.toJSONSchema(req.schema) as Record<string, unknown>) : undefined;
+      // A sub-schema used more than once is emitted once under $defs: vendors cap the optional properties in one schema,
+      // and inlining a repeated object multiplies them.
+      const jsonSchema = req.schema ? (z.toJSONSchema(req.schema, { reused: "ref" }) as Record<string, unknown>) : undefined;
       return { step, entry, jsonSchema, answerTokens: entry.max_output_tokens ?? DEFAULT_MAX_OUTPUT_TOKENS };
     }
 

@@ -154,6 +154,8 @@ describe("Orb and Captions (05-seance task 2.6)", () => {
     expect(out).toContain('role="log"');
     expect(out).toContain('aria-live="polite"');
     expect(out).toMatch(/Examiner: <\/strong>What is 2 \+ 2\?/);
+    // The box scrolls, so it must be reachable by keyboard.
+    expect(out).toContain('tabindex="0"');
     expect(html(<Captions lines={[]} />)).toContain("Captions appear here.");
   });
 });

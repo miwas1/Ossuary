@@ -32,7 +32,7 @@ export function classifyStatus(status: number): FailureClass {
 /** Turn whatever an SDK threw into a ProviderError, without copying its message (it can echo the request). */
 export function toProviderError(vendor: string, err: unknown, nowMs: number = Date.now()): ProviderError {
   if (err instanceof ProviderError) return err;
-  const e = (err ?? {}) as { status?: unknown; headers?: HeaderSource; name?: unknown; error?: { error?: { type?: unknown }; type?: unknown } };
+  const e = (err ?? {}) as { status?: unknown; headers?: HeaderSource; name?: unknown; error?: { error?: { type?: unknown; message?: unknown }; type?: unknown; message?: unknown } };
   const name = typeof e.name === "string" ? e.name : "Error";
   if (name === "AbortError" || name === "APIUserAbortError" || name === "APIConnectionTimeoutError") {
     return new ProviderError("timeout", `${vendor} request timed out`);
@@ -42,7 +42,10 @@ export function toProviderError(vendor: string, err: unknown, nowMs: number = Da
     const kind = e.error?.error?.type ?? e.error?.type;
     const message = `${vendor} HTTP ${e.status}${typeof kind === "string" ? ` (${kind})` : ""}`;
     const retryAfterMs = failure === "rate_limited" ? parseRetryAfter(e.headers, nowMs) : undefined;
-    return new ProviderError(failure, message, retryAfterMs === undefined ? { status: e.status } : { status: e.status, retryAfterMs });
+    // A refused request (4xx other than rate limits) keeps the vendor's reason, such as an unsupported schema keyword.
+    const said = e.error?.error?.message ?? e.error?.message;
+    const detail = failure === "client" && typeof said === "string" ? said.slice(0, 300) : undefined;
+    return new ProviderError(failure, message, { status: e.status, ...(retryAfterMs === undefined ? {} : { retryAfterMs }), ...(detail ? { detail } : {}) });
   }
   return new ProviderError("server", `${vendor} request failed (${name})`);
 }

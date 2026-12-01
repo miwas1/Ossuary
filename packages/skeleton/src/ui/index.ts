@@ -12,6 +12,6 @@ export { Orb, clampLevel, type OrbState } from "./orb.tsx";
 export { Captions, type CaptionLine } from "./captions.tsx";
 export { StopButton } from "./stop-button.tsx";
 export { StateNotice, type ViewState } from "./state-notice.tsx";
-export { BonesDashboard, CalibrationPanel } from "./bones-dashboard.tsx";
+export { BonesDashboard, CalibrationPanel, ControlsPanel } from "./bones-dashboard.tsx";
 export { useTask, nextSteps, type TaskView, type TaskState, type PendingApproval } from "./use-task.ts";
 export { TaskScreen, endedMessage, type TaskScreenProps } from "./task-screen.tsx";

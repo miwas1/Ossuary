@@ -28,6 +28,8 @@ export const EvalTaskSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/, "ids are lowercase, digits, - and _"),
   description: z.string().optional(),
   tags: z.array(z.string()).optional(),
+  /** Who checked the gold answer, by role (for example "procurement officer"): an expert label (framework §3.4). */
+  labelled_by: z.string().trim().min(1).optional(),
   input: z.json(),
   expect: z.array(ExpectationSchema).min(1, "a task needs at least one expectation"),
 });

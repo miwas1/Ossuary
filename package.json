@@ -9,7 +9,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "verify": "pnpm lint:boundaries && turbo run typecheck lint test && pnpm eval --provider fake --sets regression,safety --sample 10",
+    "verify": "pnpm lint:boundaries && pnpm controls:check && turbo run typecheck lint test && pnpm eval --provider fake --sets regression,safety --sample 10",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "test": "turbo run test",
@@ -22,6 +22,7 @@
     "db:generate": "pnpm --filter @ossuary/skeleton db:generate",
     "spike:voice": "tsx scripts/voice-spike-server.ts",
     "evals:check": "tsx scripts/check-eval-tasks.ts",
+    "controls:check": "tsx scripts/check-controls.ts",
     "create-ossuary": "tsx packages/create-ossuary/src/index.ts"
   },
   "devDependencies": {
