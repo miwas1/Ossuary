@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { stringify } from "yaml";
-import { evalMain } from "./cli.ts";
+import { appEnv, evalMain } from "./cli.ts";
 
 const entry = pathToFileURL(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../index.ts")).href;
 let root: string;
@@ -82,4 +82,17 @@ describe("ossuary eval", () => {
     expect(out).toMatch(/NOT COUNTED \(provider=fake\)/);
     expect(exit).toBe(1);
   }, 60_000);
+});
+
+describe("appEnv (D-180)", () => {
+  it("reads the app's own .env under the shell's values, and leaves the shell alone without one", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ossuary-appenv-"));
+    expect(appEnv(dir, { A: "shell" })).toEqual({ A: "shell" });
+    fs.writeFileSync(path.join(dir, ".env"), "ANTHROPIC_API_KEY=from-file\nA=file\nEMPTY=\n");
+    const env = appEnv(dir, { A: "shell", B: "" });
+    expect(env.ANTHROPIC_API_KEY).toBe("from-file");
+    expect(env.A).toBe("shell");
+    expect(env.EMPTY).toBeUndefined();
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
 });

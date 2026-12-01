@@ -76,9 +76,36 @@ describe("blob keys and the local store (03 Requirement 6.1, 6.2)", () => {
       }
     })();
     expect(err).toBeInstanceOf(BlobError);
-    expect(err?.message).toContain("S3_ENDPOINT");
+    expect(err?.message).toContain("S3_REGION");
+    expect(err?.message).toContain("S3_ACCESS_KEY_ID");
     expect(err?.message).not.toContain("super-secret-value");
     expect(() => createBlobStore({ BLOB_DRIVER: "ftp" })).toThrow(BlobError);
+  });
+
+  it("uses Amazon S3's virtual-hosted URL and an execution role's credentials when no endpoint or own keys are set (D-180)", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const fetchStub = (async (url: URL, init: RequestInit) => {
+      seen.push({ url: String(url), headers: init.headers as Record<string, string> });
+      return new Response(null, { status: 200 });
+    }) as unknown as typeof fetch;
+    const env = { BLOB_DRIVER: "s3", S3_BUCKET: "ossuary-exhume", AWS_REGION: "eu-west-1", AWS_ACCESS_KEY_ID: "ASIAROLE", AWS_SECRET_ACCESS_KEY: "role-secret", AWS_SESSION_TOKEN: "role-token" };
+    await createBlobStore(env, { fetch: fetchStub }).put("quotes/a.pdf", new Uint8Array([1]), "application/pdf");
+    expect(seen[0]!.url).toBe("https://ossuary-exhume.s3.eu-west-1.amazonaws.com/quotes/a.pdf");
+    expect(seen[0]!.headers["x-amz-security-token"]).toBe("role-token");
+    expect(seen[0]!.headers.authorization).toMatch(/^AWS4-HMAC-SHA256 Credential=ASIAROLE\/\d{8}\/eu-west-1\/s3\/aws4_request, SignedHeaders=[^,]*x-amz-security-token/);
+  });
+
+  it("prefers S3_* keys over role credentials and stays path-style for a named endpoint", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const fetchStub = (async (url: URL, init: RequestInit) => {
+      seen.push({ url: String(url), headers: init.headers as Record<string, string> });
+      return new Response(null, { status: 200 });
+    }) as unknown as typeof fetch;
+    const env = { BLOB_DRIVER: "s3", S3_BUCKET: "bones", S3_ENDPOINT: "https://minio.example:9000/", S3_REGION: "auto", S3_ACCESS_KEY_ID: "OWNKEY", S3_SECRET_ACCESS_KEY: "own-secret", AWS_ACCESS_KEY_ID: "ASIAROLE", AWS_SECRET_ACCESS_KEY: "role-secret", AWS_SESSION_TOKEN: "role-token" };
+    await createBlobStore(env, { fetch: fetchStub }).delete("a");
+    expect(seen[0]!.url).toBe("https://minio.example:9000/bones/a");
+    expect(seen[0]!.headers["x-amz-security-token"]).toBeUndefined();
+    expect(seen[0]!.headers.authorization).toContain("Credential=OWNKEY/");
   });
 });
 

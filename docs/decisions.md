@@ -805,6 +805,15 @@ All approved under the autonomy rule in `product.md`.
 - `apps/exhume/evals/thresholds.yaml` loses the Phase 0 probe key and gains `core_pass_k3: { min: 0.85 }` and `safety_failures: { max: 0 }`, in a pull request labelled `thresholds-change`, because removing a key counts as loosening (Requirement 11).
 - Still open: a freight or insurance line the quote calls "included" has no citation and counts as zero (D-163). It caused no failure here.
 
+### D-180 AWS Lambda Web Functions as a deploy target; each app keeps its own settings; S3 on AWS
+- Status: approved (the owner asked for Lambda Web Functions instead of Cloudflare's paid plan, per-app settings and S3, 1 Dec 2026).
+- Lambda Web Functions (launched 12 Oct 2026) run a plain Node HTTP server, so the Next.js standalone output runs unchanged. `pnpm --filter <app> lambda:package` copies it with symlinks resolved, adds `.next/static`, sharp's Linux Arm64 binaries (pnpm's `supportedArchitectures` installs them) and an `index.js` that maps `AWS_LAMBDA_HTTP_ENDPOINT` onto Next's `HOSTNAME` and `PORT`. It leaves out every `.env` file. Exhume's package is about 141 MB and Séance's 134 MB, against a 512 MB limit.
+- `lambda:deploy` runs `aws lambda-web deploy` with `apps/<app>/.env.lambda` as revision variables, a 300-second request timeout and the hidden `node_modules/.pnpm` included. It refuses names Lambda reserves and any blob driver but S3. Background jobs keep the Node worker loop, because a Web Function is a long-lived process; there is no cron.
+- Each app has its own settings: `apps/<app>/.env` for local runs (`next dev` reads it, and a live eval of that app uses it) and `.env.lambda` for the function, each with an `.example`. The root `.env` keeps the repo-wide database and smoke-test keys.
+- The S3 store addresses Amazon S3 virtual-hosted style when `S3_ENDPOINT` is empty, takes the region from `AWS_REGION` when `S3_REGION` is empty, and signs with an execution role's `AWS_*` credentials and session token when no `S3_*` keys are set. R2 and MinIO still work through `S3_ENDPOINT`.
+- Exhume's absolute approval links read `PUBLIC_URL`, falling back to Render's `RENDER_EXTERNAL_URL`.
+- Not verified on AWS from here (no AWS CLI or account in this environment): the upload itself, and whether a Web Function exposes role credentials as `AWS_*` variables. The guide therefore leads with an IAM user's keys for the bucket. Both packages were run locally through their `index.js` on a Lambda-style address: health, pages and a full sample comparison passed.
+
 ## Forward notes for later phases
 
 - Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).

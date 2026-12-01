@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// .open-next, .ossuary and .wrangler are the Cloudflare Workers build's output and local state (D-173).
-export const SKIP_DIRS: ReadonlySet<string> = new Set(["node_modules", "dist", ".next", ".turbo", "coverage", ".git", ".worktrees", ".open-next", ".ossuary", ".wrangler"]);
+// .open-next, .ossuary and .wrangler are the Cloudflare Workers build's output and local state (D-173);
+// .lambda is the Lambda Web Functions package (D-180).
+export const SKIP_DIRS: ReadonlySet<string> = new Set(["node_modules", "dist", ".next", ".turbo", "coverage", ".git", ".worktrees", ".open-next", ".ossuary", ".wrangler", ".lambda"]);
 
 /** List files under `root` (repo-relative POSIX paths, sorted) whose extension is in `extensions`. */
 export function walkFiles(root: string, extensions: readonly string[], skipDirs: ReadonlySet<string> = SKIP_DIRS): string[] {

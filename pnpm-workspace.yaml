@@ -6,6 +6,13 @@ packages:
 
 engineStrict: true
 
+# Also install the Linux Arm64 builds of optional native packages (sharp's @img/* binaries), which
+# AWS Lambda Web Functions run on; `pnpm lambda:package` copies them into the package (D-180).
+supportedArchitectures:
+  os: [current, linux]
+  cpu: [current, arm64]
+  libc: [current, glibc]
+
 allowBuilds:
   'esbuild@0.18.20': true
   'esbuild@0.25.12': true

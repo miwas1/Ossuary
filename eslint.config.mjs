@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   {
-    ignores: ["**/node_modules/**", "**/dist/**", "**/.next/**", "**/.turbo/**", "**/coverage/**", "**/.open-next/**", "**/.ossuary/**", "**/.wrangler/**"],
+    ignores: ["**/node_modules/**", "**/dist/**", "**/.next/**", "**/.turbo/**", "**/coverage/**", "**/.open-next/**", "**/.ossuary/**", "**/.wrangler/**", "**/.lambda/**"],
   },
   js.configs.recommended,
   tseslint.configs.recommended,

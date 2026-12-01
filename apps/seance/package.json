@@ -15,7 +15,9 @@
     "bank": "tsx scripts/make-bank.ts",
     "cf:build": "tsx ../../packages/skeleton/src/cli.ts bundle-files --app . && OSSUARY_TARGET=workers opennextjs-cloudflare build",
     "cf:preview": "pnpm cf:build && opennextjs-cloudflare preview",
-    "cf:deploy": "pnpm cf:build && opennextjs-cloudflare deploy"
+    "cf:deploy": "pnpm cf:build && opennextjs-cloudflare deploy",
+    "lambda:package": "next build && tsx ../../scripts/lambda-package.ts --app .",
+    "lambda:deploy": "tsx ../../scripts/lambda-deploy.ts --app ."
   },
   "dependencies": {
     "@elevenlabs/react": "1.24.0",

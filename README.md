@@ -68,7 +68,9 @@ For a local PostgreSQL database, see `docs/decisions.md` ("Local PostgreSQL in W
 
 ## Deploy
 
-Both apps deploy from the same `next build` to either target:
+Both apps deploy from the same `next build`, each on its own with its own settings file:
+
+- **AWS Lambda Web Functions**: `pnpm --filter exhume lambda:package` then `lambda:deploy` (and the same for `seance`), with settings from `apps/<app>/.env.lambda`, Postgres by URL, and Exhume's uploads on S3. Guide: [`docs/deploy-lambda.md`](docs/deploy-lambda.md).
 
 - **Cloudflare Workers** (OpenNext): `pnpm --filter seance cf:deploy` and `pnpm --filter exhume cf:deploy`, with Postgres through Hyperdrive, Exhume's uploads on R2, and a cron trigger that finishes background jobs. One-time setup (Hyperdrive, R2, secrets): [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md).
 - **Render** (`render.yaml`) or **Docker** (each app's `Dockerfile`): `next start` on Node.

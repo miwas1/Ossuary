@@ -1,7 +1,8 @@
 // The blob module (plan §6, D-106): one interface over local disk, S3-compatible storage and a Cloudflare
-// Worker's R2 binding (D-173), chosen by BLOB_DRIVER. The S3 adapter signs path-style requests with AWS
-// Signature Version 4 over plain fetch, so R2, MinIO and S3 all work without a vendor SDK. Errors name a
-// missing variable, never its value.
+// Worker's R2 binding (D-173), chosen by BLOB_DRIVER. The S3 adapter signs requests with AWS Signature
+// Version 4 over plain fetch, so S3, R2 and MinIO all work without a vendor SDK: virtual-hosted requests to
+// Amazon S3 when S3_ENDPOINT is empty, path-style to any endpoint you name. On AWS it can use an execution
+// role's temporary credentials (D-180). Errors name a missing variable, never its value.
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -126,21 +127,30 @@ export function sigv4(i: SigV4Input): string {
 
 export interface S3Config {
   bucket: string;
-  endpoint: string;
+  /** Path-style base URL (`https://minio.example:9000`); omit for Amazon S3's virtual-hosted URLs in `region`. */
+  endpoint?: string;
   region: string;
   accessKeyId: string;
   secretAccessKey: string;
+  /** Temporary credentials (an execution role's) also carry a session token, sent as x-amz-security-token. */
+  sessionToken?: string;
 }
 
 export function s3BlobStore(cfg: S3Config, opts: BlobStoreOptions & { fetch?: typeof fetch; now?: () => Date } = {}): BlobStore {
   const f = opts.fetch ?? fetch;
   const now = opts.now ?? (() => new Date());
-  const base = cfg.endpoint.replace(/\/+$/, "");
+  // Path-style for a named endpoint (R2, MinIO); Amazon S3 itself is addressed virtual-hosted style.
+  const base = cfg.endpoint ? `${cfg.endpoint.replace(/\/+$/, "")}/${encodeSegment(cfg.bucket)}` : `https://${cfg.bucket}.s3.${cfg.region}.amazonaws.com`;
   async function send(method: string, key: string, body?: Uint8Array, contentType?: string): Promise<Response> {
-    const url = new URL(`${base}/${encodeSegment(cfg.bucket)}/${checkKey(key).split("/").map(encodeSegment).join("/")}`);
+    const url = new URL(`${base}/${checkKey(key).split("/").map(encodeSegment).join("/")}`);
     const amzDate = now().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const payloadHash = sha256(body ?? "");
-    const headers: Record<string, string> = { "x-amz-content-sha256": payloadHash, "x-amz-date": amzDate, ...(contentType ? { "content-type": contentType } : {}) };
+    const headers: Record<string, string> = {
+      "x-amz-content-sha256": payloadHash,
+      "x-amz-date": amzDate,
+      ...(cfg.sessionToken ? { "x-amz-security-token": cfg.sessionToken } : {}),
+      ...(contentType ? { "content-type": contentType } : {}),
+    };
     const authorization = sigv4({ method, url, headers, payloadHash, amzDate, region: cfg.region, service: "s3", accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey });
     try {
       return await f(url, { method, headers: { ...headers, authorization }, ...(body ? { body: body as unknown as BodyInit } : {}) });
@@ -221,11 +231,26 @@ export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: Blob
     return r2BlobStore(() => binding<R2BucketLike>(name), { ...limit, name });
   }
   if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local, s3 or r2, not "${driver.slice(0, 20)}"`);
-  const names = ["S3_BUCKET", "S3_ENDPOINT", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"] as const;
-  const missing = names.filter((n) => !env[n]);
+  // Keys: S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY when set (an IAM user scoped to the bucket, or R2's keys);
+  // otherwise the AWS_* credentials an AWS runtime gives its execution role, session token included.
+  const own = Boolean(env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY);
+  const role = !own && Boolean(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY);
+  const region = env.S3_REGION || env.AWS_REGION;
+  const missing = [
+    ...(env.S3_BUCKET ? [] : ["S3_BUCKET"]),
+    ...(region ? [] : ["S3_REGION"]),
+    ...(own || role ? [] : ["S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY (or an execution role's AWS_* credentials)"]),
+  ];
   if (missing.length) throw new BlobError(`BLOB_DRIVER=s3 needs ${missing.join(", ")}`);
   return s3BlobStore(
-    { bucket: env.S3_BUCKET!, endpoint: env.S3_ENDPOINT!, region: env.S3_REGION!, accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! },
+    {
+      bucket: env.S3_BUCKET!,
+      region: region!,
+      ...(env.S3_ENDPOINT ? { endpoint: env.S3_ENDPOINT } : {}),
+      ...(own
+        ? { accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! }
+        : { accessKeyId: env.AWS_ACCESS_KEY_ID!, secretAccessKey: env.AWS_SECRET_ACCESS_KEY!, ...(env.AWS_SESSION_TOKEN ? { sessionToken: env.AWS_SESSION_TOKEN } : {}) }),
+    },
     { ...opts, ...limit },
   );
 }

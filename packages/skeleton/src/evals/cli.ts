@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { createDb } from "../db/client.ts";
 import { fakeModelRegister } from "../gateway/fake.ts";
 import { createGateway } from "../gateway/gateway.ts";
@@ -66,6 +67,17 @@ export function providerMode(env: NodeJS.ProcessEnv, flag?: "fake" | "live"): "f
 /** The eval CLI's provider: fake unless --provider live or OSSUARY_PROVIDER=live says otherwise. A key alone never spends money. */
 export function evalProviderMode(env: NodeJS.ProcessEnv, flag?: "fake" | "live"): "fake" | "live" {
   return flag ?? (env.OSSUARY_PROVIDER === "live" ? "live" : "fake");
+}
+
+/**
+ * The settings one app's live run sees: its own `.env` file (apps/<app>/.env, the file `next dev` reads), under
+ * whatever the shell already set. Each app keeps its own keys and caps (D-180); a value in the shell still wins.
+ */
+export function appEnv(appDir: string, env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const file = path.join(appDir, ".env");
+  if (!fs.existsSync(file)) return env;
+  const own = Object.fromEntries(Object.entries(parseEnv(fs.readFileSync(file, "utf8"))).filter(([, v]) => v !== ""));
+  return { ...own, ...Object.fromEntries(Object.entries(env).filter(([, v]) => v !== undefined && v !== "")) };
 }
 
 /** Folders under apps/ and examples/ that have an eval config, as repo-relative paths. */
@@ -151,7 +163,9 @@ export async function evalMain(argv: readonly string[], opts: { root: string; en
       }
       const app = config.app(provider === "fake" ? { models: fakeModelRegister() } : {});
       const gateway =
-        provider === "fake" ? createGateway({ models: app.models, db, providers: [config.fakeProvider!()], vendorAdapters: false, env }) : createGateway({ models: app.models, db, env });
+        provider === "fake"
+          ? createGateway({ models: app.models, db, providers: [config.fakeProvider!()], vendorAdapters: false, env })
+          : createGateway({ models: app.models, db, env: appEnv(appDir, env) });
       const meta: RunMeta = { ...meta0, appId: app.id, startedAt: new Date() };
       const sets = args.sets.length ? args.sets : [app.product.evals.core_set];
       const runs: SetRun[] = [];

@@ -99,6 +99,15 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Cost change: the bank was generated live on the small tier, each run capped at $2 to $3 by `--budget-usd`; no per-question cost is recorded. Serving cost is unchanged. A Cloudflare deploy needs the Workers Paid plan.
 - Harness components removed: none.
 
+### 2026-12-01 (AWS Lambda Web Functions target, per-app settings, S3, D-180)
+- What changed:
+  - New deploy target: `pnpm --filter <app> lambda:package` and `lambda:deploy` (`scripts/lambda-package.ts`, `scripts/lambda-deploy.ts`) build and upload each app as its own Lambda Web Function. Guide: `docs/deploy-lambda.md`. `pnpm-workspace.yaml` also installs sharp's Linux Arm64 binaries.
+  - Each app has its own settings files: `apps/<app>/.env` for local runs and `.env.lambda` for the function, each with an `.example`. `pnpm eval` reads the app's own `.env` under the shell's values for a live run.
+  - The skeleton's S3 store works with Amazon S3 without `S3_ENDPOINT` (virtual-hosted URLs), takes `AWS_REGION`, and can sign with an execution role's credentials and session token. Exhume reads `PUBLIC_URL` for absolute approval links.
+- Eval deltas: none (no prompt, model or harness change). Blob and eval CLI unit tests added.
+- Cost change: none from code. Hosting moves from Cloudflare Workers Paid to per-use Lambda pricing if you deploy there.
+- Harness components removed: none. The Cloudflare Workers target stays.
+
 ### 2026-12-01 (Exhume: first live run fixes, D-179)
 - What changed:
   - Exhume's extraction is tidied in code before any check (`src/domain/tidy.ts`): snippets lose the `[L6]`, `[Quote row 6]` and `B6=` reference markers the extractor was shown (with them no email, CSV or spreadsheet figure ever passed the code citation check, so every figure went to the judge and one failed judge call left a whole quote at the ₦250,000 clearing charge); a price unit that repeats the unit, is a currency or is a bare number is dropped; a freight or insurance currency that repeats the quote's is dropped; a line's duty category follows its description's keywords.

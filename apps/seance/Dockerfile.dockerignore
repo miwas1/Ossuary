@@ -14,6 +14,7 @@ pgdata
 .env.*
 !.env.example
 **/.blobs*
+**/.lambda
 
 apps/seance/evals/tasks
 apps/seance/evals/results

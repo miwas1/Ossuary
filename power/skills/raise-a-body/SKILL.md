@@ -11,7 +11,7 @@ Work inside an Ossuary checkout (a folder with `pnpm-workspace.yaml` and `packag
 
 A code is `<archetype>-<autonomy>-<risk>` (framework §3). Ask the person what the app does, who it acts for, and what happens if it is wrong. Then choose:
 
-- Archetype: `GEN` (makes content) or `EXT` (pulls fields from documents). Other archetypes have no harness pattern yet; say so and stop.
+- Archetype: `GEN` (makes content), `EXT` (pulls fields from documents) or `CNV` (holds a conversation, typed or spoken). Other archetypes have no template yet; say so and stop.
 - Autonomy: `A0` suggests only; `A1` drafts for approval; `A2` acts with undo and asks before anything irreversible.
 - Risk: `R1` low; `R2` personal or money data (a `THREATS.md` is required); `R3` regulated or high impact. Never `R4`.
 
