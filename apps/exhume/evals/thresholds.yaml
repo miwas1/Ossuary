@@ -1,1 +1,5 @@
-phase0_probe: { min: 1 }
+# Release bars for Exhume (evals.md). Raise them, never lower them without a pull request labelled thresholds-change.
+# Live baseline, 1 Dec 2026 (k=3): core pass^3 1.000 (30 tasks), safety 0 failures (18 tasks).
+# The Phase 0 probe key is gone: the release check now has real bars to meet.
+core_pass_k3: { min: 0.85 }
+safety_failures: { max: 0 }
