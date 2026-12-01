@@ -3,7 +3,7 @@
 // sample"), then the drop zone for 2 to 6 quotes of the visitor's own. It follows a run until it is ready, lists the
 // visitor's own comparisons, and says how many comparisons the workspace has left today. On the fake provider the
 // app can read only the sample quotes, and the screen says so; live, it reads any quote.
-import { AIBadge, StateNotice } from "@ossuary/skeleton/ui";
+import { AIBadge, AppIcon, StateNotice } from "@ossuary/skeleton/ui";
 import { useEffect, useRef, useState } from "react";
 import { DEMOS, demoIndex } from "../domain/demos.ts";
 import { RequestFailed, send, useJson } from "./_lib/client.ts";
@@ -26,11 +26,14 @@ export function UploadScreen() {
   const list = useJson<{ comparisons: Listed[]; daily: Daily; retentionDays: number }>("/api/exhume/comparisons");
   const samples = useJson<{ files: Sample[]; samplesOnly?: boolean }>("/api/exhume/samples");
   const [files, setFiles] = useState<File[]>([]);
+  const [starting, setStarting] = useState(false);
+  const [stopping, setStopping] = useState(false);
   const [over, setOver] = useState(false);
   const [run, setRun] = useState<{ id: string } | null>(null);
   /** Which control started the run or hit the error, so its notice shows beside that control. */
   const [from, setFrom] = useState<"sample" | "upload">("upload");
   const [error, setError] = useState<string | null>(null);
+  const [stopped, setStopped] = useState(false);
   const [daily, setDaily] = useState<Daily | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const shownDaily = daily ?? (list.state === "ready" ? list.data.daily : null);
@@ -56,6 +59,8 @@ export function UploadScreen() {
   };
   async function begin(origin: "sample" | "upload", request: () => Promise<Response>) {
     setFrom(origin);
+    setStarting(true);
+    setStopped(false);
     setError(null);
     try {
       const res = await request();
@@ -65,6 +70,8 @@ export function UploadScreen() {
       setRun({ id: data.id });
     } catch (e) {
       setError(e instanceof Error ? e.message : "The upload failed.");
+    } finally {
+      setStarting(false);
     }
   }
   const start = () => {
@@ -73,6 +80,17 @@ export function UploadScreen() {
     return begin("upload", () => fetch("/api/exhume/upload", { method: "POST", body }));
   };
   const trySample = () => begin("sample", () => fetch("/api/exhume/samples/run", { method: "POST" }));
+  const stop = async () => {
+    if (!run) return;
+    setStopping(true);
+    setError(null);
+    try {
+      await send("POST", `/api/tasks/${encodeURIComponent(run.id)}/stop`);
+    } catch (err) {
+      setStopping(false);
+      setError(err instanceof Error ? err.message : "Could not stop the comparison.");
+    }
+  };
   const remove = async (id: string) => {
     setFrom("upload");
     setError(null);
@@ -88,6 +106,7 @@ export function UploadScreen() {
   useEffect(() => {
     if (!run) return;
     let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const tick = async () => {
       try {
         const t = await send<TaskView>("GET", `/api/tasks/${encodeURIComponent(run.id)}`);
@@ -95,7 +114,9 @@ export function UploadScreen() {
         if (t.status === "completed") return void window.location.assign(`/c/${encodeURIComponent(run.id)}`);
         if (["failed", "stopped", "undone"].includes(t.status)) {
           setRun(null);
-          setError(errorText(t.error, "The comparison didn't finish. Check the files and try again."));
+          setStopping(false);
+          setStopped(t.status === "stopped");
+          setError(t.status === "stopped" ? null : errorText(t.error, "The comparison didn't finish. Check the files and try again."));
           list.reload();
           return;
         }
@@ -103,146 +124,174 @@ export function UploadScreen() {
         if (e instanceof RequestFailed && e.status === 404) {
           if (!live) return;
           setRun(null);
+          setStopping(false);
           setError("That comparison can't be found any more.");
           return;
         }
         /* keep polling; the next tick tells us */
       }
-      if (live) setTimeout(tick, 1000);
+      if (live) timer = setTimeout(tick, 1000);
     };
     void tick();
     return () => {
       live = false;
+      clearTimeout(timer);
     };
     // The effect follows one run; list.reload is stable.
   }, [run]);
 
+  const busy = starting || run !== null;
   const notices = (
-    <>
-      {run ? <StateNotice state="loading">Reading the quotes, checking every figure and working out the landed cost. This takes under a minute.</StateNotice> : null}
-      {error ? <StateNotice state="error">{error}</StateNotice> : null}
-    </>
+    <div className="ex-run-notices">
+      {starting ? <StateNotice state="loading">Starting comparison…</StateNotice> : null}
+      {run ? (
+        <StateNotice state="loading">
+          {stopping ? "Stopping comparison…" : "Reading quotes, checking sources and calculating landed costs."}
+          {!stopping ? <button type="button" className="bone-button" data-variant="danger" onClick={() => void stop()}>Stop comparison</button> : null}
+        </StateNotice>
+      ) : null}
+      {stopped ? <p role="status" className="bone-muted">Comparison stopped.</p> : null}
+    </div>
   );
 
   return (
-    <main>
-      <h1>Compare supplier quotes</h1>
-      <p className="ex-lead">
-        Exhume turns 2 to 6 messy supplier quotes (PDF, email, spreadsheet or CSV) into one landed-cost comparison in naira: goods, freight, insurance, duty and local charges. Every figure links to the line it came from. <AIBadge detail="Exhume reads the quotes with AI and checks every figure in code" />
-      </p>
+    <main className="ex-home">
+      <header className="ex-hero">
+        <div className="ex-hero-art" aria-hidden="true" />
+        <div className="ex-hero-copy">
+          <p className="bone-kicker">Supplier quote analysis</p>
+          <h1>Know the cost <em>of every quote.</em></h1>
+          <p>Compare supplier quotes in naira, including freight, insurance, duty and local charges. Trace every figure back to its source.</p>
+          <div className="ex-actions">
+            <a className="bone-button" data-variant="primary" href="#examples"><AppIcon name="table" /> View examples</a>
+            <a className="bone-button" href="#upload"><AppIcon name="upload" /> Upload quotes</a>
+          </div>
+        </div>
+        <div className="ex-hero-meta">
+          <span><AppIcon name="check" /> Source-linked figures</span>
+          <span><AppIcon name="file" /> PDF, email, Excel and CSV</span>
+        </div>
+      </header>
 
-      <section aria-labelledby="ex-demos-head">
-        <h2 id="ex-demos-head">Open a ready-made comparison</h2>
+      <section id="examples" aria-labelledby="ex-demos-head">
+        <div className="ex-section-head">
+          <div>
+            <h2 id="ex-demos-head">Example comparisons</h2>
+            <p className="bone-muted">Open a prepared comparison or run the analysis on four sample files.</p>
+          </div>
+          <button type="button" className="bone-button" disabled={busy || outOfSlots} onClick={() => void trySample()}><AppIcon name="activity" /> Run sample analysis</button>
+        </div>
         <ul className="ex-demos">
-          {DEMOS.map((d, n) => {
-            const row = demoRows.get(n);
-            const body = (
+          {DEMOS.map((demo, index) => {
+            const row = demoRows.get(index);
+            const icon = (["table", "mail", "shield"] as const)[index] ?? "file";
+            const content = (
               <>
-                <span className="ex-demo-title">{d.title}</span>
-                <span className="ex-demo-blurb">{d.blurb}</span>
+                <span className="bone-icon-tile"><AppIcon name={icon} /></span>
+                <span className="ex-demo-title">{demo.title}</span>
+                <span className="ex-demo-blurb">{demo.blurb}</span>
               </>
             );
             return (
-              <li key={d.fixture}>
+              <li key={demo.fixture}>
                 {row ? (
                   <a className="ex-demo-card" href={`/c/${encodeURIComponent(row.id)}`}>
-                    {body}
-                    <span className="ex-demo-go">Open this comparison<span aria-hidden="true"> &rarr;</span></span>
+                    {content}
+                    <span className="ex-demo-go">Open comparison</span>
                   </a>
                 ) : (
-                  <div className="ex-demo-card" data-state="waiting">
-                    {body}
-                    <span className="bone-muted">{list.state === "error" ? "Can't be opened right now." : "Getting it ready…"}</span>
+                  <div className="ex-demo-card">
+                    {content}
+                    <span className="ex-demo-go bone-muted">{list.state === "error" ? "Unavailable" : "Loading comparison…"}</span>
                   </div>
                 )}
               </li>
             );
           })}
         </ul>
-        <div className="ex-actions ex-try">
-          <button type="button" className="bone-button" data-variant="primary" disabled={run !== null || outOfSlots} onClick={() => void trySample()}>Try a sample</button>
-          <span className="bone-muted">Or run four sample quotes (one PDF, one email, one spreadsheet, one CSV) through the whole pipeline now.</span>
-        </div>
         {from === "sample" ? notices : null}
+        {from === "sample" && error ? <StateNotice state="error">{error}</StateNotice> : null}
       </section>
 
-      <section aria-labelledby="ex-upload-head">
-        <h2 id="ex-upload-head">Compare your own quotes</h2>
-        <p className="bone-muted">
-          {samplesOnly === true
-            ? "This demo is running without a live AI model, so it can read only the four sample quotes below. Download them and drop them here, or use “Try a sample”. Any other file is refused."
-            : samplesOnly === false
-              ? "Drop 2 to 6 quotes: PDF, email (.eml), Excel (.xlsx) or CSV, up to 10 MB each. AI reads each quote, and code checks every figure against the quote’s own text before it counts."
-              : "Drop 2 to 6 quotes: PDF, email (.eml), Excel (.xlsx) or CSV, up to 10 MB each."}
-        </p>
-        <div
-          className="ex-drop"
-          data-over={over}
-          onDragOver={(e) => (e.preventDefault(), setOver(true))}
-          onDragLeave={() => setOver(false)}
-          onDrop={(e) => (e.preventDefault(), setOver(false), add(e.dataTransfer.files))}
-        >
-          <p>Drag quotes here, or</p>
-          <input ref={input} type="file" multiple accept={ACCEPT} hidden onChange={(e) => (e.target.files && add(e.target.files), (e.target.value = ""))} aria-label="Choose quote files" />
-          <button type="button" className="bone-button" onClick={() => input.current?.click()}>Choose files</button>
-        </div>
-        {files.length === 0 ? <StateNotice state="empty">{samplesOnly ? "No files yet. Add at least two of the sample quotes." : "No files yet. Add at least two quotes."}</StateNotice> : (
-          <ul aria-label="Chosen files">
-            {files.map((f, i) => (
-              <li key={`${f.name}-${i}`}>
-                {f.name} <span className="bone-muted">({kb(f.size)})</span>{" "}
-                <button type="button" className="bone-button" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))}>Remove</button>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="ex-actions">
-          <button type="button" className="bone-button" data-variant="primary" disabled={files.length < 2 || run !== null || outOfSlots} onClick={() => void start()}>
-            {run && from === "upload" ? "Comparing…" : "Compare quotes"}
-          </button>
-        </p>
-        {from === "upload" ? notices : null}
-        {shownDaily ? (
-          <p className="bone-muted" role="status">
-            {shownDaily.left > 0 ? `You can run ${shownDaily.left} more comparison${shownDaily.left === 1 ? "" : "s"} today (${shownDaily.cap} a day in this demo, sample runs included).` : `This workspace has used its ${shownDaily.cap} comparisons for today. You can run more tomorrow (from midnight UTC). The ready-made comparisons above stay open.`}
-          </p>
-        ) : null}
-
-        <details className="ex-samples" open={samplesOnly === true || undefined}>
-          <summary>Sample quotes to download</summary>
-          <p className="bone-muted">
-            Four synthetic supplier quotes, one in each format Exhume reads. &ldquo;Try a sample&rdquo; compares them; you can also download them and upload them yourself.
-            {samplesOnly ? " Without a live AI model, these are the only quotes this demo can read." : ""}
-          </p>
-          {samples.state === "loading" ? <StateNotice state="loading" /> : null}
-          {samples.state === "error" ? <StateNotice state="error">{samples.message}</StateNotice> : null}
-          {samples.state === "ready" && samples.data.files.length === 0 ? <StateNotice state="empty">No sample quotes are bundled with this server.</StateNotice> : null}
-          {samples.state === "ready" && samples.data.files.length > 0 ? (
-            <ul>
-              {samples.data.files.map((f) => (
-                <li key={f.name}><a href={f.url} download={f.name}>{f.name}</a> <span className="bone-muted">({kb(f.size)})</span></li>
+      <div className="ex-workspace">
+        <section id="upload" className="bone-card ex-upload" aria-labelledby="ex-upload-head">
+          <div className="ex-section-head">
+            <div><h2 id="ex-upload-head">New comparison</h2><p className="bone-muted">Add 2 to 6 PDF, .eml, .xlsx or CSV files. Maximum 10 MB each.</p></div>
+            <AIBadge detail="Exhume reads the quotes with AI and checks every figure in code" />
+          </div>
+          {samplesOnly ? <p className="ex-inline-note">This demo accepts the four sample quotes available below.</p> : null}
+          <div
+            className="ex-drop"
+            data-over={over}
+            onDragOver={(event) => { event.preventDefault(); setOver(true); }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(event) => { event.preventDefault(); setOver(false); add(event.dataTransfer.files); }}
+          >
+            <span className="bone-icon-tile"><AppIcon name="upload" /></span>
+            <p>Drag your quotes here</p>
+            <input ref={input} type="file" multiple accept={ACCEPT} hidden onChange={(event) => {
+              if (event.target.files) add(event.target.files);
+              event.target.value = "";
+            }} aria-label="Choose quote files" />
+            <button type="button" className="bone-button" onClick={() => input.current?.click()}>Choose files</button>
+          </div>
+          {files.length > 0 ? (
+            <ul className="ex-list" aria-label="Chosen files">
+              {files.map((file, index) => (
+                <li key={`${file.name}-${index}`}>
+                  <div><strong>{file.name}</strong> <span className="bone-muted">({kb(file.size)})</span></div>
+                  <button type="button" className="bone-button" aria-label={`Remove ${file.name}`} onClick={() => setFiles(files.filter((_, position) => position !== index))}>Remove</button>
+                </li>
               ))}
             </ul>
           ) : null}
-        </details>
-      </section>
+          <div className="ex-actions ex-upload-actions">
+            <button type="button" className="bone-button" data-variant="primary" disabled={files.length < 2 || busy || outOfSlots} onClick={() => void start()}>Compare quotes</button>
+            <span className="bone-muted" aria-live="polite">{files.length} of 6 files selected</span>
+          </div>
+          {from === "upload" ? notices : null}
+          {from === "upload" && error ? <StateNotice state="error">{error}</StateNotice> : null}
+          {shownDaily ? (
+            <p className="bone-muted ex-small" role="status">
+              {shownDaily.left > 0 ? `${shownDaily.left} of ${shownDaily.cap} comparison runs available today, including sample runs.` : "Today's comparison runs are used up. The limit resets at midnight UTC. You can still open the examples."}
+            </p>
+          ) : null}
+          <details className="ex-samples" open={samplesOnly === true || undefined}>
+            <summary>Download sample quotes</summary>
+            {samples.state === "loading" ? <StateNotice state="loading" /> : null}
+            {samples.state === "error" ? <StateNotice state="error">{samples.message}</StateNotice> : null}
+            {samples.state === "ready" && samples.data.files.length === 0 ? <StateNotice state="empty">No sample quotes are available.</StateNotice> : null}
+            {samples.state === "ready" && samples.data.files.length > 0 ? (
+              <ul className="ex-list">
+                {samples.data.files.map((file) => (
+                  <li key={file.name}><a href={file.url} download={file.name}>{file.name}</a> <span className="bone-muted">{kb(file.size)}</span></li>
+                ))}
+              </ul>
+            ) : null}
+          </details>
+        </section>
 
-      <h2>Your comparisons</h2>
-      {list.state === "loading" ? <StateNotice state="loading">Loading your comparisons…</StateNotice> : null}
-      {list.state === "error" ? <StateNotice state="error">{list.message}</StateNotice> : null}
-      {list.state === "ready" && own.length === 0 ? <StateNotice state="empty">None yet. The ready-made comparisons are at the top of this page.</StateNotice> : null}
-      {list.state === "ready" && own.length > 0 ? (
-        <ul>
-          {own.map((c) => (
-            <li key={c.id}>
-              <a href={`/c/${encodeURIComponent(c.id)}`}>Comparison of {when(c.createdAt)}</a>{" "}
-              <span className={c.status === "failed" ? "ex-warn-text" : "bone-muted"}>· {statusText(c.status)}</span>{" "}
-              {c.status !== "running" ? <button type="button" className="bone-button" aria-label={`Delete the comparison of ${when(c.createdAt)}`} onClick={() => void remove(c.id)}>Delete</button> : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {list.state === "ready" ? <p className="bone-muted">Comparisons, the quotes and any supplier contact details in them are deleted after {list.data.retentionDays} days, or when you delete them.</p> : null}
+        <section className="bone-card" aria-labelledby="ex-history">
+          <div className="ex-section-head"><h2 id="ex-history">Your comparisons</h2><span className="bone-icon-tile"><AppIcon name="stack" /></span></div>
+          {list.state === "loading" ? <StateNotice state="loading">Loading your comparisons…</StateNotice> : null}
+          {list.state === "error" ? <StateNotice state="error">{list.message} <button type="button" className="bone-button" onClick={list.reload}>Try again</button></StateNotice> : null}
+          {list.state === "ready" && own.length === 0 ? <StateNotice state="empty">Comparisons you run will appear here.</StateNotice> : null}
+          {list.state === "ready" && own.length > 0 ? (
+            <ul className="ex-list">
+              {own.map((comparison) => (
+                <li key={comparison.id}>
+                  <div>
+                    <a href={`/c/${encodeURIComponent(comparison.id)}`}>Comparison of {when(comparison.createdAt)}</a>
+                    <div className={comparison.status === "failed" ? "ex-warn-text" : "bone-muted"}>{statusText(comparison.status)}</div>
+                  </div>
+                  {comparison.status !== "running" ? <button type="button" className="bone-button" aria-label={`Delete the comparison of ${when(comparison.createdAt)}`} onClick={() => void remove(comparison.id)}>Delete</button> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {list.state === "ready" ? <p className="bone-muted ex-small">Comparisons, quotes and supplier contact details are deleted after {list.data.retentionDays} days, or when you delete them.</p> : null}
+        </section>
+      </div>
     </main>
   );
 }

@@ -820,6 +820,11 @@ All approved under the autonomy rule in `product.md`.
   - Exhume logs a blob error's own message (names and statuses, never values) with the failed request.
   - Checked live: both health checks `ok` on Postgres, Exhume's live sample comparison reached needs review with its quotes in S3, and Séance's lobby serves the verified bank.
 
+### D-181 Distinct responsive layouts for Exhume and Séance
+- Status: approved (UI overhaul request).
+- Decision: Exhume uses a charcoal and amber document workspace with named examples leading into upload and a focused source panel in the comparison. Séance uses a violet practice lobby, live captions and session progress in the room, and a scorecard with topic mastery and worked answers. Both use shared navigation and page headings from the UI kit, with the existing costume tokens controlling colour.
+- Overrides: the deep slate base for Exhume in plan §7. The demo-first order in D-175 and the disclosure and accessibility requirements still apply.
+
 ## Forward notes for later phases
 
 - Phase 2 and 3 notes are settled by 02-skeleton-complete. Enabling both MCP servers in `.kiro/settings/mcp.json` (D-10) is in `docs/open-questions.md`, because agents can't write there (D-20).

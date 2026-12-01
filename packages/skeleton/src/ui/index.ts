@@ -15,3 +15,4 @@ export { StateNotice, type ViewState } from "./state-notice.tsx";
 export { BonesDashboard, CalibrationPanel, ControlsPanel } from "./bones-dashboard.tsx";
 export { useTask, nextSteps, type TaskView, type TaskState, type PendingApproval } from "./use-task.ts";
 export { TaskScreen, endedMessage, type TaskScreenProps } from "./task-screen.tsx";
+export { AppHeader, AppIcon, PageHeading, type AppIconName } from "./app-frame.tsx";

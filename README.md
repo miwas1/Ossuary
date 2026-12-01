@@ -29,11 +29,11 @@ How much of each app is its own code next to the shared skeleton (`pnpm bones` r
 <!-- bones:start -->
 | Package | Bone lines | App-specific share |
 | --- | ---: | ---: |
-| @ossuary/skeleton | 9056 | — |
+| @ossuary/skeleton | 9173 | — |
 | echo | 303 | 3% |
 | epitaph | 137 | 1% |
-| exhume | 4901 | 35% |
-| seance | 4053 | 31% |
+| exhume | 5149 | 36% |
+| seance | 4165 | 31% |
 <!-- bones:end -->
 
 > `apps/echo` (302 lines) and `examples/epitaph` (136 lines) show minimal apps raised straight from the skeleton; Exhume and Séance add full domain logic (FX/incoterm landed-cost math, document parsers, WAEC/JAMB marking & syllabus engines, and synthetic eval generators) on top of the same thin skeleton wiring.

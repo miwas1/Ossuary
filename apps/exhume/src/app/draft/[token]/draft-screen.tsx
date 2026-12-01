@@ -1,7 +1,7 @@
 "use client";
 // An approval link from the MCP tool draft_clarification. It names one drafted email and lets whoever holds it read
 // that draft and approve or reject it, and nothing else; it expires. Approving delivers it to the demo outbox only.
-import { ActionPreview, StateNotice } from "@ossuary/skeleton/ui";
+import { ActionPreview, PageHeading, StateNotice } from "@ossuary/skeleton/ui";
 import { useState } from "react";
 import { send, useJson } from "../../_lib/client.ts";
 
@@ -26,11 +26,12 @@ export function DraftScreen({ token }: { token: string }) {
   };
   return (
     <main>
-      <h1>Approve a draft <span className="bone-badge">Demo outbox: nothing is sent</span></h1>
-      <p className="bone-muted">A tool connected to Exhume over MCP asked for this email to a supplier. This link lets you read it and approve or reject it, and nothing else. It works until {new Date(expiresAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. The draft is written from a template, not by a model.</p>
-      <section className="bone-card" aria-label={draft.subject}>
-        <h2>{draft.subject}</h2>
-        <p className="bone-muted">To: {draft.to ?? "(no address on the quote)"} · {STATUS[draft.status]}</p>
+      <PageHeading label="Demo outbox" title="Review a clarification draft">
+        <p>This approval link expires on {new Date(expiresAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. Approved drafts stay in the demo outbox.</p>
+      </PageHeading>
+      <section className="bone-card ex-email" aria-label={draft.subject}>
+        <header className="ex-section-head"><h2>{draft.subject}</h2><span className="ex-status" data-status={draft.status}>{STATUS[draft.status]}</span></header>
+        <p className="bone-muted">To: {draft.to ?? "(no address on the quote)"}</p>
         <pre className="ex-pre">{draft.body}</pre>
         {draft.status === "drafted" ? (
           <>

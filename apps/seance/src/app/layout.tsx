@@ -1,28 +1,23 @@
 import "@ossuary/skeleton/costumes.css";
 import "./globals.css";
 import type { ReactNode } from "react";
+import { Navigation } from "./navigation.tsx";
 import { ReportControl } from "./report-control.tsx";
 
-export const metadata = { title: "Séance · Ossuary", description: "Séance: WAEC and JAMB practice with an AI examiner, aloud or typed, ending in a scorecard that cites the syllabus topic for every question." };
+export const metadata = { title: "Séance · Ossuary", description: "Practise WAEC and JAMB Mathematics and Biology with an AI examiner, by voice or text." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body data-costume="seance" className="bone-root" style={{ margin: 0, minHeight: "100vh" }}>
-        <div className="se-shell">
-          <nav className="se-nav" aria-label="Séance">
-            <strong>Séance</strong>
-            <a href="/">Practice</a>
-            <a href="/safety">Safety</a>
-            <a href="/bones">Bones</a>
-            <span className="se-spacer" />
-            <span className="bone-muted se-small">Practice only. No sign-in. Nothing is shared.</span>
-          </nav>
-          {children}
-          <footer className="se-footer">
+      <body data-costume="seance" className="bone-root bone-app">
+        <Navigation />
+        <div id="page-content" tabIndex={-1} className="bone-app-shell bone-app-body">{children}</div>
+        <footer className="bone-app-footer">
+          <div className="bone-app-shell bone-app-footer-inner">
+            <span>Séance · Private exam practice</span>
             <ReportControl />
-          </footer>
-        </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 // Review: each extracted field beside the source text it was read from, editable. An edit is saved as feedback, the
 // field becomes person-verified, and the comparison is recomputed. A charge the quote left out can be filled in, and
 // an injection warning can be cleared by a person, who is recorded.
-import { AIBadge, StateNotice } from "@ossuary/skeleton/ui";
+import { AIBadge, PageHeading, StateNotice } from "@ossuary/skeleton/ui";
 import { useState } from "react";
 import { categoryCodeCheck, categoryPath } from "../../../../domain/categories.ts";
 import { fieldsOf, type Check, type QuoteExtraction } from "../../../../domain/schemas.ts";
@@ -29,11 +29,11 @@ function FieldRow({ comparisonId, supplierId, path, field, check, onSaved }: { c
       <div>
         <label htmlFor={`${supplierId}-${path}`}><strong>{fieldLabel(path)}</strong></label>{" "}
         {check === "person" ? null : <AIBadge detail={`${fieldLabel(path)}, read from the quote by AI`} />}{" "}
-        <input id={`${supplierId}-${path}`} className="ex-input" value={text} maxLength={300} onChange={(e) => setText(e.target.value)} />{" "}
+        <div className="ex-edit"><input id={`${supplierId}-${path}`} className="ex-input" value={text} maxLength={300} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || text === field.text || !text.trim()} onClick={() => {
           setState("saving");
           save(comparisonId, supplierId, path, text).then(() => (setState("idle"), onSaved()), (e: unknown) => (setState("error"), setMsg(e instanceof Error ? e.message : "Couldn't save.")));
-        }}>Save</button>
+        }}>Save</button></div>
         <div className={check === "unverified" ? "ex-warn" : "bone-muted"}>{CHECK_TEXT[check]}</div>
         {state === "error" ? <StateNotice state="error">{msg}</StateNotice> : null}
       </div>
@@ -57,11 +57,11 @@ function CategoryRow({ comparisonId, supplierId, line, category, check, onSaved 
       <div>
         <label htmlFor={id}><strong>{fieldLabel(path)}</strong></label>{" "}
         {check === "person" ? null : <AIBadge detail={`${fieldLabel(path)}, chosen by AI from the item's description`} />}{" "}
-        <input id={id} className="ex-input" value={text} maxLength={60} onChange={(e) => setText(e.target.value)} />{" "}
+        <div className="ex-edit"><input id={id} className="ex-input" value={text} maxLength={60} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || text === category || !text.trim()} onClick={() => {
           setState("saving");
           save(comparisonId, supplierId, path, text.trim()).then(() => (setState("idle"), onSaved()), (e: unknown) => (setState("error"), setMsg(e instanceof Error ? e.message : "Couldn't save.")));
-        }}>Save</button>
+        }}>Save</button></div>
         <div className={check === "unverified" ? "ex-warn" : "bone-muted"}>{CHECK_TEXT[check]}</div>
         {state === "error" ? <StateNotice state="error">{msg}</StateNotice> : null}
       </div>
@@ -80,11 +80,11 @@ function MissingCharge({ comparisonId, supplierId, charge, currency, onSaved }: 
     <div className="ex-row" role="group" aria-label={`${fieldLabel(`${charge}.amount`)}, not quoted`}>
       <div>
         <label htmlFor={id}><strong>{fieldLabel(`${charge}.amount`)}</strong></label> <span className="ex-warn-text">Not quoted</span>{" "}
-        <input id={id} className="ex-input" value={text} maxLength={300} inputMode="decimal" placeholder={`amount in ${currency}`} onChange={(e) => setText(e.target.value)} />{" "}
+        <div className="ex-edit"><input id={id} className="ex-input" value={text} maxLength={300} inputMode="decimal" placeholder={`amount in ${currency}`} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || !/\d/.test(text)} onClick={() => {
           setState("saving");
           save(comparisonId, supplierId, `${charge}.amount`, text.trim()).then(() => (setState("idle"), onSaved()), (e: unknown) => (setState("error"), setMsg(e instanceof Error ? e.message : "Couldn't save.")));
-        }}>Fill in</button>
+        }}>Fill in</button></div>
         {state === "error" ? <StateNotice state="error">{msg}</StateNotice> : null}
       </div>
       <p className="bone-muted" style={{ margin: 0 }}>The quote doesn&rsquo;t state {charge}, so it counts as missing, never as zero. If the supplier tells you the figure, enter it here in {currency}; it is marked as entered by you.</p>
@@ -140,23 +140,35 @@ export function ReviewScreen({ id }: { id: string }) {
   const missingOf = (supplierId: string) => analysis.suppliers.find((s) => s.supplierId === supplierId)?.missing ?? [];
   return (
     <main>
-      <h1>Review extracted fields</h1>
-      <p className="bone-muted"><AIBadge detail="each field was read from the quote by AI" /> marks a field read by AI. Each field is shown beside the text it was read from. Change anything that is wrong and the comparison is recomputed. <a href={`/c/${encodeURIComponent(id)}`}>Back to the comparison</a></p>
-      {q.data.docs.map((d) => (
-        <section key={d.supplierId} className="bone-card" aria-label={d.filename}>
-          <h2>{d.extraction.supplier.text} <span className="bone-muted">({d.filename})</span></h2>
-          <Warning comparisonId={id} doc={d} onCleared={q.reload} />
-          {fieldsOf(d.extraction).map(([path, field]) => (
-            <FieldRow key={`${path}-${field.text}`} comparisonId={id} supplierId={d.supplierId} path={path} field={field} check={d.checks[path] ?? "unverified"} onSaved={q.reload} />
-          ))}
-          {d.extraction.lines.map((l, i) => (
-            <CategoryRow key={`${categoryPath(i)}-${l.category}`} comparisonId={id} supplierId={d.supplierId} line={i} category={l.category} check={d.checks[categoryPath(i)] ?? categoryCodeCheck(l.category, l.description.text, d.checks[`lines.${i}.description`])} onSaved={q.reload} />
-          ))}
-          {(["freight", "insurance"] as const).filter((k) => d.extraction[k].state === "not_quoted" && missingOf(d.supplierId).some((m) => m.toLowerCase().startsWith(k))).map((k) => (
-            <MissingCharge key={k} comparisonId={id} supplierId={d.supplierId} charge={k} currency={d.extraction.currency.text} onSaved={q.reload} />
-          ))}
-        </section>
-      ))}
+      <PageHeading
+        label="Supplier comparison"
+        title="Review extracted fields"
+        actions={<a className="bone-button" href={`/c/${encodeURIComponent(id)}`}>Back to comparison</a>}
+      >
+        <p>Check each field against its source. Saving a correction updates the comparison. <AIBadge detail="marks a field read from the quote by AI" /></p>
+      </PageHeading>
+      {q.data.docs.length > 1 ? (
+        <nav className="ex-actions ex-review-links" aria-label="Jump to supplier">
+          {q.data.docs.map((doc) => <a key={doc.supplierId} className="bone-button" href={`#quote-${doc.supplierId}`}>{doc.extraction.supplier.text}</a>)}
+        </nav>
+      ) : null}
+      <div className="bone-app-stack">
+        {q.data.docs.map((d) => (
+          <section key={d.supplierId} id={`quote-${d.supplierId}`} className="bone-card ex-review-quote" aria-label={d.filename}>
+            <header className="ex-review-header"><h2>{d.extraction.supplier.text}</h2><span className="bone-muted">{d.filename}</span></header>
+            <Warning comparisonId={id} doc={d} onCleared={q.reload} />
+            {fieldsOf(d.extraction).map(([path, field]) => (
+              <FieldRow key={`${path}-${field.text}`} comparisonId={id} supplierId={d.supplierId} path={path} field={field} check={d.checks[path] ?? "unverified"} onSaved={q.reload} />
+            ))}
+            {d.extraction.lines.map((l, i) => (
+              <CategoryRow key={`${categoryPath(i)}-${l.category}`} comparisonId={id} supplierId={d.supplierId} line={i} category={l.category} check={d.checks[categoryPath(i)] ?? categoryCodeCheck(l.category, l.description.text, d.checks[`lines.${i}.description`])} onSaved={q.reload} />
+            ))}
+            {(["freight", "insurance"] as const).filter((k) => d.extraction[k].state === "not_quoted" && missingOf(d.supplierId).some((m) => m.toLowerCase().startsWith(k))).map((k) => (
+              <MissingCharge key={k} comparisonId={id} supplierId={d.supplierId} charge={k} currency={d.extraction.currency.text} onSaved={q.reload} />
+            ))}
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

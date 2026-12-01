@@ -23,7 +23,7 @@
   "observability": { "enabled": true },
   // The same choices render.yaml makes: the fake provider (bundled sample quotes, no spend) until you go live.
   "vars": {
-    "OSSUARY_PROVIDER": "fake",
+    "OSSUARY_PROVIDER": "live",
     "DAILY_SPEND_CAP_USD": "5",
     "BLOB_DRIVER": "r2"
   }

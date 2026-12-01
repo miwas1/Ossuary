@@ -1,22 +1,22 @@
 import "@ossuary/skeleton/costumes.css";
 import "./globals.css";
 import type { ReactNode } from "react";
-export const metadata = { title: "Exhume · Ossuary", description: "Exhume compares messy supplier quotes into one landed-cost comparison in naira, with a citation on every figure." };
+import { Navigation } from "./navigation.tsx";
+
+export const metadata = { title: "Exhume · Ossuary", description: "Compare supplier quotes in naira, with a source for every figure." };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body data-costume="crypt" className="bone-root" style={{ margin: 0, minHeight: "100vh" }}>
-        <div className="ex-shell">
-          <nav className="ex-nav" aria-label="Exhume">
-            <strong>Exhume</strong>
-            <a href="/">Upload</a>
-            <a href="/outbox">Outbox</a>
-            <a href="/settings">Settings</a>
-            <a href="/bones">Bones</a>
-            <span className="ex-demo">Demo workspace: no sign-in, demo rates, nothing is ever sent.</span>
-          </nav>
-          {children}
-        </div>
+      <body data-costume="crypt" className="bone-root bone-app">
+        <Navigation />
+        <div id="page-content" tabIndex={-1} className="bone-app-shell bone-app-body">{children}</div>
+        <footer className="bone-app-footer">
+          <div className="bone-app-shell bone-app-footer-inner">
+            <span>Exhume · Part of Ossuary</span>
+            <span>Demo rates · No sign-in · No emails sent</span>
+          </div>
+        </footer>
       </body>
     </html>
   );

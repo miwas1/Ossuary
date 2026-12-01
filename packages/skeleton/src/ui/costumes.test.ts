@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 
 const css = fs.readFileSync(new URL("./costumes.css", import.meta.url), "utf8");
 
-function tokens(costume: string): Record<string, string> {
-  const block = new RegExp(`\\[data-costume="${costume}"\\]\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+function tokens(costume: string, app: boolean): Record<string, string> {
+  const prefix = app ? "\\.bone-app" : "";
+  const block = new RegExp(`^${prefix}\\[data-costume="${costume}"\\]\\s*\\{([^}]*)\\}`, "m").exec(css)?.[1] ?? "";
   return Object.fromEntries([...block.matchAll(/--bone-([a-z-]+):\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]));
 }
 
@@ -39,8 +40,10 @@ const UI_PAIRS: [string, string][] = [
   ["border", "surface"],
 ];
 
-describe.each(["crypt", "seance"])("costume %s", (costume) => {
-  const t = tokens(costume);
+const costumes = ["crypt", "seance"].flatMap((costume) => [false, true].map((app) => ({ costume, app })));
+
+describe.each(costumes)("costume $costume (app frame $app)", ({ costume, app }) => {
+  const t = tokens(costume, app);
 
   it("defines every token", () => {
     for (const k of ["bg", "surface", "text", "muted", "accent", "accent-text", "danger", "ok", "focus", "border", "radius", "font"]) expect(t[k], k).toBeTruthy();
