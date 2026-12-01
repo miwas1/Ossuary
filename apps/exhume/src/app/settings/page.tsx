@@ -60,7 +60,7 @@ export default function SettingsPage() {
       )}
       <h2>Local charges (amount in ₦, or % of goods)</h2>
       {t.local.length === 0 ? empty("local charges", "Landed costs leave out port handling and clearing.") : (
-        <table className="ex-grid">{head(["Charge", "Basis", "Amount"])}<tbody>{t.local.map((r) => <Row key={r.name} table="local" row={r} onSaved={q.reload} fields={[{ key: "name", label: "Charge" }, { key: "basis", label: "Basis" }, { key: "amount", label: "Amount (kobo, or basis points)" }]} />)}</tbody></table>
+        <table className="ex-grid">{head(["Charge", "Basis", "Amount"])}<tbody>{t.local.map((r) => <Row key={r.name} table="local" row={r} onSaved={q.reload} fields={[{ key: "name", label: "Charge" }, { key: "basis", label: "Basis" }, { key: "amount", label: "Amount: a fixed charge in kobo (₦1 = 100), or a share of goods in hundredths of a percent (1% = 100)" }]} />)}</tbody></table>
       )}
     </main>
   );

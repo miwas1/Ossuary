@@ -282,7 +282,8 @@ export function createApi(server: ExhumeServer) {
     }
     if (a === "upload" && !b && post) return upload(req, w);
     if (a === "samples") {
-      if (!b && get) return json({ files: sampleFiles().map((f) => ({ name: f.name, size: f.bytes.byteLength, url: `/api/exhume/samples/${encodeURIComponent(f.name)}` })), today: FIXTURE_TODAY });
+      // samplesOnly: on the fake provider these are the only quotes the app can read, so the Upload screen says so.
+      if (!b && get) return json({ files: sampleFiles().map((f) => ({ name: f.name, size: f.bytes.byteLength, url: `/api/exhume/samples/${encodeURIComponent(f.name)}` })), today: FIXTURE_TODAY, samplesOnly: server.canRead !== undefined });
       if (b === "run" && !c && post) return start(req, w, sampleFiles(), FIXTURE_TODAY);
       if (b && !c && get) {
         const f = sampleFile(decodeURIComponent(b));

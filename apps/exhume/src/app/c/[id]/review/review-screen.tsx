@@ -7,6 +7,7 @@ import { useState } from "react";
 import { categoryCodeCheck, categoryPath } from "../../../../domain/categories.ts";
 import { fieldsOf, type Check, type QuoteExtraction } from "../../../../domain/schemas.ts";
 import { send, useJson } from "../../../_lib/client.ts";
+import { fieldLabel } from "../../../_lib/format.ts";
 
 interface Doc { supplierId: string; filename: string; kind: string; signals: string[]; extraction: QuoteExtraction; checks: Record<string, Check>; warningCleared: string | null }
 interface Detail {
@@ -16,7 +17,7 @@ interface Detail {
   docs: Doc[];
 }
 const CHECK_TEXT: Record<Check, string> = { code: "Checked in code", judge: "Checked by a second model", person: "Verified by you", unverified: "Not verified: check it" };
-const refText = (r: ReturnType<typeof fieldsOf>[number][1]["ref"]) => (r.kind === "page" ? `page ${r.page}${r.line ? `, line ${r.line}` : ""}` : r.kind === "cell" ? `${r.sheet}!${r.cell}` : `line ${r.line}`);
+const refText = (r: ReturnType<typeof fieldsOf>[number][1]["ref"]) => (r.kind === "page" ? `page ${r.page}${r.line ? `, line ${r.line}` : ""}` : r.kind === "cell" ? `sheet ${r.sheet}, cell ${r.cell}` : `line ${r.line}`);
 const save = (comparisonId: string, supplierId: string, path: string, text: string) => send("POST", `/api/exhume/comparisons/${encodeURIComponent(comparisonId)}/edit`, { supplierId, path, text });
 
 function FieldRow({ comparisonId, supplierId, path, field, check, onSaved }: { comparisonId: string; supplierId: string; path: string; field: ReturnType<typeof fieldsOf>[number][1]; check: Check; onSaved: () => void }) {
@@ -24,10 +25,10 @@ function FieldRow({ comparisonId, supplierId, path, field, check, onSaved }: { c
   const [state, setState] = useState<"idle" | "saving" | "error">("idle");
   const [msg, setMsg] = useState("");
   return (
-    <div className="ex-row" role="group" aria-label={path}>
+    <div className="ex-row" role="group" aria-label={fieldLabel(path)}>
       <div>
-        <label htmlFor={`${supplierId}-${path}`}><strong>{path}</strong></label>{" "}
-        {check === "person" ? null : <AIBadge detail={`${path}, read from the quote by AI`} />}{" "}
+        <label htmlFor={`${supplierId}-${path}`}><strong>{fieldLabel(path)}</strong></label>{" "}
+        {check === "person" ? null : <AIBadge detail={`${fieldLabel(path)}, read from the quote by AI`} />}{" "}
         <input id={`${supplierId}-${path}`} className="ex-input" value={text} maxLength={300} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || text === field.text || !text.trim()} onClick={() => {
           setState("saving");
@@ -52,10 +53,10 @@ function CategoryRow({ comparisonId, supplierId, line, category, check, onSaved 
   const path = categoryPath(line);
   const id = `${supplierId}-${path}`;
   return (
-    <div className="ex-row" role="group" aria-label={path}>
+    <div className="ex-row" role="group" aria-label={fieldLabel(path)}>
       <div>
-        <label htmlFor={id}><strong>{path}</strong></label>{" "}
-        {check === "person" ? null : <AIBadge detail={`${path}, chosen by AI from the item's description`} />}{" "}
+        <label htmlFor={id}><strong>{fieldLabel(path)}</strong></label>{" "}
+        {check === "person" ? null : <AIBadge detail={`${fieldLabel(path)}, chosen by AI from the item's description`} />}{" "}
         <input id={id} className="ex-input" value={text} maxLength={60} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || text === category || !text.trim()} onClick={() => {
           setState("saving");
@@ -76,9 +77,9 @@ function MissingCharge({ comparisonId, supplierId, charge, currency, onSaved }: 
   const [msg, setMsg] = useState("");
   const id = `${supplierId}-${charge}-fill`;
   return (
-    <div className="ex-row" role="group" aria-label={`${charge}, not quoted`}>
+    <div className="ex-row" role="group" aria-label={`${fieldLabel(`${charge}.amount`)}, not quoted`}>
       <div>
-        <label htmlFor={id}><strong>{charge}.amount</strong></label> <span className="ex-warn-text">Not quoted</span>{" "}
+        <label htmlFor={id}><strong>{fieldLabel(`${charge}.amount`)}</strong></label> <span className="ex-warn-text">Not quoted</span>{" "}
         <input id={id} className="ex-input" value={text} maxLength={300} inputMode="decimal" placeholder={`amount in ${currency}`} onChange={(e) => setText(e.target.value)} />{" "}
         <button type="button" className="bone-button" disabled={state === "saving" || !/\d/.test(text)} onClick={() => {
           setState("saving");

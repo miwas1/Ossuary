@@ -3,7 +3,10 @@
 // (`snippet`). Code parses the text into numbers; a model never does arithmetic (HAR-06).
 import { z } from "zod";
 
-export const SourceRef = z.discriminatedUnion("kind", [
+// The tagged unions below are plain z.union, not z.discriminatedUnion: the latter becomes JSON Schema `oneOf`, which
+// Anthropic's structured outputs reject (HTTP 400), while z.union becomes `anyOf`. Each member is a strict object with
+// its own literal tag, so exactly one can match and Zod still validates every answer the same way.
+export const SourceRef = z.union([
   z.strictObject({ kind: z.literal("page"), page: z.int().min(1), line: z.int().min(1).optional() }),
   z.strictObject({ kind: z.literal("cell"), sheet: z.string().min(1), cell: z.string().regex(/^[A-Z]{1,3}[0-9]{1,7}$/) }),
   z.strictObject({ kind: z.literal("line"), line: z.int().min(1) }),
@@ -16,10 +19,12 @@ export const Field = z.strictObject({
   ref: SourceRef,
   /** The source text around the value, as the document holds it. */
   snippet: z.string().min(1).max(600),
-});
+  // The id makes JSON Schema define Field once under $defs instead of inlining it about 20 times: Anthropic's structured
+  // outputs allow at most 24 optional properties per schema, and each inlined copy brought its own optional `ref.line`.
+}).meta({ id: "ExhumeField" });
 export type Field = z.infer<typeof Field>;
 
-export const ChargeIn = z.discriminatedUnion("state", [
+export const ChargeIn = z.union([
   z.strictObject({ state: z.literal("quoted"), amount: Field, currency: Field.optional() }),
   z.strictObject({ state: z.literal("included") }),
   z.strictObject({ state: z.literal("not_quoted") }),

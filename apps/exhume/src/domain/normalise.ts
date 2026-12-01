@@ -50,6 +50,8 @@ export interface NormQuote {
   validity: "ok" | "missing" | "unverified" | "unreadable";
   leadTimeDays: number | null;
   issues: string[];
+  /** The decimal mark the quote's figures agree on, if they say: how its printed figures were read. */
+  decimalMark?: DecimalMark;
 }
 
 // ---- currencies (M3) --------------------------------------------------------------------------------------
@@ -250,5 +252,6 @@ export function normalise(q: QuoteExtraction, ctx: NormaliseContext): NormQuote 
     validity,
     leadTimeDays: lead && lead.n >= 0n ? Number(lead.n / 10n ** BigInt(lead.scale)) : null,
     issues,
+    ...(mark ? { decimalMark: mark } : {}),
   };
 }

@@ -6,7 +6,7 @@ import { draftClarification } from "./clarify.ts";
 import { daysBetween, parseDate } from "./dates.ts";
 import { includedBy, parseIncoterm } from "./incoterms.ts";
 import { landedCost } from "./landed-cost.ts";
-import { allocate, decimalToMinor, figureKey, formatNaira, minorToKobo, parseDecimal, roundDiv } from "./money.ts";
+import { allocate, decimalToMinor, figureKey, formatDecimal, formatNaira, formatQuoted, minorToKobo, parseDecimal, percentText, rateText, roundDiv } from "./money.ts";
 import { normalise } from "./normalise.ts";
 import type { QuoteExtraction } from "./schemas.ts";
 import { demoTables } from "./seed-tables.ts";
@@ -45,6 +45,24 @@ describe("money", () => {
     expect(minorToKobo(12345, "NGN", 1_000_000)).toBe(12345);
     expect(decimalToMinor(parseDecimal("12.5051")!, "USD")).toBe(1251);
     expect(formatNaira(1_937_500)).toBe("₦19,375.00");
+  });
+  it("shows quoted amounts with their currency in one style, and rates as percentages and naira", () => {
+    expect(formatQuoted("805.876,92", "EUR", ",")).toBe("EUR 805,876.92");
+    expect(formatQuoted("34,91", "EUR")).toBe("EUR 34.91");
+    expect(formatQuoted("387.31", "GBP")).toBe("GBP 387.31");
+    expect(formatQuoted("37,19", "CNY")).toBe("CNY 37.19");
+    expect(formatQuoted("5", "USD")).toBe("USD 5.00");
+    expect(formatQuoted("0.125", "USD")).toBe("USD 0.125");
+    expect(formatQuoted("1 250 000", "JPY")).toBe("JPY 1,250,000");
+    expect(formatQuoted("n/a", "USD")).toBeNull();
+    expect(formatDecimal(parseDecimal("1.800", ",")!)).toBe("1,800");
+    expect(formatDecimal(parseDecimal("-12.5")!, 2)).toBe("-12.50");
+    expect(percentText(2000)).toBe("20%");
+    expect(percentText(150)).toBe("1.5%");
+    expect(percentText(5)).toBe("0.05%");
+    expect(percentText(1225)).toBe("12.25%");
+    expect(rateText(1_960_000_000)).toBe("₦1,960.00");
+    expect(rateText(1_234_567)).toBe("₦1.23");
   });
   it("allocates exactly, with no kobo lost", () => {
     expect(allocate(100, [1, 1, 1])).toEqual([34, 33, 33]);

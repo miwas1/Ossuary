@@ -131,6 +131,38 @@ export function figureKey(text: string, mark?: DecimalMark): string | null {
   return `${neg ? "-" : ""}${int}${frac ? "." + frac : ""}`;
 }
 
+/** A decimal with "," between thousands and "." before at least `places` decimals: 1250.5 at 2 places is "1,250.50". */
+export function formatDecimal(d: Decimal, places = 0): string {
+  const neg = d.n < 0n;
+  const scale = Math.max(d.scale, places);
+  const digits = ((neg ? -d.n : d.n) * 10n ** BigInt(scale - d.scale)).toString().padStart(scale + 1, "0");
+  const int = scale ? digits.slice(0, -scale) : digits;
+  const frac = scale ? digits.slice(-scale) : "";
+  return `${neg ? "-" : ""}${int.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${frac ? `.${frac}` : ""}`;
+}
+
+/**
+ * An amount as a quote prints it ("805.876,92", "3,23", "37.61"), shown the same way for every quote: its ISO code,
+ * then the number with "," for thousands and "." for decimals ("EUR 805,876.92"), never rounded (a quoted 0.125
+ * stays 0.125). Null when the text isn't a number this code can read.
+ */
+export function formatQuoted(text: string, currency: string, mark?: DecimalMark): string | null {
+  const d = parseDecimal(text, mark);
+  return d ? `${currency} ${formatDecimal(d, exponentOf(currency))}` : null;
+}
+
+/** Basis points as a percentage: 2000 is "20%", 150 is "1.5%", 5 is "0.05%". */
+export function percentText(bp: number): string {
+  const whole = Math.trunc(bp / 100);
+  const frac = String(Math.abs(bp % 100)).padStart(2, "0").replace(/0+$/, "");
+  return `${whole}${frac ? `.${frac}` : ""}%`;
+}
+
+/** An FX rate (naira per unit, times 10^6) in naira to two places, rounded half up: 1,960,000,000 is "₦1,960.00". */
+export function rateText(rateMicro: number): string {
+  return formatNaira(Number(roundDiv(BigInt(rateMicro), 10_000n)));
+}
+
 export function formatNaira(kobo: number): string {
   const neg = kobo < 0;
   const abs = Math.abs(kobo);

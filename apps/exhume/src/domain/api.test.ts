@@ -251,8 +251,10 @@ describe("Exhume routes", () => {
 
   it("runs the sample set and serves the sample files to download, and nothing else from the fixtures", { timeout: 120_000 }, async () => {
     const s = visitor();
-    const listed = (await (await s.call("GET", "/samples")).json()) as { files: { name: string; url: string }[] };
+    const listed = (await (await s.call("GET", "/samples")).json()) as { files: { name: string; url: string }[]; samplesOnly: boolean };
     expect(listed.files.map((f) => f.name)).toEqual(filesOf(SAMPLE_SET));
+    // On the fake provider only these quotes can be read, and the Upload screen says so.
+    expect(listed.samplesOnly).toBe(true);
     const one = listed.files[0]!;
     const got = await api(new Request(`http://localhost${one.url}`, { headers: { cookie: s.cookie() } }));
     expect(got.headers.get("content-disposition")).toContain("attachment");

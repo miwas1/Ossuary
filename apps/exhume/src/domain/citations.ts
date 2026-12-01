@@ -2,8 +2,9 @@
 // that text really contains the figure (P4-4). Pure: no I/O.
 import type { LandedCost } from "./landed-cost.ts";
 import { datesIn, parseDate } from "./dates.ts";
-import { formatNaira, parseDecimal, roundDiv } from "./money.ts";
+import { formatDecimal, formatNaira, formatQuoted, parseDecimal, percentText, rateText, roundDiv } from "./money.ts";
 import type { NormQuote } from "./normalise.ts";
+import { normaliseUnit } from "./units.ts";
 import { fieldsOf, isVerified, type Check, type Checks, type DutyRow, type Field, type FxRow, type LocalRow, type QuoteExtraction, type SourceRef, type Tables } from "./schemas.ts";
 
 // ---- the code citation check (requirement 10, H1) ---------------------------------------------------------------
@@ -208,9 +209,25 @@ const uniq = (cs: Citation[]): Citation[] => {
 const fxCite = (tables: Tables, currency: string): Citation | null => {
   const r = tables.fx.find((x) => x.currency === currency);
   if (!r || currency === "NGN") return null;
-  const rate = (r.rateMicro / 1_000_000).toFixed(2);
-  return { docId: "assumptions", ref: { kind: "assumption", table: "fx", key: currency }, snippet: `1 ${currency} = ${rate} NGN (${r.source}, as of ${r.asOf})`, figure: rate };
+  const rate = rateText(r.rateMicro);
+  return { docId: "assumptions", ref: { kind: "assumption", table: "fx", key: currency }, snippet: `1 ${currency} = ${rate} (${r.source}, as of ${r.asOf})`, figure: rate };
 };
+/** A quantity as one style for every quote ("1.800" read with the quote's "," decimal mark is "1,800"), or as printed when it can't be read. */
+const quantityText = (text: string, mark: NormQuote["decimalMark"]): string => {
+  const d = parseDecimal(text, mark);
+  return d ? formatDecimal(d) : text;
+};
+/**
+ * A quoted unit price with its currency, in one style for every quote ("805.876,92" in a euro quote is "EUR
+ * 805,876.92"), and the unit it is per when that unit is verified and known. As printed when the currency or the
+ * number can't be read; the citation always shows the quote's own text.
+ */
+function unitPriceText(l: QuoteExtraction["lines"][number], currency: string | null, mark: NormQuote["decimalMark"], ok: (k: string) => boolean): string {
+  const shown = currency ? formatQuoted(l.unitPrice.text, currency, mark) : null;
+  if (!shown) return l.unitPrice.text;
+  const per = l.priceUnit ? (ok("priceUnit") ? l.priceUnit.text : null) : ok("unit") ? l.unit.text : null;
+  return per && normaliseUnit(per) ? `${shown} per ${per.trim()}` : shown;
+}
 const review = (id: string, label: string, display = "needs review"): Cell => ({ id, label, display, state: "unverified", figure: false, cites: [] });
 
 /** One supplier's column of cells, every figure cited by a verified field. Ranks are filled in by buildComparisonView. */
@@ -225,8 +242,8 @@ function columnOf(i: ViewInput, tables: Tables): Omit<SupplierColumn, "rank"> {
     const p = (k: string) => `lines.${idx}.${k}`;
     const fx = nl.currency ? fxCite(tables, nl.currency) : null;
     const lineCites = uniq([cite(docId, l.quantity), cite(docId, l.unitPrice), ...(l.priceUnit && ok(p("priceUnit")) ? [cite(docId, l.priceUnit)] : []), ...(l.packSize && ok(p("packSize")) ? [cite(docId, l.packSize)] : []), ...(fx ? [fx] : [])]);
-    cells.push(ok(p("unitPrice")) ? { id: `line.${idx}.unitPrice`, label: `${l.description.text}: unit price`, display: l.unitPrice.text, state: "value", figure: true, cites: [cite(docId, l.unitPrice)] } : review(`line.${idx}.unitPrice`, `${l.description.text}: unit price`));
-    cells.push(ok(p("quantity")) && ok(p("unit")) ? { id: `line.${idx}.quantity`, label: `${l.description.text}: quantity`, display: `${l.quantity.text} ${l.unit.text}`, state: "value", figure: true, cites: [cite(docId, l.quantity)] } : review(`line.${idx}.quantity`, `${l.description.text}: quantity`));
+    cells.push(ok(p("unitPrice")) ? { id: `line.${idx}.unitPrice`, label: `${l.description.text}: unit price`, display: unitPriceText(l, nl.currency, norm.decimalMark, (k) => ok(p(k))), state: "value", figure: true, cites: [cite(docId, l.unitPrice)] } : review(`line.${idx}.unitPrice`, `${l.description.text}: unit price`));
+    cells.push(ok(p("quantity")) && ok(p("unit")) ? { id: `line.${idx}.quantity`, label: `${l.description.text}: quantity`, display: `${quantityText(l.quantity.text, norm.decimalMark)} ${l.unit.text}`, state: "value", figure: true, cites: [cite(docId, l.quantity)] } : review(`line.${idx}.quantity`, `${l.description.text}: quantity`));
     // Goods exist only when the quantity and unit price are verified (normalise leaves out anything else).
     if (ll.goodsKobo !== null) {
       goodsCites.push(...lineCites);
@@ -234,7 +251,7 @@ function columnOf(i: ViewInput, tables: Tables): Omit<SupplierColumn, "rank"> {
     }
     if (ll.duty.state === "computed") {
       const row = tables.duty.find((d) => d.category === nl.category);
-      const rate: Citation = { docId: "assumptions", ref: { kind: "assumption", table: "duty", key: nl.category }, snippet: `${nl.category}: ${ll.duty.rateBp} bp of customs value (${row?.source ?? ""}, as of ${ll.duty.asOf})`, figure: String(ll.duty.rateBp) };
+      const rate: Citation = { docId: "assumptions", ref: { kind: "assumption", table: "duty", key: nl.category }, snippet: `Duty on ${nl.category}: ${percentText(ll.duty.rateBp)} of customs value (${row?.source ?? ""}, as of ${ll.duty.asOf})`, figure: percentText(ll.duty.rateBp) };
       const parts = ll.goodsKobo !== null ? lineCites : [];
       cells.push({ id: `line.${idx}.duty`, label: `${l.description.text}: duty`, display: formatNaira(ll.duty.kobo), state: "value", figure: true, kobo: ll.duty.kobo, cites: uniq([...parts, rate, ...(norm.freight.state === "quoted" && e.freight.state === "quoted" ? [cite(docId, e.freight.amount)] : []), ...(norm.insurance.state === "quoted" && e.insurance.state === "quoted" ? [cite(docId, e.insurance.amount)] : [])]) });
     } else if (ll.duty.state === "included") cells.push({ id: `line.${idx}.duty`, label: `${l.description.text}: duty`, display: `included (${ll.duty.by})`, state: "included", figure: false, cites: [] });
@@ -262,8 +279,8 @@ function columnOf(i: ViewInput, tables: Tables): Omit<SupplierColumn, "rank"> {
   });
   for (const l of landed.local) {
     const row = tables.local.find((r) => r.name === l.name)!;
-    const figure = String(row.amount);
-    cells.push({ id: `local.${l.name}`, label: l.name, display: formatNaira(l.kobo), state: "value", figure: true, kobo: l.kobo, cites: [{ docId: "assumptions", ref: { kind: "assumption", table: "local", key: l.name }, snippet: `${row.name}: ${row.basis === "fixed_kobo" ? `${row.amount} kobo fixed` : `${row.amount} bp of goods`} (${row.source}, as of ${row.asOf})`, figure }] });
+    const figure = row.basis === "fixed_kobo" ? formatNaira(row.amount) : percentText(row.amount);
+    cells.push({ id: `local.${l.name}`, label: l.name, display: formatNaira(l.kobo), state: "value", figure: true, kobo: l.kobo, cites: [{ docId: "assumptions", ref: { kind: "assumption", table: "local", key: l.name }, snippet: `${row.name}: ${figure} ${row.basis === "fixed_kobo" ? "fixed" : "of goods"} (${row.source}, as of ${row.asOf})`, figure }] });
   }
   const all = uniq(cells.flatMap((c) => c.cites));
   cells.push({ id: "total", label: "landed cost", display: formatNaira(landed.totalKobo), state: "value", figure: true, kobo: landed.totalKobo, cites: all.length ? all : goodsCites });

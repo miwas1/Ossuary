@@ -186,3 +186,33 @@ describe("the automatic shortlist (M1)", () => {
     expect(a.best).toEqual({ electronics: "dear" });
   });
 });
+
+describe("what the Comparison screen prints", () => {
+  const allChecked = (q: QuoteExtraction): Checks => Object.fromEntries([...fieldsOf(q).map(([p]) => p), ...q.lines.map((_, j) => categoryPath(j))].map((p) => [p, "code" as const]));
+  const viewOf = (q: QuoteExtraction) => {
+    const a = analyse([{ supplierId: "s", filename: "q.pdf", extraction: q, checks: allChecked(q), signals: [] }], tables, "2026-11-26");
+    return a.view.suppliers[0]!.cells;
+  };
+  it("shows a quoted unit price with its currency, in one number style, and cites the quote's own text", () => {
+    const eu = quote({ currency: field("EUR"), lines: [{ ...quote().lines[0]!, quantity: field("2.400"), unit: field("kg"), unitPrice: field("805.876,92") }], freight: { state: "quoted", amount: field("100,00") }, insurance: { state: "quoted", amount: field("12,50") } });
+    const cells = viewOf(eu);
+    const price = cells.find((c) => c.id === "line.0.unitPrice")!;
+    expect(price.display).toBe("EUR 805,876.92 per kg");
+    expect(price.cites[0]!.figure).toBe("805.876,92");
+    expect(cells.find((c) => c.id === "line.0.quantity")!.display).toBe("2,400 kg");
+    const us = viewOf(quote({ lines: [{ ...quote().lines[0]!, unitPrice: field("0.125") }] }));
+    // Never rounded to the currency's cents: the figure is shown as quoted.
+    expect(us.find((c) => c.id === "line.0.unitPrice")!.display).toBe("USD 0.125 per pcs");
+    const gbp = viewOf(quote({ currency: field("GBP"), lines: [{ ...quote().lines[0]!, unitPrice: field("387.31"), priceUnit: field("ctn"), packSize: field("24") }] }));
+    expect(gbp.find((c) => c.id === "line.0.unitPrice")!.display).toBe("GBP 387.31 per ctn");
+  });
+  it("cites workspace rates in words: a percentage and naira, never basis points or kobo", () => {
+    const cells = viewOf(quote());
+    const snippets = cells.flatMap((c) => c.cites.filter((x) => x.docId === "assumptions").map((x) => x.snippet));
+    expect(snippets).toContain("Duty on electronics: 10% of customs value (demo rates, not live, as of 2026-11-20)");
+    expect(snippets).toContain("Port handling: 1.5% of goods (demo rates, not live, as of 2026-11-20)");
+    expect(snippets).toContain("Clearing agent: ₦250,000.00 fixed (demo rates, not live, as of 2026-11-20)");
+    expect(snippets).toContain("1 USD = ₦1,550.00 (demo rates, not live, as of 2026-11-20)");
+    for (const s of snippets) expect(s).not.toMatch(/\bbp\b|kobo/);
+  });
+});

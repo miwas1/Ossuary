@@ -8,7 +8,7 @@
 .ex-grid th { background: var(--bone-surface); }
 .ex-grid td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ex-cell { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: right; width: 100%; padding: 0; text-decoration: underline dotted; }
-.ex-cell:focus-visible, .bone-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--bone-focus); outline-offset: 2px; }
+.ex-cell:focus-visible, .ex-demo-card:focus-visible, .bone-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--bone-focus); outline-offset: 2px; }
 .ex-warn { border-left: 4px solid var(--bone-danger); padding-left: 0.75rem; }
 .ex-ok { color: var(--bone-ok); }
 .ex-warn-text { color: var(--bone-danger); }
@@ -19,5 +19,26 @@
 .ex-drop[data-over="true"] { border-color: var(--bone-accent); }
 .ex-input { background: var(--bone-bg); color: var(--bone-text); border: 1px solid var(--bone-border); border-radius: var(--bone-radius); padding: 0.35rem 0.5rem; font: inherit; }
 .ex-pre { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.9rem; }
-@media (max-width: 40rem) { .ex-row { grid-template-columns: 1fr; } }
+.ex-lead { font-size: 1.1rem; max-width: 65ch; }
+.ex-small { font-size: 0.9rem; }
+/* The ready-made comparisons: the fastest way in, so they sit first and read as cards. */
+.ex-demos { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.ex-demos > li { display: flex; }
+.ex-demo-card { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; box-sizing: border-box; padding: 1rem; background: var(--bone-surface); border: 1px solid var(--bone-border); border-radius: var(--bone-radius); color: var(--bone-text); text-decoration: none; }
+.bone-root a.ex-demo-card { color: var(--bone-text); text-decoration: none; }
+a.ex-demo-card:hover { border-color: var(--bone-accent); }
+.ex-demo-title { font-weight: 700; font-size: 1.1rem; color: var(--bone-accent); }
+.ex-demo-blurb { color: var(--bone-muted); }
+.ex-demo-go { margin-top: auto; color: var(--bone-accent); text-decoration: underline; }
+.ex-try { align-items: center; margin-bottom: 1rem; }
+.ex-summary { border-left: 4px solid var(--bone-accent); }
+.ex-summary-head { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.ex-summary ul { margin: 0 0 0.5rem; padding-left: 1.25rem; }
+.ex-summary p { margin: 0; }
+@media (max-width: 40rem) {
+  .ex-row { grid-template-columns: 1fr; }
+  body.bone-root { padding: 0.75rem 0; }
+  .ex-drop { padding: 1.25rem 1rem; }
+  .ex-nav { gap: 0.5rem 1rem; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

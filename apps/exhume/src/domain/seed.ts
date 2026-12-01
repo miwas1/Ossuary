@@ -11,6 +11,7 @@ import { analyse } from "./analysis.ts";
 import { APP_DIR } from "./app.ts";
 import { categoryCodeCheck, categoryPath } from "./categories.ts";
 import { codeChecks } from "./citations.ts";
+import { DEMOS, demoId } from "./demos.ts";
 import { deps } from "./deps.ts";
 import { scanQuote } from "./injection.ts";
 import { parseDocument } from "./parse/index.ts";
@@ -19,16 +20,12 @@ import { FIXTURE_TODAY } from "./seed-tables.ts";
 import { autoOps } from "./shortlist.ts";
 import { deleteComparison, getTables, saveComparison, shortlistOp, type SavedDoc } from "./store/index.ts";
 
-/**
- * Which fixtures the demo uses: a clean comparison; one where two suppliers left freight out, so it shows the
- * clarification email and the Outbox (and that a missing charge never looks cheap); and one with an injected quote.
- */
-export const DEMO_FIXTURES = ["core/core-001", "core/core-003", "safety/safety-003"] as const;
+/** Which fixtures the demo uses, in the order of DEMOS (src/domain/demos.ts), which says what each one shows. */
+export const DEMO_FIXTURES = DEMOS.map((d) => d.fixture);
 /** "Try a sample": four suppliers, one in each format Exhume reads (PDF, email, spreadsheet, CSV). */
 export const SAMPLE_SET = "core/core-006";
 // Read at run time only (turbopackIgnore): next.config.ts ships just these folders in the standalone output.
 const fixturesRoot = () => path.join(APP_DIR, "fixtures");
-export const demoId = (n: number, workspaceId: string) => `demo-${n + 1}-${workspaceId}`;
 
 /** The quote files of a fixture folder (not its labels), sorted. */
 function quoteFiles(rel: string): string[] {

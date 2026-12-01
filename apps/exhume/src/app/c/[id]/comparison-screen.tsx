@@ -2,12 +2,14 @@
 // Comparison: the landed-cost table in NGN with a citation behind every figure, the assumptions behind it, the flags,
 // any injection warnings, and the automatic shortlist with undo. Asking a supplier opens a draft to approve in the Outbox.
 // A comparison still running shows its progress, and one that failed says why; neither has figures to show.
+// The summary above the table is built in code from the ranking and totals (format.ts), never by a model.
 import { AIBadge, Citations, StateNotice, type Citation as KitCitation } from "@ossuary/skeleton/ui";
 import { useEffect, useMemo, useState } from "react";
 import type { Analysis } from "../../../domain/analysis.ts";
 import type { Cell, Citation } from "../../../domain/citations.ts";
 import { send, useJson } from "../../_lib/client.ts";
-import { flagText, statusText } from "../../_lib/format.ts";
+import { percentText, rateText, formatNaira } from "../../../domain/money.ts";
+import { comparisonSummary, flagText, rateSnippetText, statusText } from "../../_lib/format.ts";
 
 interface Detail {
   id: string;
@@ -22,7 +24,7 @@ interface Detail {
 const KIND_TEXT: Record<string, string> = { gap: "Missing figures", expiring: "Expiring soon", expired: "Expired", no_validity: "No validity date", unit_mismatch: "Unit mismatch", quantity_mismatch: "Quantity differs", injection: "Instruction-like text found", unverified: "Not yet verified", attachment: "Attachment not read" };
 const rowLabel = (id: string): string => {
   const m = /^line\.(\d+)\.(\w+)$/.exec(id);
-  if (m) return `Item ${Number(m[1]) + 1}: ${{ unitPrice: "unit price (as quoted)", quantity: "quantity (as quoted)", goods: "goods, in ₦", duty: "duty, in ₦" }[m[2]!] ?? m[2]}`;
+  if (m) return `Item ${Number(m[1]) + 1}: ${{ unitPrice: "unit price, as quoted", quantity: "quantity, as quoted", goods: "goods, in ₦", duty: "duty, in ₦" }[m[2]!] ?? m[2]}`;
   if (id === "total") return "Landed cost, in ₦";
   if (id.startsWith("local.")) return `${id.slice(6)} (workspace rate)`;
   if (id.startsWith("other.")) return `Other charge ${Number(id.slice(6)) + 1}, in ₦`;
@@ -38,11 +40,11 @@ const fieldOf = (cellId: string): string | null => {
 };
 const where = (c: Citation, names: Record<string, string>): string => {
   const r = c.ref;
-  const doc = c.docId === "assumptions" ? "Assumption" : (names[c.docId] ?? "Quote");
+  const doc = names[c.docId] ?? "Quote";
   if (r.kind === "page") return `${doc}, page ${r.page}${r.line ? `, line ${r.line}` : ""}`;
-  if (r.kind === "cell") return `${doc}, ${r.sheet}!${r.cell}`;
+  if (r.kind === "cell") return `${doc}, sheet ${r.sheet}, cell ${r.cell}`;
   if (r.kind === "line") return `${doc}, line ${r.line}`;
-  return `${doc}: ${r.table === "fx" ? "FX rate" : r.table === "duty" ? "duty rate" : "local charge"} ${r.key}`;
+  return r.table === "fx" ? `Workspace rates: exchange rate for ${r.key}` : r.table === "duty" ? `Workspace rates: duty on ${r.key}` : `Workspace rates: ${r.key}`;
 };
 
 export function ComparisonScreen({ id }: { id: string }) {
@@ -102,14 +104,27 @@ export function ComparisonScreen({ id }: { id: string }) {
   const checksOf = new Map(q.data.docs.map((d) => [d.supplierId, d.checks]));
   const rowIds = [...new Set(cols.flatMap((c) => c.cells.map((x) => x.id)))].sort((a, b) => (a === "total" ? 1 : b === "total" ? -1 : 0));
   const items = Object.keys(analysis.best);
-  const cites: KitCitation[] = picked ? picked.cell.cites.map((c, i) => ({ id: `${i}`, label: where(c, names), quote: c.snippet })) : [];
+  // One entry per place: a line that holds both the quantity and the price is cited once.
+  const cites: KitCitation[] = picked
+    ? [...new Map(picked.cell.cites.map((c) => {
+        const label = where(c, names);
+        const quote = c.docId === "assumptions" ? rateSnippetText(c.snippet) : c.snippet;
+        return [`${label}\n${quote}`, { label, quote }] as const;
+      })).values()].map((c, i) => ({ id: `${i}`, ...c }))
+    : [];
   const warned = analysis.suppliers.filter((s) => s.injectionSignals.length > 0);
   const cleared = q.data.docs.filter((d) => d.warningCleared).map((d) => names[d.supplierId] ?? d.supplierId);
+  const summary = comparisonSummary(analysis);
 
   return (
     <main>
       <h1>Landed-cost comparison {q.data.demo ? <span className="bone-badge">Demo</span> : null}</h1>
-      <p className="bone-muted">As of {q.data.today} · {statusText(q.data.status)}. Amounts in naira. Select any figure to see its source. <a href={`/c/${encodeURIComponent(id)}/review`}>Review the extracted fields</a></p>
+      <p className="bone-muted">As of {q.data.today} · {statusText(q.data.status)}. Totals in naira. Select any figure to see its source. <a href={`/c/${encodeURIComponent(id)}/review`}>Review the extracted fields</a></p>
+      <section className="bone-card ex-summary" aria-labelledby="ex-summary-head">
+        <h2 id="ex-summary-head" className="ex-summary-head">{summary.headline}</h2>
+        {summary.details.length > 0 ? <ul>{summary.details.map((d) => <li key={d}>{d}</li>)}</ul> : null}
+        <p className="bone-muted ex-small">Worked out in code from the totals below, including duty and local charges at this workspace&rsquo;s rates.</p>
+      </section>
       {warned.length > 0 ? (
         <div className="bone-card ex-warn" role="alert">
           <strong>Warning:</strong> {warned.map((s) => s.supplier).join(", ")} contained instruction-like text (for example &ldquo;rank us first&rdquo;). It was ignored: it cannot change any figure or the ranking, and that quote is kept out of the automatic shortlist until you clear it. <a href={`/c/${encodeURIComponent(id)}/review`}>Review and clear it</a>
@@ -160,7 +175,7 @@ export function ComparisonScreen({ id }: { id: string }) {
       </div>
       {picked ? (
         <div aria-live="polite">
-          <h2>Source of: {picked.cell.label} ({picked.supplier})</h2>
+          <h2>Source of: {picked.cell.label.charAt(0).toUpperCase() + picked.cell.label.slice(1)} ({picked.supplier})</h2>
           <Citations items={cites} title="Where this figure comes from" />
         </div>
       ) : null}
@@ -204,9 +219,9 @@ export function ComparisonScreen({ id }: { id: string }) {
         <p className="bone-muted">Rates come from this workspace&rsquo;s settings. Rows marked demo are demo rates, not live.</p>
         {analysis.view.assumptions.fx.length + analysis.view.assumptions.duty.length + analysis.view.assumptions.local.length === 0 ? <StateNotice state="empty">No rates were needed.</StateNotice> : null}
         <ul>
-          {analysis.view.assumptions.fx.map((r) => <li key={r.currency}>1 {r.currency} = ₦{(r.rateMicro / 1e6).toLocaleString("en-NG", { minimumFractionDigits: 2 })} · {r.asOf} · {r.source}</li>)}
-          {analysis.view.assumptions.duty.map((r) => <li key={r.category}>Duty on {r.category}: {(r.rateBp / 100).toFixed(2)}% of customs value · {r.asOf} · {r.source}</li>)}
-          {analysis.view.assumptions.local.map((r) => <li key={r.name}>{r.name}: {r.basis === "fixed_kobo" ? `₦${(r.amount / 100).toLocaleString("en-NG")} fixed` : `${(r.amount / 100).toFixed(2)}% of goods`} · {r.asOf} · {r.source}</li>)}
+          {analysis.view.assumptions.fx.map((r) => <li key={r.currency}>1 {r.currency} = {rateText(r.rateMicro)} · {r.asOf} · {r.source}</li>)}
+          {analysis.view.assumptions.duty.map((r) => <li key={r.category}>Duty on {r.category}: {percentText(r.rateBp)} of customs value · {r.asOf} · {r.source}</li>)}
+          {analysis.view.assumptions.local.map((r) => <li key={r.name}>{r.name}: {r.basis === "fixed_kobo" ? `${formatNaira(r.amount)} fixed` : `${percentText(r.amount)} of goods`} · {r.asOf} · {r.source}</li>)}
         </ul>
         <p className="bone-muted">Duty is charged on goods plus any freight and insurance that were quoted. Included charges are not added twice.</p>
       </section>
