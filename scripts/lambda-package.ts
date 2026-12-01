@@ -33,6 +33,12 @@ fs.rmSync(out, { recursive: true, force: true });
 // verbatimSymlinks keeps pnpm's links relative, so they still resolve inside the package wherever it is unzipped.
 fs.cpSync(standalone, out, { recursive: true, verbatimSymlinks: true });
 
+// The standalone trace leaves out the browser assets: the server serves .next/static (CSS, JS, fonts and images
+// that CSS imports) and public from beside server.js, so both go where the Dockerfile puts them.
+const serverDir = path.join(out, "apps", app);
+fs.cpSync(path.join(appDir, ".next", "static"), path.join(serverDir, ".next", "static"), { recursive: true });
+if (fs.existsSync(path.join(appDir, "public"))) fs.cpSync(path.join(appDir, "public"), path.join(serverDir, "public"), { recursive: true });
+
 /** Remove env files and local blob folders wherever the trace put them: nothing secret or local ships. */
 function prune(dir: string): string[] {
   const removed: string[] = [];
