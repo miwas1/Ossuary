@@ -4,7 +4,7 @@
 //
 // A Web Function runs a plain Node HTTP server on Arm64 Linux and tells it where to listen in
 // AWS_LAMBDA_HTTP_ENDPOINT. The package is the standalone output (the same files the Dockerfile copies), with:
-// - every symlink copied as the file it points to, so the upload needs no symlink support;
+// - pnpm's symlinks kept as relative links inside the package (lambda:deploy zips them as links);
 // - .next/static beside the server, as the Dockerfile places it;
 // - sharp's Linux Arm64 binaries, installed by pnpm-workspace.yaml's supportedArchitectures;
 // - an index.js that maps AWS_LAMBDA_HTTP_ENDPOINT onto the HOSTNAME and PORT Next.js reads;
@@ -30,9 +30,8 @@ if (!fs.existsSync(path.join(standalone, "apps", app, "server.js"))) {
 }
 
 fs.rmSync(out, { recursive: true, force: true });
-fs.cpSync(standalone, out, { recursive: true, dereference: true });
-fs.cpSync(path.join(appDir, ".next", "static"), path.join(out, "apps", app, ".next", "static"), { recursive: true, dereference: true });
-if (fs.existsSync(path.join(appDir, "public"))) fs.cpSync(path.join(appDir, "public"), path.join(out, "apps", app, "public"), { recursive: true, dereference: true });
+// verbatimSymlinks keeps pnpm's links relative, so they still resolve inside the package wherever it is unzipped.
+fs.cpSync(standalone, out, { recursive: true, verbatimSymlinks: true });
 
 /** Remove env files and local blob folders wherever the trace put them: nothing secret or local ships. */
 function prune(dir: string): string[] {
@@ -76,6 +75,25 @@ function addSharpArm64(): string {
 }
 const sharp = addSharpArm64();
 
+/** Lambda runs Linux Arm64 with glibc: drop sharp's binaries for other platforms, the bulk of the package. */
+function dropOtherPlatforms(dir: string): number {
+  let dropped = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    // pnpm links to those folders go too, so no link is left pointing at nothing.
+    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue;
+    const p = path.join(dir, entry.name);
+    // node_modules/@img/sharp-linux-x64, and pnpm's store folder node_modules/.pnpm/@img+sharp-linux-x64@0.34.5
+    if (/^(@img\+)?sharp-(libvips-)?(linux-(x64|arm|s390x|ppc64|riscv64|wasm32)|linuxmusl-.*|darwin-.*|win32-.*|wasm32)(@|$)/.test(entry.name)) {
+      fs.rmSync(p, { recursive: true, force: true });
+      dropped++;
+    } else if (entry.isDirectory()) {
+      dropped += dropOtherPlatforms(p);
+    }
+  }
+  return dropped;
+}
+const droppedPlatforms = dropOtherPlatforms(path.join(out, "node_modules"));
+
 fs.writeFileSync(
   path.join(out, "index.js"),
   `// Entry for AWS Lambda Web Functions (D-180), written by scripts/lambda-package.ts.
@@ -86,7 +104,12 @@ const at = endpoint.lastIndexOf(":");
 process.env.HOSTNAME = endpoint.slice(0, at).replace(/^\\[|\\]$/g, "");
 process.env.PORT = endpoint.slice(at + 1);
 process.env.NODE_ENV = "production";
-require("./apps/${app}/server.js");
+// server.js is an ES module (the app's package.json says "type": "module"), and Lambda's loader refuses to
+// require() one, so it is imported.
+import("./apps/${app}/server.js").catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
 `,
 );
 // The entry is CommonJS, like server.js. A package.json of its own keeps it so wherever the folder sits (inside
@@ -98,13 +121,14 @@ function size(dir: string): number {
   let total = 0;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
-    total += entry.isDirectory() ? size(p) : fs.statSync(p).size;
+    total += entry.isDirectory() ? size(p) : fs.lstatSync(p).size;
   }
   return total;
 }
 const mb = size(out) / 1024 / 1024;
 console.log(`lambda:package: ${path.relative(repoRoot, out)} (${mb.toFixed(0)} MB unzipped, limit 512 MB)`);
 console.log(`lambda:package: ${sharp}`);
+console.log(`lambda:package: ${droppedPlatforms} sharp binary folders for other platforms left out`);
 if (pruned.length) console.log(`lambda:package: left out ${pruned.join(", ")}`);
 if (mb > 512) {
   console.error("lambda:package: the package is over Lambda Web Functions' 512 MB limit");

@@ -392,7 +392,10 @@ export function createApi(server: ExhumeServer) {
       if (err instanceof z.ZodError) return json({ error: "the request body is not valid", issues: err.issues.slice(0, 10).map((i) => `${i.path.join(".")}: ${i.message}`) }, 400);
       if (err instanceof UnsupportedFileError || err instanceof FileTooLargeError) return json({ error: err.message }, 400);
       if (err instanceof ClarifyError) return json({ error: err.message }, err.status);
-      console.warn(`[exhume] ${req.method} failed (${(err as { code?: unknown }).code ?? (err instanceof Error ? err.name : "Error")})`);
+      const code = (err as { code?: unknown }).code ?? (err instanceof Error ? err.name : "Error");
+      // A blob store error names the variable or S3 status at fault and never a value (the blob module's rule), so
+      // the operator's log carries it; the visitor still sees only "the request failed".
+      console.warn(`[exhume] ${req.method} failed (${code})${code === "blob" && err instanceof Error ? `: ${err.message.slice(0, 200)}` : ""}`);
       return json({ error: "the request failed" }, 500);
     }
   }

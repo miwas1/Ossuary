@@ -812,7 +812,13 @@ All approved under the autonomy rule in `product.md`.
 - Each app has its own settings: `apps/<app>/.env` for local runs (`next dev` reads it, and a live eval of that app uses it) and `.env.lambda` for the function, each with an `.example`. The root `.env` keeps the repo-wide database and smoke-test keys.
 - The S3 store addresses Amazon S3 virtual-hosted style when `S3_ENDPOINT` is empty, takes the region from `AWS_REGION` when `S3_REGION` is empty, and signs with an execution role's `AWS_*` credentials and session token when no `S3_*` keys are set. R2 and MinIO still work through `S3_ENDPOINT`.
 - Exhume's absolute approval links read `PUBLIC_URL`, falling back to Render's `RENDER_EXTERNAL_URL`.
-- Not verified on AWS from here (no AWS CLI or account in this environment): the upload itself, and whether a Web Function exposes role credentials as `AWS_*` variables. The guide therefore leads with an IAM user's keys for the bucket. Both packages were run locally through their `index.js` on a Lambda-style address: health, pages and a full sample comparison passed.
+- First deploy (1 Dec 2026, eu-west-2), and what it changed:
+  - `aws lambda-web deploy` skips symlinks, so pnpm's 540 links never arrived (502). Copying them out breaks pnpm's sibling resolution and hoisting picks wrong versions, so the package keeps the links (relative, all inside the package, `cpSync` with `verbatimSymlinks`), and `lambda:deploy` uploads its own `zip -y` and creates the revision through `create-web-function-revision`. The CLI's `deploy` still creates the function, role, bucket and endpoint the first time.
+  - Lambda's loader won't `require()` an ES module, so `index.js` imports `server.js`.
+  - Only Linux Arm64 sharp binaries ship (Exhume 107 MB, Séance 99 MB unzipped; about 40 MB zipped).
+  - The S3 store also reads the container credentials endpoint (`AWS_CONTAINER_CREDENTIALS_FULL_URI`), refreshed before expiry, ahead of `AWS_*` variables. Exhume's uploads go to S3 signed with the execution role, which has an inline policy for its bucket only; no IAM user or long-lived key was created.
+  - Exhume logs a blob error's own message (names and statuses, never values) with the failed request.
+  - Checked live: both health checks `ok` on Postgres, Exhume's live sample comparison reached needs review with its quotes in S3, and Séance's lobby serves the verified bank.
 
 ## Forward notes for later phases
 

@@ -125,15 +125,60 @@ export function sigv4(i: SigV4Input): string {
   return `AWS4-HMAC-SHA256 Credential=${i.accessKeyId}/${scope}, SignedHeaders=${signed}, Signature=${signature}`;
 }
 
-export interface S3Config {
-  bucket: string;
-  /** Path-style base URL (`https://minio.example:9000`); omit for Amazon S3's virtual-hosted URLs in `region`. */
-  endpoint?: string;
-  region: string;
+export interface S3Credentials {
   accessKeyId: string;
   secretAccessKey: string;
   /** Temporary credentials (an execution role's) also carry a session token, sent as x-amz-security-token. */
   sessionToken?: string;
+}
+
+export type S3Config = {
+  bucket: string;
+  /** Path-style base URL (`https://minio.example:9000`); omit for Amazon S3's virtual-hosted URLs in `region`. */
+  endpoint?: string;
+  region: string;
+} & (S3Credentials | { credentials: () => Promise<S3Credentials> });
+
+/** Refresh temporary credentials this long before they expire. */
+const REFRESH_BEFORE_MS = 5 * 60_000;
+
+/**
+ * An execution role's temporary credentials from the container credentials endpoint
+ * (AWS_CONTAINER_CREDENTIALS_FULL_URI or _RELATIVE_URI, with AWS_CONTAINER_AUTHORIZATION_TOKEN or _TOKEN_FILE),
+ * the way AWS SDKs read them in long-lived AWS runtimes. Cached, and fetched again 5 minutes before they expire,
+ * so a server that runs for hours never signs with expired keys (D-180). Undefined when no endpoint is set.
+ */
+export function containerCredentials(env: NodeJS.ProcessEnv, opts: { fetch?: typeof fetch; now?: () => number } = {}): (() => Promise<S3Credentials>) | undefined {
+  const url = env.AWS_CONTAINER_CREDENTIALS_FULL_URI || (env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI ? `http://169.254.170.2${env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI}` : undefined);
+  if (!url) return undefined;
+  const f = opts.fetch ?? fetch;
+  const now = opts.now ?? Date.now;
+  let cached: { creds: S3Credentials; refreshAt: number } | undefined;
+  let pending: Promise<S3Credentials> | undefined;
+  async function load(): Promise<S3Credentials> {
+    // The token file can rotate, so it is read on every refresh.
+    const token = env.AWS_CONTAINER_AUTHORIZATION_TOKEN || (env.AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE ? (await fs.readFile(env.AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE, "utf8")).trim() : undefined);
+    let r: Response;
+    try {
+      r = await f(url!, { headers: token ? { authorization: token } : {} });
+    } catch (err) {
+      throw new BlobError(`S3 credentials: the container credentials endpoint failed (${err instanceof Error ? err.name : "network error"})`);
+    }
+    if (!r.ok) throw new BlobError(`S3 credentials: the container credentials endpoint answered ${r.status}`);
+    const body = (await r.json().catch(() => ({}))) as { AccessKeyId?: string; SecretAccessKey?: string; Token?: string; Expiration?: string };
+    if (!body.AccessKeyId || !body.SecretAccessKey) throw new BlobError("S3 credentials: the container credentials endpoint sent no keys");
+    const expires = body.Expiration ? Date.parse(body.Expiration) : NaN;
+    const creds = { accessKeyId: body.AccessKeyId, secretAccessKey: body.SecretAccessKey, ...(body.Token ? { sessionToken: body.Token } : {}) };
+    cached = { creds, refreshAt: Number.isFinite(expires) ? expires - REFRESH_BEFORE_MS : now() + REFRESH_BEFORE_MS };
+    return creds;
+  }
+  return async () => {
+    if (cached && now() < cached.refreshAt) return cached.creds;
+    pending ??= load().finally(() => {
+      pending = undefined;
+    });
+    return pending;
+  };
 }
 
 export function s3BlobStore(cfg: S3Config, opts: BlobStoreOptions & { fetch?: typeof fetch; now?: () => Date } = {}): BlobStore {
@@ -143,15 +188,16 @@ export function s3BlobStore(cfg: S3Config, opts: BlobStoreOptions & { fetch?: ty
   const base = cfg.endpoint ? `${cfg.endpoint.replace(/\/+$/, "")}/${encodeSegment(cfg.bucket)}` : `https://${cfg.bucket}.s3.${cfg.region}.amazonaws.com`;
   async function send(method: string, key: string, body?: Uint8Array, contentType?: string): Promise<Response> {
     const url = new URL(`${base}/${checkKey(key).split("/").map(encodeSegment).join("/")}`);
+    const creds = "credentials" in cfg ? await cfg.credentials() : cfg;
     const amzDate = now().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const payloadHash = sha256(body ?? "");
     const headers: Record<string, string> = {
       "x-amz-content-sha256": payloadHash,
       "x-amz-date": amzDate,
-      ...(cfg.sessionToken ? { "x-amz-security-token": cfg.sessionToken } : {}),
+      ...(creds.sessionToken ? { "x-amz-security-token": creds.sessionToken } : {}),
       ...(contentType ? { "content-type": contentType } : {}),
     };
-    const authorization = sigv4({ method, url, headers, payloadHash, amzDate, region: cfg.region, service: "s3", accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey });
+    const authorization = sigv4({ method, url, headers, payloadHash, amzDate, region: cfg.region, service: "s3", accessKeyId: creds.accessKeyId, secretAccessKey: creds.secretAccessKey });
     try {
       return await f(url, { method, headers: { ...headers, authorization }, ...(body ? { body: body as unknown as BodyInit } : {}) });
     } catch (err) {
@@ -231,15 +277,17 @@ export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: Blob
     return r2BlobStore(() => binding<R2BucketLike>(name), { ...limit, name });
   }
   if (driver !== "s3") throw new BlobError(`BLOB_DRIVER must be local, s3 or r2, not "${driver.slice(0, 20)}"`);
-  // Keys: S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY when set (an IAM user scoped to the bucket, or R2's keys);
-  // otherwise the AWS_* credentials an AWS runtime gives its execution role, session token included.
+  // Keys, in order: S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY (an IAM user scoped to the bucket, or R2's keys);
+  // the execution role's credentials from the container credentials endpoint, refreshed before they expire;
+  // or the AWS_* variables an AWS runtime sets for its execution role, session token included.
   const own = Boolean(env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY);
-  const role = !own && Boolean(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY);
+  const container = own ? undefined : containerCredentials(env, opts.fetch ? { fetch: opts.fetch } : {});
+  const role = !own && !container && Boolean(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY);
   const region = env.S3_REGION || env.AWS_REGION;
   const missing = [
     ...(env.S3_BUCKET ? [] : ["S3_BUCKET"]),
     ...(region ? [] : ["S3_REGION"]),
-    ...(own || role ? [] : ["S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY (or an execution role's AWS_* credentials)"]),
+    ...(own || container || role ? [] : ["S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY (or an execution role's credentials)"]),
   ];
   if (missing.length) throw new BlobError(`BLOB_DRIVER=s3 needs ${missing.join(", ")}`);
   return s3BlobStore(
@@ -249,7 +297,9 @@ export function createBlobStore(env: NodeJS.ProcessEnv = process.env, opts: Blob
       ...(env.S3_ENDPOINT ? { endpoint: env.S3_ENDPOINT } : {}),
       ...(own
         ? { accessKeyId: env.S3_ACCESS_KEY_ID!, secretAccessKey: env.S3_SECRET_ACCESS_KEY! }
-        : { accessKeyId: env.AWS_ACCESS_KEY_ID!, secretAccessKey: env.AWS_SECRET_ACCESS_KEY!, ...(env.AWS_SESSION_TOKEN ? { sessionToken: env.AWS_SESSION_TOKEN } : {}) }),
+        : container
+          ? { credentials: container }
+          : { accessKeyId: env.AWS_ACCESS_KEY_ID!, secretAccessKey: env.AWS_SECRET_ACCESS_KEY!, ...(env.AWS_SESSION_TOKEN ? { sessionToken: env.AWS_SESSION_TOKEN } : {}) }),
     },
     { ...opts, ...limit },
   );

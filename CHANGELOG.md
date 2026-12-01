@@ -107,6 +107,7 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 - Eval deltas: none (no prompt, model or harness change). Blob and eval CLI unit tests added.
 - Cost change: none from code. Hosting moves from Cloudflare Workers Paid to per-use Lambda pricing if you deploy there.
 - Harness components removed: none. The Cloudflare Workers target stays.
+- Later the same day: first deploy of both apps to eu-west-2. The package keeps pnpm's symlinks and `lambda:deploy` uploads its own zip as a revision (the CLI's deploy drops symlinks); the entry imports `server.js`; only Arm64 sharp ships; the S3 store reads the container credentials endpoint, and Exhume's uploads are signed with its execution role. Live checks: both health checks ok, one live Exhume sample comparison (a few cents) reached needs review.
 
 ### 2026-12-01 (Exhume: first live run fixes, D-179)
 - What changed:

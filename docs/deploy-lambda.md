@@ -12,7 +12,7 @@ neither needs the other to be deployed. Render, Docker and Cloudflare Workers st
 | Platform | Node.js 24 on Arm64 Linux, 2 vCPUs and 2 GB per execution environment, scaled to zero when idle |
 | Database | Postgres from `DATABASE_URL` (Neon, Supabase, or RDS reachable from the function) |
 | Background jobs | the skeleton's worker loop inside the long-lived server process, as on Node. A job cut off when an environment scales down is picked up again by the next request's sweep |
-| Uploads (Exhume) | Amazon S3 (`BLOB_DRIVER=s3`), with an IAM user's keys or the function's execution role |
+| Uploads (Exhume) | Amazon S3 (`BLOB_DRIVER=s3`), signed with the function's execution role |
 | Settings | revision variables from `apps/<app>/.env.lambda`, encrypted at rest by Lambda |
 
 ## What you need
@@ -37,35 +37,40 @@ neither needs the other to be deployed. Render, Docker and Cloudflare Workers st
    aws s3api put-public-access-block --bucket <your-exhume-bucket> \
      --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
    ```
-   Then give the app keys for it: an IAM user whose only policy allows `s3:GetObject`, `s3:PutObject`,
-   `s3:DeleteObject` on `arn:aws:s3:::<bucket>/*` and `s3:ListBucket` on `arn:aws:s3:::<bucket>`. Put its access key
-   in `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`. Or leave those empty and attach the same policy to the
-   function's execution role (`awscli-lambdaweb-ossuary-exhume`, created on the first deploy): the S3 store then
-   signs with the role's credentials, if the runtime provides them as `AWS_*` variables.
+   Put its name in `S3_BUCKET` and its region in `S3_REGION`, and leave the S3 keys empty: the app signs with
+   the function's execution role. After the first deploy has created that role, let it use the bucket and
+   nothing else:
+   ```bash
+   aws iam put-role-policy --role-name awscli-lambdaweb-ossuary-exhume --policy-name exhume-uploads-bucket-only \
+     --policy-document '{"Version":"2012-10-17","Statement":[
+       {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject"],"Resource":"arn:aws:s3:::<your-exhume-bucket>/*"},
+       {"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::<your-exhume-bucket>"}]}'
+   ```
+   A new policy can take a minute to apply; an upload in that minute fails with a blob error in the log.
+   Keys of your own (`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`) still work and take precedence, for R2 or MinIO.
 3. **Each app's settings.** Copy `apps/<app>/.env.lambda.example` to `apps/<app>/.env.lambda` and fill it in.
-   Git ignores it, and the deploy command never uploads `.env` files.
+   Git ignores it, and the package never contains a `.env` file.
 
 ## Deploy one app
 
 ```bash
-pnpm --filter exhume lambda:package    # next build, then apps/exhume/.lambda (about 140 MB unzipped)
-pnpm --filter exhume lambda:deploy     # aws lambda-web deploy --name ossuary-exhume …
+pnpm --filter exhume lambda:package    # next build, then apps/exhume/.lambda (about 110 MB, 40 MB zipped)
+pnpm --filter exhume lambda:deploy     # a new revision of ossuary-exhume
 ```
 
-The same two commands with `seance` deploy Séance. `lambda:deploy`:
+The same two commands with `seance` deploy Séance (about 100 MB). `lambda:deploy`:
 - refuses to run without `.env.lambda`, without `DATABASE_URL`, `WORKSPACE_SECRET`, `OSSUARY_PROVIDER` or
   `DAILY_SPEND_CAP_USD`, with a name Lambda reserves (`AWS_*`), or with a `BLOB_DRIVER` other than `s3`;
-- sends every non-empty line as a revision variable, prints only the names, and sets a 300-second request
-  timeout;
-- on the first run asks you to press Enter to create the function, its execution role, its deployment bucket
-  and a `dev` endpoint, then prints the endpoint URL (`https://<id>.<shard>.lambda-web.<region>.on.aws`).
+- on the first run, creates the function with `aws lambda-web deploy --create`: its execution role
+  (`awscli-lambdaweb-ossuary-<app>`), the deployment bucket and a `dev` endpoint;
+- zips the package with its symlinks stored as links (pnpm's links are relative and stay inside the package;
+  `aws lambda-web deploy` would skip them and leave modules missing), uploads it to the deployment bucket, and
+  creates a revision with `create-web-function-revision`: this code, the existing role and log settings, a
+  300-second request timeout, and every non-empty line of `.env.lambda` as its variables (only names are
+  printed; a variable removed from the file is gone from the next revision);
+- waits for the revision to become active and prints the `dev` endpoint, which serves it from then on.
 
-Pass any other `aws lambda-web deploy` option after `--`, for example an existing role:
-`pnpm --filter exhume lambda:deploy -- --execution-role-arn arn:aws:iam::<account>:role/<role>`.
-
-A later deploy makes a new revision, and the `dev` endpoint switches to it once it is active; the URL stays the
-same. A variable deleted from `.env.lambda` stays on the function until you run
-`aws lambda-web deploy --name ossuary-<app> --unset-env NAME`.
+The URL (`https://<id>.<shard>.lambda-web.<region>.on.aws`) stays the same across deploys.
 
 ## After the first deploy
 

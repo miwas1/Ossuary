@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BlobError } from "../errors.ts";
-import { checkKey, createBlobStore, localBlobStore, s3BlobStore, signingKey, sigv4 } from "./index.ts";
+import { checkKey, containerCredentials, createBlobStore, localBlobStore, s3BlobStore, signingKey, sigv4 } from "./index.ts";
 
 describe("SigV4 (03 Requirement 6.4, D-106)", () => {
   it("reproduces AWS's published signing-key example", () => {
@@ -150,5 +150,56 @@ describe("the S3 store (03 Requirement 6.3)", () => {
     expect(await store.get("gone")).toBeNull();
     await expect(store.get("denied")).rejects.toThrow(/403 \(a missing key also answers 403 when the credentials lack s3:ListBucket\)/);
     await expect(store.put("big", new Uint8Array(3), "x/y")).rejects.toThrow(BlobError);
+  });
+});
+
+describe("container credentials (D-180)", () => {
+  it("signs with the execution role's credentials from the container endpoint, cached until 5 minutes before they expire", async () => {
+    let clock = Date.parse("2026-12-01T10:00:00Z");
+    const calls: { url: string; auth?: string }[] = [];
+    let n = 0;
+    const fetchStub = (async (url: URL | string, init: RequestInit) => {
+      const headers = (init.headers ?? {}) as Record<string, string>;
+      if (String(url).startsWith("http://127.0.0.1:9001/creds")) {
+        calls.push({ url: String(url), ...(headers.authorization ? { auth: headers.authorization } : {}) });
+        n++;
+        return Response.json({ AccessKeyId: `ASIA${n}`, SecretAccessKey: `secret${n}`, Token: `token${n}`, Expiration: new Date(clock + 60 * 60_000).toISOString() });
+      }
+      return new Response(null, { status: 200, headers: { "x-auth": headers.authorization ?? "", "x-token": headers["x-amz-security-token"] ?? "" } });
+    }) as unknown as typeof fetch;
+    const env = { AWS_CONTAINER_CREDENTIALS_FULL_URI: "http://127.0.0.1:9001/creds", AWS_CONTAINER_AUTHORIZATION_TOKEN: "container-token" };
+    const creds = containerCredentials(env, { fetch: fetchStub, now: () => clock })!;
+    expect(await creds()).toEqual({ accessKeyId: "ASIA1", secretAccessKey: "secret1", sessionToken: "token1" });
+    clock += 50 * 60_000;
+    expect((await creds()).accessKeyId).toBe("ASIA1");
+    clock += 6 * 60_000;
+    expect((await creds()).accessKeyId).toBe("ASIA2");
+    expect(calls).toHaveLength(2);
+    expect(calls[0]!.auth).toBe("container-token");
+    expect(containerCredentials({})).toBeUndefined();
+  });
+
+  it("is preferred to AWS_* variables, and S3_* keys are preferred to both", async () => {
+    const seen: Record<string, string>[] = [];
+    const fetchStub = (async (url: URL | string, init: RequestInit) => {
+      if (String(url).includes("/creds")) return Response.json({ AccessKeyId: "ASIACONTAINER", SecretAccessKey: "s", Token: "t", Expiration: "2099-01-01T00:00:00Z" });
+      seen.push(init.headers as Record<string, string>);
+      return new Response(null, { status: 200 });
+    }) as unknown as typeof fetch;
+    const base = { BLOB_DRIVER: "s3", S3_BUCKET: "b", S3_REGION: "eu-west-2", AWS_CONTAINER_CREDENTIALS_FULL_URI: "http://127.0.0.1:9001/creds", AWS_ACCESS_KEY_ID: "ASIAENV", AWS_SECRET_ACCESS_KEY: "e" };
+    await createBlobStore(base, { fetch: fetchStub }).delete("k");
+    expect(seen[0]!.authorization).toContain("Credential=ASIACONTAINER/");
+    expect(seen[0]!["x-amz-security-token"]).toBe("t");
+    await createBlobStore({ ...base, S3_ACCESS_KEY_ID: "OWN", S3_SECRET_ACCESS_KEY: "o" }, { fetch: fetchStub }).delete("k");
+    expect(seen[1]!.authorization).toContain("Credential=OWN/");
+  });
+
+  it("names the endpoint's failure without echoing a token", async () => {
+    const fetchStub = (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch;
+    const store = createBlobStore({ BLOB_DRIVER: "s3", S3_BUCKET: "b", S3_REGION: "eu-west-2", AWS_CONTAINER_CREDENTIALS_FULL_URI: "http://127.0.0.1:9001/creds", AWS_CONTAINER_AUTHORIZATION_TOKEN: "very-secret-token" }, { fetch: fetchStub });
+    const err = await store.get("k").catch((e: Error) => e);
+    expect(err).toBeInstanceOf(BlobError);
+    expect((err as Error).message).toMatch(/container credentials endpoint answered 403/);
+    expect((err as Error).message).not.toContain("very-secret-token");
   });
 });

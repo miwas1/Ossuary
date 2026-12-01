@@ -8,8 +8,8 @@ Built with Kiro for **Kiroween 2026, Skeleton Crew**. How Kiro was used: [docs/K
 
 | App | Who it's for | What it does | Live |
 | --- | --- | --- | --- |
-| **[Exhume](apps/exhume/README.md)** `EXT-A2-R2` | Nigerian importers and procurement officers | Reads 2 to 6 messy supplier quotes (PDF, email, spreadsheet, CSV) and gives one landed-cost comparison in naira, with the source of every figure one click away. Shortlists the winner with undo, and drafts a clarification email that goes nowhere until a person approves it. | Exhume URL (after deploy) |
-| **[Séance](apps/seance/README.md)** `CNV-A0-R2` | WAEC and JAMB candidates, many under 18 | A practice examiner for Mathematics and Biology, typed or spoken. Asks original questions on official syllabus topics, marks letters and numbers in code, adapts to weak topics, and ends with a scorecard that cites the syllabus for every question. No accounts, nothing shared. | Séance URL (after deploy) |
+| **[Exhume](apps/exhume/README.md)** `EXT-A2-R2` | Nigerian importers and procurement officers | Reads 2 to 6 messy supplier quotes (PDF, email, spreadsheet, CSV) and gives one landed-cost comparison in naira, with the source of every figure one click away. Shortlists the winner with undo, and drafts a clarification email that goes nowhere until a person approves it. | [Live](https://snxk49r04nkzsgxw.q4w.lambda-web.eu-west-2.on.aws) |
+| **[Séance](apps/seance/README.md)** `CNV-A0-R2` | WAEC and JAMB candidates, many under 18 | A practice examiner for Mathematics and Biology, typed or spoken. Asks original questions on official syllabus topics, marks letters and numbers in code, adapts to weak topics, and ends with a scorecard that cites the syllabus for every question. No accounts, nothing shared. | [Live](https://vflnf8hcn2lv4rq2.q4w.lambda-web.eu-west-2.on.aws) |
 
 They differ in structure, not just prompts:
 
