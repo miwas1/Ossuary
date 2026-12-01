@@ -191,7 +191,10 @@ export function normalise(q: QuoteExtraction, ctx: NormaliseContext): NormQuote 
     const rate = lineCurrency ? rateOf(ctx.tables, lineCurrency) : null;
     if (lineCurrency && rate === null) li.push(`no FX rate for ${lineCurrency}`);
     const base = qty && unit ? toBase(qty, unit, packSize) : null;
-    if (qty && unit && !base) li.push("the unit needs a pack size to convert to a base unit");
+    // Without a pack size a packed unit has no base quantity. That matters to the cost only when the price is for
+    // another unit; otherwise the goods are the quantity times its own unit's price, and compare.ts flags the unit
+    // for comparison across quotes instead of leaving a fully costed quote out as incomplete.
+    if (qty && unit && !base && l.priceUnit) li.push("the unit needs a pack size to convert to a base unit");
     // How many priced units the quantity is: itself, or (when the price is per another unit) its base quantity
     // over one priced unit's base quantity, exactly.
     let priced: Rational | null = qty;
@@ -201,7 +204,10 @@ export function normalise(q: QuoteExtraction, ctx: NormaliseContext): NormQuote 
       else if (per && base && per.family !== base.family) li.push("the price unit can't be converted to the quantity's unit");
       priced = base && per && per.family === base.family ? div(base.base, per.base) : null;
     }
-    const goodsKobo = priced && priceD && unitPriceMinor !== null && lineCurrency && rate !== null ? goodsToKobo(priceD, priced, rate) : null;
+    // Goods need every figure that says what is priced verified: the quantity, its unit, the price, and any pack
+    // size, price unit or currency the line prints. A count read against an unverified unit ("500" against "pcs" where
+    // the quote says "24 pack of 500") is not a quantity of anything, so it never enters a total.
+    const goodsKobo = unverified.length === 0 && priced && priceD && unitPriceMinor !== null && lineCurrency && rate !== null ? goodsToKobo(priceD, priced, rate) : null;
     return { index, category: categoryKey(l.category), categoryVerified: ok(categoryPath(index)), qty, unit, packSize, unitPriceMinor, currency: lineCurrency, goodsKobo, family: base?.family ?? null, baseQty: base?.base ?? null, issues: li };
   });
 

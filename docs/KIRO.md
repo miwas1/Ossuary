@@ -33,7 +33,7 @@ How each spec was run (`docs/kiro-prompts.md` holds the exact prompts):
 
 1. A new Spec chat, with the phase prompt and `#plan #framework`.
 2. Requirements first, in EARS, each tagged with the framework rule it serves (for example `_[MODEL-01, HAR-06]_`). We checked them against the phase's exit criteria before approving.
-3. The design, which lists where it departs from the plan. Each departure became a numbered decision (`D-01` to `D-178`).
+3. The design, which lists where it departs from the plan. Each departure became a numbered decision (`D-01` to `D-179`).
 4. Tasks, implemented by the `maker` agent, with `pnpm verify` green before a task is ticked.
 
 **Why this beat vibe coding here.** The two apps were both replaced mid-build. Exhume began as a receipt app and became a supplier quote comparer (D-139). Séance began as an interview coach and became a WAEC and JAMB examiner for students under 18 (D-143). Each change was a new requirements document for that app, not a rewrite of shared code, because the specs had kept app logic out of the skeleton. A vibe-coded repo would have tangled the first idea into the shared code.

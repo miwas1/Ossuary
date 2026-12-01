@@ -7,7 +7,7 @@ import path from "node:path";
 import { files, pdfPart, quarantine, type Part, type RunContext, type Step } from "@ossuary/skeleton";
 import { analyse, type Analysis } from "./analysis.ts";
 import { categoryCodeCheck, categoryKey, categoryPath } from "./categories.ts";
-import { codeChecks } from "./citations.ts";
+import { codeChecks, contradictedQuantities } from "./citations.ts";
 import { deps, type Deps } from "./deps.ts";
 import { FixtureError, FileTooLargeError, UnsupportedFileError } from "./errors.ts";
 import { scanQuote } from "./injection.ts";
@@ -15,6 +15,7 @@ import { parseDocument, type ParsedDoc } from "./parse/index.ts";
 import { EXTRACT_PROMPT, VERIFY_PROMPT } from "./prompts.ts";
 import { ComparisonInput, JUDGE_BATCH, MAX_SIGNALS, QuoteData, QuoteExtraction, Verdicts, fieldsOf, type Checks, type Tables } from "./schemas.ts";
 import { autoOps } from "./shortlist.ts";
+import { tidyExtraction } from "./tidy.ts";
 import { getShortlist, getTables, saveComparison, shortlistOp, undoActor } from "./store/index.ts";
 
 export const AUTO_ACTOR = "exhume";
@@ -139,17 +140,30 @@ export const extract: Step<IngestOut, ExtractOut> = {
       for (const attached of parsed.documents) parts.push(await pdfPart(attached));
       // The quote is untrusted: no tools, schema-valid output only, and the task is tainted (SEC-02).
       const { data, injection_signals } = await quarantine(ctx, { input: parts, schema: QuoteData, system: EXTRACT_PROMPT });
-      extractions[doc.supplierId] = QuoteExtraction.parse({ ...data, injection_signals: capSignals(injection_signals) });
+      // Markers stripped, empty price units dropped and categories taken from the description before any check (tidy.ts).
+      extractions[doc.supplierId] = tidyExtraction(QuoteExtraction.parse({ ...data, injection_signals: capSignals(injection_signals) }));
     }
     return { ...prev, extractions };
   },
 };
 
-/** A field's path in our own words, for the judge ("lines.0.unitPrice" is "item 1 unit price"). */
-function fieldLabel(p: string): string {
+/**
+ * A field's path in our own words, for the judge ("lines.0.unitPrice" is "item 1 unit price"). A line's quantity, pack
+ * size and unit price name the unit they are read against, so the judge can tell 24 packs of 500 from 500 packs of 24.
+ */
+export function fieldLabel(p: string, q?: QuoteExtraction): string {
   const m = /^lines\.(\d+)\.(\w+)$/.exec(p);
   const words: Record<string, string> = { description: "description", quantity: "quantity", unit: "unit", unitPrice: "unit price", packSize: "pack size", priceUnit: "price unit", currency: "currency", category: "duty category" };
-  if (m) return `item ${Number(m[1]) + 1} ${words[m[2]!] ?? m[2]}`;
+  if (m) {
+    const base = `item ${Number(m[1]) + 1} ${words[m[2]!] ?? m[2]}`;
+    const l = q?.lines[Number(m[1])];
+    if (!l) return base;
+    const unit = JSON.stringify(l.unit.text.slice(0, 40));
+    if (m[2] === "quantity") return `${base} (how many ${unit} are ordered)`;
+    if (m[2] === "packSize") return `${base} (how many pieces are in one ${unit})`;
+    if (m[2] === "unitPrice") return `${base} (the price of one ${JSON.stringify((l.priceUnit ?? l.unit).text.slice(0, 40))})`;
+    return base;
+  }
   const o = /^other\.(\d+)\.(name|amount)$/.exec(p);
   if (o) return `other charge ${Number(o[1]) + 1} ${o[2]}`;
   return { supplier: "supplier name", currency: "quote currency", incoterm: "incoterm", "freight.amount": "freight", "freight.currency": "freight currency", "insurance.amount": "insurance", "insurance.currency": "insurance currency", leadTimeDays: "lead time", validUntil: "validity date", paymentTerms: "payment terms" }[p] ?? p;
@@ -189,11 +203,14 @@ export const verify: Step<ExtractOut, VerifyOut> = {
       const q = prev.extractions[doc.supplierId]!;
       const mine = (checks[doc.supplierId] = codeChecks(q, parsed.textFor));
       q.lines.forEach((l, i) => (mine[categoryPath(i)] = categoryCodeCheck(l.category, l.description.text, mine[`lines.${i}.description`])));
+      // A quantity the cited line's own layout contradicts stays unverified, whatever a check or the judge would say.
+      const held = new Set(contradictedQuantities(q, parsed.textFor));
+      for (const p of held) mine[p] = "unverified";
       const pending: JudgeItem[] = [];
-      for (const [p, f] of fieldsOf(q)) if (mine[p] === "unverified") pending.push({ path: p, field: fieldLabel(p), figure: f.text, snippet: f.snippet, source: parsed.textFor(f.ref)?.context ?? null });
+      for (const [p, f] of fieldsOf(q)) if (mine[p] === "unverified" && !held.has(p)) pending.push({ path: p, field: fieldLabel(p, q), figure: f.text, snippet: f.snippet, source: parsed.textFor(f.ref)?.context ?? null });
       q.lines.forEach((l, i) => {
         const p = categoryPath(i);
-        if (mine[p] === "unverified") pending.push({ path: p, field: fieldLabel(p), figure: categoryKey(l.category), snippet: l.description.snippet, source: parsed.textFor(l.description.ref)?.context ?? null });
+        if (mine[p] === "unverified") pending.push({ path: p, field: fieldLabel(p, q), figure: categoryKey(l.category), snippet: l.description.snippet, source: parsed.textFor(l.description.ref)?.context ?? null });
       });
       // A scan has no text to show the judge, so it reads the PDF itself.
       const pdf = doc.kind === "pdf" && pending.some((x) => x.source === null) ? bytes : undefined;

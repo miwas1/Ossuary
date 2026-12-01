@@ -154,6 +154,46 @@ export function codeChecks(q: QuoteExtraction, textFor: (ref: SourceRef) => Sour
   return out;
 }
 
+/**
+ * Quantities the document's own layout contradicts (requirement 10): the count of a unit is the number printed right
+ * before it ("24 pack of 500" and the row "24 | pack | 500" order 24 packs of 500). When the cited line or row prints
+ * another number right before the unit and never the extracted quantity, the reading is wrong, most often a pack
+ * size taken for the quantity, which multiplies the goods by the pack size over the count. The quantity (and a pack
+ * size printed in the quantity's place) are returned so they stay unverified: no code check passes them and the
+ * judge is not asked, so the quote is incomplete rather than wrong. Nothing is returned when the line doesn't say.
+ */
+export function contradictedQuantities(q: QuoteExtraction, textFor: (ref: SourceRef) => SourceAt | null): string[] {
+  const out: string[] = [];
+  const num = (s: string): string | null => {
+    const t = tokens(s);
+    return t.length === 1 && t[0]!.kind === "num" ? t[0]!.text : null;
+  };
+  q.lines.forEach((l, i) => {
+    const qty = num(l.quantity.text);
+    const unit = tokens(l.unit.text);
+    const src = textFor(l.quantity.ref);
+    if (!qty || unit.length === 0 || unit.some((t) => t.kind === "num") || !src) return;
+    // The numbers printed right before the unit, on the cited row or on each cited line that prints the quantity.
+    const before: string[][] = [];
+    if (src.cells) {
+      const cells = src.cells.map((c) => tokens(c.value));
+      if (cells.some((c) => c.length === 1 && c[0]!.text === qty)) before.push(cells.flatMap((c, n) => (n > 0 && c.length === unit.length && findAll(c, unit).length === 1 ? [num(src.cells![n - 1]!.value)].filter((x): x is string => !!x) : [])));
+    } else {
+      for (const line of src.lines) {
+        const lt = tokens(line);
+        if (!lt.some((t) => t.kind === "num" && t.text === qty)) continue;
+        before.push(findAll(lt, unit).flatMap((at) => (at > 0 && lt[at - 1]!.kind === "num" ? [lt[at - 1]!.text] : [])));
+      }
+    }
+    const said = before.filter((b) => b.length > 0);
+    if (said.length === 0 || said.some((b) => b.includes(qty))) return;
+    out.push(`lines.${i}.quantity`);
+    const pack = l.packSize ? num(l.packSize.text) : null;
+    if (pack && said.some((b) => b.includes(pack))) out.push(`lines.${i}.packSize`);
+  });
+  return out;
+}
+
 export interface Citation {
   docId: string;
   ref: SourceRef | { kind: "assumption"; table: "fx" | "duty" | "local"; key: string };

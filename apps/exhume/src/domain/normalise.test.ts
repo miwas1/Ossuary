@@ -126,6 +126,26 @@ describe("quantities and units", () => {
   });
 });
 
+describe("pack sizes", () => {
+  it("keeps a fully costed line complete without a pack size, and needs one only when the price is for another unit", () => {
+    // "12 | ctn | 4 | 757,35" read without its pack size: 12 cartons at 757.35 a carton is still the whole cost.
+    const ctn = { ...quote().lines[0]!, quantity: field("12"), unit: field("ctn"), packSize: null, unitPrice: field("300.00") };
+    const l = run(quote({ lines: [ctn] }));
+    expect(l.lines[0]!.goodsKobo).toBe(558_000_000);
+    expect(l.complete).toBe(true);
+    const per = run(quote({ lines: [{ ...ctn, unit: field("ctn"), priceUnit: field("pcs") }] }));
+    expect(per.lines[0]!.goodsKobo).toBeNull();
+    expect(per.missing).toContain("line 1: the unit needs a pack size to convert to a base unit");
+  });
+  it("counts no goods against a unit that isn't verified", () => {
+    const line = { ...quote().lines[0]!, quantity: field("500"), unit: field("pcs") };
+    const l = run(quote({ lines: [line] }), (p) => p !== "lines.0.unit");
+    expect(l.lines[0]!.goodsKobo).toBeNull();
+    expect(l.complete).toBe(false);
+    expect(l.missing).toContain("line 1: unit not verified");
+  });
+});
+
 describe("only verified figures count (M7, M6)", () => {
   it("leaves an unverified figure out of the totals, out of the citations, and marks its supplier incomplete", () => {
     // Feature: 04-exhume, Property P4-4: no figure the view cites, and no kobo in a total, comes from an unverified field.
@@ -143,7 +163,8 @@ describe("only verified figures count (M7, M6)", () => {
           if (d.off.size > 0) expect(s.complete).toBe(false);
           const landed = run(d.extraction, (p) => !d.off.has(p));
           d.extraction.lines.forEach((_, j) => {
-            if (d.off.has(`lines.${j}.quantity`) || d.off.has(`lines.${j}.unitPrice`)) expect(landed.lines[j]!.goodsKobo).toBeNull();
+            // Any figure that says what is priced (quantity, unit, price, pack size, price unit, currency) keeps the goods out.
+            if (["quantity", "unit", "unitPrice", "packSize", "priceUnit", "currency"].some((k) => d.off.has(`lines.${j}.${k}`))) expect(landed.lines[j]!.goodsKobo).toBeNull();
             if (d.off.has(categoryPath(j)) && landed.lines[j]!.duty.state !== "included") expect(landed.lines[j]!.duty.state).toBe("unverified");
           });
           for (const k of ["freight", "insurance"] as const) if (d.off.has(`${k}.amount`)) expect(landed[k].state).toBe("unverified");

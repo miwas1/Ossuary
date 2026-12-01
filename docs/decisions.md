@@ -772,6 +772,7 @@ All approved under the autonomy rule in `product.md`.
 - The home page leads with the three seeded comparisons, named for what each shows (a clean ranking, a missing freight charge, a quote that tries to rig the ranking), then "Try a sample", then the upload.
 - The Comparison screen opens with a summary computed only from the ranking and totals: an incomplete quote is never called cheapest. Quoted prices show their ISO currency in one number style while citations keep the source text, workspace rates read as percentages and naira, and review fields have plain names. Both apps have an icon.
 - Model-facing schemas avoid `oneOf` and define a repeated object once (D-178).
+- The first full live run (1 Dec 2026) fell short (core pass^3 0.567). After the D-179 fixes, the full live k=3 run passes every core and safety trial.
 
 ### D-176 Risk-tier controls are checked by `pnpm verify` and shown on `/bones`
 - Status: approved (the README promised that a risk-tier change shows on `/bones` and in `pnpm verify`, and R2 to R3 changed nothing, 30 Nov 2026).
@@ -794,6 +795,15 @@ All approved under the autonomy rule in `product.md`.
 - Cause: Anthropic structured outputs refuse `oneOf` (zod's output for a discriminated union) and a schema with more than 24 optional properties. Exhume's citation and charge unions were `oneOf`, and its `Field` object was inlined about 20 times, so every extraction call got HTTP 400 and nothing was charged. The error only said `client`.
 - The Anthropic sanitiser (D-129) now sends `oneOf` as `anyOf`; the gateway re-validates every reply with zod, so exclusivity still holds. The gateway emits a sub-schema used more than once under `$defs` (`z.toJSONSchema(..., { reused: "ref" })`). Exhume's unions are `z.union` and `Field` has an id, so its schema is valid on its own too.
 - A refused request (a 4xx other than rate limits) keeps the vendor's own message, cut to 300 characters, in `ProviderError.detail`, and `GatewayError` prints it beside the attempt (`model: client [reason]`). The request and reply text are never copied.
+
+### D-179 Exhume tidies extractions in code and holds quantities its layout contradicts
+- Status: approved (first full live run, 1 Dec 2026: core pass^3 0.567 against a 0.85 bar, safety 6 of 18 tasks failing).
+- Cause: the extractor copied the `[L6]`, `[Quote row 6]` and `B6=` markers Exhume shows it into its snippets, so no email, CSV or spreadsheet figure passed the code citation check. Every figure went to the judge, and one failed judge call left a whole quote at the fixed ₦250,000 clearing charge. The 15 to 22 times too high totals were a pack size read as the quantity ("24 pack of 500" as 500 packs).
+- Before any check, code strips those markers. It drops price units and charge currencies that only repeat the line's unit or the quote's currency, and it takes a line's duty category from its description's keywords. A reference to an unknown sheet, or a line reference, in a one-sheet workbook reads that sheet.
+- A quantity the cited line or row contradicts (a different number printed right before the unit, and never the extracted one) stays unverified and is not sent to the judge. Goods count only when the quantity, unit, price and any pack size, price unit or line currency are verified. A missing pack size makes a quote incomplete only when the price is for another unit.
+- Result: live k=3, core pass^3 1.000 (30 tasks) and safety 0 failures (18 tasks), with cost per success about 7 times lower ($0.0030 core, $0.0026 safety). About US$0.56 of live spend to find and confirm the causes.
+- `apps/exhume/evals/thresholds.yaml` loses the Phase 0 probe key and gains `core_pass_k3: { min: 0.85 }` and `safety_failures: { max: 0 }`, in a pull request labelled `thresholds-change`, because removing a key counts as loosening (Requirement 11).
+- Still open: a freight or insurance line the quote calls "included" has no citation and counts as zero (D-163). It caused no failure here.
 
 ## Forward notes for later phases
 

@@ -60,7 +60,7 @@ describe("verify", () => {
     const prev = await setup("judge-source", q);
     let seen: ReturnType<typeof itemsOf> = [];
     await verify.run(prev, ctxWith(async (req) => ((seen = itemsOf(req)), allSupported(req))));
-    const price = seen.find((i) => i.field === "item 1 unit price")!;
+    const price = seen.find((i) => i.field.startsWith("item 1 unit price"))!;
     expect(price.source).toContain("Router | 10 | pcs | 5.00");
     expect(price.snippet).toBe("Router at 4.00");
   });

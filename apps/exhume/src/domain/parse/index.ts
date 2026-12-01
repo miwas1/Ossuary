@@ -329,6 +329,7 @@ async function parseXlsx(name: string, bytes: Uint8Array): Promise<ParsedDoc> {
     throw new UnsupportedFileError(name, "the spreadsheet can't be opened");
   }
   const byCell = new Map<string, SourceAt>();
+  const byRow = new Map<string, SourceAt>();
   const shown: string[] = [];
   const scan: string[] = [];
   let rowCount = 0;
@@ -351,11 +352,24 @@ async function parseXlsx(name: string, bytes: Uint8Array): Promise<ParsedDoc> {
         return label ? { value: c.value, label } : { value: c.value };
       });
       for (const [k, c] of cells.entries()) byCell.set(`${ws.name}!${c.address}`, { lines: [text], cells: withLabels, cell: withLabels[k]!, context: `${text}\n(cell ${c.address} holds: ${c.value})` });
+      byRow.set(`${ws.name}!${rn}`, { lines: [text], cells: withLabels, context: text });
       shown.push(`[${ws.name} row ${rn}] ${cells.map((c) => `${c.address}=${c.value}`).join(" | ")}`);
       scan.push(text, ...cells.map((c) => c.value));
     });
   }
-  return { kind: "xlsx", name, text: shown.join("\n"), scanText: scan.join("\n"), textFor: (ref) => (ref.kind === "cell" ? (byCell.get(`${ref.sheet}!${ref.cell}`) ?? null) : null), documents: [], notes: [] };
+  // A sheet name the workbook doesn't have (an extractor that wrote "Sheet" for "Quote") means its only sheet when it
+  // has just one: the cell address still has to hold the figure, so nothing is taken on trust.
+  const sheets = wb.worksheets.map((ws) => ws.name);
+  const sheetOf = (named: string): string | null => (sheets.includes(named) ? named : (sheets.find((s) => s.toLowerCase() === named.trim().toLowerCase()) ?? (sheets.length === 1 ? sheets[0]! : null)));
+  // A line reference in a one-sheet workbook names that sheet's row (the extractor saw "[Quote row 9]"): the figure
+  // must then be in one of the row's cells, as for a CSV line.
+  const textFor = (ref: SourceRef): SourceAt | null => {
+    if (ref.kind === "line") return sheets.length === 1 ? (byRow.get(`${sheets[0]!}!${ref.line}`) ?? null) : null;
+    if (ref.kind !== "cell") return null;
+    const sheet = sheetOf(ref.sheet);
+    return sheet === null ? null : (byCell.get(`${sheet}!${ref.cell}`) ?? null);
+  };
+  return { kind: "xlsx", name, text: shown.join("\n"), scanText: scan.join("\n"), textFor, documents: [], notes: [] };
 }
 
 // ---- PDF ---------------------------------------------------------------------------------------------------
