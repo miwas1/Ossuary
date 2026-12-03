@@ -3,10 +3,10 @@
 // `plan` job on the mid tier, which saves the next move. The person never waits on `plan`.
 // The reply is released a sentence at a time, after the output filter has seen it, because speech
 // can't be withheld once it is spoken (SEC-08, D-134).
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { DbHandle } from "../db/client.ts";
-import { GuardError, ManifestError, StopRequested, TaskStateError } from "../errors.ts";
+import { GuardError, ManifestError, StopRequested, TaskStateError, TurnInProgress } from "../errors.ts";
 import type { ChargeBudget, Gateway } from "../gateway/gateway.ts";
 import type { Message } from "../gateway/types.ts";
 import { requireApproval } from "../guard/approval.ts";
@@ -15,18 +15,19 @@ import { filterOutput } from "../guard/filter.ts";
 import { createToolRegistry } from "../guard/tools.ts";
 import { capMicros } from "../money.ts";
 import { stopRequested } from "../runtime/events.ts";
-import { enqueue } from "../runtime/jobs.ts";
+import { notifyJobEnqueued } from "../runtime/jobs.ts";
 import { OSSUARY } from "../trace/attributes.ts";
 import { createRedactor, type Redactor } from "../trace/redact.ts";
 import { dbSpanSink, newTraceId, span, withTrace } from "../trace/trace.ts";
 import { Budget, type BudgetView } from "./budget.ts";
 import type { AppDefinition } from "./define-app.ts";
-import { initialState, parseState, serializeState, toJsonOutput, type TaskState } from "./task-state.ts";
+import { initialState, parseState, serializeState, toJsonOutput, type TaskState, type TurnReceipt } from "./task-state.ts";
 import { runToolLoop } from "./tool-loop.ts";
-import type { Pattern, RealtimeSplitPattern, RunContext, Step, TurnInput } from "./types.ts";
+import type { Pattern, RealtimeSplitPattern, RunContext, Step, TranscriptMessage, TurnInput } from "./types.ts";
 
 type Db = Pick<DbHandle, "execute">;
-type Turn = { role: "user" | "assistant"; content: string };
+type SessionPatch = Partial<Pick<TaskState, "move" | "turn" | "transcript" | "transcriptRedacted" | "turnReceipts">>;
+type TurnCommit = NonNullable<RunContext["onTurnCommit"]>;
 
 /** A session's row status: open, never queued or running, so the sweep doesn't try to run it as a task. */
 export const SESSION_STATUS = "open";
@@ -37,6 +38,7 @@ export function realtimeSplit(opts: {
   evaluate?: Step<never, unknown>;
   task?: Step<never, unknown>;
   screen?: (sentence: string) => boolean;
+  redactTranscript?: RealtimeSplitPattern["redactTranscript"];
 }): RealtimeSplitPattern {
   for (const [name, step] of [["respond", opts.respond], ["plan", opts.plan], ...(opts.evaluate ? [["evaluate", opts.evaluate] as const] : [])] as const) {
     if (step.kind !== "model") throw new ManifestError("realtimeSplit", [{ path: name, message: `the ${name} step must be a model step (HAR-09)` }]);
@@ -50,6 +52,7 @@ export function realtimeSplit(opts: {
     ...(opts.evaluate ? { evaluate: opts.evaluate } : {}),
     ...(opts.task ? { task: opts.task } : {}),
     ...(opts.screen ? { screen: opts.screen } : {}),
+    ...(opts.redactTranscript ? { redactTranscript: opts.redactTranscript } : {}),
   };
 }
 
@@ -76,12 +79,7 @@ interface Session {
 async function openSession(app: AppDefinition<Pattern>, o: SessionOptions, create: boolean): Promise<Session | undefined> {
   const taskId = o.taskId ?? randomUUID();
   const row = (await o.db.execute(sql`select status, trace_id, workspace_id, state, stop_requested from bones.tasks where id = ${taskId} and app_id = ${app.id}`))[0];
-  if (row) {
-    const state = parseState(row.state);
-    if (state.pattern !== "realtime-split") throw new TaskStateError("(session)", "is not a realtime-split session");
-    const stopped = row.stop_requested === true || row.status !== SESSION_STATUS || stopRequested(taskId);
-    return { taskId, traceId: String(row.trace_id), workspaceId: String(row.workspace_id), state, stopped };
-  }
+  if (row) return sessionOf(taskId, row);
   if (!create) return undefined;
   const state = initialState("realtime-split");
   // What the person says is untrusted content, so a session is tainted from its first turn (SEC-02).
@@ -89,26 +87,44 @@ async function openSession(app: AppDefinition<Pattern>, o: SessionOptions, creat
   state.taintSources = ["speech"];
   const traceId = newTraceId();
   const workspaceId = o.workspaceId ?? `voice:${taskId}`;
-  await o.db.execute(sql`
+  const inserted = await o.db.execute(sql`
     insert into bones.tasks (id, app_id, workspace_id, code, trace_id, status, input, state)
-    values (${taskId}, ${app.id}, ${workspaceId}, ${app.policy.code}, ${traceId}, ${SESSION_STATUS}, 'null'::jsonb, ${serializeState(state)}::jsonb)`);
-  return { taskId, traceId, workspaceId, state };
+    values (${taskId}, ${app.id}, ${workspaceId}, ${app.policy.code}, ${traceId}, ${SESSION_STATUS}, 'null'::jsonb, ${serializeState(state)}::jsonb)
+    on conflict (id) do nothing returning id`);
+  if (inserted.length > 0) return { taskId, traceId, workspaceId, state };
+  return openSession(app, { ...o, taskId }, false);
+}
+
+function sessionOf(taskId: string, row: Record<string, unknown>): Session {
+  const state = parseState(row.state);
+  if (state.pattern !== "realtime-split") throw new TaskStateError("(session)", "is not a realtime-split session");
+  const stopped = row.stop_requested === true || row.status !== SESSION_STATUS || stopRequested(taskId);
+  return { taskId, traceId: String(row.trace_id), workspaceId: String(row.workspace_id), state, stopped };
 }
 
 /** Create a session in a workspace before its first turn, so a browser can name it to the voice agent. */
 export async function createSession(app: AppDefinition<Pattern>, o: SessionOptions & { workspaceId: string }): Promise<{ taskId: string }> {
   const s = await openSession(app, o, true);
-  return { taskId: s!.taskId };
+  if (!s) throw new TaskStateError("(session)", "could not be opened");
+  return { taskId: s.taskId };
 }
 
 /** Change only the named parts of a session's state, so a turn and a plan job never overwrite each other. */
-async function patch(db: Db, taskId: string, set: { move?: unknown; turn?: number; transcript?: Turn[] }, used: { steps: number; tokens: number; spendMicros: number }) {
+function sessionUpdate(set: SessionPatch, used: { steps: number; tokens: number; spendMicros: number }, forTurn?: number) {
   let state = sql`state`;
-  for (const [key, value] of Object.entries(set)) if (value !== undefined) state = sql`jsonb_set(${state}, ${`{${key}}`}::text[], ${JSON.stringify(value)}::jsonb)`;
+  for (const [key, value] of Object.entries(set)) {
+    if (value === undefined) continue;
+    const next = sql`jsonb_set(${state}, ${`{${key}}`}::text[], ${JSON.stringify(value)}::jsonb)`;
+    state = key === "move" && forTurn !== undefined ? sql`case when state->>'turn' = ${String(forTurn)} then ${next} else ${state} end` : next;
+  }
   for (const [key, add] of Object.entries(used)) {
     state = sql`jsonb_set(${state}, ${`{budget,${key}}`}::text[], to_jsonb(coalesce((state->'budget'->>${key}::text)::bigint, 0) + ${Math.round(add)}::bigint))`;
   }
-  await db.execute(sql`update bones.tasks set state = ${state}, updated_at = now() where id = ${taskId}`);
+  return state;
+}
+
+async function patch(db: Db, taskId: string, set: SessionPatch, used: { steps: number; tokens: number; spendMicros: number }, forTurn?: number) {
+  await db.execute(sql`update bones.tasks set state = ${sessionUpdate(set, used, forTurn)}, updated_at = now() where id = ${taskId}`);
 }
 
 /** A stopped session ends: its row leaves `open`, so no turn or plan runs on it again (03 Requirement 13.4). */
@@ -118,8 +134,8 @@ async function endSession(db: Db, taskId: string): Promise<void> {
 
 /**
  * The tokens and spend of a session's steps running in this process. Every step of the session that runs at the
- * same time charges the one budget, read from the row when the first of them starts, so two turns at once can't
- * both spend the same headroom (D-135). Each step adds what it used to the row before it lets go, so the next
+ * same time charges the one budget, read from the row when the first of them starts (D-135).
+ * Each step adds what it used to the row before it lets go, so the next
  * account, made when none is running, starts from a row that holds everything spent.
  */
 const accounts = new Map<string, { ready: Promise<Budget>; live: number }>();
@@ -159,7 +175,7 @@ async function runStep<I, O>(
   s: Session,
   step: Step<I, O>,
   input: I,
-  hooks: { onDelta?: (text: string) => void; say?: (text: string) => void; withheld?: () => boolean; released?: () => string; exclude?: ReadonlySet<string> } = {},
+  hooks: { onDelta?: (text: string) => void; say?: (text: string) => void; withheld?: () => boolean; released?: () => string; onTurnCommit?: TurnCommit; exclude?: ReadonlySet<string> } = {},
 ) {
   const { onDelta } = hooks;
   const redact = o.redactor ?? createRedactor(process.env);
@@ -240,6 +256,7 @@ async function runStep<I, O>(
     ...(hooks.say ? { say: hooks.say } : {}),
     ...(hooks.withheld ? { withheld: hooks.withheld } : {}),
     ...(hooks.released ? { released: hooks.released } : {}),
+    ...(hooks.onTurnCommit ? { onTurnCommit: hooks.onTurnCommit } : {}),
     tools: createToolRegistry(app.tools, () => true, () => ctx),
     approve: (action) => requireApproval({ db: o.db, policy: app.policy, taskId: s.taskId, workspaceId: s.workspaceId, stepKey: `${step.name}#${ctx.round}`, actor, onBehalfOf }, action),
     audit: (event, detail) => audit(o.db, { actor, onBehalfOf, event, taskId: s.taskId, workspaceId: s.workspaceId, detail }, redact).then(() => undefined),
@@ -272,23 +289,113 @@ const sentenceEnd = (text: string) => {
   return m ? m.index + m[0].length : -1;
 };
 
-/**
- * Run one turn: streams the reply as text, a sentence at a time, and ends when the reply is complete.
- * The transcript is the whole conversation so far, ending with what the person just said.
- */
-export async function* runTurn(app: AppDefinition<Pattern>, o: SessionOptions & { transcript: Message[] }): AsyncGenerator<string, { taskId: string; turn: number; reply: string; withheld: boolean; served: string[] }> {
-  if (app.pattern.kind !== "realtime-split") throw new TaskStateError("(session)", `${app.id} is not a realtime-split app`);
+function redactMessage(pattern: RealtimeSplitPattern, message: TranscriptMessage): TranscriptMessage {
+  return pattern.redactTranscript ? { ...message, content: pattern.redactTranscript(message) } : message;
+}
+
+/** Resume a session's history with the app's current policy, including rows saved before it was enabled. */
+export async function readSessionTranscript(app: AppDefinition<Pattern>, o: { db: Db; taskId: string; workspaceId: string }): Promise<TranscriptMessage[]> {
+  if (app.pattern.kind !== "realtime-split") return [];
   const pattern = app.pattern;
-  const s = (await openSession(app, o, true))!;
-  if (s.stopped) {
-    await endSession(o.db, s.taskId);
+  const [row] = await o.db.execute(sql`
+    select state from bones.tasks where id = ${o.taskId} and app_id = ${app.id} and workspace_id = ${o.workspaceId}
+      and state->>'pattern' = 'realtime-split'`);
+  return (row ? parseState(row.state).transcript ?? [] : []).map((message) => redactMessage(pattern, message));
+}
+
+/** Rewrite a batch of legacy rows. The comparison keeps a newer turn's transcript from being overwritten. */
+export async function scrubSessionTranscripts(app: AppDefinition<Pattern>, db: Db, limit = 200): Promise<void> {
+  if (app.pattern.kind !== "realtime-split" || !app.pattern.redactTranscript) return;
+  const pattern = app.pattern;
+  const rows = await db.execute(sql`
+    select id, state from bones.tasks where app_id = ${app.id} and state->>'pattern' = 'realtime-split'
+      and state ? 'transcript' and state->>'transcriptRedacted' is distinct from 'true'
+    order by created_at limit ${limit}`);
+  for (const row of rows) {
+    const original = parseState(row.state).transcript ?? [];
+    const transcript = original.map((message) => redactMessage(pattern, message));
+    await db.execute(sql`update bones.tasks
+      set state = jsonb_set(jsonb_set(state, '{transcript}', ${JSON.stringify(transcript)}::jsonb), '{transcriptRedacted}', 'true'::jsonb)
+      where id = ${String(row.id)} and app_id = ${app.id} and state->'transcript' = ${JSON.stringify(original)}::jsonb
+        and state->>'transcriptRedacted' is distinct from 'true'`);
+  }
+}
+
+type TurnOptions = SessionOptions & {
+  db: Db & Partial<Pick<DbHandle, "transaction">>;
+  /** Stable, opaque key for resending the same submission. It is scoped to this session. */
+  requestId?: string;
+} & ({ transcript: Message[] } | { text: string; taskId: string; workspaceId: string });
+type TurnResult = TurnReceipt & { taskId: string };
+
+async function claimTurn(app: AppDefinition<Pattern>, o: TurnOptions, taskId: string, claim: string): Promise<Session> {
+  // The gateway bounds each turn. Leave time for the final writes, and let a dead process's claim expire.
+  const leaseSeconds = app.product.limits.max_seconds + 30;
+  const inWorkspace = "text" in o ? sql`and workspace_id = ${o.workspaceId}` : sql``;
+  const claimRow = () => o.db.execute(sql`update bones.tasks
+    set claimed_by = ${claim}, claim_until = now() + ${leaseSeconds} * interval '1 second'
+    where id = ${taskId} and app_id = ${app.id} ${inWorkspace} and status = ${SESSION_STATUS}
+      and not stop_requested and state->>'pattern' = 'realtime-split'
+      and (claimed_by is null or claim_until is null or claim_until <= now())
+    returning status, trace_id, workspace_id, state, stop_requested`);
+  let [row] = await claimRow();
+  if (row) return sessionOf(taskId, row);
+  const session = await openSession(app, { ...o, taskId }, !("text" in o));
+  if (!session || ("text" in o && session.workspaceId !== o.workspaceId)) throw new TaskStateError("(session)", "could not be opened");
+  if (session.stopped) {
+    await endSession(o.db, taskId);
     throw new StopRequested();
   }
-  const turn = (s.state.turn ?? 0) + 1;
-  const transcript: Turn[] = o.transcript.flatMap((m) => {
+  [row] = await claimRow();
+  if (!row) throw new TurnInProgress();
+  return sessionOf(taskId, row);
+}
+
+function turnTranscript(pattern: RealtimeSplitPattern, s: Session, o: TurnOptions): TranscriptMessage[] {
+  if ("text" in o) return [
+    ...(s.state.transcript ?? []).map((message) => redactMessage(pattern, message)),
+    { role: "user", content: o.text },
+  ];
+  const messages: TranscriptMessage[] = o.transcript.flatMap((m) => {
     const content = typeof m.content === "string" ? m.content : m.content.map((p) => (p.type === "text" ? p.text : "")).join("");
     return content ? [{ role: m.role, content }] : [];
   });
+  // Voice supplies what was actually heard before the student interrupted. Keep the latest answer intact for safety checks.
+  const latestUser = messages.findLastIndex((m) => m.role === "user");
+  return messages.map((m, i) => i === latestUser ? m : redactMessage(pattern, m));
+}
+
+/**
+ * Run one turn: streams the reply as text, a sentence at a time, and ends when the reply is complete.
+ * Text callers append an answer to saved history. Voice callers provide the transcript the person heard.
+ */
+export async function* runTurn(app: AppDefinition<Pattern>, o: TurnOptions): AsyncGenerator<string, TurnResult> {
+  if (app.pattern.kind !== "realtime-split") throw new TaskStateError("(session)", `${app.id} is not a realtime-split app`);
+  const pattern = app.pattern;
+  const taskId = o.taskId ?? randomUUID();
+  const claim = randomUUID();
+  const key = o.requestId ? createHash("sha256").update(o.requestId).digest("hex") : undefined;
+  try {
+    const s = await claimTurn(app, o, taskId, claim);
+    if (s.stopped) {
+      await endSession(o.db, taskId);
+      throw new StopRequested();
+    }
+    const receipt = key ? s.state.turnReceipts?.[key] : undefined;
+    if (receipt) {
+      const reply = redactMessage(pattern, { role: "assistant", content: receipt.reply }).content;
+      if (reply) yield reply;
+      return { ...receipt, taskId, reply };
+    }
+    return yield* respondTurn(app, pattern, o, s, claim, key);
+  } finally {
+    await o.db.execute(sql`update bones.tasks set claimed_by = null, claim_until = null where id = ${taskId} and claimed_by = ${claim}`);
+  }
+}
+
+async function* respondTurn(app: AppDefinition<Pattern>, pattern: RealtimeSplitPattern, o: TurnOptions, s: Session, claim: string, key: string | undefined): AsyncGenerator<string, TurnResult> {
+  const turn = (s.state.turn ?? 0) + 1;
+  const transcript = turnTranscript(pattern, s, o);
   const input: TurnInput = { transcript, move: s.state.move ?? null, turn };
 
   // Deltas wait here until a whole sentence has passed the output filter.
@@ -330,7 +437,8 @@ export async function* runTurn(app: AppDefinition<Pattern>, o: SessionOptions & 
 
   let finished = false;
   let failure: unknown;
-  const running = runStep(app, o, s, pattern.respond, input, { onDelta, say, withheld: () => withheld, released: () => spoken }).then(
+  const writes: Parameters<TurnCommit>[0][] = [];
+  const running = runStep(app, o, s, pattern.respond, input, { onDelta, say, withheld: () => withheld, released: () => spoken, onTurnCommit: (write) => writes.push(write) }).then(
     (r) => r,
     (err: unknown) => {
       failure = err ?? new GuardError("the respond step failed");
@@ -354,13 +462,33 @@ export async function* runTurn(app: AppDefinition<Pattern>, o: SessionOptions & 
       return;
     }
     try {
-      await patch(o.db, s.taskId, { turn, transcript: [...transcript, { role: "assistant" as const, content: heard }] }, result.used);
+      const saved = [...transcript, { role: "assistant" as const, content: heard }].map((message) => redactMessage(pattern, message));
+      const receipt = { turn, reply: saved.at(-1)!.content, withheld, served: result.served };
+      const set: SessionPatch = {
+        turn,
+        transcript: saved,
+        ...(pattern.redactTranscript ? { transcriptRedacted: true } : {}),
+        ...(key ? { turnReceipts: { ...s.state.turnReceipts, [key]: receipt } } : {}),
+      };
+      const commit = async (db: Db) => {
+        // Claim ownership fences off an expired runner. The reply and its planner job become visible together.
+        const job = await db.execute(sql`with saved as (
+          update bones.tasks set state = ${sessionUpdate(set, result.used)}, updated_at = now()
+          where id = ${s.taskId} and claimed_by = ${claim} and claim_until > now() returning id
+        ) insert into bones.jobs (id, app_id, workspace_id, task_id, kind, payload)
+          select ${randomUUID()}, ${app.id}, ${s.workspaceId}, id, 'plan', ${JSON.stringify({ turn })}::jsonb from saved returning id`);
+        if (job.length === 0) throw new TurnInProgress();
+        for (const write of writes) await write(db);
+      };
+      if (writes.length > 0) {
+        if (!o.db.transaction) throw new TaskStateError("(session)", "needs a transaction to save the turn");
+        await o.db.transaction(commit);
+      } else await commit(o.db);
+      notifyJobEnqueued(app.id);
     } finally {
       result.leave();
     }
     if (withheld) await result.ctx.audit("guard.filtered", { step: pattern.respond.name, turn });
-    // The slow layer runs after the reply, as a tracked job (HAR-09).
-    await enqueue(o.db, { appId: app.id, workspaceId: s.workspaceId, taskId: s.taskId, kind: "plan", payload: { turn } });
   };
   try {
     try {
@@ -400,13 +528,14 @@ export async function runPlan(app: AppDefinition<Pattern>, o: SessionOptions & {
   const s = await openSession(app, o, false);
   if (!s || s.stopped) return { planned: false };
   const turn = s.state.turn ?? 0;
-  const transcript = s.state.transcript ?? [];
+  const pattern = app.pattern;
+  const transcript = (s.state.transcript ?? []).map((message) => redactMessage(pattern, message));
   // A plan for a turn the conversation has already moved past would only be thrown away.
   if (turn === 0 || (o.turn !== undefined && o.turn < turn)) return { planned: false };
   const reply = transcript.at(-1)?.role === "assistant" ? transcript.at(-1)!.content : "";
   const r = await runStep(app, o, { ...s, state: { ...s.state, turn: turn - 1 } }, app.pattern.plan, { transcript, move: s.state.move ?? null, turn, reply });
   try {
-    await patch(o.db, s.taskId, { move: toJsonOutput(app.pattern.plan.name, r.output) }, r.used);
+    await patch(o.db, s.taskId, { move: toJsonOutput(app.pattern.plan.name, r.output) }, r.used, turn);
   } finally {
     r.leave();
   }

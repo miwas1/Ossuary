@@ -50,8 +50,8 @@ export interface TurnDone {
 }
 
 /** Send one text turn and call `onDelta` for each piece of the examiner's reply as it arrives. */
-export async function streamTurn(session: string, text: string, onDelta: (piece: string) => void, signal?: AbortSignal): Promise<TurnDone> {
-  const res = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session, text }), ...(signal ? { signal } : {}) });
+export async function streamTurn(session: string, text: string, requestId: string, onDelta: (piece: string) => void, signal?: AbortSignal): Promise<TurnDone> {
+  const res = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session, text, requestId }), ...(signal ? { signal } : {}) });
   if (!res.ok || !res.body) {
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     throw new ApiError(data.error ?? `The request failed (${res.status}).`, res.status, data);
@@ -71,7 +71,7 @@ export async function streamTurn(session: string, text: string, onDelta: (piece:
       const raw = /^data: (.+)$/m.exec(block)?.[1];
       if (!raw) continue;
       const data = JSON.parse(raw) as Record<string, unknown>;
-      if (event === "error") throw new ApiError(String(data.error), 500, data);
+      if (event === "error") throw new ApiError(String(data.error), data.code === "turn_in_progress" ? 409 : 500, data);
       if (event === "done") done = data as unknown as TurnDone;
       else if (typeof data.delta === "string") onDelta(data.delta);
     }

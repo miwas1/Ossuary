@@ -199,6 +199,13 @@ export class TaskStateError extends OssuaryError {
   }
 }
 
+export class TurnInProgress extends OssuaryError {
+  override name = "TurnInProgress";
+  constructor() {
+    super("turn_in_progress", "A reply is already in progress. Wait a moment and try again.");
+  }
+}
+
 /** A guard refusal: a privileged tool while tainted, a bad tool input, an audit with no actor, or a second decision. */
 export class GuardError extends OssuaryError {
   override name = "GuardError";

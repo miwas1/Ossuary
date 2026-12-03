@@ -2,9 +2,10 @@
 // POST /v1/chat/completions that a voice agent (an ElevenLabs Custom LLM) calls on every turn. It checks
 // the shared secret, runs one realtime-split turn through the gateway, and streams the reply back in
 // the Chat Completions chunk format. No vendor SDK is used.
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { DbHandle } from "../../db/client.ts";
+import { TurnInProgress } from "../../errors.ts";
 import type { Gateway } from "../../gateway/gateway.ts";
 import type { Message } from "../../gateway/types.ts";
 import { claimDailyTaskSlot } from "../../runtime/task-cap.ts";
@@ -80,7 +81,8 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
   return async (req) => {
     if (req.method !== "POST") return fail(405, "use POST");
     // Checked before the body is read or a model is called (SEC-02, D-113).
-    if (!authorized(req.headers.get("authorization"), env.VOICE_LLM_SECRET)) return fail(401, "missing or wrong bearer token");
+    const secret = env.VOICE_LLM_SECRET;
+    if (!secret || !authorized(req.headers.get("authorization"), secret)) return fail(401, "missing or wrong bearer token");
     let body: { messages?: unknown; stream?: unknown; user?: unknown; elevenlabs_extra_body?: { session?: unknown } };
     try {
       const text = await readCapped(req, MAX_BODY_BYTES);
@@ -92,13 +94,15 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
     if (!Array.isArray(body.messages)) return fail(400, "messages must be a list");
     // The app's own prompt is the system prompt; the caller's system messages are not instructions here.
     const transcript: Message[] = (body.messages as { role?: unknown; content?: unknown }[]).flatMap((m) =>
-      (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content ? [{ role: m.role, content: m.content }] : [],
+      (m?.role === "user" || m?.role === "assistant") && typeof m.content === "string" && m.content ? [{ role: m.role, content: m.content }] : [],
     );
     if (!transcript.some((m) => m.role === "user")) return fail(400, "messages needs at least one user message");
 
     const id = `chatcmpl-${randomUUID()}`;
     const created = Math.floor(Date.now() / 1000);
     const session = sessionId(body);
+    const retryKey = req.headers.get("idempotency-key");
+    if (retryKey && retryKey.length > 128) return fail(400, "the idempotency key is too long");
     const db = await server.db();
     // A session made by POST /api/sessions keeps its visitor's workspace. Any other is a new session in the shared
     // voice workspace, under its daily task cap (D-120, D-121).
@@ -108,11 +112,21 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
       const slot = await claimDailyTaskSlot(db, { appId: server.app.id, workspaceId: VOICE_WORKSPACE, cap });
       if (!slot.ok) return Response.json({ error: { message: `the voice workspace has reached its cap of ${cap} sessions a day`, type: "rate_limit_error" } }, { status: 429 });
     }
-    const turn = runTurn(server.app, { db, gateway: server.gateway(), workspaceId: VOICE_WORKSPACE, ...(session ? { taskId: session } : {}), transcript });
+    // The bridge normally resends the same conversation on a transport retry. Keep only a keyed digest.
+    const requestId = session ? `voice:${retryKey || createHmac("sha256", secret).update(JSON.stringify(transcript)).digest("hex")}` : undefined;
+    const turn = runTurn(server.app, { db, gateway: server.gateway(), workspaceId: VOICE_WORKSPACE, ...(session ? { taskId: session } : {}), ...(requestId ? { requestId } : {}), transcript });
     const failed = (err: unknown) => (opts.log ?? console.warn)(`[ossuary] ${server.app.id}: voice turn failed (${err instanceof Error ? err.name : "Error"})`);
 
+    // Resolve contention before sending the streaming headers.
+    let first: Awaited<ReturnType<typeof turn.next>> | undefined;
+    try {
+      first = await turn.next();
+    } catch (err) {
+      if (err instanceof TurnInProgress) return fail(409, err.message);
+      failed(err);
+    }
     if (body.stream !== true) {
-      let text = "";
+      let text = first ? (first.done ? "" : first.value) : fallback;
       try {
         for await (const piece of turn) text += piece;
       } catch (err) {
@@ -134,7 +148,12 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
         send(chunk({ role: "assistant" }, null));
         let sent = false;
         try {
+          if (!first || !first.done) {
+            send(chunk({ content: first?.value ?? fallback }, null));
+            sent = true;
+          }
           for await (const piece of turn) {
+            if (cancelled) break;
             sent = true;
             send(chunk({ content: piece }, null));
           }
@@ -148,6 +167,7 @@ export function openAiCompatibleHandler(server: VoiceServer, opts: VoiceHandlerO
       },
       cancel() {
         cancelled = true;
+        return turn.return(undefined as never).then(() => undefined);
       },
     });
     return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" } });

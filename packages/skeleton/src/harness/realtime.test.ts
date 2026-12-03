@@ -2,7 +2,7 @@
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DbHandle } from "../db/client.ts";
-import { GatewayError, StopRequested } from "../errors.ts";
+import { GatewayError, StopRequested, TurnInProgress } from "../errors.ts";
 import { createFakeProvider, fakeModelRegister, type FakeScript } from "../gateway/fake.ts";
 import { createGateway } from "../gateway/gateway.ts";
 import { claimJob, createWorker } from "../runtime/jobs.ts";
@@ -93,9 +93,10 @@ describe("realtime-split (03 Requirement 11)", () => {
     expect(saved.state.budget.spendMicros).toBeGreaterThan(0);
     expect(saved.state.transcript).toEqual([{ role: "user", content: "Hi, I'm ready." }, { role: "assistant", content: first.value }]);
     expect((await db.execute(sql`select kind from bones.jobs where task_id = ${taskId}`)).map((r) => r.kind)).toEqual(["plan"]);
+    expect(await speak(runTurn(app, { db, gateway, taskId, workspaceId: "ws-gone", text: "I'm still here." }))).toMatchObject({ turn: 2 });
   });
 
-  it("charges two turns at once to one session budget, never a stale copy of it", async () => {
+  it("rejects concurrent turns, resumes from the committed history and replays retries without a new job", async () => {
     let release = () => {};
     const held = new Promise<void>((r) => (release = r));
     const seen: number[] = [];
@@ -113,19 +114,66 @@ describe("realtime-split (03 Requirement 11)", () => {
     const plan: Step<TurnInput & { reply: string }, unknown> = { name: "plan", kind: "model", run: async () => ({}) };
     const dir = tempApp({ id: "rt-shared", code: "CNV-A0-R2", threats: true, release: 0.8, routing: { respond: { tier: "small", effort: "low" }, plan: { tier: "mid", effort: "low" } } });
     const shared = defineApp({ dir, models: fakeModelRegister(), pattern: realtimeSplit({ respond, plan }) });
-    const { gateway } = setup(() => ({ kind: "ok", text: "Fine." }));
-    const { taskId } = await createSession(shared, { db, gateway, workspaceId: "ws-shared" });
-    const a = speak(runTurn(shared, { db, gateway, taskId, transcript: [{ role: "user", content: "first" }] }));
-    await expect.poll(() => seen.length).toBe(1);
-    await new Promise((r) => setTimeout(r, 20)); // turn A's call has settled; its spend is not yet on the row
-    expect((await session(taskId)).state.budget.spendMicros).toBe(0);
-    const b = await speak(runTurn(shared, { db, gateway, taskId, transcript: [{ role: "user", content: "again" }] })); // as long as "first", so it costs the same
-    expect(seen[1]).toBeGreaterThan(0); // turn B saw what turn A spent
-    release();
-    await a;
-    const total = (await session(taskId)).state.budget.spendMicros;
-    expect(total).toBe(seen[1]! * 2); // both turns' spend, each counted once
-    expect(b.turn).toBe(1);
+    const { fake, gateway } = setup(() => ({ kind: "ok", text: "Fine." }));
+    const workspaceId = "ws-shared";
+    const { taskId } = await createSession(shared, { db, gateway, workspaceId });
+    const opts = { db, gateway, taskId, workspaceId };
+    const first = { ...opts, text: "first", requestId: "first-answer" };
+    const next = { ...opts, text: "again", requestId: "second-answer" };
+    const a = speak(runTurn(shared, first));
+    try {
+      await expect.poll(() => seen.length).toBe(1);
+      await expect(speak(runTurn(shared, next))).rejects.toBeInstanceOf(TurnInProgress);
+      expect(seen).toHaveLength(1);
+    } finally {
+      release();
+    }
+    const completed = await a;
+    expect(await speak(runTurn(shared, first))).toMatchObject({ turn: 1, reply: completed.reply });
+    expect(await speak(runTurn(shared, next))).toMatchObject({ turn: 2 });
+    expect(seen[1]).toBeGreaterThan(0);
+    expect(fake.requests).toHaveLength(2);
+    expect((await session(taskId)).state.transcript.filter((m) => m.role === "user").map((m) => m.content)).toEqual(["first", "again"]);
+    expect(await db.execute(sql`select payload from bones.jobs where task_id = ${taskId} order by payload->>'turn'`)).toEqual([{ payload: { turn: 1 } }, { payload: { turn: 2 } }]);
+  });
+
+  it("rolls back the transcript, planner job and domain writes if saving a turn fails", async () => {
+    let fail = true;
+    const respond: Step<TurnInput, string> = { name: "respond", kind: "model", async run(_, ctx) {
+      ctx.onTurnCommit?.(async (tx) => {
+        await tx.execute(sql`update bones.tasks set input = to_jsonb('saved'::text) where id = ${ctx.taskId}`);
+        if (fail) throw new Error("domain write failed");
+      });
+      return "Done.";
+    } };
+    const dir = tempApp({ id: "rt-atomic", code: "CNV-A0-R2", threats: true, release: 0.8, routing: { respond: { tier: "small", effort: "low" }, plan: { tier: "mid", effort: "low" } } });
+    const atomic = defineApp({ dir, models: fakeModelRegister(), pattern: realtimeSplit({ respond, plan: { name: "plan", kind: "model", run: async () => ({}) } }) });
+    const { gateway } = setup();
+    const workspaceId = "ws-atomic";
+    const { taskId } = await createSession(atomic, { db, gateway, workspaceId });
+    const opts = { db, gateway, taskId, workspaceId, text: "Ready", requestId: "same-submission" };
+    await expect(speak(runTurn(atomic, opts))).rejects.toThrow("domain write failed");
+    expect((await session(taskId)).state.transcript).toBeUndefined();
+    expect(await db.execute(sql`select input, claimed_by from bones.tasks where id = ${taskId}`)).toEqual([{ input: null, claimed_by: null }]);
+    expect(await db.execute(sql`select id from bones.jobs where task_id = ${taskId}`)).toEqual([]);
+    fail = false;
+    expect(await speak(runTurn(atomic, opts))).toMatchObject({ turn: 1, reply: "Done." });
+    expect(await db.execute(sql`select input from bones.tasks where id = ${taskId}`)).toEqual([{ input: "saved" }]);
+    expect(await db.execute(sql`select id from bones.jobs where task_id = ${taskId}`)).toHaveLength(1);
+  });
+
+  it("ignores a stale runner that finishes after its claim expires", async () => {
+    const { gateway } = setup();
+    const workspaceId = "ws-expired";
+    const { taskId } = await createSession(app, { db, gateway, workspaceId });
+    const opts = { db, gateway, taskId, workspaceId };
+    const stale = runTurn(app, { ...opts, text: "First answer" });
+    expect((await stale.next()).done).toBe(false);
+    await db.execute(sql`update bones.tasks set claim_until = now() - interval '1 second' where id = ${taskId}`);
+    expect(await speak(runTurn(app, { ...opts, text: "Second answer" }))).toMatchObject({ turn: 1 });
+    await expect(speak(stale)).rejects.toBeInstanceOf(TurnInProgress);
+    expect((await session(taskId)).state.transcript[0]?.content).toBe("Second answer");
+    expect(await db.execute(sql`select payload from bones.jobs where task_id = ${taskId}`)).toEqual([{ payload: { turn: 1 } }]);
   });
 
   it("ends a session that was asked to stop, and runs no turn or plan on it (03 Requirement 13.4)", async () => {

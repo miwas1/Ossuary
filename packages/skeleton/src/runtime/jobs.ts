@@ -76,14 +76,19 @@ export async function enqueue(db: Db, j: { appId: string; workspaceId: string; t
   await db.execute(sql`
     insert into bones.jobs (id, app_id, workspace_id, task_id, kind, payload, max_attempts, run_after)
     values (${id}, ${j.appId}, ${j.workspaceId}, ${j.taskId ?? null}, ${j.kind}, ${JSON.stringify(j.payload ?? {})}::jsonb, ${j.maxAttempts ?? 3}, now() + ${ms(j.delayMs ?? 0)})`);
-  for (const fn of listeners().get(j.appId) ?? []) {
+  notifyJobEnqueued(j.appId);
+  return id;
+}
+
+/** Notify local workers after the job's row has committed. */
+export function notifyJobEnqueued(appId: string): void {
+  for (const fn of listeners().get(appId) ?? []) {
     try {
       fn();
     } catch {
       // a listener's failure is not the enqueue's
     }
   }
-  return id;
 }
 
 const toJob = (r: Record<string, unknown>): Job => ({

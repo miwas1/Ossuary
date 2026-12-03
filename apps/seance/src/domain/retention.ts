@@ -1,9 +1,9 @@
 // Retention (Requirement 20, OPS-09, task 9.3). A session's words live in two places: Séance's own rows (turns and
-// attempts, redacted) and the skeleton's task row, whose saved state holds the working transcript unredacted (D-52).
+// attempts) and the skeleton's task row, which holds the redacted working transcript.
 // Deleting a practice removes both, and the purge does the same on a timer: transcripts 24 hours after a session ends
 // (48 hours after an unfinished one started), scorecards after 7 days. A scorecard the student never opened is built
 // in code before its attempts go, so the numbers they earned aren't lost (D-168).
-import { deleteTask, sql, type AppServer } from "@ossuary/skeleton";
+import { deleteTask, scrubSessionTranscripts, sql, type AppServer } from "@ossuary/skeleton";
 import { deps } from "./deps.ts";
 import { buildScorecard } from "./scorecard.ts";
 import { syllabi } from "./syllabus.ts";
@@ -24,8 +24,8 @@ export async function removeSession(server: AppServer, workspaceId: string, task
   const s = await getSession(db, taskId);
   const theirs = s ? s.workspaceId === workspaceId : (await getScorecard(db, taskId, workspaceId)) !== undefined;
   if (!theirs) return false;
-  await deleteSession(db, taskId);
   await deleteTask(server.app, { db: await server.db(), taskId, workspaceId });
+  await deleteSession(db, taskId);
   return true;
 }
 
@@ -50,8 +50,8 @@ export async function purgeExpired(server: AppServer): Promise<{ sessions: numbe
   const expired = await expiredSessions(db);
   for (const s of expired) {
     await keepScorecard(db, s.taskId);
-    await deleteTranscript(db, s.taskId);
     await deleteTask(server.app, { db: await server.db(), taskId: s.taskId, workspaceId: s.workspaceId });
+    await deleteTranscript(db, s.taskId);
   }
   const scorecards = await purgeScorecards(db);
   await purgeMonitoring(db);
@@ -61,6 +61,7 @@ export async function purgeExpired(server: AppServer): Promise<{ sessions: numbe
       and not exists (select 1 from seance.sessions s where s.task_id = t.id)
     order by t.created_at limit 200`);
   for (const t of stray) await deleteTask(server.app, { db: bones, taskId: String(t.id), workspaceId: String(t.workspace_id) });
+  await scrubSessionTranscripts(server.app, bones);
   return { sessions: expired.length, scorecards, strayTasks: stray.length };
 }
 

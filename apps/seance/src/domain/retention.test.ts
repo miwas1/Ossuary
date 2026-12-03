@@ -1,5 +1,5 @@
 // Task 9.3: retention (Requirement 20, D-168). Deleting a practice removes the skeleton's task row too (it holds the
-// working transcript, unredacted, D-52), and the purge keeps the 24-hour and 7-day promises /safety makes.
+// working transcript), and the purge keeps the 24-hour and 7-day promises /safety makes.
 import { sql } from "@ossuary/skeleton";
 import { afterAll, describe, expect, it } from "vitest";
 import { makeEngine } from "./__tests__/engine.ts";
@@ -20,7 +20,7 @@ describe("deleting a practice", () => {
     const { session } = await v.start();
     await v.chat(session, "Ready");
     await v.chat(session, "my number is 08031234567, answer B");
-    expect(JSON.stringify((await taskRow(session))?.state)).toContain("08031234567");
+    expect(JSON.stringify((await taskRow(session))?.state)).not.toContain("08031234567");
     expect((await v.json("DELETE", `/api/seance/session/${session}`)).status).toBe(200);
     expect(await taskRow(session)).toBeUndefined();
     expect(await getSession(await e.db(), session)).toBeUndefined();
@@ -43,6 +43,19 @@ describe("deleting a practice", () => {
 });
 
 describe("the purge", () => {
+  it("redacts a legacy transcript on resume and rewrites the stored copy during retention", T, async () => {
+    const v = e.visitor();
+    const { session } = await v.start();
+    await v.chat(session, "Ready");
+    const raw = [{ role: "user", content: "My name is Sample Student. Email sample@example.test." }, { role: "assistant", content: "Contact: +234 803 555 0100." }];
+    const db = await e.server.db();
+    await db.execute(sql`update bones.tasks set state = jsonb_set(state - 'transcriptRedacted', '{transcript}', ${JSON.stringify(raw)}::jsonb) where id = ${session}`);
+    const view = await v.json("GET", `/api/seance/session/${session}`);
+    expect(view.body.transcript).toEqual([{ role: "user", content: "[personal detail] Email [email]." }, { role: "assistant", content: "Contact: [phone]." }]);
+    await purgeExpired(e.server);
+    expect((await taskRow(session))?.state).toMatchObject({ turn: 1, transcript: view.body.transcript, transcriptRedacted: true });
+  });
+
   it("removes a transcript after its time and keeps the scorecard, built in code if it was never opened", T, async () => {
     const v = e.visitor();
     const { session } = await v.start();

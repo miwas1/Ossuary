@@ -1,4 +1,5 @@
 // The contracts steps code against (plan §6 RunContext and Step).
+import type { DbHandle } from "../db/client.ts";
 import type { ScopedGateway } from "../gateway/gateway.ts";
 import type { ApprovalOutcome, ProposedAction } from "../guard/approval.ts";
 import type { ToolRegistry } from "../guard/tools.ts";
@@ -38,6 +39,8 @@ export interface RunContext {
   withheld?(): boolean;
   /** Realtime-split `respond` only: everything released to the listener so far this turn, model text and `say` text alike (D-167). */
   released?(): string;
+  /** Realtime-split `respond` only: save domain data in the same transaction as the completed turn. */
+  onTurnCommit?(write: (db: Pick<DbHandle, "execute">) => Promise<void>): void;
   /** The bounded tool loop: offer ctx.tools, run every call, feed results back, stop at the step limit (D-107). */
   loop(req: LoopRequest): Promise<LoopResult>;
   /**
@@ -117,6 +120,8 @@ export interface TurnInput {
   turn: number;
 }
 
+export type TranscriptMessage = { role: "user" | "assistant"; content: string };
+
 export interface RealtimeSplitPattern {
   kind: "realtime-split";
   /** Streams the reply on the small tier; returns the full text. */
@@ -136,6 +141,8 @@ export interface RealtimeSplitPattern {
   task?: Step<never, unknown>;
   /** Optional: a sentence of model text is released only if this returns true, after the output filter (D-148). */
   screen?: (sentence: string) => boolean;
+  /** Redact a message before saving it or using it as conversation history. */
+  redactTranscript?: (message: TranscriptMessage) => string;
 }
 
 export type Pattern = PipelinePattern | GenerateEvaluatePattern<never, unknown> | PlannerExecutorPattern<never, unknown, unknown> | RetrievalAnswerPattern<never> | RealtimeSplitPattern;

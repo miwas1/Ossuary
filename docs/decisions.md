@@ -921,3 +921,10 @@ ElevenLabs through a tunnel (p50 and p95, end of speech to first audio, 10 or mo
 - Cache: one `cachePoint` after the system blocks, or after the tools when there is no system prompt (Converse order is tools, system, messages). Usage sums `inputTokens`, `cacheReadInputTokens` and `cacheWriteInputTokens`, as Anthropic's does.
 - Claude models (`anthropic.` or `<region>.anthropic.` IDs) get `thinking` through `additionalModelRequestFields` and the schema trimmed as for Anthropic (D-129). `guardrail_intervened` and `content_filtered` are refusals.
 - Not yet: streaming (ConverseStream's binary event stream; the gateway streams `send()` as one delta, D-103), and Bedrock prices in `models.yaml`. An app that routes a tier to Bedrock adds its Model IDs and prices there first. No live smoke test has run (no AWS account in `.env`).
+
+### D-184 Realtime turn claims and transcript redaction
+
+- Status: approved.
+- The realtime runner claims each session turn in Postgres before reading its history. A competing request gets a retryable error. If the runner dies, the claim expires. Only a runner with a valid claim can commit the turn, its app writes and its planner job. A repeat submission with the same session and request key replays the saved reply without marking it again.
+- The pattern can redact transcript messages before storage and on resume. Séance removes contact values and explicit personal disclosures, and its retention pass scrubs legacy working transcripts. The current wording reaches the in-turn safety checks before redaction.
+- Overrides D-52 and D-168 for Séance's saved working transcript.

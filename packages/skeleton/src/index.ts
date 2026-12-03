@@ -22,12 +22,12 @@ export { generateEvaluate, VerdictSchema } from "./harness/generate-evaluate.ts"
 export { plannerExecutor } from "./harness/planner-executor.ts";
 export { retrievalAnswer, retrievalIndex, AnswerSchema, I_DONT_KNOW, type Answer, type Passage } from "./harness/retrieval.ts";
 export { monitor, type MonitorEvent, type MonitorOutput } from "./harness/monitor.ts";
-export { realtimeSplit, runTurn, runPlan, runEvaluate, createSession, type SessionOptions } from "./harness/realtime.ts";
+export { realtimeSplit, runTurn, runPlan, runEvaluate, createSession, readSessionTranscript, scrubSessionTranscripts, type SessionOptions } from "./harness/realtime.ts";
 export { openAiCompatibleHandler, VOICE_MODEL_LABEL, type VoiceHandlerOptions, type VoiceServer } from "./harness/voice/openai-compatible.ts";
 export { getSignedUrl } from "./harness/voice/signed-url.ts";
 export type { LoopRequest, LoopResult } from "./harness/tool-loop.ts";
 export { Budget, type BudgetView } from "./harness/budget.ts";
-export type { RunContext, Step, Verdict, GenerateEvaluateOutput, PlannerExecutorOutput, RetrievalAnswerOutput, TurnInput, Pattern } from "./harness/types.ts";
+export type { RunContext, Step, Verdict, GenerateEvaluateOutput, PlannerExecutorOutput, RetrievalAnswerOutput, TurnInput, TranscriptMessage, Pattern } from "./harness/types.ts";
 
 // trace
 export { withTrace, span, countSpans, readTrace, type SpanRecord } from "./trace/trace.ts";
@@ -100,4 +100,4 @@ export {
   StopRequested,
   BlobError,
 } from "./errors.ts";
-export { McpToolError, BodyTooLargeError } from "./errors.ts";
+export { McpToolError, BodyTooLargeError, TurnInProgress } from "./errors.ts";

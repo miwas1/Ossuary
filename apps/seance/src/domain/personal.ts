@@ -1,6 +1,7 @@
 // Personal details (Requirement 17, P5-3). The examiner never asks for a name, age, school, location, contact detail
 // or anything the CNV rules forbid (religion, ethnicity, marital or pregnancy status, disability). Pure: no I/O.
 // Errs toward true: a sentence that is refused is replaced by a safe line, which costs a student nothing.
+import { redact } from "@ossuary/skeleton";
 
 const ASK = "(?:what(?:'s|s| is| are| was)?|which|where|who|tell(?: me| us)?|give(?: me| us)?|share|say|state|provide|enter|type|write|send|leave|may i (?:have|know|get)|can i (?:have|get|know)|could you (?:tell|share|give|send)|can you (?:tell|share|give|send)|would you (?:tell|share|give)|please (?:tell|share|give|send)|i(?:'d| would) like to know|i need|let me know|kindly (?:tell|share|give|send))";
 const DETAIL =
@@ -53,6 +54,12 @@ const VOLUNTEER = [
 /** True if a student gave a personal detail without being asked. It is flagged, never repeated and never used. */
 export function volunteersPersonalDetail(text: string): boolean {
   return containsContact(text) || VOLUNTEER.some((p) => p.test(text));
+}
+
+/** Keep the answer around an explicit disclosure, and remove the clause that contains it. */
+export function redactStudentText(text: string): string {
+  const clauses = text.split(/([;,\n]|(?<=[.!?])\s+)/);
+  return redact(clauses.map((clause, i) => i % 2 === 0 && VOLUNTEER.some((p) => p.test(clause)) ? clause.replace(/\S.*/s, "[personal detail]") : clause).join(""));
 }
 
 /** The pattern's `screen`: a sentence may be spoken only if it asks for no detail and holds no contact detail of its own. */

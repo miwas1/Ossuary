@@ -52,19 +52,19 @@ function RoomBody({ id, initial }: { id: string; initial: SessionView }) {
   const next = useRef(history.length + 1);
   const started = useRef(false);
   /** The last thing sent, so "Try again" resends the student's own answer and never a stand-in. */
-  const lastSent = useRef<string>("Ready");
+  const lastSent = useRef<{ text: string; requestId: string } | null>(null);
   const offset = useRef(new Date(initial.serverTime).getTime() - Date.now());
 
   const turn = useCallback(
-    async (said: string, show: boolean) => {
+    async (said: string, show: boolean, requestId = crypto.randomUUID()) => {
       setBusy(true);
       setError(null);
-      lastSent.current = said;
+      lastSent.current = { text: said, requestId };
       const examinerId = next.current++;
       if (show) setLines((l) => [...l, { id: next.current++, speaker: "student", text: said }]);
       setLines((l) => [...l, { id: examinerId, speaker: "examiner", text: "" }]);
       try {
-        const done = await streamTurn(id, said, (piece) => setLines((l) => l.map((x) => (x.id === examinerId ? { ...x, text: x.text + piece } : x))));
+        const done = await streamTurn(id, said, requestId, (piece) => setLines((l) => l.map((x) => (x.id === examinerId ? { ...x, text: x.text + piece } : x))));
         setAnswered(done.answered);
         if (done.crisis) setCrisis(true);
         if (done.ended) {
@@ -72,7 +72,7 @@ function RoomBody({ id, initial }: { id: string; initial: SessionView }) {
           if (!done.crisis) setScorecard(`/scorecard/${id}`);
         }
       } catch (err) {
-        setLines((l) => l.filter((x) => !(x.id === examinerId && x.text === "")));
+        setLines((l) => l.filter((x) => x.id !== examinerId));
         setError(err instanceof ApiError || err instanceof Error ? err.message : "Something went wrong. Please try again.");
       } finally {
         setBusy(false);
@@ -193,7 +193,10 @@ function RoomBody({ id, initial }: { id: string; initial: SessionView }) {
             {error ? (
               <StateNotice state="error">
                 {error}
-                {!ended && !busy ? <button type="button" className="bone-button" onClick={() => void turn(lastSent.current, false)}>Try again</button> : null}
+                {!ended && !busy ? <button type="button" className="bone-button" onClick={() => {
+                  const retry = lastSent.current;
+                  if (retry) void turn(retry.text, false, retry.requestId);
+                }}>Try again</button> : null}
               </StateNotice>
             ) : null}
             {!ended && voice === "off" ? (

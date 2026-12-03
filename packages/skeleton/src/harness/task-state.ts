@@ -3,6 +3,9 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { TaskStateError } from "../errors.ts";
 
+const TurnReceipt = z.strictObject({ turn: z.int().positive(), reply: z.string(), withheld: z.boolean(), served: z.array(z.string()) });
+export type TurnReceipt = z.infer<typeof TurnReceipt>;
+
 export const TaskStateSchema = z.strictObject({
   version: z.literal(1),
   pattern: z.enum(["pipeline", "generate-evaluate", "planner-executor", "retrieval-answer", "realtime-split"]),
@@ -24,6 +27,8 @@ export const TaskStateSchema = z.strictObject({
   move: z.json().optional(),
   turn: z.int().min(0).optional(),
   transcript: z.array(z.strictObject({ role: z.enum(["user", "assistant"]), content: z.string() })).optional(),
+  transcriptRedacted: z.literal(true).optional(),
+  turnReceipts: z.record(z.string(), TurnReceipt).optional(),
   // Tool loops in the running step, by `<step key>/<n>`, so a resumed step goes on where it stopped (D-128).
   loops: z.record(z.string(), z.json()).optional(),
   // Action tools a loop ran, for the audit trail and undo (D-132).

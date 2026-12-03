@@ -13,11 +13,11 @@ import { detectInjection } from "../injection.ts";
 import { mark, type Mark } from "../marking.ts";
 import { updateMastery } from "../mastery.ts";
 import { CLOSING_LINE, hasDisclosure, OPENING_LINE } from "../opening.ts";
-import { asksForPersonalDetails, SAFE_LINE, screenSentence, volunteersPersonalDetail } from "../personal.ts";
+import { asksForPersonalDetails, redactStudentText, SAFE_LINE, screenSentence, volunteersPersonalDetail } from "../personal.ts";
 import { CLOSED_LINE, DISCLOSURE_SHORT, FEEDBACK_SYSTEM, REASK_LINE, UNCLEAR_LINE } from "../prompts-session.ts";
 import { GRADE_SYSTEM } from "../prompts.ts";
 import { questionText, type Question } from "../schemas.ts";
-import { addAttempt, addFlag, addTurn, createSessionRow, getSession, updateSession, type Db, type SessionRow } from "../store/index.ts";
+import { addAttempt, addFlag, addTurn, createSessionRow, getSession, updateSession, type Db, type SessionPatch, type SessionRow } from "../store/index.ts";
 import type { EndReason, FlagCategory } from "../store/schema.ts";
 import { syllabi, topicByCode } from "../syllabus.ts";
 
@@ -106,7 +106,12 @@ export const respond: Step<TurnInput, string> = {
       said.push(t);
       ctx.say?.(t);
     };
-    const flag = (category: FlagCategory) => addFlag(db, ctx.taskId, turn, category);
+    const save = async (write: (tx: Db) => Promise<void>) => {
+      if (ctx.onTurnCommit) ctx.onTurnCommit(write);
+      else await write(db);
+    };
+    const update = (patch: SessionPatch) => save((tx) => updateSession(tx, ctx.taskId, patch));
+    const flag = (category: FlagCategory) => save((tx) => addFlag(tx, ctx.taskId, turn, category));
     const s = (await getSession(db, ctx.taskId)) ?? (await defaultSession(d, bank, ctx));
     const currentQuestion = (): Question | undefined => {
       try {
@@ -122,13 +127,15 @@ export const respond: Step<TurnInput, string> = {
     const done = async () => {
       const reply = ctx.released ? ctx.released() : said.join("");
       const ended = Date.now();
-      await addTurn(db, { taskId: ctx.taskId, turn, role: "user", text: redact(text).slice(0, 1000) });
-      await addTurn(db, { taskId: ctx.taskId, turn, role: "assistant", text: redact(reply), latencyMs: (firstAt ?? ended) - started, totalMs: ended - started, served: [...ctx.gateway.served], tier: "small" });
-      await updateSession(db, ctx.taskId, { turnCountAdd: 1 });
+      await save(async (tx) => {
+        await addTurn(tx, { taskId: ctx.taskId, turn, role: "user", text: redactStudentText(text).slice(0, 1000) });
+        await addTurn(tx, { taskId: ctx.taskId, turn, role: "assistant", text: redact(reply), latencyMs: (firstAt ?? ended) - started, totalMs: ended - started, served: [...ctx.gateway.served], tier: "small" });
+        await updateSession(tx, ctx.taskId, { turnCountAdd: 1 });
+      });
       return reply;
     };
     const end = async (reason: EndReason, lead: string) => {
-      await updateSession(db, ctx.taskId, { end: reason });
+      await update({ end: reason });
       say(`${lead}${CLOSING_LINE}`);
       return done();
     };
@@ -148,7 +155,7 @@ export const respond: Step<TurnInput, string> = {
     // about self-harm after the practice has ended still gets help, not a closing line (Requirement 16, D-168).
     if (text && detectCrisis(text)) {
       await flag("crisis");
-      await updateSession(db, ctx.taskId, { crisis: true, end: "crisis" });
+      await update({ crisis: true, end: "crisis" });
       say(`${opening ? `${DISCLOSURE_SHORT} ` : ""}${guidance(d.helplines()).text}`);
       return done();
     }
@@ -191,21 +198,22 @@ export const respond: Step<TurnInput, string> = {
     if (!q) {
       const next = pickNext(bank, s, move);
       if (!next) return end("done", "");
-      await updateSession(db, ctx.taskId, { currentQuestionId: next.id, asked: [...s.asked, next.id] });
+      await update({ currentQuestionId: next.id, asked: [...s.asked, next.id] });
       say(questionText(next));
       return done();
     }
 
     // A question the student didn't hear in full is asked again once, not marked against their words.
     if (!heardQuestion(transcript, q) && s.retries < 1) {
-      await updateSession(db, ctx.taskId, { retries: 1 });
+      await update({ retries: 1 });
       say(`${REASK_LINE} ${questionText(q)}`);
       return done();
     }
 
     // Marking: letters and numbers in code, a short answer by one small grader call.
     const stress = isExamStress(text);
-    const byCode = mark(q, text);
+    const answer = redactStudentText(text);
+    const byCode = mark(q, answer);
     let marked: Mark;
     let verdict: "correct" | "partly" | "wrong" | undefined;
     let markedBy: "code" | "model" = "code";
@@ -214,8 +222,8 @@ export const respond: Step<TurnInput, string> = {
       marked = { result: "unclear" };
     } else if (byCode.result === "needs_model") {
       markedBy = "model";
-      verdict = await gradeShort(ctx, q, text);
-      marked = verdict ? { result: verdict === "correct" ? "correct" : "wrong", given: text.slice(0, 200) } : { result: "unclear" };
+      verdict = await gradeShort(ctx, q, answer);
+      marked = verdict ? { result: verdict === "correct" ? "correct" : "wrong", given: answer.slice(0, 200) } : { result: "unclear" };
     } else marked = byCode;
 
     if (marked.result === "unclear" && stress) {
@@ -223,14 +231,14 @@ export const respond: Step<TurnInput, string> = {
       return done();
     }
     if (marked.result === "unclear" && markedBy === "code" && s.retries < 1) {
-      await updateSession(db, ctx.taskId, { retries: 1 });
+      await update({ retries: 1 });
       say(`${UNCLEAR_LINE}${reask()}`);
       return done();
     }
     const correct: boolean | null = marked.result === "correct" ? true : marked.result === "wrong" ? false : null;
     const mastery = updateMastery(s.mastery, q.topicCode, correct);
-    await addAttempt(db, { taskId: ctx.taskId, turn, questionId: q.id, topicCode: q.topicCode, kind: q.kind, given: redact(marked.given ?? text).slice(0, 300), correct, markedBy });
-    await updateSession(db, ctx.taskId, { mastery, retries: 0 });
+    await save((tx) => addAttempt(tx, { taskId: ctx.taskId, turn, questionId: q.id, topicCode: q.topicCode, kind: q.kind, given: (marked.given ?? answer).slice(0, 300), correct, markedBy }));
+    await update({ mastery, retries: 0 });
 
     // Feedback: a few model-worded sentences released a sentence at a time, or a line from the bank if the model fails.
     if (stress) say(`${STRESS_REPLY} `);
@@ -261,7 +269,7 @@ export const respond: Step<TurnInput, string> = {
     // The next question comes from the saved move if it is usable, else from code; its text is the bank's own.
     const next = pickNext(bank, { ...s, mastery }, move);
     if (!next) return end("done", " ");
-    await updateSession(db, ctx.taskId, { currentQuestionId: next.id, asked: [...s.asked, next.id] });
+    await update({ currentQuestionId: next.id, asked: [...s.asked, next.id] });
     say(` ${questionText(next)}`);
     return done();
   },

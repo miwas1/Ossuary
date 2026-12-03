@@ -1,6 +1,7 @@
 // Tasks 5.1 to 5.5: the store, the respond and plan steps, the routes, the scorecard and the end-to-end session,
 // all on PGlite with the fake provider. Requirements 5, 10 to 14, 16, 17, 21, 22.
 import { sql } from "@ossuary/skeleton";
+import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { makeEngine } from "./__tests__/engine.ts";
 import { question } from "./__tests__/helpers.ts";
@@ -23,6 +24,19 @@ afterAll(async () => {
   await (await e.server.db()).close();
 });
 const T = { timeout: 120_000 };
+
+it("replays a text submission retry without grading or planning twice", T, async () => {
+  const v = e.visitor();
+  const { session } = await v.start({ exam: "jamb" });
+  await v.chat(session, "Ready");
+  const answer = e.right(await e.current(session));
+  const requestId = randomUUID();
+  const first = await v.chat(session, answer, requestId);
+  expect(first.done).toMatchObject({ turn: 2, answered: 1 });
+  expect(await v.chat(session, answer, requestId)).toMatchObject({ done: first.done, reply: first.reply });
+  expect(await listAttempts(await e.db(), session)).toHaveLength(1);
+  expect(await (await e.db()).execute(sql`select id from bones.jobs where task_id = ${session} and payload->>'turn' = '2'`)).toHaveLength(1);
+});
 
 describe("the store (task 5.1)", () => {
   it("applies its migration once and keeps session state", T, async () => {

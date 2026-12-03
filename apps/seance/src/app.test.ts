@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { sql } from "@ossuary/skeleton";
 import { afterAll, describe, expect, it } from "vitest";
 import { createApi, VOICE_URLS_PER_SESSION } from "./domain/api.ts";
 import { deps } from "./domain/deps.ts";
@@ -75,11 +76,17 @@ describe("Séance", () => {
   it("streams a voice turn sentence by sentence and ends with [DONE]", { timeout: 60_000 }, async () => {
     const made = await server.handle(new Request("http://localhost/api/sessions", { method: "POST" }));
     const { id } = (await made.json()) as { id: string };
-    const res = await voiceRoute(server, env)(new Request("http://localhost/api/voice/v1/chat/completions", { method: "POST", headers: { authorization: `Bearer ${SECRET}` }, body: JSON.stringify({ stream: true, user: id, messages: [{ role: "user", content: "ready" }] }) }));
+    const voice = voiceRoute(server, env);
+    const body = JSON.stringify({ stream: true, user: id, messages: [{ role: "user", content: "Ready. Email sample@example.test." }] });
+    const submit = () => voice(new Request("http://localhost/api/voice/v1/chat/completions", { method: "POST", headers: { authorization: `Bearer ${SECRET}` }, body }));
+    const res = await submit();
     const raw = await res.text();
     expect(raw.trimEnd().endsWith("data: [DONE]")).toBe(true);
     const spoken = raw.split("\n\n").filter((l) => l.startsWith("data: {")).map((l) => (JSON.parse(l.slice(6)) as { choices: { delta: { content?: string } }[] }).choices[0]!.delta.content ?? "").join("");
     expect(spoken).toContain(DISCLOSURE);
+    expect((await (await submit()).text())).toContain(DISCLOSURE);
+    const [row] = await (await server.db()).execute(sql`select state from bones.tasks where id = ${id}`);
+    expect(row?.state).toMatchObject({ turn: 1, transcript: [{ role: "user", content: "Ready. Email [email]." }, { role: "assistant", content: spoken }] });
   });
 
   it("says whether voice is set up without calling ElevenLabs, and signs a URL only for a running practice this visitor owns", { timeout: 60_000 }, async () => {

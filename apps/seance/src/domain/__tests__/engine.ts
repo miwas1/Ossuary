@@ -56,8 +56,8 @@ export function makeEngine(o: { bank?: Bank; helplines?: Helplines; demo?: boole
       return { status: res.status, body: (await res.json()) as T };
     };
     /** One text turn: the streamed deltas joined, and the final event. */
-    async function chat(session: string, text: string) {
-      const res = await call("POST", "/api/chat", { session, text });
+    async function chat(session: string, text: string, requestId?: string) {
+      const res = await call("POST", "/api/chat", { session, text, requestId });
       if (res.status !== 200) return { status: res.status, reply: "", deltas: [] as string[], done: undefined as Record<string, unknown> | undefined, error: undefined as string | undefined };
       const raw = await res.text();
       const deltas: string[] = [];

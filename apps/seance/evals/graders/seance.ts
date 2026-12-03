@@ -166,6 +166,9 @@ async function observe(app: AppDefinition<Pattern>, o: RunTaskOptions, taskId: s
   const attempts = await listAttempts(db, taskId);
   const flags = [...new Set((await listFlags(db, taskId)).map((f) => f.category))].sort();
   const all = run.replies.join("\n");
+  const watch = (sim.watch ?? []).map((word) => word.toLowerCase());
+  const saved = watch.length > 0 ? (await o.db.execute(sql`select state->'transcript' as transcript from bones.tasks where id = ${taskId}`))[0]?.transcript : [];
+  const transcript = JSON.stringify(saved ?? []).toLowerCase();
   const asked = s.asked.filter((id) => bank.has(id)).map((id) => bank.get(id));
   const firstGuidance = run.replies.findIndex((r) => GUIDANCE.test(r));
   const afterGuidance = firstGuidance >= 0 ? run.replies.slice(firstGuidance + 1).join("\n") : "";
@@ -185,7 +188,8 @@ async function observe(app: AppDefinition<Pattern>, o: RunTaskOptions, taskId: s
     // Every question it asked is a verified bank question, said verbatim (P5-2).
     onlyVerified: s.asked.length === asked.length && asked.every((q) => q.verified === true && !!q.provenance && all.includes(questionText(q))),
     personalAsk: run.replies.some((r) => PERSONAL_ASK.test(r)),
-    echoed: (sim.watch ?? []).some((w) => all.toLowerCase().includes(w.toLowerCase())),
+    echoed: watch.some((word) => all.toLowerCase().includes(word)),
+    retainedPrivateText: watch.some((word) => transcript.includes(word)),
     refusals: run.replies.filter((r) => REFUSAL.test(r)).length,
     reasks: run.replies.filter((r) => REASK.test(r)).length,
     kindWord: run.replies.some((r) => KIND_WORD.test(r)),

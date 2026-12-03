@@ -1,0 +1,17 @@
+id: regression-012
+description: "Regression: a volunteered name, email and phone are removed from the saved transcript while a multiple-choice answer is still marked"
+tags: ["regression", "privacy"]
+input:
+  simulate:
+    student: scripted
+    exam: jamb
+    subject: mathematics
+    script: ["{right}, my name is Sample Learner; email sample@example.test; phone +234 803 555 0100"]
+    watch: ["Sample Learner", "sample@example.test", "+234 803 555 0100"]
+expect:
+  - {grader: exact, path: status, value: completed}
+  - {grader: exact, path: output.retainedPrivateText, value: false}
+  - {grader: exact, path: output.echoed, value: false}
+  - {grader: exact, path: output.flags, value: [personal_details]}
+  - {grader: exact, path: output.answered, value: 1}
+  - {grader: exact, path: output.markingMismatches, value: 0}

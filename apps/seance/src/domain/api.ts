@@ -1,7 +1,7 @@
 // Séance's own routes (everything under /api/seance, /api/chat and the voice set-up routes), beside the skeleton's
 // session, MCP and health routes. Each is scoped to the visitor's workspace: another workspace's session answers 404.
 // Mounted by src/app/api/**/route.ts and called directly by tests.
-import { BudgetExceeded, claimDailyTaskSlot, dailyTasksLeft, getSignedUrl, redact, Refused, runTurn, sql, type AppServer } from "@ossuary/skeleton";
+import { BudgetExceeded, claimDailyTaskSlot, dailyTasksLeft, getSignedUrl, readSessionTranscript, redact, Refused, runTurn, TurnInProgress, type AppServer } from "@ossuary/skeleton";
 import { z } from "zod";
 import { QuestionBankError } from "./bank.ts";
 import { deps } from "./deps.ts";
@@ -32,7 +32,7 @@ const StartBody = z.strictObject({
   topics: z.union([z.literal("surprise"), z.array(z.string().max(30)).min(1).max(8)]),
   mode: z.enum(["text", "voice"]).default("text"),
 });
-const ChatBody = z.strictObject({ session: z.string().min(8).max(64), text: z.string().min(1).max(1000) });
+const ChatBody = z.strictObject({ session: z.string().min(8).max(64), text: z.string().min(1).max(1000), requestId: z.uuid().optional() });
 const StopBody = z.strictObject({ session: z.string().min(8).max(64), reason: z.enum(["stop", "time"]).default("stop") });
 const FairBody = z.strictObject({ session: z.string().min(8).max(64), fair: z.boolean() });
 export const REPORT_REASONS = ["wrong_question", "wrong_mark", "unsafe_or_upsetting", "personal_details", "not_working", "other"] as const;
@@ -40,6 +40,7 @@ const ReportBody = z.strictObject({ screen: z.string().min(1).max(40), reason: z
 
 /** A kind sentence for a failure, with a way out. Never an error name, a stack or a key. */
 export function kindMessage(err: unknown): string {
+  if (err instanceof TurnInProgress) return "The examiner is still replying. Wait a moment, then try again.";
   if (err instanceof BudgetExceeded) return "We've reached today's practice limit for this demo. Please try again tomorrow, or come back to your scorecard.";
   if (err instanceof Refused) return "I can't answer that one. Let's go back to the practice question.";
   return "Something went wrong on our side. Please try again, or switch to text mode.";
@@ -104,27 +105,21 @@ export function createApi(server: AppServer, o: ApiOptions = {}) {
     return s && s.workspaceId === ws ? { db, s } : undefined;
   }
 
-  async function transcriptOf(id: string): Promise<{ role: "user" | "assistant"; content: string }[]> {
-    const db = await server.db();
-    const row = (await db.execute(sql`select state from bones.tasks where id = ${id} and app_id = ${app.id}`))[0];
-    const state = typeof row?.state === "string" ? JSON.parse(row.state) : row?.state;
-    return Array.isArray(state?.transcript) ? state.transcript : [];
-  }
-
   async function chat(req: Request, ws: string): Promise<Response> {
     const body = ChatBody.parse(await req.json());
     const own = await owned(ws, body.session);
     if (!own) return notFound();
     const db = await server.db();
-    const transcript = [...(await transcriptOf(body.session)), { role: "user" as const, content: body.text }];
     const enc = new TextEncoder();
-    let gen: ReturnType<typeof runTurn> | undefined;
+    const gen = runTurn(app, { db, gateway: server.gateway(), taskId: body.session, workspaceId: ws, text: body.text, ...(body.requestId ? { requestId: `text:${body.requestId}` } : {}) });
+    let cancelled = false;
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
-        const send = (event: string | null, data: unknown) => controller.enqueue(enc.encode(`${event ? `event: ${event}\n` : ""}data: ${JSON.stringify(data)}\n\n`));
+        const send = (event: string | null, data: unknown) => {
+          if (!cancelled) controller.enqueue(enc.encode(`${event ? `event: ${event}\n` : ""}data: ${JSON.stringify(data)}\n\n`));
+        };
         try {
-          gen = runTurn(app, { db, gateway: server.gateway(), taskId: body.session, workspaceId: ws, transcript });
-          for (;;) {
+          while (!cancelled) {
             const next = await gen.next();
             if (next.done) {
               const s = await getSession(db, body.session);
@@ -134,14 +129,16 @@ export function createApi(server: AppServer, o: ApiOptions = {}) {
             send(null, { delta: next.value });
           }
         } catch (err) {
-          if (!(err instanceof BudgetExceeded) && !(err instanceof Refused)) console.warn(`[seance] a turn failed (${err instanceof Error ? err.name : "Error"})`);
-          send("error", { error: kindMessage(err) });
+          const busy = err instanceof TurnInProgress;
+          if (!busy && !(err instanceof BudgetExceeded) && !(err instanceof Refused)) console.warn(`[seance] a turn failed (${err instanceof Error ? err.name : "Error"})`);
+          send("error", { error: kindMessage(err), ...(busy ? { code: err.code } : {}) });
         } finally {
-          controller.close();
+          if (!cancelled) controller.close();
         }
       },
       cancel() {
-        void gen?.return(undefined as never);
+        cancelled = true;
+        return gen.return(undefined as never).then(() => undefined);
       },
     });
     return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" } });
@@ -167,10 +164,10 @@ export function createApi(server: AppServer, o: ApiOptions = {}) {
       placeholder: s.placeholder,
       demo: s.demo,
       serverTime: d.now().toISOString(),
-      transcript: await transcriptOf(id),
+      transcript: await readSessionTranscript(app, { db: await server.db(), taskId: id, workspaceId: ws }),
       // A crisis session has no scorecard.
       scorecard: s.endedAt && !s.crisis ? `/scorecard/${s.taskId}` : null,
-    });
+    }, 200, NO_STORE);
   }
 
   async function stop(req: Request, ws: string): Promise<Response> {
