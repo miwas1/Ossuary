@@ -58,7 +58,7 @@ A product with several jobs takes the archetype of the job that carries the most
 | --- | --- | --- | --- | --- | --- | --- |
 | GEN | Generator | Drafts, reports, designs, code, marketing copy | Generate, evaluate, revise loop | Rubric-based model grader calibrated on human-scored samples | Credits per output | Share of outputs accepted without major edits |
 | EXT | Extractor or transformer | Document and invoice parsing, classification, tagging, summaries, translation | Fixed pipeline on a small model | Deterministic comparison with a labelled gold set | Per document or record | Field-level accuracy against the human baseline |
-| ANS | Answerer or advisor | Support assistant, knowledge search, policy Q&A, copilots | Retrieval as tools, cited answer, escalation path | Correctness and groundedness against reference answers | Per resolution, or base plan plus credits | Resolved without escalation |
+| ANS | Answerer or advisor | Support assistant, knowledge search, policy Q&A, in-product assistants | Retrieval as tools, cited answer, escalation path | Correctness and groundedness against reference answers | Per resolution, or base plan plus credits | Resolved without escalation |
 | AGT | Task agent | Order entry, reconciliation, booking, ticket fixing, app building | Planner and executor with a separate evaluator, behind approval gates | Final-state check in a sandbox | Per completed task, or credits | Task success at pass^k |
 | CNV | Real-time conversational | Phone agents, voice tutors, live interviewers | Fast conversational layer that hands reasoning to a slower model | Simulated conversations plus latency | Per minute | Goal completion within the latency target |
 | MON | Monitor or proactive | Fraud flags, churn watch, inbox triage, compliance monitoring | Event-driven pipeline with thresholded escalation | Precision and recall on labelled events | Per monitored entity per month | Precision at the target recall |
@@ -427,7 +427,7 @@ Every product is measured on cost per successful task and gross margin from Stag
 | Per seat | Usage is light and predictable | A0 assistants | A few heavy users erase the margin |
 | Speed add-on | Latency has clear value to the buyer | Any | Fast modes cost about twice as much to serve |
 
-Reference prices from the market: Intercom Fin charges $0.99 and HubSpot $0.50 per resolved conversation; Salesforce charges $0.10 per agent action; GitHub Copilot moved to token-metered credits on 1 June 2026. Credits are spreading fastest, and survey estimates of outcome-based pricing range from 3.8% to 23% of AI companies.
+Reference prices from the market: Intercom Fin charges $0.99 and HubSpot $0.50 per resolved conversation, and Salesforce charges $0.10 per agent action. Credits are spreading fastest, and survey estimates of outcome-based pricing range from 3.8% to 23% of AI companies.
 
 ## 13. Interoperability and distribution
 
