@@ -168,3 +168,19 @@ describe("the scorecard builder", () => {
     expect(mergeNotes(card, { missed: {}, next: {} }).advice).toBe(false);
   });
 });
+
+describe("the scorecard step's model schema (D-185)", () => {
+  it("has no map-shaped objects, which structured outputs reject", async () => {
+    const { z } = await import("zod");
+    const { ModelNotesSchema } = await import("./steps/scorecard.ts");
+    const maps: string[] = [];
+    const walk = (node: unknown, at: string) => {
+      if (!node || typeof node !== "object") return;
+      const n = node as Record<string, unknown>;
+      if (n.type === "object" && n.additionalProperties !== false) maps.push(at);
+      for (const [k, v] of Object.entries(n)) walk(v, `${at}/${k}`);
+    };
+    walk(z.toJSONSchema(ModelNotesSchema), "#");
+    expect(maps).toEqual([]);
+  });
+});

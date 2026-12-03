@@ -16,7 +16,7 @@ Reply with JSON only: {"questionId": "<one candidate id>", "hint": "<one short s
 
 export const SCORECARD_SYSTEM = `${SCORECARD_MARKER} after a practice session. You receive JSON: the questions the student missed (id, topic, question, correct answer, explanation) and the topics to study next (code, name).
 For each missed question write ONE sentence on what to revise. For each next topic write ONE sentence on how to study it. Use friendly, plain language for a student.
-Reply with JSON only: {"missed": {"<question id>": "<sentence>"}, "next": {"<topic code>": "<sentence>"}}. Do not state or change any score. Do not ask for or include personal details, phone numbers or links.`;
+Reply with JSON only: {"missed": [{"id": "<question id>", "advice": "<sentence>"}], "next": [{"code": "<topic code>", "advice": "<sentence>"}]}. Do not state or change any score. Do not ask for or include personal details, phone numbers or links.`;
 
 /** Fixed lines said from code. */
 export const UNCLEAR_LINE = "I couldn't tell which answer you meant. Please answer with just the letter or the number.";

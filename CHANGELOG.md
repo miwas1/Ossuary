@@ -4,6 +4,13 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 
 ## Unreleased
 
+### 2026-12-03 (Séance scorecard advice)
+- What changed:
+  - Séance's scorecard step asks the model for lists instead of maps, because structured outputs reject open maps; the live scorecard advice had failed on every session (D-185). The scorecard prompt's reply format changed to match. Stored scorecards and screens are unchanged.
+- Eval deltas: regression and safety sets sampled on the fake provider through `pnpm verify`; a live end-to-end session confirmed the advice is written.
+- Cost change: none. The scorecard now succeeds on its first Sonnet call instead of failing.
+- Harness components removed: none.
+
 ### 2026-12-03 (Bedrock, Node range, no required host)
 - What changed:
   - Gateway: Amazon Bedrock is a third vendor (`bedrock:<model or inference profile ID>`), through the Converse API with plain `fetch` and SigV4 signing; no AWS SDK (D-183). No tier routes to it; `models.yaml` is unchanged.

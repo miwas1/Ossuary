@@ -42,3 +42,6 @@ next-env.d.ts
 # next dev writes an AGENTS.md into each Next.js app folder on every run; the root AGENTS.md is the real one.
 apps/*/AGENTS.md
 examples/*/AGENTS.md
+
+# Local verify output.
+.verify-lines.txt

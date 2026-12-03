@@ -62,8 +62,8 @@ export const script: FakeScript = (req) => {
   if (system.startsWith(SCORECARD_MARKER)) {
     const b = JSON.parse(turn) as { missed: { id: string; topic: string }[]; next: { code: string; name: string }[] };
     return json({
-      missed: Object.fromEntries(b.missed.map((m) => [m.id, `Revise ${m.topic} and work through the explanation again.`])),
-      next: Object.fromEntries(b.next.map((n) => [n.code, `Practise ${n.name} with short quizzes.`])),
+      missed: b.missed.map((m) => ({ id: m.id, advice: `Revise ${m.topic} and work through the explanation again.` })),
+      next: b.next.map((n) => ({ code: n.code, advice: `Practise ${n.name} with short quizzes.` })),
     });
   }
   if (system.startsWith(FEEDBACK_MARKER)) {

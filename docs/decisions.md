@@ -928,3 +928,10 @@ ElevenLabs through a tunnel (p50 and p95, end of speech to first audio, 10 or mo
 - The realtime runner claims each session turn in Postgres before reading its history. A competing request gets a retryable error. If the runner dies, the claim expires. Only a runner with a valid claim can commit the turn, its app writes and its planner job. A repeat submission with the same session and request key replays the saved reply without marking it again.
 - The pattern can redact transcript messages before storage and on resume. Séance removes contact values and explicit personal disclosures, and its retention pass scrubs legacy working transcripts. The current wording reaches the in-turn safety checks before redaction.
 - Overrides D-52 and D-168 for Séance's saved working transcript.
+
+### D-185 Séance scorecard advice asks the model for lists, not maps
+
+- Status: approved.
+- Found on the live deployment on 3 December 2026: every scorecard showed "The advice for your scorecard isn't ready". The scorecard step sent a schema built from `z.record`, which becomes `additionalProperties: {…}`. Anthropic's structured outputs accept only `additionalProperties: false`, so Sonnet answered 400 before running, and Haiku was correctly excluded as the judge (P5-4). The fake provider never builds a JSON schema, so no test caught it.
+- The step now asks for `{missed: [{id, advice}], next: [{code, advice}]}` (`ModelNotesSchema`) and turns the lists into the same `Notes` maps in code. The stored scorecard and the screen are unchanged.
+- A unit test walks the model schema and fails on any object that isn't closed. Any future model-facing schema must avoid `z.record`.
