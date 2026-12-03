@@ -906,3 +906,18 @@ Local check, no tunnel (25 Nov 2026): the stub answered a streamed request with 
 `{"method":"POST","path":"/v1/chat/completions","status":200,"stream":true,"messages":1,"first_byte_ms":2.7,"first_content_ms":3.1,"last_byte_ms":4.6}`
 
 ElevenLabs through a tunnel (p50 and p95, end of speech to first audio, 10 or more turns): pending a live ElevenLabs session.
+
+### D-182 Node 22 to 26, no required host, apps own their domain
+- Status: approved (supersedes D-14).
+- Decision: `engines.node` is `"^22.13.0 || ^24.0.0 || ^26.0.0"`: the even (LTS) lines. 22.13 is ESLint 10's floor, and Vitest 5 skips 25. `.nvmrc` stays `24` for development, builds and deploys, and the CI `verify` job runs on 22, 24 and 26. `@types/node` stays on the 24 line, which covers all three.
+- Decision: no host is required. `render.yaml` moved to `docs/deploy/render.yaml` as one example. Docker, Cloudflare Workers and AWS Lambda stay documented. Exhume's absolute approval links read `PUBLIC_URL` only; the `RENDER_EXTERNAL_URL` fallback is gone (supersedes the D-180 note), so a Render deploy sets `PUBLIC_URL`.
+- Decision: the skeleton supplies mechanisms (gateway, budgets, guard, evals, traces, MCP, UI kit); an app owns its prompts, skills, routing, tools, schemas, domain checks and evals. Where an app needs behavior the skeleton hard-codes, add a small hook to the skeleton (an optional parameter or injected function) rather than a feature, and keep the default unchanged.
+
+### D-183 Amazon Bedrock as a third gateway vendor
+- Status: approved.
+- Decision: `packages/skeleton/src/gateway/providers/bedrock.ts` calls the Bedrock Converse API with plain `fetch` (vendor `bedrock`, Model IDs such as `bedrock:us.anthropic.claude-sonnet-5-5`). No AWS SDK: SigV4 is about 30 lines on `node:crypto`, the skeleton stays smaller, and the same code runs on Node and Workers. The signing key derivation is tested against AWS's documented example.
+- Auth: `AWS_BEARER_TOKEN_BEDROCK` (a Bedrock API key) or `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and optional `AWS_SESSION_TOKEN` (an IAM user, or the role credentials Lambda and ECS set). `AWS_REGION` is required. Shared profiles and SSO are not read; export the credentials instead.
+- Live mode: only the Bedrock API key switches an app to live on its own. Every Lambda has role credentials in its environment, so those alone never spend money; set `OSSUARY_PROVIDER=live`.
+- Cache: one `cachePoint` after the system blocks, or after the tools when there is no system prompt (Converse order is tools, system, messages). Usage sums `inputTokens`, `cacheReadInputTokens` and `cacheWriteInputTokens`, as Anthropic's does.
+- Claude models (`anthropic.` or `<region>.anthropic.` IDs) get `thinking` through `additionalModelRequestFields` and the schema trimmed as for Anthropic (D-129). `guardrail_intervened` and `content_filtered` are refusals.
+- Not yet: streaming (ConverseStream's binary event stream; the gateway streams `send()` as one delta, D-103), and Bedrock prices in `models.yaml`. An app that routes a tier to Bedrock adds its Model IDs and prices there first. No live smoke test has run (no AWS account in `.env`).

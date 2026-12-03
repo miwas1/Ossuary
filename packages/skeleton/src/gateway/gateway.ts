@@ -52,7 +52,7 @@ export interface ChargeBudget {
 
 export interface GatewayOptions {
   models: Models;
-  /** Providers to use; vendor adapters for Anthropic and OpenAI are added unless `vendorAdapters` is false. */
+  /** Providers to use; vendor adapters for Anthropic, OpenAI and Bedrock are added unless `vendorAdapters` is false. */
   providers?: readonly Provider[];
   vendorAdapters?: boolean;
   /** Where workspace spend is kept: bones.spend when a database is given, memory otherwise. */
@@ -669,8 +669,9 @@ export function createGateway(opts: GatewayOptions): Gateway {
 // The real vendor adapters, created on first use. Imported here so apps never import them.
 import { createAnthropicProvider } from "./providers/anthropic.ts";
 import { createOpenAiProvider } from "./providers/openai.ts";
+import { createBedrockProvider } from "./providers/bedrock.ts";
 let adapters: Provider[] | undefined;
 function vendorAdapterList(): Provider[] {
-  adapters ??= [createAnthropicProvider(), createOpenAiProvider()];
+  adapters ??= [createAnthropicProvider(), createOpenAiProvider(), createBedrockProvider()];
   return adapters;
 }

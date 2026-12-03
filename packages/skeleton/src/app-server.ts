@@ -78,8 +78,11 @@ export const REQUEST_DRAIN_IDLE_MS = 3_000;
 /** How long a cron drain claims jobs: inside a scheduled run's 15 minutes, leaving room for the job in hand. */
 export const CRON_DRAIN_MS = 10 * 60_000;
 
-/** The key that makes each vendor's adapter live. */
-const VENDOR_KEYS: Readonly<Record<string, string>> = { anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
+/**
+ * The key that makes each vendor's adapter live. For Bedrock only its API key counts: AWS role credentials are
+ * in every Lambda's environment, so they never switch an app to live; set OSSUARY_PROVIDER=live for them (D-183).
+ */
+const VENDOR_KEYS: Readonly<Record<string, string>> = { anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY", bedrock: "AWS_BEARER_TOKEN_BEDROCK" };
 
 /**
  * live when a key is set for a vendor the app's `models.vendors` allowlist permits (any vendor when it has

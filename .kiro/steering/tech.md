@@ -5,11 +5,11 @@ inclusion: always
 
 ## Stack
 
-- TypeScript (strict), Node 24 (`.nvmrc`, `engines.node ">=24 <25"`), pnpm workspaces and Turborepo.
+- TypeScript (strict), Node 22.13+, 24 or 26 (`engines.node "^22.13.0 || ^24.0.0 || ^26.0.0"`; `.nvmrc` picks 24 for development and CI runs 22, 24 and 26, D-182), pnpm workspaces and Turborepo.
 - Next.js (App Router) per app; plain CSS themed by skeleton costume tokens (`@ossuary/skeleton/costumes.css`, D-93), with WCAG AA contrast and `prefers-reduced-motion` checks.
-- Postgres with Drizzle ORM: PostgreSQL in WSL for local dev, in-memory PGlite for tests and evals, Postgres 16 in production (Render's, or any Postgres behind Cloudflare Hyperdrive). `createDb(url)` takes `pglite://memory`, `pglite://<folder>` or `postgres://`.
+- Postgres with Drizzle ORM: PostgreSQL in WSL for local dev, in-memory PGlite for tests and evals, Postgres 16 in production (any host's, or any Postgres behind Cloudflare Hyperdrive). `createDb(url)` takes `pglite://memory`, `pglite://<folder>` or `postgres://`.
 - Docker is optional and never needed locally. Don't run docker commands on the dev machine; CI checks Docker support (D-35).
-- Two deploy targets from one `next build`: Node (Docker, Render) and Cloudflare Workers through OpenNext (`pnpm --filter <app> cf:build | cf:preview | cf:deploy`, D-173). For Workers, read run-time files with the skeleton's `files` (never `node:fs` directly), queue background work as jobs (never a timer or a loop), and call `server.kick()` after enqueueing in an app route. Any new file a server reads goes in `next.config.ts` `outputFileTracingIncludes`, which both builds carry.
+- Two deploy targets from one `next build`: Node (Docker or any Node host) and Cloudflare Workers through OpenNext (`pnpm --filter <app> cf:build | cf:preview | cf:deploy`, D-173). For Workers, read run-time files with the skeleton's `files` (never `node:fs` directly), queue background work as jobs (never a timer or a loop), and call `server.kick()` after enqueueing in an app route. Any new file a server reads goes in `next.config.ts` `outputFileTracingIncludes`, which both builds carry.
 - Zod at every boundary; Vitest and fast-check for tests; ESLint flat config at the root.
 - MCP: the official TypeScript SDK (`@modelcontextprotocol/server` v2), Streamable HTTP, stateless: protocol 2026-07-28, with the 2025-era stateless fallback (D-166).
 

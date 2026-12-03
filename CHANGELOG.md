@@ -4,6 +4,16 @@ Model swaps, harness changes, eval deltas, cost changes and components removed (
 
 ## Unreleased
 
+### 2026-12-03 (Bedrock, Node range, no required host)
+- What changed:
+  - Gateway: Amazon Bedrock is a third vendor (`bedrock:<model or inference profile ID>`), through the Converse API with plain `fetch` and SigV4 signing; no AWS SDK (D-183). No tier routes to it; `models.yaml` is unchanged.
+  - Node: `engines.node` is `^22.13.0 || ^24.0.0 || ^26.0.0`, and CI verifies on all three (D-182).
+  - Hosting: `render.yaml` moved to `docs/deploy/render.yaml` as an example. Exhume's absolute links read `PUBLIC_URL` only.
+  - Docs: the glossary now covers decision, property, spec and requirement labels and the skeleton's own names.
+- Eval deltas: regression and safety sets sampled on the fake provider through `pnpm verify`; no live run.
+- Cost change: none. No routing change, and Bedrock has no prices in `models.yaml` yet.
+- Harness components removed: none.
+
 ### 2026-11-26
 
 - What changed: `models.yaml` now names an OpenAI fallback for all three tiers, replacing the two Google placeholders and the OpenAI placeholder (D-48). It has standard-tier prices for the seven listed models, each with its vendor pricing URL and the check date, plus `max_prompt_tokens` where the vendor charges long-context rates above a size (D-49, D-60).

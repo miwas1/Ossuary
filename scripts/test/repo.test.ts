@@ -50,9 +50,9 @@ describe("repo layout", () => {
     expect(Object.keys(pkg.publishConfig.exports)).toEqual(Object.keys(pkg.exports));
   });
 
-  it("pins Node 24", () => {
+  it("supports Node 22 to 26 and develops on 24 (D-182)", () => {
     expect(read(".nvmrc").trim()).toBe("24");
-    expect((JSON.parse(read("package.json")) as { engines: { node: string } }).engines.node).toBe(">=24 <25");
+    expect((JSON.parse(read("package.json")) as { engines: { node: string } }).engines.node).toBe("^22.13.0 || ^24.0.0 || ^26.0.0");
     expect(parse(read("pnpm-workspace.yaml"))).toMatchObject({ engineStrict: true });
   });
 });
@@ -161,8 +161,8 @@ describe("Kiro layer", () => {
     }
   });
 
-  it("render.yaml holds no secret values", () => {
-    const blueprint = parse(read("render.yaml")) as { envVarGroups: { envVars: { key: string; sync?: boolean; value?: string }[] }[] };
+  it("the Render example holds no secret values", () => {
+    const blueprint = parse(read("docs/deploy/render.yaml")) as { envVarGroups: { envVars: { key: string; sync?: boolean; value?: string }[] }[] };
     for (const v of blueprint.envVarGroups.flatMap((g) => g.envVars)) {
       if (v.key !== "DEMO_MODE") expect(v.sync, v.key).toBe(false);
     }

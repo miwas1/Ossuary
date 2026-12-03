@@ -1,0 +1,17 @@
+346
+@ossuary/scripts:test:  ❯ test/model-register.test.ts (3 tests | 1 failed) 2095ms
+exhume:test:  ✓ src/domain/api.test.ts > Exhume routes > shows a failed run as failed, with its reason and no figures, never as running 2046ms
+@ossuary/skeleton:test:  ✓ src/runtime/web.test.ts > web runtime (03 Requirements 13 and 14) > shows a failed task's class and a fixed sentence, never the exception's text (SEC-03) 55ms
+exhume:test:  ✓ src/domain/retention.test.ts > retention > purges comparisons and failed runs older than the limit, demo ones included, with their data 3975ms
+@ossuary/skeleton:test: [ossuary] background work failed (Error)
+@ossuary/scripts:test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+@ossuary/scripts:test:  Test Files  1 failed | 11 passed (12)
+@ossuary/scripts:test:       Tests  1 failed | 121 passed | 1 skipped (123)
+@ossuary/scripts:test: [ELIFECYCLE] Test failed. See above for more details.
+seance:test: [ELIFECYCLE] Test failed. See above for more details.
+@ossuary/skeleton:test: [ELIFECYCLE] Test failed. See above for more details.
+exhume:test: [ELIFECYCLE] Test failed. See above for more details.
+Failed:    @ossuary/scripts#test
+ ERROR  run failed: command  exited (1)
+[ELIFECYCLE] Command failed with exit code 1.
+exit=1

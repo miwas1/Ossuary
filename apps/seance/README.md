@@ -18,7 +18,7 @@ Without a vendor key in the environment, the app runs on the scripted fake model
 - `skills/seance-style/SKILL.md`: the examiner's know-how, served over MCP.
 ## Deploy
 - **Cloudflare Workers** (`wrangler.jsonc`, D-173): `pnpm --filter seance cf:deploy` builds with OpenNext and uploads. It runs live on Claude with the generated bank, capped by `DAILY_SPEND_CAP_USD`; the database is reached through Hyperdrive, and planner jobs run under the request's `waitUntil`, with a cron trigger every 2 minutes for any a request couldn't finish. After the first deploy, point the ElevenLabs agent's Custom LLM at `https://<host>/api/voice/v1`. Setup and secrets: `docs/deploy-cloudflare.md`.
-- **Render** (`render.yaml`) or **Docker** (`docker build -f apps/seance/Dockerfile .`): `next start` on Node, on the fake provider until you switch it to live.
+- **Docker** (`docker build -f apps/seance/Dockerfile .`): `next start` on any Node host (an example Render Blueprint is in `docs/deploy/render.yaml`), on the fake provider until you switch it to live.
 ## MCP
 `/api/mcp` serves the four standard tools and `list_subjects`, `get_topics`, `practice_quiz` (verified questions, never their answers) and `get_scorecard`. `run` takes `{ "answers": [{ "questionId", "answer" }] }` and grades them; `result` returns the scorecard, which only the same MCP key can read back.
 ## Before the first release

@@ -1,3 +1,4 @@
+# An example Render Blueprint (D-182): one possible host, not a requirement. Copy it to the repo root to use it.
 # Render Blueprint. Exhume (port 3001 locally) is finished by spec 04; Séance (port 3002 locally) by spec 05.
 # Check field names against Render's Blueprint spec before the first deploy (plan §12).
 services:

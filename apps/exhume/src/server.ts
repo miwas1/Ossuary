@@ -25,9 +25,9 @@ export function createServer(env: NodeJS.ProcessEnv = process.env): ExhumeServer
   const secret = env.WORKSPACE_SECRET || (base.mode === "fake" ? randomBytes(32).toString("base64url") : undefined);
   const server: ExhumeServer = Object.assign(base, {
     links: secret ? draftLinks(secret) : undefined,
-    // The site's public origin makes approval links absolute: PUBLIC_URL (set it on Lambda or Workers), or the
-    // RENDER_EXTERNAL_URL Render sets. Without either, an approval link is a path on the site.
-    publicUrl: (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL)?.replace(/\/+$/, "") || undefined,
+    // The site's public origin makes approval links absolute: PUBLIC_URL, set on whichever host serves the
+    // app. Without it, an approval link is a path on the site.
+    publicUrl: env.PUBLIC_URL?.replace(/\/+$/, "") || undefined,
     canRead: base.mode === "fake" ? fakeCanRead : undefined,
     purges: env.NODE_ENV !== "test",
   });

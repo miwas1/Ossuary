@@ -61,7 +61,7 @@ export function parseEvalArgs(argv: readonly string[]): EvalArgs {
 export function providerMode(env: NodeJS.ProcessEnv, flag?: "fake" | "live"): "fake" | "live" {
   if (flag) return flag;
   if (env.OSSUARY_PROVIDER === "fake" || env.OSSUARY_PROVIDER === "live") return env.OSSUARY_PROVIDER;
-  return env.ANTHROPIC_API_KEY || env.OPENAI_API_KEY ? "live" : "fake";
+  return env.ANTHROPIC_API_KEY || env.OPENAI_API_KEY || env.AWS_BEARER_TOKEN_BEDROCK ? "live" : "fake";
 }
 
 /** The eval CLI's provider: fake unless --provider live or OSSUARY_PROVIDER=live says otherwise. A key alone never spends money. */

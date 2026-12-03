@@ -29,7 +29,7 @@ How much of each app is its own code next to the shared skeleton (`pnpm bones` r
 <!-- bones:start -->
 | Package | Bone lines | App-specific share |
 | --- | ---: | ---: |
-| @ossuary/skeleton | 9173 | — |
+| @ossuary/skeleton | 9338 | — |
 | echo | 303 | 3% |
 | epitaph | 137 | 1% |
 | exhume | 5149 | 36% |
@@ -43,7 +43,7 @@ How much of each app is its own code next to the shared skeleton (`pnpm bones` r
 No Docker or API keys needed (runs on in-memory PGlite and scripted fake providers until vendor keys are set):
 
 ```bash
-nvm use            # Node 24, from .nvmrc
+nvm use            # Node 22.13+, 24 or 26; .nvmrc picks 24
 corepack enable    # pnpm, pinned in package.json
 pnpm install
 pnpm verify        # boundary lint, typecheck, ESLint, unit & property tests, sampled evals
@@ -66,14 +66,18 @@ For a local PostgreSQL database, see `docs/decisions.md` ("Local PostgreSQL in W
 
 **With Docker** (optional): copy `.env.example` to `.env`, set `POSTGRES_PASSWORD`, then run `docker compose up db` (Postgres 16 only) or `docker compose --profile apps up` (Postgres 16 + Exhume on `3001` + Séance on `3002`).
 
+Codes such as `EXT-A2-R2`, rule IDs such as `HAR-06`, and labels such as `D-182` or "Property 5" are explained in [`docs/glossary.md`](docs/glossary.md).
+
+**Model vendors:** Anthropic, OpenAI and Amazon Bedrock (Converse API; `AWS_REGION` plus `AWS_BEARER_TOKEN_BEDROCK` or IAM credentials). An app picks its vendors in `product.yaml` and its tiers in `models.yaml` (D-183).
+
 ## Deploy
 
-Both apps deploy from the same `next build`, each on its own with its own settings file:
+No host is required: each app decides where it runs. Both apps deploy from the same `next build`, each on its own with its own settings file:
 
 - **AWS Lambda Web Functions**: `pnpm --filter exhume lambda:package` then `lambda:deploy` (and the same for `seance`), with settings from `apps/<app>/.env.lambda`, Postgres by URL, and Exhume's uploads on S3. Guide: [`docs/deploy-lambda.md`](docs/deploy-lambda.md).
 
 - **Cloudflare Workers** (OpenNext): `pnpm --filter seance cf:deploy` and `pnpm --filter exhume cf:deploy`, with Postgres through Hyperdrive, Exhume's uploads on R2, and a cron trigger that finishes background jobs. One-time setup (Hyperdrive, R2, secrets): [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md).
-- **Render** (`render.yaml`) or **Docker** (each app's `Dockerfile`): `next start` on Node.
+- **Docker** (each app's `Dockerfile`) or any Node host: `next start`. [`docs/deploy/render.yaml`](docs/deploy/render.yaml) is an example Render Blueprint, not a requirement; each app chooses where it is hosted.
 
 ## How Kiro built and guards this repo
 

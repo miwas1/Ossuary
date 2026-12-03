@@ -6,7 +6,7 @@
   "type": "module",
   "packageManager": "pnpm@11.24.0",
   "engines": {
-    "node": ">=24 <25"
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0"
   },
   "scripts": {
     "verify": "pnpm lint:boundaries && pnpm controls:check && turbo run typecheck lint test && pnpm eval --provider fake --sets regression,safety --sample 10",

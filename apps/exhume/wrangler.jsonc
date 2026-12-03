@@ -21,7 +21,7 @@
   "triggers": { "crons": ["*/2 * * * *"] },
   "limits": { "cpu_ms": 60000 },
   "observability": { "enabled": true },
-  // The same choices render.yaml makes: the fake provider (bundled sample quotes, no spend) until you go live.
+  // The same choices docs/deploy/render.yaml makes: the fake provider (bundled sample quotes, no spend) until you go live.
   "vars": {
     "OSSUARY_PROVIDER": "live",
     "DAILY_SPEND_CAP_USD": "5",
